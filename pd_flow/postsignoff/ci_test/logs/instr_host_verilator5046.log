@@ -1,0 +1,7 @@
+INSTR loop exit: status=-1 checked=1099545 feof=1
+PASS: divider 1099545 vectors; 24-cycle latency, 12-bit signed rounding, result shift, invalid inputs, input latching, busy starts, resets and consecutive operations
+- /Users/samuelzhang/ttharden/cidiv_instr/test/divider/tb_divider.sv:89: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 277ms; walltime 7.083 s; speed 39.358 ms/s
+- Verilator: cpu 7.031 s on 1 threads; allocated 2 MB
+host rc=0

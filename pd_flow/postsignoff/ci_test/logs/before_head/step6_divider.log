@@ -1,0 +1,4 @@
+[276725350000] %Fatal: tb_divider.sv:86: Assertion failed in TOP.tb_divider: Incomplete vector file
+%Error: /work/test/divider/tb_divider.sv:86: Verilog $stop
+Aborting...
+Simulation exited with -6

@@ -1,0 +1,796 @@
+test	Set up job	﻿2026-11-27T02:47:56.2689132Z Current runner version: '2.338.2'
+test	Set up job	2026-11-27T02:47:56.2705385Z ##[group]Runner Image Provisioner
+test	Set up job	2026-11-27T02:47:56.2706042Z Hosted Compute Agent
+test	Set up job	2026-11-27T02:47:56.2706497Z Version: 20261111.635
+test	Set up job	2026-11-27T02:47:56.2706974Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+test	Set up job	2026-11-27T02:47:56.2707794Z Build Date: 2026-11-11T01:49:01Z
+test	Set up job	2026-11-27T02:47:56.2708394Z Worker ID: {0ccda5ba-717c-469a-9632-8c4b79afe82d}
+test	Set up job	2026-11-27T02:47:56.2708930Z Region: us-west-2
+test	Set up job	2026-11-27T02:47:56.2709319Z Cloud: AWS
+test	Set up job	2026-11-27T02:47:56.2709713Z ##[endgroup]
+test	Set up job	2026-11-27T02:47:56.2710714Z ##[group]Operating System
+test	Set up job	2026-11-27T02:47:56.2711149Z Ubuntu
+test	Set up job	2026-11-27T02:47:56.2711534Z 24.04.5
+test	Set up job	2026-11-27T02:47:56.2711887Z LTS
+test	Set up job	2026-11-27T02:47:56.2712434Z ##[endgroup]
+test	Set up job	2026-11-27T02:47:56.2712810Z ##[group]Runner Image
+test	Set up job	2026-11-27T02:47:56.2713217Z Image: ubuntu-24.04
+test	Set up job	2026-11-27T02:47:56.2713649Z Version: 20261116.133.1
+test	Set up job	2026-11-27T02:47:56.2714403Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261116.133/images/ubuntu/Ubuntu2404-Readme.md
+test	Set up job	2026-11-27T02:47:56.2715658Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261116.133
+test	Set up job	2026-11-27T02:47:56.2716328Z ##[endgroup]
+test	Set up job	2026-11-27T02:47:56.2717487Z ##[group]GITHUB_TOKEN Permissions
+test	Set up job	2026-11-27T02:47:56.2719123Z Contents: read
+test	Set up job	2026-11-27T02:47:56.2719570Z Metadata: read
+test	Set up job	2026-11-27T02:47:56.2719992Z Packages: read
+test	Set up job	2026-11-27T02:47:56.2720406Z ##[endgroup]
+test	Set up job	2026-11-27T02:47:56.2721982Z Secret source: Actions
+test	Set up job	2026-11-27T02:47:56.2722612Z Cache mode: write
+test	Set up job	2026-11-27T02:47:56.2723089Z Prepare workflow directory
+test	Set up job	2026-11-27T02:47:56.2943808Z Prepare all required actions
+test	Set up job	2026-11-27T02:47:56.2980049Z Getting action download info
+test	Set up job	2026-11-27T02:47:56.6676134Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+test	Set up job	2026-11-27T02:47:58.4074671Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+test	Set up job	2026-11-27T02:47:58.5591049Z Download action repository 'test-summary/action@v2.4' (SHA:31493c76ec9e7aa675f1585d3ed6f1da69269a86)
+test	Set up job	2026-11-27T02:47:58.7759931Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+test	Set up job	2026-11-27T02:47:59.0035908Z Complete job name: test
+test	Checkout repo	﻿2026-11-27T02:47:59.0614971Z ##[group]Run actions/checkout@v6
+test	Checkout repo	2026-11-27T02:47:59.0615511Z with:
+test	Checkout repo	2026-11-27T02:47:59.0615780Z   submodules: recursive
+test	Checkout repo	2026-11-27T02:47:59.0616069Z   repository: ECE-29-298A/attention_head_gf
+test	Checkout repo	2026-11-27T02:47:59.0618461Z   token: ***
+test	Checkout repo	2026-11-27T02:47:59.0618760Z   ssh-strict: true
+test	Checkout repo	2026-11-27T02:47:59.0619044Z   ssh-user: git
+test	Checkout repo	2026-11-27T02:47:59.0619316Z   persist-credentials: true
+test	Checkout repo	2026-11-27T02:47:59.0619587Z   clean: true
+test	Checkout repo	2026-11-27T02:47:59.0619892Z   sparse-checkout-cone-mode: true
+test	Checkout repo	2026-11-27T02:47:59.0620213Z   fetch-depth: 1
+test	Checkout repo	2026-11-27T02:47:59.0620525Z   fetch-tags: false
+test	Checkout repo	2026-11-27T02:47:59.0620796Z   show-progress: true
+test	Checkout repo	2026-11-27T02:47:59.0621049Z   lfs: false
+test	Checkout repo	2026-11-27T02:47:59.0621331Z   set-safe-directory: true
+test	Checkout repo	2026-11-27T02:47:59.0621669Z   allow-unsafe-pr-checkout: false
+test	Checkout repo	2026-11-27T02:47:59.0622112Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:01.3473139Z Syncing repository: ECE-29-298A/attention_head_gf
+test	Checkout repo	2026-11-27T02:48:01.3474482Z ##[group]Getting Git version info
+test	Checkout repo	2026-11-27T02:48:01.3474996Z Working directory is '/home/runner/work/attention_head_gf/attention_head_gf'
+test	Checkout repo	2026-11-27T02:48:01.3475721Z [command]/usr/bin/git version
+test	Checkout repo	2026-11-27T02:48:01.5984682Z git version 2.56.1
+test	Checkout repo	2026-11-27T02:48:01.6000390Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:01.6009435Z Temporarily overriding HOME='/home/runner/work/_temp/e80d7ce5-a297-4491-aac1-884041e1f987' before making global git config changes
+test	Checkout repo	2026-11-27T02:48:01.6010403Z Adding repository directory to the temporary git global config as a safe directory
+test	Checkout repo	2026-11-27T02:48:01.6012541Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/attention_head_gf/attention_head_gf
+test	Checkout repo	2026-11-27T02:48:01.6319733Z Deleting the contents of '/home/runner/work/attention_head_gf/attention_head_gf'
+test	Checkout repo	2026-11-27T02:48:01.6322923Z ##[group]Determining repository object format
+test	Checkout repo	2026-11-27T02:48:01.6324115Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:01.6324727Z ##[group]Initializing the repository
+test	Checkout repo	2026-11-27T02:48:01.6328006Z [command]/usr/bin/git init /home/runner/work/attention_head_gf/attention_head_gf
+test	Checkout repo	2026-11-27T02:48:01.6820640Z hint: Using 'master' as the name for the initial branch. This default branch name
+test	Checkout repo	2026-11-27T02:48:01.6821256Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+test	Checkout repo	2026-11-27T02:48:01.6821781Z hint: to use in all of your new repositories, which will suppress this warning,
+test	Checkout repo	2026-11-27T02:48:01.6822128Z hint: call:
+test	Checkout repo	2026-11-27T02:48:01.6822335Z hint:
+test	Checkout repo	2026-11-27T02:48:01.6822649Z hint: 	git config --global init.defaultBranch <name>
+test	Checkout repo	2026-11-27T02:48:01.6823066Z hint:
+test	Checkout repo	2026-11-27T02:48:01.6823346Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+test	Checkout repo	2026-11-27T02:48:01.6823802Z hint: 'development'. The just-created branch can be renamed via this command:
+test	Checkout repo	2026-11-27T02:48:01.6824158Z hint:
+test	Checkout repo	2026-11-27T02:48:01.6824367Z hint: 	git branch -m <name>
+test	Checkout repo	2026-11-27T02:48:01.6824623Z hint:
+test	Checkout repo	2026-11-27T02:48:01.6824932Z hint: Disable this message with "git config set advice.defaultBranchName false"
+test	Checkout repo	2026-11-27T02:48:01.6828923Z Initialized empty Git repository in /home/runner/work/attention_head_gf/attention_head_gf/.git/
+test	Checkout repo	2026-11-27T02:48:01.6835338Z [command]/usr/bin/git remote add origin https://github.com/ECE-29-298A/attention_head_gf
+test	Checkout repo	2026-11-27T02:48:01.6922731Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:01.6925992Z ##[group]Disabling automatic garbage collection
+test	Checkout repo	2026-11-27T02:48:01.6926677Z [command]/usr/bin/git config --local gc.auto 0
+test	Checkout repo	2026-11-27T02:48:01.6945737Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:01.6946198Z ##[group]Setting up auth
+test	Checkout repo	2026-11-27T02:48:01.6946565Z Removing SSH command configuration
+test	Checkout repo	2026-11-27T02:48:01.6950589Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Checkout repo	2026-11-27T02:48:01.6979152Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Checkout repo	2026-11-27T02:48:02.0202637Z Removing HTTP extra header
+test	Checkout repo	2026-11-27T02:48:02.0206765Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Checkout repo	2026-11-27T02:48:02.0228023Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Checkout repo	2026-11-27T02:48:02.0369827Z Removing includeIf entries pointing to credentials config files
+test	Checkout repo	2026-11-27T02:48:02.0374688Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Checkout repo	2026-11-27T02:48:02.0396052Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Checkout repo	2026-11-27T02:48:02.0542491Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	Checkout repo	2026-11-27T02:48:02.0567328Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:02.0587626Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:02.0608289Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:02.0648686Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:02.0651346Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:02.0652089Z ##[group]Fetching the repository
+test	Checkout repo	2026-11-27T02:48:02.0654729Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d:refs/remotes/origin/physical-design
+test	Checkout repo	2026-11-27T02:48:03.2121913Z From https://github.com/ECE-29-298A/attention_head_gf
+test	Checkout repo	2026-11-27T02:48:03.2122461Z  * [new ref]         4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d -> origin/physical-design
+test	Checkout repo	2026-11-27T02:48:03.2129759Z [command]/usr/bin/git branch --list --remote origin/physical-design
+test	Checkout repo	2026-11-27T02:48:03.2161215Z   origin/physical-design
+test	Checkout repo	2026-11-27T02:48:03.2168222Z [command]/usr/bin/git rev-parse refs/remotes/origin/physical-design
+test	Checkout repo	2026-11-27T02:48:03.2185050Z 4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d
+test	Checkout repo	2026-11-27T02:48:03.2188352Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:03.2189289Z ##[group]Determining the checkout info
+test	Checkout repo	2026-11-27T02:48:03.2189828Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:03.2193253Z [command]/usr/bin/git sparse-checkout disable
+test	Checkout repo	2026-11-27T02:48:03.2252146Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+test	Checkout repo	2026-11-27T02:48:03.2272051Z ##[group]Checking out the ref
+test	Checkout repo	2026-11-27T02:48:03.2274828Z [command]/usr/bin/git checkout --progress --force -B physical-design refs/remotes/origin/physical-design
+test	Checkout repo	2026-11-27T02:48:03.5674567Z Switched to a new branch 'physical-design'
+test	Checkout repo	2026-11-27T02:48:03.5690530Z branch 'physical-design' set up to track 'origin/physical-design'.
+test	Checkout repo	2026-11-27T02:48:03.5705323Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:03.5705800Z ##[group]Setting up auth for fetching submodules
+test	Checkout repo	2026-11-27T02:48:03.5709319Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+test	Checkout repo	2026-11-27T02:48:03.5733955Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:03.5755007Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+test	Checkout repo	2026-11-27T02:48:03.5776584Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+test	Checkout repo	2026-11-27T02:48:03.5799060Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-331680219@github.com:
+test	Checkout repo	2026-11-27T02:48:03.5818137Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:03.5818780Z ##[group]Fetching submodules
+test	Checkout repo	2026-11-27T02:48:03.5821624Z [command]/usr/bin/git submodule sync --recursive
+test	Checkout repo	2026-11-27T02:48:03.5979506Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+test	Checkout repo	2026-11-27T02:48:03.6140294Z Submodule 'pdk/gf180mcu-pdk' (https://github.com/fossi-foundation/gf180mcu-pdk.git) registered for path 'pdk/gf180mcu-pdk'
+test	Checkout repo	2026-11-27T02:48:03.6158692Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk'...
+test	Checkout repo	2026-11-27T02:48:04.8085108Z Submodule path 'pdk/gf180mcu-pdk': checked out '25ed9c64b64b8e1b93cc4d2d5cade4cd82383a9a'
+test	Checkout repo	2026-11-27T02:48:04.8098410Z Submodule 'libraries/gf180mcu_fd_bd_sram/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_bd_sram.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Checkout repo	2026-11-27T02:48:04.8100491Z Submodule 'libraries/gf180mcu_fd_io/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_io.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Checkout repo	2026-11-27T02:48:04.8103920Z Submodule 'libraries/gf180mcu_fd_pr/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_pr.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Checkout repo	2026-11-27T02:48:04.8105832Z Submodule 'libraries/gf180mcu_fd_sc_mcu7t5v0/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:04.8108760Z Submodule 'libraries/gf180mcu_fd_sc_mcu9t5v0/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu9t5v0.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:04.8112350Z Submodule 'macros/gf180mcu_fd_ip_sram/latest' (https://github.com/google/globalfoundries-pdk-ip-gf180mcu_fd_ip_sram.git) registered for path 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Checkout repo	2026-11-27T02:48:04.8114639Z Submodule 'third_party/open-source-pdks' (https://github.com/google/open-source-pdks.git) registered for path 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Checkout repo	2026-11-27T02:48:04.8133668Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'...
+test	Checkout repo	2026-11-27T02:48:05.2495495Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'...
+test	Checkout repo	2026-11-27T02:48:05.9528112Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'...
+test	Checkout repo	2026-11-27T02:48:22.5382911Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'...
+test	Checkout repo	2026-11-27T02:48:35.5475743Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'...
+test	Checkout repo	2026-11-27T02:48:44.4396969Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'...
+test	Checkout repo	2026-11-27T02:48:45.0224985Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/third_party/open-source-pdks'...
+test	Checkout repo	2026-11-27T02:48:45.4419969Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest': checked out '6a03b4584ffd90905f8a3bdc0327da173d3c8f69'
+test	Checkout repo	2026-11-27T02:48:45.5607771Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest': checked out '2aeec51ea2824b6cc0b396acfc39f4535f40b23a'
+test	Checkout repo	2026-11-27T02:48:49.4461235Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest': checked out '9f992d5a9186d1f7820c58f039c484ad35b2edea'
+test	Checkout repo	2026-11-27T02:48:52.5930343Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest': checked out '43beb45e4d323a76239de436db2df6732e9a689b'
+test	Checkout repo	2026-11-27T02:48:58.9736559Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest': checked out '3781fd2951da6e3dc4600e52d997398a9463caeb'
+test	Checkout repo	2026-11-27T02:48:59.0487597Z Submodule path 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest': checked out '9c411928870ce15226228fa52ddb6ecc0ea4ffbe'
+test	Checkout repo	2026-11-27T02:48:59.0613945Z Submodule path 'pdk/gf180mcu-pdk/third_party/open-source-pdks': checked out '6658edd208f5b566be504f016477a7cb04a78cb8'
+test	Checkout repo	2026-11-27T02:48:59.0640324Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+test	Checkout repo	2026-11-27T02:48:59.0801197Z Entering 'pdk/gf180mcu-pdk'
+test	Checkout repo	2026-11-27T02:48:59.0900233Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.0962118Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Checkout repo	2026-11-27T02:48:59.1053103Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Checkout repo	2026-11-27T02:48:59.1127577Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.1163759Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.1244105Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.1313659Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Checkout repo	2026-11-27T02:48:59.1386758Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:59.1387413Z ##[group]Persisting credentials for submodules
+test	Checkout repo	2026-11-27T02:48:59.1392991Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+test	Checkout repo	2026-11-27T02:48:59.1547916Z Entering 'pdk/gf180mcu-pdk'
+test	Checkout repo	2026-11-27T02:48:59.1579273Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.1609666Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Checkout repo	2026-11-27T02:48:59.1643286Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Checkout repo	2026-11-27T02:48:59.1674237Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.1715229Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.1754861Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.1784166Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Checkout repo	2026-11-27T02:48:59.1824510Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.1976059Z Entering 'pdk/gf180mcu-pdk'
+test	Checkout repo	2026-11-27T02:48:59.1990385Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2003604Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.2017418Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2028126Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Checkout repo	2026-11-27T02:48:59.2041659Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2053598Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Checkout repo	2026-11-27T02:48:59.2067817Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2082326Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.2095856Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2114157Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.2128418Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2150632Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.2163957Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2175080Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Checkout repo	2026-11-27T02:48:59.2188692Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config	remote.origin.url
+test	Checkout repo	2026-11-27T02:48:59.2212756Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.2291487Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.2741714Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.2791899Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.3210061Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.3295553Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.3472246Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.3555676Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.4227315Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.4280445Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.4666518Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.4758624Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.5155283Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.5271449Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.5694309Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.5749997Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Checkout repo	2026-11-27T02:48:59.6160240Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+test	Checkout repo	2026-11-27T02:48:59.6311018Z Entering 'pdk/gf180mcu-pdk'
+test	Checkout repo	2026-11-27T02:48:59.6360222Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.6426322Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Checkout repo	2026-11-27T02:48:59.6496341Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Checkout repo	2026-11-27T02:48:59.6542667Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.6598972Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.6638464Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.6686938Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Checkout repo	2026-11-27T02:48:59.6804784Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-331680219@github.com:'
+test	Checkout repo	2026-11-27T02:48:59.6953743Z Entering 'pdk/gf180mcu-pdk'
+test	Checkout repo	2026-11-27T02:48:59.7034338Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.7103537Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Checkout repo	2026-11-27T02:48:59.7180705Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Checkout repo	2026-11-27T02:48:59.7240728Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.7302171Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Checkout repo	2026-11-27T02:48:59.7381776Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Checkout repo	2026-11-27T02:48:59.7433104Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Checkout repo	2026-11-27T02:48:59.7486354Z ##[endgroup]
+test	Checkout repo	2026-11-27T02:48:59.7519385Z [command]/usr/bin/git log -1 --format=%H
+test	Checkout repo	2026-11-27T02:48:59.7536351Z 4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d
+test	Install iverilog	﻿2026-11-27T02:48:59.7779285Z ##[group]Run sudo apt-get update && sudo apt-get install -y iverilog verilator
+test	Install iverilog	2026-11-27T02:48:59.7779782Z ^[[36;1msudo apt-get update && sudo apt-get install -y iverilog verilator^[[0m
+test	Install iverilog	2026-11-27T02:48:59.9506251Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test	Install iverilog	2026-11-27T02:48:59.9506640Z ##[endgroup]
+test	Install iverilog	2026-11-27T02:49:00.1320128Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+test	Install iverilog	2026-11-27T02:49:00.2413901Z Hit:2 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble InRelease
+test	Install iverilog	2026-11-27T02:49:00.2453109Z Get:6 https://packages.microsoft.com/ubuntu/24.04/prod noble InRelease [3600 B]
+test	Install iverilog	2026-11-27T02:49:00.2900966Z Get:3 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-updates InRelease [126 kB]
+test	Install iverilog	2026-11-27T02:49:00.4091626Z Get:7 https://packages.microsoft.com/ubuntu/24.04/prod noble/main arm64 Packages [804 kB]
+test	Install iverilog	2026-11-27T02:49:00.4826173Z Get:4 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-backports InRelease [126 kB]
+test	Install iverilog	2026-11-27T02:49:00.5145006Z Get:14 https://packages.microsoft.com/ubuntu/24.04/prod noble/main amd64 Packages [880 kB]
+test	Install iverilog	2026-11-27T02:49:00.5884405Z Get:5 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-security InRelease [126 kB]
+test	Install iverilog	2026-11-27T02:49:00.6757740Z Get:8 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main amd64 Packages [1492 kB]
+test	Install iverilog	2026-11-27T02:49:00.8368498Z Get:9 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-updates/main Translation-en [321 kB]
+test	Install iverilog	2026-11-27T02:49:00.8906068Z Get:10 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe amd64 Packages [1716 kB]
+test	Install iverilog	2026-11-27T02:49:01.0096439Z Get:11 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-updates/universe Translation-en [346 kB]
+test	Install iverilog	2026-11-27T02:49:01.0732605Z Get:12 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted amd64 Packages [1949 kB]
+test	Install iverilog	2026-11-27T02:49:01.1881298Z Get:13 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-updates/restricted Translation-en [448 kB]
+test	Install iverilog	2026-11-27T02:49:01.2478292Z Get:15 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-security/main amd64 Packages [1231 kB]
+test	Install iverilog	2026-11-27T02:49:01.3468939Z Get:16 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-security/main Translation-en [243 kB]
+test	Install iverilog	2026-11-27T02:49:01.4054833Z Get:17 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe amd64 Packages [1233 kB]
+test	Install iverilog	2026-11-27T02:49:01.4929302Z Get:18 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-security/universe Translation-en [249 kB]
+test	Install iverilog	2026-11-27T02:49:01.5928027Z Get:19 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted amd64 Packages [1842 kB]
+test	Install iverilog	2026-11-27T02:49:01.6716255Z Get:20 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble-security/restricted Translation-en [429 kB]
+test	Install iverilog	2026-11-27T02:49:12.2054621Z Fetched 13.6 MB in 2s (8019 kB/s)
+test	Install iverilog	2026-11-27T02:49:13.1689491Z Reading package lists...
+test	Install iverilog	2026-11-27T02:49:13.1970532Z Reading package lists...
+test	Install iverilog	2026-11-27T02:49:13.3814344Z Building dependency tree...
+test	Install iverilog	2026-11-27T02:49:13.3819600Z Reading state information...
+test	Install iverilog	2026-11-27T02:49:13.5128314Z The following additional packages will be installed:
+test	Install iverilog	2026-11-27T02:49:13.5133827Z   fonts-font-awesome libsystemc libsystemc-dev sphinx-rtd-theme-common
+test	Install iverilog	2026-11-27T02:49:13.5138762Z Suggested packages:
+test	Install iverilog	2026-11-27T02:49:13.5139044Z   gtkwave
+test	Install iverilog	2026-11-27T02:49:13.5674084Z The following NEW packages will be installed:
+test	Install iverilog	2026-11-27T02:49:13.5679565Z   fonts-font-awesome iverilog libsystemc libsystemc-dev
+test	Install iverilog	2026-11-27T02:49:13.5679962Z   sphinx-rtd-theme-common verilator
+test	Install iverilog	2026-11-27T02:49:13.5829909Z 0 upgraded, 6 newly installed, 0 to remove and 103 not upgraded.
+test	Install iverilog	2026-11-27T02:49:13.5830320Z Need to get 11.3 MB of archives.
+test	Install iverilog	2026-11-27T02:49:13.5830632Z After this operation, 43.1 MB of additional disk space will be used.
+test	Install iverilog	2026-11-27T02:49:13.5831126Z Get:1 file:/etc/apt/apt-mirrors.txt Mirrorlist [152 B]
+test	Install iverilog	2026-11-27T02:49:13.7208802Z Get:2 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 fonts-font-awesome all 5.0.10+really4.7.0~dfsg-4.1 [516 kB]
+test	Install iverilog	2026-11-27T02:49:14.1028142Z Get:3 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 iverilog amd64 12.0-2build2 [2126 kB]
+test	Install iverilog	2026-11-27T02:49:14.2885840Z Get:4 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 libsystemc amd64 2.3.4-3build1 [474 kB]
+test	Install iverilog	2026-11-27T02:49:14.3756290Z Get:5 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 libsystemc-dev amd64 2.3.4-3build1 [241 kB]
+test	Install iverilog	2026-11-27T02:49:14.4592084Z Get:6 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble/main amd64 sphinx-rtd-theme-common all 2.0.0+dfsg-1 [1012 kB]
+test	Install iverilog	2026-11-27T02:49:14.5525990Z Get:7 http://us-east-2.ec2.archive.ubuntu.com/ubuntu noble/universe amd64 verilator amd64 5.020-1 [6941 kB]
+test	Install iverilog	2026-11-27T02:49:15.6223861Z Fetched 11.3 MB in 1s (9503 kB/s)
+test	Install iverilog	2026-11-27T02:49:15.6740329Z Selecting previously unselected package fonts-font-awesome.
+test	Install iverilog	2026-11-27T02:49:15.8457218Z (Reading database ... 
+test	Install iverilog	2026-11-27T02:49:15.8457694Z (Reading database ... 5%
+test	Install iverilog	2026-11-27T02:49:15.8457993Z (Reading database ... 10%
+test	Install iverilog	2026-11-27T02:49:15.8458318Z (Reading database ... 15%
+test	Install iverilog	2026-11-27T02:49:15.8458624Z (Reading database ... 20%
+test	Install iverilog	2026-11-27T02:49:15.8458877Z (Reading database ... 25%
+test	Install iverilog	2026-11-27T02:49:15.8459209Z (Reading database ... 30%
+test	Install iverilog	2026-11-27T02:49:15.8459723Z (Reading database ... 35%
+test	Install iverilog	2026-11-27T02:49:15.8460056Z (Reading database ... 40%
+test	Install iverilog	2026-11-27T02:49:15.8460343Z (Reading database ... 45%
+test	Install iverilog	2026-11-27T02:49:15.8460628Z (Reading database ... 50%
+test	Install iverilog	2026-11-27T02:49:15.9789107Z (Reading database ... 55%
+test	Install iverilog	2026-11-27T02:49:16.4437479Z (Reading database ... 60%
+test	Install iverilog	2026-11-27T02:49:16.5983331Z (Reading database ... 65%
+test	Install iverilog	2026-11-27T02:49:16.7653652Z (Reading database ... 70%
+test	Install iverilog	2026-11-27T02:49:16.8890616Z (Reading database ... 75%
+test	Install iverilog	2026-11-27T02:49:17.1436500Z (Reading database ... 80%
+test	Install iverilog	2026-11-27T02:49:18.1067824Z (Reading database ... 85%
+test	Install iverilog	2026-11-27T02:49:19.5753010Z (Reading database ... 90%
+test	Install iverilog	2026-11-27T02:49:20.2077510Z (Reading database ... 95%
+test	Install iverilog	2026-11-27T02:49:20.2078040Z (Reading database ... 100%
+test	Install iverilog	2026-11-27T02:49:20.2078374Z (Reading database ... 216720 files and directories currently installed.)
+test	Install iverilog	2026-11-27T02:49:20.2114144Z Preparing to unpack .../0-fonts-font-awesome_5.0.10+really4.7.0~dfsg-4.1_all.deb ...
+test	Install iverilog	2026-11-27T02:49:20.2960013Z Unpacking fonts-font-awesome (5.0.10+really4.7.0~dfsg-4.1) ...
+test	Install iverilog	2026-11-27T02:49:20.8252775Z Selecting previously unselected package iverilog.
+test	Install iverilog	2026-11-27T02:49:20.8343208Z Preparing to unpack .../1-iverilog_12.0-2build2_amd64.deb ...
+test	Install iverilog	2026-11-27T02:49:20.9132557Z Unpacking iverilog (12.0-2build2) ...
+test	Install iverilog	2026-11-27T02:49:21.7871227Z Selecting previously unselected package libsystemc:amd64.
+test	Install iverilog	2026-11-27T02:49:21.7971690Z Preparing to unpack .../2-libsystemc_2.3.4-3build1_amd64.deb ...
+test	Install iverilog	2026-11-27T02:49:21.9247551Z Unpacking libsystemc:amd64 (2.3.4-3build1) ...
+test	Install iverilog	2026-11-27T02:49:22.3423348Z Selecting previously unselected package libsystemc-dev:amd64.
+test	Install iverilog	2026-11-27T02:49:22.3524344Z Preparing to unpack .../3-libsystemc-dev_2.3.4-3build1_amd64.deb ...
+test	Install iverilog	2026-11-27T02:49:22.4260661Z Unpacking libsystemc-dev:amd64 (2.3.4-3build1) ...
+test	Install iverilog	2026-11-27T02:49:23.1032051Z Selecting previously unselected package sphinx-rtd-theme-common.
+test	Install iverilog	2026-11-27T02:49:23.1138875Z Preparing to unpack .../4-sphinx-rtd-theme-common_2.0.0+dfsg-1_all.deb ...
+test	Install iverilog	2026-11-27T02:49:23.2278353Z Unpacking sphinx-rtd-theme-common (2.0.0+dfsg-1) ...
+test	Install iverilog	2026-11-27T02:49:23.8506165Z Selecting previously unselected package verilator.
+test	Install iverilog	2026-11-27T02:49:23.8605094Z Preparing to unpack .../5-verilator_5.020-1_amd64.deb ...
+test	Install iverilog	2026-11-27T02:49:23.9521530Z Unpacking verilator (5.020-1) ...
+test	Install iverilog	2026-11-27T02:49:24.2843540Z Setting up iverilog (12.0-2build2) ...
+test	Install iverilog	2026-11-27T02:49:24.2855610Z Setting up libsystemc:amd64 (2.3.4-3build1) ...
+test	Install iverilog	2026-11-27T02:49:24.2866642Z Setting up libsystemc-dev:amd64 (2.3.4-3build1) ...
+test	Install iverilog	2026-11-27T02:49:24.2877482Z Setting up fonts-font-awesome (5.0.10+really4.7.0~dfsg-4.1) ...
+test	Install iverilog	2026-11-27T02:49:24.2919445Z Setting up sphinx-rtd-theme-common (2.0.0+dfsg-1) ...
+test	Install iverilog	2026-11-27T02:49:24.2928621Z Setting up verilator (5.020-1) ...
+test	Install iverilog	2026-11-27T02:49:24.2940045Z Processing triggers for libc-bin (2.39-0ubuntu8.12) ...
+test	Install iverilog	2026-11-27T02:49:29.5499412Z Processing triggers for man-db (2.12.0-4build2) ...
+test	Install iverilog	2026-11-27T02:49:29.5521497Z Not building database; man-db/auto-update is not 'true'.
+test	Install iverilog	2026-11-27T02:49:29.5530324Z Processing triggers for fontconfig (2.15.0-1.1ubuntu2) ...
+test	Install iverilog	2026-11-27T02:49:30.5064574Z 
+test	Install iverilog	2026-11-27T02:49:30.5065354Z Running kernel seems to be up-to-date.
+test	Install iverilog	2026-11-27T02:49:30.5065654Z 
+test	Install iverilog	2026-11-27T02:49:30.5065782Z No services need to be restarted.
+test	Install iverilog	2026-11-27T02:49:30.5065977Z 
+test	Install iverilog	2026-11-27T02:49:30.5066172Z No containers need to be restarted.
+test	Install iverilog	2026-11-27T02:49:30.5066409Z 
+test	Install iverilog	2026-11-27T02:49:30.5066564Z No user sessions are running outdated binaries.
+test	Install iverilog	2026-11-27T02:49:30.5066830Z 
+test	Install iverilog	2026-11-27T02:49:30.5068435Z No VM guests are running outdated hypervisor (qemu) binaries on this host.
+test	Setup python	﻿2026-11-27T02:49:31.2614583Z ##[group]Run actions/setup-python@v6
+test	Setup python	2026-11-27T02:49:31.2614892Z with:
+test	Setup python	2026-11-27T02:49:31.2615362Z   python-version: 3.11
+test	Setup python	2026-11-27T02:49:31.2615609Z   check-latest: false
+test	Setup python	2026-11-27T02:49:31.2617700Z   token: ***
+test	Setup python	2026-11-27T02:49:31.2617968Z   update-environment: true
+test	Setup python	2026-11-27T02:49:31.2618219Z   allow-prereleases: false
+test	Setup python	2026-11-27T02:49:31.2618449Z   freethreaded: false
+test	Setup python	2026-11-27T02:49:31.2618888Z ##[endgroup]
+test	Setup python	2026-11-27T02:49:31.3649866Z ##[group]Installed versions
+test	Setup python	2026-11-27T02:49:31.6335365Z Successfully set up CPython (3.11.18)
+test	Setup python	2026-11-27T02:49:31.6336036Z ##[endgroup]
+test	Install Python packages	﻿2026-11-27T02:49:31.6472572Z ##[group]Run pip install -r test/requirements.txt
+test	Install Python packages	2026-11-27T02:49:31.6473079Z ^[[36;1mpip install -r test/requirements.txt^[[0m
+test	Install Python packages	2026-11-27T02:49:31.6912821Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+test	Install Python packages	2026-11-27T02:49:31.6913148Z env:
+test	Install Python packages	2026-11-27T02:49:31.6913514Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Install Python packages	2026-11-27T02:49:31.6913909Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test	Install Python packages	2026-11-27T02:49:31.6914344Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Install Python packages	2026-11-27T02:49:31.6914706Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Install Python packages	2026-11-27T02:49:31.6915039Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Install Python packages	2026-11-27T02:49:31.6915413Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test	Install Python packages	2026-11-27T02:49:31.6915726Z ##[endgroup]
+test	Install Python packages	2026-11-27T02:49:35.1736501Z Collecting pytest==8.4.2 (from -r test/requirements.txt (line 1))
+test	Install Python packages	2026-11-27T02:49:35.2292192Z   Downloading pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+test	Install Python packages	2026-11-27T02:49:35.2762919Z Collecting cocotb==2.1.0 (from -r test/requirements.txt (line 2))
+test	Install Python packages	2026-11-27T02:49:35.2865274Z   Downloading cocotb-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (2.0 kB)
+test	Install Python packages	2026-11-27T02:49:35.4460223Z Collecting numpy (from -r test/requirements.txt (line 3))
+test	Install Python packages	2026-11-27T02:49:35.4584847Z   Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+test	Install Python packages	2026-11-27T02:49:35.4756547Z Collecting iniconfig>=1 (from pytest==8.4.2->-r test/requirements.txt (line 1))
+test	Install Python packages	2026-11-27T02:49:35.4863030Z   Downloading iniconfig-2.3.1-py3-none-any.whl.metadata (2.8 kB)
+test	Install Python packages	2026-11-27T02:49:35.5021326Z Collecting packaging>=20 (from pytest==8.4.2->-r test/requirements.txt (line 1))
+test	Install Python packages	2026-11-27T02:49:35.5111829Z   Downloading packaging-26.4-py3-none-any.whl.metadata (3.5 kB)
+test	Install Python packages	2026-11-27T02:49:35.5244275Z Collecting pluggy<2,>=1.5 (from pytest==8.4.2->-r test/requirements.txt (line 1))
+test	Install Python packages	2026-11-27T02:49:35.5336133Z   Downloading pluggy-1.7.0-py3-none-any.whl.metadata (5.0 kB)
+test	Install Python packages	2026-11-27T02:49:35.5508789Z Collecting pygments>=2.7.2 (from pytest==8.4.2->-r test/requirements.txt (line 1))
+test	Install Python packages	2026-11-27T02:49:35.5596148Z   Downloading pygments-2.21.0-py3-none-any.whl.metadata (2.5 kB)
+test	Install Python packages	2026-11-27T02:49:35.5765923Z Collecting find_libpython (from cocotb==2.1.0->-r test/requirements.txt (line 2))
+test	Install Python packages	2026-11-27T02:49:35.5926803Z   Downloading find_libpython-0.5.1-py3-none-any.whl.metadata (2.8 kB)
+test	Install Python packages	2026-11-27T02:49:35.6043832Z Downloading pytest-8.4.2-py3-none-any.whl (365 kB)
+test	Install Python packages	2026-11-27T02:49:35.6448157Z Downloading cocotb-2.1.0-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.8 MB)
+test	Install Python packages	2026-11-27T02:49:35.7129587Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.8/4.8 MB 72.2 MB/s  0:00:00
+test	Install Python packages	2026-11-27T02:49:35.7219419Z Downloading pluggy-1.7.0-py3-none-any.whl (27 kB)
+test	Install Python packages	2026-11-27T02:49:35.7314814Z Downloading numpy-2.4.6-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.9 MB)
+test	Install Python packages	2026-11-27T02:49:35.8150299Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.9/16.9 MB 203.5 MB/s  0:00:00
+test	Install Python packages	2026-11-27T02:49:35.8236068Z Downloading iniconfig-2.3.1-py3-none-any.whl (7.6 kB)
+test	Install Python packages	2026-11-27T02:49:35.8341645Z Downloading packaging-26.4-py3-none-any.whl (140 kB)
+test	Install Python packages	2026-11-27T02:49:35.8502703Z Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
+test	Install Python packages	2026-11-27T02:49:35.8558503Z    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 230.6 MB/s  0:00:00
+test	Install Python packages	2026-11-27T02:49:35.8649960Z Downloading find_libpython-0.5.1-py3-none-any.whl (9.2 kB)
+test	Install Python packages	2026-11-27T02:49:36.2151860Z Installing collected packages: pygments, pluggy, packaging, numpy, iniconfig, find_libpython, pytest, cocotb
+test	Install Python packages	2026-11-27T02:49:38.1877527Z 
+test	Install Python packages	2026-11-27T02:49:38.1885462Z Successfully installed cocotb-2.1.0 find_libpython-0.5.1 iniconfig-2.3.1 numpy-2.4.6 packaging-26.4 pluggy-1.7.0 pygments-2.21.0 pytest-8.4.2
+test	Run tests	﻿2026-11-27T02:49:38.2473131Z ##[group]Run cd test
+test	Run tests	2026-11-27T02:49:38.2473444Z ^[[36;1mcd test^[[0m
+test	Run tests	2026-11-27T02:49:38.2473674Z ^[[36;1mmake clean^[[0m
+test	Run tests	2026-11-27T02:49:38.2473918Z ^[[36;1mmake^[[0m
+test	Run tests	2026-11-27T02:49:38.2474279Z ^[[36;1m# make will return success even if the tests fail, so check results.xml for failed tests^[[0m
+test	Run tests	2026-11-27T02:49:38.2474740Z ^[[36;1mpython -m cocotb_tools.check_results results.xml^[[0m
+test	Run tests	2026-11-27T02:49:38.2500434Z shell: /usr/bin/bash -e {0}
+test	Run tests	2026-11-27T02:49:38.2500717Z env:
+test	Run tests	2026-11-27T02:49:38.2501001Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run tests	2026-11-27T02:49:38.2501399Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test	Run tests	2026-11-27T02:49:38.2501806Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run tests	2026-11-27T02:49:38.2502164Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run tests	2026-11-27T02:49:38.2502501Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run tests	2026-11-27T02:49:38.2502886Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test	Run tests	2026-11-27T02:49:38.2503262Z ##[endgroup]
+test	Run tests	2026-11-27T02:49:39.6124389Z rm -f results.xml
+test	Run tests	2026-11-27T02:49:39.6159258Z mkdir -p sim_build/rtl
+test	Run tests	2026-11-27T02:49:39.6211474Z /usr/bin/iverilog -o sim_build/rtl/sim.vvp -s tb -g2012 -I../src -g2012 -f sim_build/rtl/cmds.f  ../src/project.v ../src/attention_controller.sv ../src/mac_unit.v ../src/ripple_add.v ../src/max_reg.v ../src/exp_lut.v ../src/divider.v tb.v
+test	Run tests	2026-11-27T02:49:39.6647266Z rm -f results.xml
+test	Run tests	2026-11-27T02:49:39.6673731Z COCOTB_TEST_MODULES=top.test_top_qspi COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+test	Run tests	2026-11-27T02:49:39.6674822Z 	 /usr/bin/vvp -m /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/rtl/sim.vvp -fst   
+test	Run tests	2026-11-27T02:49:39.6702625Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/libpython3.11.so.1.0'
+test	Run tests	2026-11-27T02:49:39.6704355Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+test	Run tests	2026-11-27T02:49:39.6705957Z      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+test	Run tests	2026-11-27T02:49:39.6756372Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+test	Run tests	2026-11-27T02:49:39.7761561Z      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795747779
+test	Run tests	2026-11-27T02:49:39.7762906Z      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb
+test	Run tests	2026-11-27T02:49:39.7764340Z      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+test	Run tests	2026-11-27T02:49:40.2944964Z      0.00ns INFO     cocotb.regression                  Running tests
+test	Run tests	2026-11-27T02:49:40.2945629Z      0.00ns INFO     cocotb.regression                  running top.test_top_qspi.end_to_end_flash_and_host (1/4)
+test	Run tests	2026-11-27T02:49:40.5828471Z  38480.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 3845 cycles
+test	Run tests	2026-11-27T02:49:40.8660399Z  77160.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[1]): matches Python, 3868 cycles
+test	Run tests	2026-11-27T02:49:41.3581539Z 141420.00ns INFO     cocotb.tb                          query (N=2, shift=0, chunks=[0]): matches Python, 6426 cycles
+test	Run tests	2026-11-27T02:49:44.5098824Z 517360.00ns INFO     cocotb.tb                          query (N=16, shift=1, chunks=[7]): matches Python, 37594 cycles
+test	Run tests	2026-11-27T02:49:44.8388421Z 559900.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 3870 cycles
+test	Run tests	2026-11-27T02:49:45.1463651Z 600080.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 3838 cycles
+test	Run tests	2026-11-27T02:49:45.4964334Z 646180.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 4333 cycles
+test	Run tests	2026-11-27T02:49:45.9505361Z 708170.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 5849 cycles
+test	Run tests	2026-11-27T02:49:45.9506328Z 708170.00ns INFO     cocotb.tb                          PASS top: tape reads, SPI target frames at and above the SCK limit, busy config writes, reset/ena abort; 70816 cycles
+test	Run tests	2026-11-27T02:49:45.9507610Z 708170.00ns INFO     cocotb.regression                  top.test_top_qspi.end_to_end_flash_and_host passed
+test	Run tests	2026-11-27T02:49:45.9510021Z 708170.00ns INFO     cocotb.regression                  running top.test_top_qspi.hardware_matches_python_model (2/4)
+test	Run tests	2026-11-27T02:49:46.2464062Z 746650.00ns INFO     cocotb.tb                          single token with signed extremes (N=1, shift=0, chunks=[0]): matches Python, 3845 cycles
+test	Run tests	2026-11-27T02:49:46.7155595Z 806520.00ns INFO     cocotb.tb                          equal scores with positive and negative rounding ties (N=2, shift=0, chunks=[0]): matches Python, 5987 cycles
+test	Run tests	2026-11-27T02:49:47.5690585Z 913180.00ns INFO     cocotb.tb                          negative scores at the LUT cutoff (N=4, shift=0, chunks=[0]): matches Python, 10666 cycles
+test	Run tests	2026-11-27T02:49:48.2060679Z 992090.00ns INFO     cocotb.tb                          largest representable INT8 dot product gap (N=2, shift=15, chunks=[0]): matches Python, 7891 cycles
+test	Run tests	2026-11-27T02:49:49.0292936Z 1093840.00ns INFO     cocotb.tb                          rounded score shift ties (N=4, shift=3, chunks=[0]): matches Python, 10175 cycles
+test	Run tests	2026-11-27T02:49:51.1999150Z 1280280.00ns INFO     cocotb.tb                          seeded 64-dim mixed weights (N=8, shift=8, chunks=[3]): matches Python, 18644 cycles
+test	Run tests	2026-11-27T02:49:54.4376391Z 1639920.00ns INFO     cocotb.tb                          sixteen maximum weights with extreme values (N=16, shift=15, chunks=[6]): matches Python, 35964 cycles
+test	Run tests	2026-11-27T02:49:54.4377646Z 1639920.00ns INFO     cocotb.regression                  top.test_top_qspi.hardware_matches_python_model passed
+test	Run tests	2026-11-27T02:49:54.4378391Z 1639920.00ns INFO     cocotb.regression                  running top.test_top_qspi.continue_runs_share_pass_one (3/4)
+test	Run tests	2026-11-27T02:49:54.4380030Z                                                             Several chunks of one head: a fresh run, then cont runs that reuse the maximum and the open read.
+test	Run tests	2026-11-27T02:50:06.4938650Z 2588830.00ns INFO     cocotb.tb                          four chunks (N=16, shift=13, chunks=[0, 7, 1, 5]): matches Python, 94888 cycles
+test	Run tests	2026-11-27T02:50:10.3362216Z 2946070.00ns INFO     cocotb.tb                          four chunks (N=5, shift=9, chunks=[0, 7, 1, 5]): matches Python, 35724 cycles
+test	Run tests	2026-11-27T02:50:11.6370033Z 3087520.00ns INFO     cocotb.tb                          four chunks (N=1, shift=0, chunks=[0, 7, 1, 5]): matches Python, 14145 cycles
+test	Run tests	2026-11-27T02:50:13.0722356Z 3216760.00ns INFO     cocotb.tb                          restart (N=3, shift=12, chunks=[1, 2]): matches Python, 12924 cycles
+test	Run tests	2026-11-27T02:50:13.7887949Z 3284710.00ns INFO     cocotb.tb                          after abort (N=2, shift=14, chunks=[3]): matches Python, 6404 cycles
+test	Run tests	2026-11-27T02:50:13.7888997Z 3284710.00ns INFO     cocotb.regression                  top.test_top_qspi.continue_runs_share_pass_one passed
+test	Run tests	2026-11-27T02:50:13.7889687Z 3284710.00ns INFO     cocotb.regression                  skipping top.test_top_qspi.real_smollm_head (4/4)
+test	Run tests	2026-11-27T02:50:13.7890506Z                                                             One real SmolLM-135M head (layer 14, head 4, last of 16 tokens) through the pins.
+test	Run tests	2026-11-27T02:50:13.7898503Z 3284710.00ns INFO     cocotb.regression                  *********************************************************************************************************
+test	Run tests	2026-11-27T02:50:13.7908321Z                                                         ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+test	Run tests	2026-11-27T02:50:13.7909176Z                                                         *********************************************************************************************************
+test	Run tests	2026-11-27T02:50:13.7909862Z                                                         ** top.test_top_qspi.end_to_end_flash_and_host       PASS      708170.00           5.66     125206.85  **
+test	Run tests	2026-11-27T02:50:13.7910483Z                                                         ** top.test_top_qspi.hardware_matches_python_model   PASS      931750.00           8.49     109789.27  **
+test	Run tests	2026-11-27T02:50:13.7911096Z                                                         ** top.test_top_qspi.continue_runs_share_pass_one    PASS     1644790.00          19.35      84999.17  **
+test	Run tests	2026-11-27T02:50:13.7911735Z                                                         ** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+test	Run tests	2026-11-27T02:50:13.7912268Z                                                         *********************************************************************************************************
+test	Run tests	2026-11-27T02:50:13.7912748Z                                                         ** TESTS=4 PASS=3 FAIL=0 SKIP=1                               3284710.00          33.49      98067.52  **
+test	Run tests	2026-11-27T02:50:13.7913210Z                                                         *********************************************************************************************************
+test	Run tests	2026-11-27T02:50:13.8244146Z FST info: dumpfile tb.fst opened for output.
+test	Run block tests	﻿2026-11-27T02:50:14.0383095Z ##[group]Run cd test/blocks
+test	Run block tests	2026-11-27T02:50:14.0383584Z ^[[36;1mcd test/blocks^[[0m
+test	Run block tests	2026-11-27T02:50:14.0384142Z ^[[36;1mfor block in mac_unit max_reg exp_lut; do^[[0m
+test	Run block tests	2026-11-27T02:50:14.0384632Z ^[[36;1m  rm -rf sim_build/$block results.xml^[[0m
+test	Run block tests	2026-11-27T02:50:14.0385006Z ^[[36;1m  make $block^[[0m
+test	Run block tests	2026-11-27T02:50:14.0385397Z ^[[36;1m  # results.xml is overwritten per block, so check each one^[[0m
+test	Run block tests	2026-11-27T02:50:14.0385941Z ^[[36;1m  python -m cocotb_tools.check_results results.xml^[[0m
+test	Run block tests	2026-11-27T02:50:14.0386359Z ^[[36;1mdone^[[0m
+test	Run block tests	2026-11-27T02:50:14.0423685Z shell: /usr/bin/bash -e {0}
+test	Run block tests	2026-11-27T02:50:14.0424334Z env:
+test	Run block tests	2026-11-27T02:50:14.0424737Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run block tests	2026-11-27T02:50:14.0425326Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test	Run block tests	2026-11-27T02:50:14.0425900Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run block tests	2026-11-27T02:50:14.0426424Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run block tests	2026-11-27T02:50:14.0426910Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run block tests	2026-11-27T02:50:14.0427795Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test	Run block tests	2026-11-27T02:50:14.0428228Z ##[endgroup]
+test	Run block tests	2026-11-27T02:50:14.4123923Z make MODULE_UNDER_TEST=mac_unit sim
+test	Run block tests	2026-11-27T02:50:14.4152964Z make[1]: Entering directory '/home/runner/work/attention_head_gf/attention_head_gf/test/blocks'
+test	Run block tests	2026-11-27T02:50:14.6100828Z rm -f results.xml
+test	Run block tests	2026-11-27T02:50:14.6130884Z mkdir -p sim_build/mac_unit_8
+test	Run block tests	2026-11-27T02:50:14.6181650Z /usr/bin/iverilog -o sim_build/mac_unit_8/sim.vvp -s mac_unit -g2012 -Pmac_unit.OUTPUTS=8 -f sim_build/mac_unit_8/cmds.f  ../../src/mac_unit.v ../../src/ripple_add.v
+test	Run block tests	2026-11-27T02:50:14.6602165Z rm -f results.xml
+test	Run block tests	2026-11-27T02:50:14.6630098Z COCOTB_TEST_MODULES=test_mac_unit COCOTB_TESTCASE=  COCOTB_TOPLEVEL=mac_unit TOPLEVEL_LANG=verilog       \
+test	Run block tests	2026-11-27T02:50:14.6630902Z 	 /usr/bin/vvp -m /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/mac_unit_8/sim.vvp   
+test	Run block tests	2026-11-27T02:50:14.6656724Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/libpython3.11.so.1.0'
+test	Run block tests	2026-11-27T02:50:14.6658243Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+test	Run block tests	2026-11-27T02:50:14.6659321Z      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+test	Run block tests	2026-11-27T02:50:14.6706387Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+test	Run block tests	2026-11-27T02:50:14.7677923Z      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795747814
+test	Run block tests	2026-11-27T02:50:14.7679371Z      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb
+test	Run block tests	2026-11-27T02:50:14.7680477Z      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+test	Run block tests	2026-11-27T02:50:14.7955329Z      0.00ns INFO     cocotb.regression                  Running tests
+test	Run block tests	2026-11-27T02:50:14.7956022Z      0.00ns INFO     cocotb.regression                  running test_mac_unit.mac_unit_directed_and_random (1/1)
+test	Run block tests	2026-11-27T02:50:33.4738113Z 1673491.00ns INFO     cocotb.regression                  test_mac_unit.mac_unit_directed_and_random passed
+test	Run block tests	2026-11-27T02:50:33.4738970Z 1673491.00ns INFO     cocotb.regression                  ****************************************************************************************************
+test	Run block tests	2026-11-27T02:50:33.4739507Z                                                         ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+test	Run block tests	2026-11-27T02:50:33.4740285Z                                                         ****************************************************************************************************
+test	Run block tests	2026-11-27T02:50:33.4740829Z                                                         ** test_mac_unit.mac_unit_directed_and_random   PASS     1673491.00          18.68      89596.57  **
+test	Run block tests	2026-11-27T02:50:33.4741378Z                                                         ****************************************************************************************************
+test	Run block tests	2026-11-27T02:50:33.4741854Z                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                          1673491.00          18.68      89594.96  **
+test	Run block tests	2026-11-27T02:50:33.4742305Z                                                         ****************************************************************************************************
+test	Run block tests	2026-11-27T02:50:33.5305129Z make[1]: Leaving directory '/home/runner/work/attention_head_gf/attention_head_gf/test/blocks'
+test	Run block tests	2026-11-27T02:50:33.9100165Z make MODULE_UNDER_TEST=max_reg sim
+test	Run block tests	2026-11-27T02:50:33.9127989Z make[1]: Entering directory '/home/runner/work/attention_head_gf/attention_head_gf/test/blocks'
+test	Run block tests	2026-11-27T02:50:34.1039242Z rm -f results.xml
+test	Run block tests	2026-11-27T02:50:34.1066901Z mkdir -p sim_build/max_reg
+test	Run block tests	2026-11-27T02:50:34.1116443Z /usr/bin/iverilog -o sim_build/max_reg/sim.vvp -s max_reg -g2012 -f sim_build/max_reg/cmds.f  ../../src/max_reg.v ../../src/ripple_add.v
+test	Run block tests	2026-11-27T02:50:34.1494413Z rm -f results.xml
+test	Run block tests	2026-11-27T02:50:34.1520274Z COCOTB_TEST_MODULES=test_max_reg COCOTB_TESTCASE=  COCOTB_TOPLEVEL=max_reg TOPLEVEL_LANG=verilog       \
+test	Run block tests	2026-11-27T02:50:34.1521244Z 	 /usr/bin/vvp -m /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/max_reg/sim.vvp   
+test	Run block tests	2026-11-27T02:50:34.1547364Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/libpython3.11.so.1.0'
+test	Run block tests	2026-11-27T02:50:34.1549626Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+test	Run block tests	2026-11-27T02:50:34.1551471Z      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+test	Run block tests	2026-11-27T02:50:34.1596253Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+test	Run block tests	2026-11-27T02:50:34.2511099Z      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795747834
+test	Run block tests	2026-11-27T02:50:34.2512083Z      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb
+test	Run block tests	2026-11-27T02:50:34.2512811Z      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+test	Run block tests	2026-11-27T02:50:34.2738083Z      0.00ns INFO     cocotb.regression                  Running tests
+test	Run block tests	2026-11-27T02:50:34.2738731Z      0.00ns INFO     cocotb.regression                  running test_max_reg.max_reg_directed_and_random (1/1)
+test	Run block tests	2026-11-27T02:50:34.6174716Z  86091.00ns INFO     cocotb.regression                  test_max_reg.max_reg_directed_and_random passed
+test	Run block tests	2026-11-27T02:50:34.6175301Z  86091.00ns INFO     cocotb.regression                  **************************************************************************************************
+test	Run block tests	2026-11-27T02:50:34.6175892Z                                                         ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+test	Run block tests	2026-11-27T02:50:34.6176526Z                                                         **************************************************************************************************
+test	Run block tests	2026-11-27T02:50:34.6177290Z                                                         ** test_max_reg.max_reg_directed_and_random   PASS       86091.00           0.34     250645.47  **
+test	Run block tests	2026-11-27T02:50:34.6177821Z                                                         **************************************************************************************************
+test	Run block tests	2026-11-27T02:50:34.6178263Z                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                          86091.00           0.34     250462.59  **
+test	Run block tests	2026-11-27T02:50:34.6178707Z                                                         **************************************************************************************************
+test	Run block tests	2026-11-27T02:50:34.6658018Z make[1]: Leaving directory '/home/runner/work/attention_head_gf/attention_head_gf/test/blocks'
+test	Run block tests	2026-11-27T02:50:35.0397364Z make MODULE_UNDER_TEST=exp_lut sim
+test	Run block tests	2026-11-27T02:50:35.0422804Z make[1]: Entering directory '/home/runner/work/attention_head_gf/attention_head_gf/test/blocks'
+test	Run block tests	2026-11-27T02:50:35.2348350Z rm -f results.xml
+test	Run block tests	2026-11-27T02:50:35.2375295Z mkdir -p sim_build/exp_lut
+test	Run block tests	2026-11-27T02:50:35.2424188Z /usr/bin/iverilog -o sim_build/exp_lut/sim.vvp -s exp_lut -g2012 -f sim_build/exp_lut/cmds.f  ../../src/exp_lut.v ../../src/ripple_add.v
+test	Run block tests	2026-11-27T02:50:35.2798671Z rm -f results.xml
+test	Run block tests	2026-11-27T02:50:35.2824149Z COCOTB_TEST_MODULES=test_exp_lut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=exp_lut TOPLEVEL_LANG=verilog       \
+test	Run block tests	2026-11-27T02:50:35.2824942Z 	 /usr/bin/vvp -m /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/exp_lut/sim.vvp   
+test	Run block tests	2026-11-27T02:50:35.2849419Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/opt/hostedtoolcache/Python/3.11.18/x64/lib/libpython3.11.so.1.0'
+test	Run block tests	2026-11-27T02:50:35.2850739Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb/simulator.cpython-311-x86_64-linux-gnu.so'
+test	Run block tests	2026-11-27T02:50:35.2851795Z      -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.14 interpreter at /opt/hostedtoolcache/Python/3.11.18/x64/bin/python
+test	Run block tests	2026-11-27T02:50:35.2896825Z      -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+test	Run block tests	2026-11-27T02:50:35.3809464Z      0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795747835
+test	Run block tests	2026-11-27T02:50:35.3811633Z      0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/site-packages/cocotb
+test	Run block tests	2026-11-27T02:50:35.3812441Z      0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+test	Run block tests	2026-11-27T02:50:35.4045111Z      0.00ns INFO     cocotb.regression                  Running tests
+test	Run block tests	2026-11-27T02:50:35.4045714Z      0.00ns INFO     cocotb.regression                  running test_exp_lut.exp_lut_exhaustive_and_handshake (1/1)
+test	Run block tests	2026-11-27T02:50:36.0167340Z 130401.00ns INFO     cocotb.regression                  test_exp_lut.exp_lut_exhaustive_and_handshake passed
+test	Run block tests	2026-11-27T02:50:36.0168164Z 130401.00ns INFO     cocotb.regression                  *******************************************************************************************************
+test	Run block tests	2026-11-27T02:50:36.0168681Z                                                         ** TEST                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+test	Run block tests	2026-11-27T02:50:36.0169284Z                                                         *******************************************************************************************************
+test	Run block tests	2026-11-27T02:50:36.0169812Z                                                         ** test_exp_lut.exp_lut_exhaustive_and_handshake   PASS      130401.00           0.61     213077.93  **
+test	Run block tests	2026-11-27T02:50:36.0170308Z                                                         *******************************************************************************************************
+test	Run block tests	2026-11-27T02:50:36.0170822Z                                                         ** TESTS=1 PASS=1 FAIL=0 SKIP=0                              130401.00           0.61     213002.08  **
+test	Run block tests	2026-11-27T02:50:36.0171272Z                                                         *******************************************************************************************************
+test	Run block tests	2026-11-27T02:50:36.0650535Z make[1]: Leaving directory '/home/runner/work/attention_head_gf/attention_head_gf/test/blocks'
+test	Run integrated RTL controller test	﻿2026-11-27T02:50:36.0906402Z ##[group]Run python test/controller/run.py
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0906870Z ^[[36;1mpython test/controller/run.py^[[0m
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0943826Z shell: /usr/bin/bash -e {0}
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0944283Z env:
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0944688Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0945210Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0945726Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0946291Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0946764Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0947496Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test	Run integrated RTL controller test	2026-11-27T02:50:36.0947946Z ##[endgroup]
+test	Run integrated RTL controller test	2026-11-27T02:50:55.2770528Z %Warning-WIDTHTRUNC: /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:29:21: Logical operator COND expects 1 bit on the Conditional Test, but Conditional Test's MODDIVS generates 32 bits.
+test	Run integrated RTL controller test	2026-11-27T02:50:55.2773348Z %Warning-UNOPTFLAT: /home/runner/work/attention_head_gf/attention_head_gf/src/ripple_add.v:12:16: Signal unoptimizable: Circular combinational logic: 'tb_controller.dut.mac.adder.c'
+test	Run integrated RTL controller test	2026-11-27T02:50:56.3491904Z PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:50:56.3492755Z METRICS total_cycles=2238793
+test	Run integrated RTL controller test	2026-11-27T02:50:56.3493271Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:50:57.4256684Z PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:50:57.4257761Z METRICS total_cycles=2238583
+test	Run integrated RTL controller test	2026-11-27T02:50:57.4258226Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:50:58.4999918Z PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:50:58.5000671Z METRICS total_cycles=2239610
+test	Run integrated RTL controller test	2026-11-27T02:50:58.5001194Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:51:04.7979749Z %Warning-WIDTHTRUNC: /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:29:21: Logical operator COND expects 1 bit on the Conditional Test, but Conditional Test's MODDIVS generates 32 bits.
+test	Run integrated RTL controller test	2026-11-27T02:51:04.7981569Z %Warning-UNOPTFLAT: /home/runner/work/attention_head_gf/attention_head_gf/src/ripple_add.v:12:16: Signal unoptimizable: Circular combinational logic: 'tb_controller.dut.mac.adder.c'
+test	Run integrated RTL controller test	2026-11-27T02:51:05.8909836Z PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:51:05.8910691Z METRICS total_cycles=2275725
+test	Run integrated RTL controller test	2026-11-27T02:51:05.8911258Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:51:06.9812403Z PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:51:06.9813123Z METRICS total_cycles=2275971
+test	Run integrated RTL controller test	2026-11-27T02:51:06.9813627Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:51:08.0702325Z PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:51:08.0703506Z METRICS total_cycles=2275320
+test	Run integrated RTL controller test	2026-11-27T02:51:08.0704026Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:51:14.3490784Z %Warning-WIDTHTRUNC: /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:29:21: Logical operator COND expects 1 bit on the Conditional Test, but Conditional Test's MODDIVS generates 32 bits.
+test	Run integrated RTL controller test	2026-11-27T02:51:14.3491998Z %Warning-UNOPTFLAT: /home/runner/work/attention_head_gf/attention_head_gf/src/ripple_add.v:12:16: Signal unoptimizable: Circular combinational logic: 'tb_controller.dut.mac.adder.c'
+test	Run integrated RTL controller test	2026-11-27T02:51:15.6148843Z PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:51:15.6149633Z METRICS total_cycles=2582408
+test	Run integrated RTL controller test	2026-11-27T02:51:15.6150372Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:51:16.8796747Z PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:51:16.8797733Z METRICS total_cycles=2582287
+test	Run integrated RTL controller test	2026-11-27T02:51:16.8798201Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run integrated RTL controller test	2026-11-27T02:51:18.1468511Z PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+test	Run integrated RTL controller test	2026-11-27T02:51:18.1469439Z METRICS total_cycles=2582722
+test	Run integrated RTL controller test	2026-11-27T02:51:18.1470144Z - /home/runner/work/attention_head_gf/attention_head_gf/test/controller/tb_controller.sv:222: Verilog $finish
+test	Run divider block test	﻿2026-11-27T02:51:18.1654327Z ##[group]Run python test/divider/run.py
+test	Run divider block test	2026-11-27T02:51:18.1654671Z ^[[36;1mpython test/divider/run.py^[[0m
+test	Run divider block test	2026-11-27T02:51:18.1680177Z shell: /usr/bin/bash -e {0}
+test	Run divider block test	2026-11-27T02:51:18.1680527Z env:
+test	Run divider block test	2026-11-27T02:51:18.1680810Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run divider block test	2026-11-27T02:51:18.1681201Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test	Run divider block test	2026-11-27T02:51:18.1681620Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run divider block test	2026-11-27T02:51:18.1681970Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run divider block test	2026-11-27T02:51:18.1682308Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Run divider block test	2026-11-27T02:51:18.1682680Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test	Run divider block test	2026-11-27T02:51:18.1682989Z ##[endgroup]
+test	Run divider block test	2026-11-27T02:51:32.8937805Z [276725350000] %Fatal: tb_divider.sv:86: Assertion failed in TOP.tb_divider: Incomplete vector file
+test	Run divider block test	2026-11-27T02:51:32.8939385Z %Error: /home/runner/work/attention_head_gf/attention_head_gf/test/divider/tb_divider.sv:86: Verilog $stop
+test	Run divider block test	2026-11-27T02:51:32.8940385Z Aborting...
+test	Run divider block test	2026-11-27T02:51:32.8951737Z Simulation exited with -6
+test	Run divider block test	2026-11-27T02:51:32.9118739Z ##[error]Process completed with exit code 1.
+test	Test Summary	﻿2026-11-27T02:51:32.9176639Z ##[group]Run test-summary/action@v2.4
+test	Test Summary	2026-11-27T02:51:32.9176926Z with:
+test	Test Summary	2026-11-27T02:51:32.9177462Z   paths: test/results.xml
+test	Test Summary	2026-11-27T02:51:32.9177699Z env:
+test	Test Summary	2026-11-27T02:51:32.9177953Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Test Summary	2026-11-27T02:51:32.9178362Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test	Test Summary	2026-11-27T02:51:32.9178724Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Test Summary	2026-11-27T02:51:32.9179098Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Test Summary	2026-11-27T02:51:32.9179426Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	Test Summary	2026-11-27T02:51:32.9179768Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test	Test Summary	2026-11-27T02:51:32.9180059Z ##[endgroup]
+test	upload waveform and test results	﻿2026-11-27T02:51:32.9748048Z ##[group]Run actions/upload-artifact@v7
+test	upload waveform and test results	2026-11-27T02:51:32.9748337Z with:
+test	upload waveform and test results	2026-11-27T02:51:32.9748557Z   name: test-results
+test	upload waveform and test results	2026-11-27T02:51:32.9748843Z   path: test/tb.fst
+test	upload waveform and test results	test/results.xml
+test	upload waveform and test results	test/output/*
+test	upload waveform and test results	
+test	upload waveform and test results	2026-11-27T02:51:32.9749146Z   if-no-files-found: warn
+test	upload waveform and test results	2026-11-27T02:51:32.9749402Z   compression-level: 6
+test	upload waveform and test results	2026-11-27T02:51:32.9749629Z   overwrite: false
+test	upload waveform and test results	2026-11-27T02:51:32.9749847Z   include-hidden-files: false
+test	upload waveform and test results	2026-11-27T02:51:32.9750163Z   archive: true
+test	upload waveform and test results	2026-11-27T02:51:32.9750373Z env:
+test	upload waveform and test results	2026-11-27T02:51:32.9750644Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+test	upload waveform and test results	2026-11-27T02:51:32.9751028Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+test	upload waveform and test results	2026-11-27T02:51:32.9751398Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	upload waveform and test results	2026-11-27T02:51:32.9751789Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	upload waveform and test results	2026-11-27T02:51:32.9752135Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+test	upload waveform and test results	2026-11-27T02:51:32.9752487Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+test	upload waveform and test results	2026-11-27T02:51:32.9752990Z ##[endgroup]
+test	upload waveform and test results	2026-11-27T02:51:33.0867947Z Multiple search paths detected. Calculating the least common ancestor of all paths
+test	upload waveform and test results	2026-11-27T02:51:33.0870813Z The least common ancestor is /home/runner/work/attention_head_gf/attention_head_gf/test. This will be the root directory of the artifact
+test	upload waveform and test results	2026-11-27T02:51:33.0871639Z With the provided path, there will be 2 files uploaded
+test	upload waveform and test results	2026-11-27T02:51:33.0904769Z Artifact name is valid!
+test	upload waveform and test results	2026-11-27T02:51:33.0905189Z Root directory input is valid!
+test	upload waveform and test results	2026-11-27T02:51:33.5018779Z Uploading artifact: test-results.zip
+test	upload waveform and test results	2026-11-27T02:51:33.5044936Z Beginning upload of artifact content to blob storage
+test	upload waveform and test results	2026-11-27T02:51:34.6296711Z Uploaded bytes 1621700
+test	upload waveform and test results	2026-11-27T02:51:34.7180685Z Finished uploading artifact content to blob storage!
+test	upload waveform and test results	2026-11-27T02:51:34.7181710Z SHA256 digest of uploaded artifact is b22769ca827aea04ea0b0f19a42bc87df6afd37c872d998d4c9a4015abffa0c0
+test	upload waveform and test results	2026-11-27T02:51:34.7182336Z Finalizing artifact upload
+test	upload waveform and test results	2026-11-27T02:51:35.2588412Z Artifact test-results successfully finalized. Artifact ID 15168911243
+test	upload waveform and test results	2026-11-27T02:51:35.2589246Z Artifact test-results has been successfully uploaded! Final size is 1621700 bytes. Artifact ID is 15168911243
+test	upload waveform and test results	2026-11-27T02:51:35.2590112Z Artifact download URL: https://github.com/ECE-29-298A/attention_head_gf/actions/runs/45930433664/artifacts/15168911243
+test	Post Checkout repo	﻿2026-11-27T02:51:35.2745500Z Post job cleanup.
+test	Post Checkout repo	2026-11-27T02:51:35.3366251Z [command]/usr/bin/git version
+test	Post Checkout repo	2026-11-27T02:51:35.3393910Z git version 2.56.1
+test	Post Checkout repo	2026-11-27T02:51:35.3417889Z Temporarily overriding HOME='/home/runner/work/_temp/6bd99476-86a5-438b-b676-b4b486682115' before making global git config changes
+test	Post Checkout repo	2026-11-27T02:51:35.3418853Z Adding repository directory to the temporary git global config as a safe directory
+test	Post Checkout repo	2026-11-27T02:51:35.3422373Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/attention_head_gf/attention_head_gf
+test	Post Checkout repo	2026-11-27T02:51:35.3442973Z Removing SSH command configuration
+test	Post Checkout repo	2026-11-27T02:51:35.3447658Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+test	Post Checkout repo	2026-11-27T02:51:35.3471817Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+test	Post Checkout repo	2026-11-27T02:51:35.3662351Z Entering 'pdk/gf180mcu-pdk'
+test	Post Checkout repo	2026-11-27T02:51:35.3693112Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.3728895Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.3758313Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.3801698Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.3847957Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.3888247Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.3920609Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Post Checkout repo	2026-11-27T02:51:35.3961924Z Removing HTTP extra header
+test	Post Checkout repo	2026-11-27T02:51:35.3965753Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+test	Post Checkout repo	2026-11-27T02:51:35.3989950Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+test	Post Checkout repo	2026-11-27T02:51:35.4158465Z Entering 'pdk/gf180mcu-pdk'
+test	Post Checkout repo	2026-11-27T02:51:35.4191417Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4223911Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4254905Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4287526Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4327606Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4366528Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4397961Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Post Checkout repo	2026-11-27T02:51:35.4434853Z Removing includeIf entries pointing to credentials config files
+test	Post Checkout repo	2026-11-27T02:51:35.4439533Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.4462272Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path
+test	Post Checkout repo	2026-11-27T02:51:35.4463095Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path
+test	Post Checkout repo	2026-11-27T02:51:35.4463769Z includeif.gitdir:/github/workspace/.git.path
+test	Post Checkout repo	2026-11-27T02:51:35.4464298Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+test	Post Checkout repo	2026-11-27T02:51:35.4469117Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path
+test	Post Checkout repo	2026-11-27T02:51:35.4487288Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4494696Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4521149Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path
+test	Post Checkout repo	2026-11-27T02:51:35.4538209Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4576816Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4601030Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+test	Post Checkout repo	2026-11-27T02:51:35.4618007Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4622998Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4646672Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+test	Post Checkout repo	2026-11-27T02:51:35.4663344Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4668435Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.4698250Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.4850351Z Entering 'pdk/gf180mcu-pdk'
+test	Post Checkout repo	2026-11-27T02:51:35.4864366Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.4877854Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4891266Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.4904254Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4916865Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.4930178Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4943732Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.4957559Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.4971702Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.4992908Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.5007267Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.5026779Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+test	Post Checkout repo	2026-11-27T02:51:35.5041081Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.5052415Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+test	Post Checkout repo	2026-11-27T02:51:35.5066286Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config	remote.origin.url
+test	Post Checkout repo	2026-11-27T02:51:35.5087154Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5104959Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path
+test	Post Checkout repo	2026-11-27T02:51:35.5105698Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path
+test	Post Checkout repo	2026-11-27T02:51:35.5110105Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path
+test	Post Checkout repo	2026-11-27T02:51:35.5125661Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5131529Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5156354Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path
+test	Post Checkout repo	2026-11-27T02:51:35.5173621Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5179371Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5203248Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5220616Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5221375Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5227260Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5242963Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5249020Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5272167Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5287967Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5294351Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5320344Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5336862Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5338346Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5342601Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5358386Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5364429Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5388210Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5405600Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5411125Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5434915Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5451795Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5452863Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5457805Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5475634Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5481006Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5503738Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5519695Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5525689Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5551495Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5568732Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5569586Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5577531Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5589799Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5594409Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5618635Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5633908Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5638142Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5661759Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5678572Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5679860Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5683521Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5698026Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5704432Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5728147Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5744431Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5749678Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5772409Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5789007Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5790044Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5794298Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5810996Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5816077Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5838812Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+test	Post Checkout repo	2026-11-27T02:51:35.5854996Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5859550Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5882526Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --name-only --get-regexp ^includeIf\.gitdir:
+test	Post Checkout repo	2026-11-27T02:51:35.5898016Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+test	Post Checkout repo	2026-11-27T02:51:35.5899170Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+test	Post Checkout repo	2026-11-27T02:51:35.5908468Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+test	Post Checkout repo	2026-11-27T02:51:35.5924899Z /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5930666Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5953301Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+test	Post Checkout repo	2026-11-27T02:51:35.5969691Z /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5975183Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /github/runner_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config
+test	Post Checkout repo	2026-11-27T02:51:35.5996204Z Removing credentials config '/home/runner/work/_temp/git-credentials-b2e88f55-f94c-4d86-a0ae-e06704b4190a.config'
+test	Complete job	﻿2026-11-27T02:51:35.6104550Z Cleaning up orphan processes
+test	Complete job	2026-11-27T02:51:35.6470298Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: test-summary/action@v2.4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/

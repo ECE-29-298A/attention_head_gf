@@ -1,0 +1,2 @@
+PASS: divider 1099545 vectors; 24-cycle latency, 12-bit signed rounding, result shift, invalid inputs, input latching, busy starts, resets and consecutive operations
+- /work/test/divider/tb_divider.sv:101: Verilog $finish

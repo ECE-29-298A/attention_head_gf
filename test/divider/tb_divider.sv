@@ -43,7 +43,8 @@ module tb_divider;
     endtask
 
     string path;
-    int fd, value, divisor, expected, checked = 0, status;
+    int fd, value, divisor, expected, checked = 0, status, count;
+    bit [31:0] digest = 0, expected_digest;
     initial begin
         reset_block();
         // Abort at every divider stage, including the rounding state.
@@ -59,6 +60,10 @@ module tb_divider;
             check(-1, 2, -8, 0);  // -1/2 = -0.5 = -8 sixteenths
         end
         assert ($value$plusargs("VECTORS=%s", path)) else $fatal(1, "Missing vectors");
+        // run.py passes the exact number of vectors it wrote and their hash.
+        assert ($value$plusargs("COUNT=%d", count) && count > 100000)
+            else $fatal(1, "Missing or too small +COUNT");
+        assert ($value$plusargs("DIGEST=%d", expected_digest)) else $fatal(1, "Missing +DIGEST");
         fd = $fopen(path, "r");
         assert (fd != 0) else $fatal(1, "Cannot read vectors");
         status = $fscanf(fd, "%d %d %d", value, divisor, expected);
@@ -80,10 +85,18 @@ module tb_divider;
                         else $fatal(1, "Shift %0d of result %0d", k, expected);
                 end
             end
+            digest = ((digest * 31 + value) * 31 + divisor) * 31 + expected;
             checked++;
             status = $fscanf(fd, "%d %d %d", value, divisor, expected);
         end
-        assert (status == -1 && checked > 100000) else $fatal(1, "Incomplete vector file");
+        // Completeness does not rely on $fscanf's end-of-file return value, which
+        // is 0 in Verilator 5.020 and -1 in 5.046. Every line must have been read
+        // as a full vector up to the end of the file, and the vectors read must be
+        // exactly the ones run.py generated.
+        assert ($feof(fd) && checked == count && digest == expected_digest)
+            else $fatal(1, "Incomplete vector file: read %0d of %0d vectors (status %0d, eof %0d), digest %0d expected %0d",
+                        checked, count, status, $feof(fd), digest, expected_digest);
+        $fclose(fd);
         $display("PASS: divider %0d vectors; 24-cycle latency, 12-bit signed rounding, result shift, invalid inputs, input latching, busy starts, resets and consecutive operations", checked);
         $finish;
     end
