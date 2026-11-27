@@ -1,0 +1,23 @@
+/Applications/Xcode.app/Contents/Developer/usr/bin/make MODULE_UNDER_TEST=max_reg sim
+rm -f results.xml
+"/Applications/Xcode.app/Contents/Developer/usr/bin/make" -f Makefile results.xml
+mkdir -p sim_build/max_reg
+/opt/homebrew/bin/iverilog -o sim_build/max_reg/sim.vvp -s max_reg -g2012 -f sim_build/max_reg/cmds.f  ../../src/max_reg.v ../../src/ripple_add.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_max_reg COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=max_reg TOPLEVEL_LANG=verilog \
+         /opt/homebrew/bin/vvp -M /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/max_reg/sim.vvp  -none 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:94   in _embed_init_python              Using Python 3.12.10 interpreter at /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795745030
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.0 from /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running test_max_reg.max_reg_directed_and_random (1/1)
+ 86091.00ns INFO     cocotb.regression                  test_max_reg.max_reg_directed_and_random passed
+ 86091.00ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_max_reg.max_reg_directed_and_random   PASS       86091.00           0.34     253560.05  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                          86091.00           0.34     252872.86  **
+                                                        **************************************************************************************************

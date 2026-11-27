@@ -1,0 +1,250 @@
+{
+ "/Users/samuelzhang/ttharden/baseline_h0/runs/wokwi": {
+  "run": "/Users/samuelzhang/ttharden/baseline_h0/runs/wokwi",
+  "stdcell": 46819.2,
+  "classes": {
+   "sequential_cell": [
+    21001.5,
+    329
+   ],
+   "multi_input_combinational_cell": [
+    20237.5,
+    994
+   ],
+   "inverter": [
+    763.93,
+    87
+   ],
+   "buffer": [
+    105.37,
+    6
+   ],
+   "timing_repair_buffer": [
+    1154.68,
+    49
+   ],
+   "clock_buffer": [
+    1352.24,
+    23
+   ],
+   "clock_inverter": [
+    175.616,
+    10
+   ],
+   "tap_cell": [
+    1527.86,
+    348
+   ],
+   "endcap_cell": [
+    342.451,
+    78
+   ],
+   "tie_cell": [
+    158.054,
+    18
+   ]
+  },
+  "utilization": 0.900942,
+  "setup_ws": {
+   "nom_tt_025C_3v30": 71.54852912653534,
+   "nom_ss_125C_3v00": 43.3066963436691,
+   "nom_ff_n40C_3v60": 76.1282542996996,
+   "min_tt_025C_3v30": 72.22586111398228,
+   "min_ss_125C_3v00": 44.42838755977302,
+   "min_ff_n40C_3v60": 76.18101209932189,
+   "max_tt_025C_3v30": 70.72196894950362,
+   "max_ss_125C_3v00": 41.794153321137905,
+   "max_ff_n40C_3v60": 76.06432676795528
+  },
+  "hold_ws": {
+   "nom_tt_025C_3v30": 0.42008175904629175,
+   "nom_ss_125C_3v00": 1.1471859342732407,
+   "nom_ff_n40C_3v60": 0.11199763655715833,
+   "min_tt_025C_3v30": 0.4248133076664566,
+   "min_ss_125C_3v00": 1.1563550444483353,
+   "min_ff_n40C_3v60": 0.11504952871586384,
+   "max_tt_025C_3v30": 0.4145532923165126,
+   "max_ss_125C_3v00": 1.1362586748666261,
+   "max_ff_n40C_3v60": 0.1085760401207967
+  },
+  "setup_tns": 0,
+  "hold_tns": 0,
+  "slew": 381,
+  "cap": 1,
+  "fanout": 11,
+  "slew_c": {
+   "nom_tt_025C_3v30": 117,
+   "nom_ss_125C_3v00": 301,
+   "nom_ff_n40C_3v60": 0,
+   "min_tt_025C_3v30": 117,
+   "min_ss_125C_3v00": 251,
+   "min_ff_n40C_3v60": 0,
+   "max_tt_025C_3v30": 117,
+   "max_ss_125C_3v00": 381,
+   "max_ff_n40C_3v60": 0
+  },
+  "cap_c": {
+   "nom_tt_025C_3v30": 0,
+   "nom_ss_125C_3v00": 0,
+   "nom_ff_n40C_3v60": 0,
+   "min_tt_025C_3v30": 0,
+   "min_ss_125C_3v00": 0,
+   "min_ff_n40C_3v60": 0,
+   "max_tt_025C_3v30": 1,
+   "max_ss_125C_3v00": 1,
+   "max_ff_n40C_3v60": 1
+  },
+  "fanout_c": {
+   "nom_tt_025C_3v30": 11,
+   "nom_ss_125C_3v00": 11,
+   "nom_ff_n40C_3v60": 11,
+   "min_tt_025C_3v30": 11,
+   "min_ss_125C_3v00": 11,
+   "min_ff_n40C_3v60": 11,
+   "max_tt_025C_3v30": 11,
+   "max_ss_125C_3v00": 11,
+   "max_ff_n40C_3v60": 11
+  },
+  "route_drc": 0,
+  "magic_drc": 0,
+  "klayout_drc": null,
+  "illegal_overlap": 0,
+  "lvs_errors": 0,
+  "antenna_nets": 0,
+  "antenna_pins": 0,
+  "route_antenna": 0,
+  "disconnected_pins": 9,
+  "critical_disconnected": 0,
+  "power_grid_viol": 0,
+  "wire_um": 53890,
+  "power_total_W": 0.003049642313271761,
+  "power_internal_W": 0.001933933817781508,
+  "power_switching_W": 0.0011155256070196629,
+  "power_leakage_W": 1.828957749694382e-07,
+  "ir_drop_worst_V": 3.76281e-05
+ },
+ "/Users/samuelzhang/ttharden/fa_ref/runs/wokwi": {
+  "run": "/Users/samuelzhang/ttharden/fa_ref/runs/wokwi",
+  "stdcell": 43295.9,
+  "classes": {
+   "sequential_cell": [
+    20002.7,
+    314
+   ],
+   "multi_input_combinational_cell": [
+    18639.4,
+    898
+   ],
+   "inverter": [
+    662.95,
+    75
+   ],
+   "buffer": [
+    131.712,
+    6
+   ],
+   "timing_repair_buffer": [
+    1005.4,
+    43
+   ],
+   "clock_buffer": [
+    785.882,
+    23
+   ],
+   "clock_inverter": [
+    39.5136,
+    2
+   ],
+   "tap_cell": [
+    1527.86,
+    348
+   ],
+   "endcap_cell": [
+    342.451,
+    78
+   ],
+   "tie_cell": [
+    158.054,
+    18
+   ]
+  },
+  "utilization": 0.833143,
+  "setup_ws": {
+   "nom_tt_025C_3v30": 70.64187657006357,
+   "nom_ss_125C_3v00": 40.7541887328125,
+   "nom_ff_n40C_3v60": 75.8867195007016,
+   "min_tt_025C_3v30": 71.15126467173647,
+   "min_ss_125C_3v00": 41.744500593358715,
+   "min_ff_n40C_3v60": 76.01958389061905,
+   "max_tt_025C_3v30": 70.02245381721887,
+   "max_ss_125C_3v00": 39.532239933857355,
+   "max_ff_n40C_3v60": 75.72779950792693
+  },
+  "hold_ws": {
+   "nom_tt_025C_3v30": 0.4068552276906506,
+   "nom_ss_125C_3v00": 1.1223506885991972,
+   "nom_ff_n40C_3v60": 0.10673218166935138,
+   "min_tt_025C_3v30": 0.4180713671364428,
+   "min_ss_125C_3v00": 1.1443903926181713,
+   "min_ff_n40C_3v60": 0.11320922297819777,
+   "max_tt_025C_3v30": 0.3936437953685713,
+   "max_ss_125C_3v00": 1.097185484632903,
+   "max_ff_n40C_3v60": 0.09910339496218525
+  },
+  "setup_tns": 0,
+  "hold_tns": 0,
+  "slew": 124,
+  "cap": 0,
+  "fanout": 0,
+  "slew_c": {
+   "nom_tt_025C_3v30": 0,
+   "nom_ss_125C_3v00": 111,
+   "nom_ff_n40C_3v60": 0,
+   "min_tt_025C_3v30": 0,
+   "min_ss_125C_3v00": 87,
+   "min_ff_n40C_3v60": 0,
+   "max_tt_025C_3v30": 0,
+   "max_ss_125C_3v00": 124,
+   "max_ff_n40C_3v60": 0
+  },
+  "cap_c": {
+   "nom_tt_025C_3v30": 0,
+   "nom_ss_125C_3v00": 0,
+   "nom_ff_n40C_3v60": 0,
+   "min_tt_025C_3v30": 0,
+   "min_ss_125C_3v00": 0,
+   "min_ff_n40C_3v60": 0,
+   "max_tt_025C_3v30": 0,
+   "max_ss_125C_3v00": 0,
+   "max_ff_n40C_3v60": 0
+  },
+  "fanout_c": {
+   "nom_tt_025C_3v30": 0,
+   "nom_ss_125C_3v00": 0,
+   "nom_ff_n40C_3v60": 0,
+   "min_tt_025C_3v30": 0,
+   "min_ss_125C_3v00": 0,
+   "min_ff_n40C_3v60": 0,
+   "max_tt_025C_3v30": 0,
+   "max_ss_125C_3v00": 0,
+   "max_ff_n40C_3v60": 0
+  },
+  "route_drc": 0,
+  "magic_drc": 0,
+  "klayout_drc": null,
+  "illegal_overlap": 0,
+  "lvs_errors": 0,
+  "antenna_nets": 0,
+  "antenna_pins": 0,
+  "route_antenna": 0,
+  "disconnected_pins": 9,
+  "critical_disconnected": 0,
+  "power_grid_viol": 0,
+  "wire_um": 47483,
+  "power_total_W": 0.0029180189594626427,
+  "power_internal_W": 0.0018408457981422544,
+  "power_switching_W": 0.001076992368325591,
+  "power_leakage_W": 1.807490974670145e-07,
+  "ir_drop_worst_V": 4.77794e-05
+ }
+}

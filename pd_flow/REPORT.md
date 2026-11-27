@@ -1,0 +1,175 @@
+# MASTER_WORKFLOW: consolidated report (`tt_um_attention_head_gf`, GF180)
+
+Date: 2026-11-26. Branch: `physical-design`.
+- **Objective:** area only.
+- **Constraints:**
+  - cap = 0 (D13);
+  - KLayout DRC clean (D14);
+  - slew and fanout inside the D2 band. D15 (zero slew) is deferred by the user.
+  - setup and hold >= 0 at all 9 corners.
+
+Run roots are under `/Users/samuelzhang/ttharden/`. The final assembly lead wrote this report. The orchestrator checked
+it against the raw run and saved it.
+
+## 1. Result
+
+| | Std-cell µm² | vs baseline | slew/cap/fanout | setup / hold min (ns) | DRC/LVS/antenna |
+|---|---:|---:|---|---|---|
+| Baseline (`baseline_h0`) | 46,819.2 | | 381/1/11 | +41.79 / +0.109 | 0/0/0 |
+| **Final** (`attention_head_gf/runs/wokwi`) | **43,295.9** | **−3,523.3 (−7.53%)** | **124/0/0** | **+39.53 / +0.099** | 0/0/0 |
+
+- **Final run = wc_cap_f = fa_ref:** the metrics, netlists and DEF are identical, and so is the GDS geometry
+  (KLayout LayoutDiff).
+- **GDS sha256:** `12ee642719401622a3daf7366aacb57ec87ca87741cfa9854143be55b2788682`.
+
+**Area by class, baseline → final:**
+
+| Class | Baseline µm² | Final µm² |
+|---|---:|---:|
+| Flops | 21,001.5 (329) | 20,002.7 (314) |
+| Logic | 20,237.5 | 18,639.4 |
+| Inverters | 763.9 | 663.0 |
+| Synthesis buffers | 105.4 | 131.7 |
+| Repair buffers | 1,154.7 (49) | 1,005.4 (43) |
+| Clock buffers | 1,352.2 | 785.9 |
+| Clock inverters | 175.6 | 39.5 |
+| Taps / endcaps / ties | 1,527.9 / 342.5 / 158.1 | unchanged |
+
+Utilization: 90.09% → 83.31%.
+
+**Per corner** (cap and fanout are 0 at every corner):
+
+| Corner | Setup (ns) | Hold (ns) | Slew count |
+|---|---:|---:|---:|
+| nom_tt | 70.642 | 0.407 | 0 |
+| nom_ss | 40.754 | 1.122 | 111 |
+| nom_ff | 75.887 | 0.107 | 0 |
+| min_tt | 71.151 | 0.418 | 0 |
+| min_ss | 41.745 | 1.144 | 87 |
+| min_ff | 76.020 | 0.113 | 0 |
+| max_tt | 70.022 | 0.394 | 0 |
+| max_ss | 39.532 | 1.097 | 124 |
+| max_ff | 75.728 | 0.099 | 0 |
+
+- **Worst slew:** 4.63 ns at `_1029_/ZN`, against a 3.0 ns limit. Mid-PnR STA shows 0 slew violations; the violations
+  appear only with the signoff RCX parasitics.
+
+**Physical checks:**
+- Route DRC 0, Magic DRC 0, illegal overlap 0.
+- LVS: all counts 0.
+- Antenna: 0 nets and 0 pins.
+- Power-grid violations 0. Disconnected pins 9, none critical; the baseline also has 9.
+- **KLayout DRC (D14) on the final GDS**, TT e8daeda deck, orchestrator rerun: main 0, antenna 0, 906 rules executed.
+  The full audit is in `drc_klayout/REPORT.md`; it covers the TT and PDK decks and the negative control on the
+  geometry-identical wc_cap_f GDS.
+- **TT precheck:** 12/12 pass (`final_assembly/signoff/tt_precheck/`).
+- **`tt_tool`:**
+  - Pass: print-stats, print-warnings, print-top-module, create-tt-submission.
+  - Fail: check-docs, because `docs/info.md` lacks "How it works" and "How to test". This failure was already present.
+
+**Power** (diagnostic only): 2.918 mW against 3.050 mW at baseline. IR drop 47.8 µV.
+
+## 2. Contribution of each step (signoff hardens)
+
+| Step | What changed | Run | µm² | Δ | slew/cap/fanout | setup / hold |
+|---|---|---|---:|---:|---|---|
+| Baseline | original | `baseline_h0` | 46,819.2 | | 381/1/11 | 41.79 / 0.109 |
+| F1 | repair/CTS dont-use, slew pct 0, clkbuf_4 sinks | `fx_h2_k6` | 45,475.8 | −1,343.4 | 281/2/6 | 41.79 / 0.058 |
+| F2 | mux2_1 allowed | `md_x0_full` | 44,911.6 | −564.2 | 242/1/0 | 43.16 / 0.007 |
+| c06 | divider: 57 → 50 flops | `wc_ref` | 44,777.7 | −133.9 | 195/1/7 | 45.20 / 0.105 |
+| c09 | mac_unit | `wc_ref2` | 43,429.8 | −1,347.9 | 146/1/0 | 39.42 / 0.081 |
+| a11 | controller: binary FSM, −8 flops | `wc_ref4` | 43,151.0 | −278.8 | 148/2/0 | 39.36 / 0.094 |
+| F3 | fanout 16, max wire length 300 (cap → 0) | `wc_cap_f` | 43,295.9 | +144.9 | 124/0/0 | 39.53 / 0.099 |
+| Placement | whole-chip replay on fa_ref | `wc_work/fin_*` | 43,295.9 | 0 | – | – |
+| Final | repo `src/` | `attention_head_gf` | 43,295.9 | 0 | 124/0/0 | 39.53 / 0.099 |
+
+- **Totals:** the flow config (F1 + F2) saves −1,907.6 and the RTL changes save −1,760.6. F3 adds +144.9.
+- The earlier tetris winner ga1 (`wc_ga1`, 43,394.7) was built on wc_ref2 and is superseded.
+
+## 3. Verification
+
+**Contracts on the shipped `src/` files.** Every contract file was checked against its `CONTRACT.sha256` first, and
+all six report all_ok (`final_assembly/contracts/SUMMARY`):
+
+| Module | Contract hash | Result |
+|---|---|---|
+| divider c06 | `549f089fd92465c1`, lemmas `20908a91` | seq_eq_00/11 proven, gating 23/23 |
+| mac_unit c09 | `0ada467d86d5ee15` | eqy_rtl and seq_eq at 8/4/2 proven, gating 24/24 |
+| controller a11 | `94a164f7abf7d66f`, lemmas `bebeb389` | seq_eq_8/4/2 and fv_top_8 proven, gating 15/15 |
+| ripple_add | `b879560878477abf` | 68/68 |
+| max_reg | `6d7f5b5ff9a94fc9` | 17/17 |
+| exp_lut | `d01fc4b8eb4f0492` | gating 16/16 |
+
+- **ripple_add contract:** it still has its frozen exhaustive items (N ≤ 12). That module was not changed, so D9's
+  amendment was never applied to it.
+- **Full-chip equivalence:** see `FINAL_EQUIVALENCE.md`.
+  - Chip EQY (`final_assembly/eqy_chip/`) proves the shipped post-route netlist equivalent to the `src/` RTL top:
+    **PASS**, 314/314 flops matched.
+  - Negative control: one mux2_1 has its inputs swapped, and the check **FAILS** as it should.
+  - LVS 0.
+- **Regression:** every project test passes unmodified. Verilator lint is clean; `-Wall` shows the same 3 style
+  warnings as the golden.
+- **Gate-level smoke (non-gating):**
+  - Zero-initialised flop models: 3 pass, 1 skip.
+  - The TT GL test with PDK UDP models fails at 31 ns with X values. The golden baseline netlist fails identically.
+  - Random-initialised models fail on wc_ref2 and on the final netlist alike: a pre-reset SCK pulse, which is golden
+    behaviour.
+
+## 4. Placement: not accepted
+- **Reference:** `fa_ref`, equal to wc_cap_f. Records: `chip_tetris/PLAN.md` and `logs/replay_fin*`.
+- **Results:**
+  - The r32 reproduction gives 43,295.9.
+  - The tool's final flop set gives +4.4.
+  - The CTS search's best clock tree is 825.4 µm², the reference's own.
+  - The 12 anneals give 43,295.9 or 43,300.3. All have cap 0, timing >= 0, DRC and antenna 0, and slew 77 to 115.
+  - **None is smaller, so the tool placement ships.**
+- **Why:** with F3's fanout of 16, 314 flops need at least 20 clock-tree leaves, and the reference tree is already
+  at that bound. Repair and sizing are fixed after step 32 (r32).
+- **Packing:** 82.0% to 83.1% with constant area, so it has converged (D8c).
+
+## 5. Rejected, and why
+- **Clock gating:**
+  - g2: `wc_ref3`, 44,446.2 (+1,016.4).
+  - g1: `wc_ref3g1`, 44,327.7 (+897.9).
+  - The loss comes from the extra CTS trees, and D12 rules clock gating out anyway.
+- **Per-region placement:**
+  - A P2: 45,467.0, with slew 386, which is over the band.
+  - B p1: 45,467.0.
+  - B p2: 45,585.5.
+  - D11 replaced them with whole-chip placement.
+- **Datapath cluster `xpk20_s1`:** −4.4 on x0. It is netlist-specific and superseded.
+- **Placement structures:** bit slices +59, ring array +17.6, hinge targets +40 and +70.
+- **FIRM handoff at step 17:** +61.5 to +74.7.
+- **exp_lut:** best −8.7 in context, which is noise. **max_reg c10:** +254.7.
+- **ripple_add:**
+  - c01: +1,192 in the shipped flow.
+  - The custom block costs slack with no area gain.
+- **Kept synthesis boundaries:** +463 to +1,019 each.
+- **x3 hold alternative:** not needed.
+- **Other zero-cap configs:** each still had 1 or 2 cap violations.
+- **Upsizing for cap:** ineffective, because the 0.2 pF limit is design-wide.
+
+## 6. Waivers and assumptions
+- **Slew:** 124 violations at ss, inside the D2 band. D15 is deferred.
+- **Cap and fanout:** 0; no waiver.
+- **T1:** every run has some token with W >= 1. A2 and A4 for the divider depend on it.
+- **H1:** a continue run is legal only right after a completed run, with no reset in between.
+- **Unreset registers:** equivalence holds from the first reset on. MISO is compared only once a fresh divider
+  result exists.
+
+## 7. Open risks and housekeeping
+- **Slew at ss:** worst 4.63 ns against the 3.0 ns limit. The D15 fix will cost area and requires re-running the
+  placement replay.
+- **Hold margin:** +0.099 ns at max_ff.
+- **Pre-existing failures:** the TT GL test and `--check-docs` fail, as they did before.
+- **Mirror provenance:** the mirror's `commit_id.json` is stale (03de4ac); its content is the repo's `src/`.
+- **Commit history:** the accepted `src/` RTL and `config.json` changes landed in commit 2488a75, which is labelled
+  as a docs commit. That commit used `git commit -a` by mistake. Its content is the verified final content; only
+  its message is wrong. `src/pnr_exclude_md.cells` is committed together with this report.
+- **Replay tooling:**
+  - `replay.py` needs `baseline/<ref>_area_classes.json` to exist before it runs.
+  - The `compare.py` gate still allows cap up to 2. Cap = 0 was checked separately for every candidate.
+
+## 8. Review page
+`review_artifacts/final_chip.html`, from spec `review_artifacts/specs/final_chip.json`. Baseline
+`~/ttharden/baseline_h0`; run: the final signoff.

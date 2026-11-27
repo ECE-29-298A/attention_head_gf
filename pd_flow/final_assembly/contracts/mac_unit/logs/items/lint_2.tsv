@@ -1,0 +1,1 @@
+lint_2	lint	pass-with-waiver	true	0.164	logs/lint_2.log	RESULT lint mode=rtl warnings=1 netlist=0 library=0 waived=1 errors=0; RESULT interface top=mac_unit outputs=2 ports=17 params={'OUTPUTS': 2} flop_bits=74 errors=0

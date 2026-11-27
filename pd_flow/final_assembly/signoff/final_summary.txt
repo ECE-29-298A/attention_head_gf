@@ -1,0 +1,23 @@
+== /Users/samuelzhang/ttharden/attention_head_gf/runs/wokwi
+std-cell 43295.9 um2, utilization 0.833143
+  sequential_cell                     20002.7 (314)
+  multi_input_combinational_cell      18639.4 (898)
+  inverter                              663.0 (75)
+  buffer                                131.7 (6)
+  timing_repair_buffer                 1005.4 (43)
+  clock_buffer                          785.9 (23)
+  clock_inverter                         39.5 (2)
+  tap_cell                             1527.9 (348)
+  endcap_cell                           342.5 (78)
+  tie_cell                              158.1 (18)
+  setup ws min 39.532239933857355 hold ws min 0.09910339496218525
+  nom_tt_025C_3v30   setup   70.642 hold   0.407 slew 0 cap 0 fo 0
+  nom_ss_125C_3v00   setup   40.754 hold   1.122 slew 111 cap 0 fo 0
+  nom_ff_n40C_3v60   setup   75.887 hold   0.107 slew 0 cap 0 fo 0
+  min_tt_025C_3v30   setup   71.151 hold   0.418 slew 0 cap 0 fo 0
+  min_ss_125C_3v00   setup   41.745 hold   1.144 slew 87 cap 0 fo 0
+  min_ff_n40C_3v60   setup   76.020 hold   0.113 slew 0 cap 0 fo 0
+  max_tt_025C_3v30   setup   70.022 hold   0.394 slew 0 cap 0 fo 0
+  max_ss_125C_3v00   setup   39.532 hold   1.097 slew 124 cap 0 fo 0
+  max_ff_n40C_3v60   setup   75.728 hold   0.099 slew 0 cap 0 fo 0
+  slew/cap/fanout 124/0/0; route DRC 0, Magic DRC 0, KLayout DRC (in-flow) None, illegal overlap 0, LVS 0, antenna nets/pins 0/0, disconnected pins 9 (critical 0), PG violations 0, wire 47483 um, power 0.0029180189594626427 W, IR drop 4.77794e-05 V

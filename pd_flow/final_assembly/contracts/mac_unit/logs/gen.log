@@ -1,0 +1,11 @@
+classes: flush=65 score_row=2432 v_extreme=2560 readout=40 v_random=192 score_step=3598 acc_step=640 acc_hold=320 L=72 L_wrap=20 mode_mix=60 random=2000 final=1
+RESULT edges outputs=8 cycles=12000 fully_known=11942 sha256=0630ee6e60365e7a
+classes: flush=33 score_row=2432 v_extreme=1536 readout=20 v_random=96 score_step=3598 acc_step=640 acc_hold=320 L=36 L_wrap=20 mode_mix=60 random=2000 final=1
+RESULT edges outputs=4 cycles=10792 fully_known=10762 sha256=6d837c3bd1720176
+classes: flush=17 score_row=2432 v_extreme=1024 readout=10 v_random=48 score_step=3598 acc_step=640 acc_hold=320 L=18 L_wrap=20 mode_mix=60 random=2000 final=1
+RESULT edges outputs=2 cycles=10188 fully_known=10172 sha256=95d9dac2899cd726
+RESULT refpoints points=4024 sha256=4289e69ebdd03d7e
+95d9dac2899cd726ec760fd4b87e47dd50e630fcb1966f19485d21dda1ebf6f3  edges_2.txt
+6d837c3bd17201769a65895f514698ac20af02e44ca8ef2f98797dc4fb7aaf6e  edges_4.txt
+0630ee6e60365e7a762dec3c6f70441b1ff25bd00d59a9d2801173be84a0e9e8  edges_8.txt
+4289e69ebdd03d7ec6e1269b82ff4f08a5a8f7e2deaabfd8b398a749f0543f9a  refpoints.txt

@@ -1,0 +1,17 @@
+formal/count_props.py: OK
+formal/ripple_add_props.sv: OK
+formal/ripple_add.sby: OK
+gate/extract_cells.py: OK
+gate/netlists/ripple_add_gf180_n12.stat.txt: OK
+gate/netlists/ripple_add_gf180_n12.v: OK
+gate/netlists/ripple_add_gf180_n22.stat.txt: OK
+gate/netlists/ripple_add_gf180_n22.v: OK
+gate/synth_gf180.sh: OK
+lint/check_interface.py: OK
+lint/check_lint.py: OK
+model/golden_model.py: OK
+RTM.md: OK
+run_all.sh: OK
+sim/tb_ripple_add.cpp: OK
+sim/tb_vectors.sv: OK
+SPEC.md: OK

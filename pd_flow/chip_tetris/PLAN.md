@@ -408,3 +408,23 @@ selected and signed off before that result.
 - **Bound left on the table:** about 4.4 µm² of CTS (the one-leaf deficit split) and the level-1 dummy; neither
   was pursued.
 - **The datapath result `xpk20_s1`** (x0 netlist) is superseded. This placement covers all cells.
+
+## Replay on the final netlist (chip assembly, 2026-11-26)
+Reference `fa_ref` = a clean harden of the assembly mirror (c06 + c09 + a11, F1 + F2 + F3):
+`/Users/samuelzhang/ttharden/fa_ref/runs/wokwi`, 43,295.9 µm², 124/0/0. It reproduces wc_cap_f exactly (all 312
+metrics equal; synthesis, final nl/pnl, DEF and ODB sha256-identical; GDS geometry identical by KLayout LayoutDiff).
+Command: `scripts/replay.py /Users/samuelzhang/ttharden/fa_ref/runs/wokwi fin` (log `logs/replay_fin.log`, result
+`logs/replay_fin.json`, table `logs/replay_fin_compare.txt`). `baseline/fa_ref_area_classes.json` had to be generated
+before the first call, because `compare.py` reads it at import (replay step 0 writes it only afterwards).
+- r32 reproduction: `fin_s34` 43,295.9 (= reference). Tool final flop set `fin_s0`: 43,300.3 (+4.4, CTS).
+- CTS search (`logs/cts_search_fin_g.json`, 17 trials): best `_1963_` relocation, CTS 825.4 = the reference's.
+  Under F3 the leaf fanout is 16, so 314 sinks need 20 leaves (deficit 20·16 − 314 = 6, one dummy). The reference's
+  tree (3 clkbuf_8, 20 clkbuf_4, inv_4 dummy, clkinv_3) is already at that bound.
+- 12 anneals (seeds 1–3, pack-w 10/20/40, on both flop sets): 43,295.9 (g flops) or 43,300.3 (s0 flops); every one
+  cap 0, fanout 0, timing ≥ 0, route DRC 0, antenna 0, held; slew 77–115. `fin_ga2`'s first chain lost its
+  step-39 container (no step log, the known transient); rerun clean (`logs/replay_fin_ga2_rerun.log`).
+- Packing 82.0% (seed) to 83.1% (pack-w 40) with no area change: converged (D8c).
+- **Gate: no candidate is smaller than the reference, so the tool placement ships** (no MACRO_PLACEMENT_CFG, no
+  meta.substituting_steps in `src/config.json`). The final signoff equals fa_ref.
+- An interrupted first attempt (stopped when the D15 brief arrived, then withdrawn) is kept as
+  `logs/replay_fin_interrupted.log`; its partial results were not used.

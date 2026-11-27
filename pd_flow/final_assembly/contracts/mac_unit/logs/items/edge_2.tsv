@@ -1,0 +1,1 @@
+edge_2	edge	pass-edge-spot	true	0.501	logs/edge_2.log	sim=icarus outputs=2 cycles=10188 checked=10172 partial=16 errors=0 (expected cycles=10188)

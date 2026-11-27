@@ -1,0 +1,1 @@
+seq_eq_00	seq	proven	true	8.684	logs/seq_eq_00.log	sby_status=PASS asserts=10 covers=0 (a_eq + 9 lemmas); basecase depth 30 from the cycle-0 reset + k-induction; lemmas=divider_lemmas.sv

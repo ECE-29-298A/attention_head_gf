@@ -1,0 +1,13 @@
+seed h2: HPWL 36164.4
+reservations: 40 cells, widened now 0, cells shifted 0
+relocate _1963_ -> near (236.3, 107.8): block swap with ['_1382_', '_1239_']; now row 25 site 363 (206.64, 101.92)
+movable cells: 979
+weights: 54 repaired-driver nets x4.0, of which 41 wire-sensitive (seed HPWL >= 60.0 um) x30.0
+crit weights from baseline/fa_ref_crit.json: 1278 nets raised (Kc 10.0, Ks 5.0); nets with weight > 10: 80
+  it   60000 T 0.347 cost 534974.6 hpwl 33289.7
+  it  120000 T 0.120 cost 525527.5 hpwl 32829.8
+  it  180000 T 0.042 cost 522997.4 hpwl 32711.3
+  it  240000 T 0.014 cost 522524.0 hpwl 32685.1
+  it  300000 T 0.005 cost 522303.2 hpwl 32624.4
+optimizer: cost 585647.6 -> 522303.2, movable-net HPWL 34607.7 -> 32624.4
+wrote placements/fin_gp10: HPWL 34303.0, moved 736 (non-dp 325), mean disp 8.3 um

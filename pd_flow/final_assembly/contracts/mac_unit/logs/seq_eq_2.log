@@ -1,0 +1,51 @@
+== net widths (flattened miter, no lemmas)
+== lemmas: none
+RESULT lemma_gen lemmas=0 nets=0 errors=0
+// no lemma file
+# no lemma file
+== sby seq_2
+SBY 21:07:47 [seq_eq_seq_2] Removing directory '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_eq_seq_2'.
+SBY 21:07:47 [seq_eq_seq_2] Copy '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/mac_miter.sv' to '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_eq_seq_2/src/mac_miter.sv'.
+SBY 21:07:47 [seq_eq_seq_2] Copy '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/gold.v' to '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_eq_seq_2/src/gold.v'.
+SBY 21:07:47 [seq_eq_seq_2] Copy '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/mac_unit_fv.v' to '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_eq_seq_2/src/mac_unit_fv.v'.
+SBY 21:07:47 [seq_eq_seq_2] Copy '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/fv_mode.vh' to '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_eq_seq_2/src/fv_mode.vh'.
+SBY 21:07:47 [seq_eq_seq_2] Copy '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_lemmas.vh' to '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_eq_seq_2/src/seq_lemmas.vh'.
+SBY 21:07:47 [seq_eq_seq_2] Copy '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_lemmas.ys' to '/private/var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/mac_verif.DAOWvi/seq_eq_2/seq_eq_seq_2/src/seq_lemmas.ys'.
+SBY 21:07:47 [seq_eq_seq_2] engine_0: smtbmc z3
+SBY 21:07:47 [seq_eq_seq_2] base: starting process "cd seq_eq_seq_2/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY 21:07:47 [seq_eq_seq_2] base: finished (returncode=0)
+SBY 21:07:47 [seq_eq_seq_2] prep: starting process "cd seq_eq_seq_2/model; yosys -ql design_prep.log design_prep.ys"
+SBY 21:07:47 [seq_eq_seq_2] prep: finished (returncode=0)
+SBY 21:07:47 [seq_eq_seq_2] smt2: starting process "cd seq_eq_seq_2/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY 21:07:47 [seq_eq_seq_2] smt2: finished (returncode=0)
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: starting process "cd seq_eq_seq_2; yosys-smtbmc -s z3 --presat --noprogress -t 5  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY 21:07:47 [seq_eq_seq_2] engine_0.induction: starting process "cd seq_eq_seq_2; yosys-smtbmc -s z3 --presat -i --noprogress -t 5  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY 21:07:47 [seq_eq_seq_2] engine_0.induction: ##   0:00:00  Solver: z3
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.induction: ##   0:00:00  Trying induction in step 5..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY 21:07:47 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY 21:07:48 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY 21:07:48 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY 21:07:48 [seq_eq_seq_2] engine_0.induction: ##   0:00:00  Temporal induction successful.
+SBY 21:07:48 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assumptions in step 4..
+SBY 21:07:48 [seq_eq_seq_2] engine_0.induction: ##   0:00:00  Status: passed
+SBY 21:07:48 [seq_eq_seq_2] engine_0.induction: finished (returncode=0)
+SBY 21:07:48 [seq_eq_seq_2] engine_0.induction: Status returned by engine for induction: pass
+SBY 21:07:48 [seq_eq_seq_2] engine_0.basecase: ##   0:00:00  Checking assertions in step 4..
+SBY 21:07:49 [seq_eq_seq_2] engine_0.basecase: ##   0:00:01  Status: passed
+SBY 21:07:49 [seq_eq_seq_2] engine_0.basecase: finished (returncode=0)
+SBY 21:07:49 [seq_eq_seq_2] engine_0.basecase: Status returned by engine for basecase: pass
+SBY 21:07:49 [seq_eq_seq_2] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:01 (1)
+SBY 21:07:49 [seq_eq_seq_2] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
+SBY 21:07:49 [seq_eq_seq_2] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY 21:07:49 [seq_eq_seq_2] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY 21:07:49 [seq_eq_seq_2] summary: engine_0 did not produce any traces
+SBY 21:07:49 [seq_eq_seq_2] summary: successful proof by k-induction.
+SBY 21:07:49 [seq_eq_seq_2] DONE (PASS, rc=0)

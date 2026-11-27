@@ -1,0 +1,16 @@
+formal/count_props.py: OK
+formal/max_reg_props.sv: OK
+formal/max_reg.sby: OK
+gate/eqy_rtl.eqy: OK
+gate/extract_cells.py: OK
+gate/netlists/max_reg_gf180.stat.txt: OK
+gate/netlists/max_reg_gf180.v: OK
+gate/synth_gf180.sh: OK
+lint/check_interface.py: OK
+lint/check_lint.py: OK
+model/golden_model.py: OK
+RTM.md: OK
+run_all.sh: OK
+sim/tb_max_reg.cpp: OK
+sim/tb_vectors.sv: OK
+SPEC.md: OK

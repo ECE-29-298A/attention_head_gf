@@ -1,0 +1,1 @@
+eqy_rtl_4	eqy	proven	true	0.626	logs/eqy_rtl_4.log	eqy_status=PASS partitions_proved=1 partitions_failed=0 matched_names=18 (strategy sat, depth 1, one merged partition, gold = golden RTL at OUTPUTS=4)

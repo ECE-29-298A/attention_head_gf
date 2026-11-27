@@ -1,0 +1,6 @@
+seed h2: HPWL 36164.4
+reservations: 40 cells, widened now 0, cells shifted 0
+relocate _1963_ -> near (236.3, 107.8): block swap with ['_1382_', '_1239_']; now row 25 site 363 (206.64, 101.92)
+relocate _1971_ -> near (294.6, 41.2): block swap with ['_1604_', '_1074_', '_1596_']; now row 10 site 494 (280.0, 43.12)
+movable cells: 1293
+wrote /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/chip_tetris/placements/fin_g_r2_2: HPWL 36395.3, moved 7 (non-dp 5), mean disp 0.129 um

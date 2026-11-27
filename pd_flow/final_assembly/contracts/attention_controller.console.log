@@ -1,0 +1,31 @@
+DUT: /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/src/attention_controller.sv + frozen snapshot submodules: mac_unit ripple_add max_reg exp_lut divider
+golden RTL: no (golden-only internal items skipped)
+configs (OUTPUTS): 8 4 2
+seq_eq lemmas: /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/modules/attention_controller/opt/best/attention_controller_lemmas.sv
+output: /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/final_assembly/contracts/attention_controller
+build dir: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T//ctrl_verif.xpji5o
+== phase build
+== phase sim
+== phase formal
+gen                    pass                pass-static       0.26s  RESULT vectors outputs=8 cases=3 runs=4;RESULT vectors outputs=4 cases=3 runs=4;RESULT vectors outputs=2 cases=3 runs=4;
+lemma_lint             pass                pass-static       0.05s  RESULT lemma_lint statements=28 errors=0; file=/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/modules/atten
+lint_2                 pass-with-waiver    pass-static       0.20s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+lint_4                 pass-with-waiver    pass-static       0.20s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+lint_8                 pass-with-waiver    pass-static       0.27s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+e2e_2                  pass-sampled        pass-sampled      0.58s  sim=icarus outputs=2 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+e2e_4                  pass-sampled        pass-sampled      0.58s  sim=icarus outputs=4 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+e2e_8                  pass-sampled        pass-sampled      0.59s  sim=icarus outputs=8 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+fv_top_8               proven              proven            0.39s  sby_status=PASS asserts=4 covers=0 (expected asserts=4 covers=0); summary: successful proof by k-induction
+eqy_rtl_2              failed              failed        (non-gating)     0.98s  eqy_status=FAIL partitions_proved=0 partitions_failed=1 matched_names=36 (strategy sat, depth 1, gold = golden RTL at OU
+eqy_rtl_4              failed              failed        (non-gating)     1.03s  eqy_status=FAIL partitions_proved=0 partitions_failed=1 matched_names=36 (strategy sat, depth 1, gold = golden RTL at OU
+eqy_rtl_8              failed              failed        (non-gating)     1.14s  eqy_status=FAIL partitions_proved=0 partitions_failed=1 matched_names=36 (strategy sat, depth 1, gold = golden RTL at OU
+fv_sanity_seq_2        failed-as-expected  failed            0.49s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+fv_sanity_seq_4        failed-as-expected  failed            0.47s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+fv_sanity_seq_8        failed-as-expected  failed            0.49s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+seq_eq_2               proven              proven        (non-gating)     2.27s  sby_status=PASS asserts=22 covers=0 (a_eq + a_obs + 20 lemmas); basecase depth 3 from free independent start states + k-
+seq_eq_4               proven              proven        (non-gating)     2.74s  sby_status=PASS asserts=24 covers=0 (a_eq + a_obs + 22 lemmas); basecase depth 3 from free independent start states + k-
+seq_eq_8               proven              proven        (non-gating)     2.39s  sby_status=PASS asserts=28 covers=0 (a_eq + a_obs + 26 lemmas); basecase depth 3 from free independent start states + k-
+equiv_2                proven              proven            0.00s  eqy_rtl: failed; seq_eq_2: proven (ok if either is proven)
+equiv_4                proven              proven            0.00s  eqy_rtl: failed; seq_eq_4: proven (ok if either is proven)
+equiv_8                proven              proven            0.00s  eqy_rtl: failed; seq_eq_8: proven (ok if either is proven)
+TOTAL 15/15 gating ok, all_ok=True; 5.556 s
