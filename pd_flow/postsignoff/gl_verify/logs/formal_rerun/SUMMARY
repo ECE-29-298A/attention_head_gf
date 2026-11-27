@@ -1,0 +1,11 @@
+window w3k rc=0: successful proof by k-induction.;
+window w2 rc=2: failed assertion chip_miter.w_eq at chip_miter.sv:65.13-65.46 step 3;failed assertion chip_miter.w_idle at chip_miter.sv:66.13-67.71 step 3;
+window c2 rc=0: reached cover statement chip_miter.c_io0 at chip_miter.sv:88.23-88.66 step 4;
+proto c rc=0: successful proof by k-induction.;
+proto m rc=0: successful proof by k-induction.;
+proto nocfg rc=2: failed assertion chip_proto.p_ctl at chip_proto.sv:120.13-121.75 step 7;
+proto io0 rc=2: failed assertion chip_proto.s_io0 at chip_proto.sv:118.13-118.57 step 1;
+proto cov rc=0: reached cover statement chip_proto.c_cont at chip_proto.sv:136.9-136.57 step 23;reached cover statement chip_proto.c_cmd at chip_proto.sv:135.9-135.80 step 24;
+proto covm rc=2: reached cover statement chip_proto.c_cmd at chip_proto.sv:135.9-135.80 step 24;unreached cover statements:;
+proto_mut mut_m rc=2: failed assertion chip_proto.l_res at chip_proto.sv:166.9-166.51 step 1;
+proto_mut mut_mb rc=2: failed assertion chip_proto.p_miso at chip_proto.sv:124.13-124.48 step 1;

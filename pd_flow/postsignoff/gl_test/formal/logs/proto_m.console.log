@@ -1,0 +1,48 @@
+SBY  1:59:09 [proto_m] Removing directory '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/chip_proto.sv' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/chip_proto.sv'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_taps.ys' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/proto_taps.ys'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/project.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/project.v'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/attention_controller.sv' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/attention_controller.sv'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/mac_unit.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/mac_unit.v'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/ripple_add.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/ripple_add.v'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/max_reg.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/max_reg.v'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/exp_lut.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/exp_lut.v'.
+SBY  1:59:09 [proto_m] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/divider.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/proto_m/src/divider.v'.
+SBY  1:59:09 [proto_m] engine_0: smtbmc z3
+SBY  1:59:09 [proto_m] base: starting process "cd proto_m/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  1:59:09 [proto_m] base: finished (returncode=0)
+SBY  1:59:09 [proto_m] prep: starting process "cd proto_m/model; yosys -ql design_prep.log design_prep.ys"
+SBY  1:59:09 [proto_m] prep: finished (returncode=0)
+SBY  1:59:09 [proto_m] smt2: starting process "cd proto_m/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  1:59:09 [proto_m] smt2: finished (returncode=0)
+SBY  1:59:09 [proto_m] engine_0.basecase: starting process "cd proto_m; yosys-smtbmc -s z3 --presat --noprogress -t 4  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  1:59:09 [proto_m] engine_0.induction: starting process "cd proto_m; yosys-smtbmc -s z3 --presat -i --noprogress -t 4  --append 0 --dump-vcd engine_0/trace_induct.vcd --dump-yw engine_0/trace_induct.yw --dump-vlogtb engine_0/trace_induct_tb.v --dump-smtc engine_0/trace_induct.smtc model/design_smt2.smt2"
+SBY  1:59:09 [proto_m] engine_0.induction: ##   0:00:00  Solver: z3
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Solver: z3
+SBY  1:59:09 [proto_m] engine_0.induction: ##   0:00:00  Trying induction in step 4..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assumptions in step 0..
+SBY  1:59:09 [proto_m] engine_0.induction: ##   0:00:00  Trying induction in step 3..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assertions in step 0..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assumptions in step 1..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assertions in step 1..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assumptions in step 2..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assertions in step 2..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assumptions in step 3..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Checking assertions in step 3..
+SBY  1:59:09 [proto_m] engine_0.basecase: ##   0:00:00  Status: passed
+SBY  1:59:09 [proto_m] engine_0.basecase: finished (returncode=0)
+SBY  1:59:09 [proto_m] engine_0.basecase: Status returned by engine for basecase: pass
+SBY  1:59:09 [proto_m] engine_0.induction: ##   0:00:00  Trying induction in step 2..
+SBY  1:59:09 [proto_m] engine_0.induction: ##   0:00:00  Trying induction in step 1..
+SBY  1:59:10 [proto_m] engine_0.induction: ##   0:00:00  Trying induction in step 0..
+SBY  1:59:13 [proto_m] engine_0.induction: ##   0:00:04  Temporal induction successful.
+SBY  1:59:13 [proto_m] engine_0.induction: ##   0:00:04  Status: passed
+SBY  1:59:13 [proto_m] engine_0.induction: finished (returncode=0)
+SBY  1:59:13 [proto_m] engine_0.induction: Status returned by engine for induction: pass
+SBY  1:59:13 [proto_m] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY  1:59:13 [proto_m] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
+SBY  1:59:13 [proto_m] summary: engine_0 (smtbmc z3) returned pass for basecase
+SBY  1:59:13 [proto_m] summary: engine_0 (smtbmc z3) returned pass for induction
+SBY  1:59:13 [proto_m] summary: engine_0 did not produce any traces
+SBY  1:59:13 [proto_m] summary: successful proof by k-induction.
+SBY  1:59:13 [proto_m] DONE (PASS, rc=0)

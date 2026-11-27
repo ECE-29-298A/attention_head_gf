@@ -1,0 +1,12 @@
+re-run of pd_flow/postsignoff/gl_test/formal/run_formal.sh into ~/ttharden/glv_formal_rerun/w (yosys/sby/z3 as installed)
+wall time: 26.4 s total (time: 24.35s user 1.42s system 97% cpu 26.384 total)
+diff vs gl_test/formal/logs/SUMMARY: IDENTICAL (diff empty); inputs.sha256: IDENTICAL
+proto_c.console.log: 0:00:05 (5) DONE (PASS, rc=0)
+proto_cov.console.log: 0:00:01 (1) DONE (PASS, rc=0)
+proto_covm.console.log: 0:00:08 (8) DONE (FAIL, rc=2)
+proto_io0.console.log: 0:00:00 (0) DONE (FAIL, rc=2)
+proto_m.console.log: 0:00:05 (5) DONE (PASS, rc=0)
+proto_nocfg.console.log: 0:00:00 (0) DONE (FAIL, rc=2)
+window_c2.console.log: 0:00:00 (0) DONE (PASS, rc=0)
+window_w2.console.log: 0:00:00 (0) DONE (FAIL, rc=2)
+window_w3k.console.log: 0:00:00 (0) DONE (PASS, rc=0)

@@ -1,0 +1,15 @@
+# taps for the WLEMMAS helper lemmas of chip_miter.sv (read-only)
+connect -nounset -set a_state a.core.state chip_miter
+connect -nounset -set a_open a.core.flash_open chip_miter
+connect -nounset -set a_sck a.core.spi_sck chip_miter
+connect -nounset -set a_sdone a.core.score_done chip_miter
+connect -nounset -set a_dstep a.core.divider_unit.step chip_miter
+connect -nounset -set a_ddone a.core.divider_unit.done chip_miter
+connect -nounset -set a_dres a.core.divider_unit.result chip_miter
+connect -nounset -set b_state b.core.state chip_miter
+connect -nounset -set b_open b.core.flash_open chip_miter
+connect -nounset -set b_sck b.core.spi_sck chip_miter
+connect -nounset -set b_sdone b.core.score_done chip_miter
+connect -nounset -set b_dstep b.core.divider_unit.step chip_miter
+connect -nounset -set b_ddone b.core.divider_unit.done chip_miter
+connect -nounset -set b_dres b.core.divider_unit.result chip_miter

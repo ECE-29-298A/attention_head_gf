@@ -1,0 +1,75 @@
+cocotb 2.1.0, Icarus Verilog version 13.0 (stable) (v13_0)
+rm -f results.xml
+mkdir -p sim_build/gl
+/opt/homebrew/bin/iverilog -o sim_build/gl/sim.vvp -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -I../src -g2012 -f sim_build/gl/cmds.f  /Users/samuelzhang/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v /Users/samuelzhang/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v gate_level_netlist.v tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=top.test_top_qspi COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog       \
+		 /opt/homebrew/bin/vvp -m /Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/Library/Frameworks/Python.framework/Versions/3.12/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/simulator.cpython-312-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at /Users/samuelzhang/ttharden/glt_venv21/bin/python3.12
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795760340
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running top.test_top_qspi.end_to_end_flash_and_host (1/4)
+    31.00ns WARNING  cocotb.regression                  top.test_top_qspi.end_to_end_flash_and_host failed
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/glt_repro21_final/test/top/test_top_qspi.py", line 104, in clock_side
+                                                            oe, out = int(d.uio_oe.value), d.uio_out.value
+                                                                      ^^^^^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                                   ^^^^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                                   ^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    31.00ns INFO     cocotb.regression                  running top.test_top_qspi.hardware_matches_python_model (2/4)
+    62.00ns WARNING  cocotb.regression                  top.test_top_qspi.hardware_matches_python_model failed
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/glt_repro21_final/test/top/test_top_qspi.py", line 104, in clock_side
+                                                            oe, out = int(d.uio_oe.value), d.uio_out.value
+                                                                      ^^^^^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                                   ^^^^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                                   ^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    62.00ns INFO     cocotb.regression                  running top.test_top_qspi.continue_runs_share_pass_one (3/4)
+                                                            Several chunks of one head: a fresh run, then cont runs that reuse the maximum and the open read.
+    93.00ns WARNING  cocotb.regression                  top.test_top_qspi.continue_runs_share_pass_one failed
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/glt_repro21_final/test/top/test_top_qspi.py", line 104, in clock_side
+                                                            oe, out = int(d.uio_oe.value), d.uio_out.value
+                                                                      ^^^^^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 924, in __int__
+                                                            return self.to_unsigned()
+                                                                   ^^^^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 792, in to_unsigned
+                                                            return self._get_int()
+                                                                   ^^^^^^^^^^^^^^^
+                                                          File "/Users/samuelzhang/ttharden/glt_venv21/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 347, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    93.00ns INFO     cocotb.regression                  skipping top.test_top_qspi.real_smollm_head (4/4)
+                                                            One real SmolLM-135M head (layer 14, head 4, last of 16 tokens) through the pins.
+    93.00ns INFO     cocotb.regression                  *********************************************************************************************************
+                                                        ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************
+                                                        ** top.test_top_qspi.end_to_end_flash_and_host       FAIL          31.00           0.04        833.94  **
+                                                        ** top.test_top_qspi.hardware_matches_python_model   FAIL          31.00           0.00      44357.00  **
+                                                        ** top.test_top_qspi.continue_runs_share_pass_one    FAIL          31.00           0.00       9793.21  **
+                                                        ** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+                                                        *********************************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=3 SKIP=1                                    93.00           0.04       2174.90  **
+                                                        *********************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make: *** [results.xml] Error 3

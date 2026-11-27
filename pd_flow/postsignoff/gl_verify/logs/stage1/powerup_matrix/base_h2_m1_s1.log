@@ -1,0 +1,74 @@
+rm -f results.xml
+"/Applications/Xcode.app/Contents/Developer/usr/bin/make" -f Makefile results.xml
+mkdir -p sim_build/gl
+/opt/homebrew/bin/iverilog -o sim_build/gl/sim.vvp -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -I../src -g2012 -f sim_build/gl/cmds.f  /Users/samuelzhang/ttharden/glv_pdk_beh/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v /Users/samuelzhang/ttharden/glv_pdk_beh/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v gate_level_netlist.v tb.v
+warning: Found both default and explicit timescale based delays. Use
+       : -Wtimescale to find the design element(s) with no explicit
+       : timescale.
+rm -f results.xml
+COCOTB_TEST_MODULES=top.test_top_qspi COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /opt/homebrew/bin/vvp -M /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/gl/sim.vvp +MON_UNTIL=0 +GV_MODE=1 +GV_SEED=1 -none 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:94   in _embed_init_python              Using Python 3.12.10 interpreter at /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795764193
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.0 from /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running top.test_top_qspi.end_to_end_flash_and_host (1/4)
+ 38480.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 3845 cycles
+ 77160.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[1]): matches Python, 3868 cycles
+141420.00ns INFO     cocotb.tb                          query (N=2, shift=0, chunks=[0]): matches Python, 6426 cycles
+517360.00ns INFO     cocotb.tb                          query (N=16, shift=1, chunks=[7]): matches Python, 37594 cycles
+559900.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 3870 cycles
+600080.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 3838 cycles
+646180.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 4333 cycles
+VCD info: dumping is suppressed.
+GVX 1000 xflops=0 of 329 mode=1 seed=1
+GVX 26000 (reset release) xflops=0
+RESETEND 30000 edges(0->1 while low)=2 edges(x->1 while low)=1 of which CS#-high 0->1=2
+GVX 521196000 (reset release) xflops=0
+RESETEND 521200000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+RESETEND 561700000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+GVX 602846000 (reset release) xflops=0
+RESETEND 602850000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+708170.00ns INFO     cocotb.tb                          PASS top: tape reads, SPI target frames at and above the SCK limit, busy config writes, reset/ena abort; 70816 cycles
+708170.00ns INFO     cocotb.regression                  top.test_top_qspi.end_to_end_flash_and_host passed
+708170.00ns INFO     cocotb.regression                  running top.test_top_qspi.hardware_matches_python_model (2/4)
+746650.00ns INFO     cocotb.tb                          single token with signed extremes (N=1, shift=0, chunks=[0]): matches Python, 3845 cycles
+806520.00ns INFO     cocotb.tb                          equal scores with positive and negative rounding ties (N=2, shift=0, chunks=[0]): matches Python, 5987 cycles
+913180.00ns INFO     cocotb.tb                          negative scores at the LUT cutoff (N=4, shift=0, chunks=[0]): matches Python, 10666 cycles
+992090.00ns INFO     cocotb.tb                          largest representable INT8 dot product gap (N=2, shift=15, chunks=[0]): matches Python, 7891 cycles
+1093840.00ns INFO     cocotb.tb                          rounded score shift ties (N=4, shift=3, chunks=[0]): matches Python, 10175 cycles
+1280280.00ns INFO     cocotb.tb                          seeded 64-dim mixed weights (N=8, shift=8, chunks=[3]): matches Python, 18644 cycles
+1639920.00ns INFO     cocotb.tb                          sixteen maximum weights with extreme values (N=16, shift=15, chunks=[6]): matches Python, 35964 cycles
+1639920.00ns INFO     cocotb.regression                  top.test_top_qspi.hardware_matches_python_model passed
+1639920.00ns INFO     cocotb.regression                  running top.test_top_qspi.continue_runs_share_pass_one (3/4)
+                                                             Several chunks of one head: a fresh run, then cont runs that reuse the maximum and the open read.
+2588830.00ns INFO     cocotb.tb                          four chunks (N=16, shift=13, chunks=[0, 7, 1, 5]): matches Python, 94888 cycles
+2946070.00ns INFO     cocotb.tb                          four chunks (N=5, shift=9, chunks=[0, 7, 1, 5]): matches Python, 35724 cycles
+3087520.00ns INFO     cocotb.tb                          four chunks (N=1, shift=0, chunks=[0, 7, 1, 5]): matches Python, 14145 cycles
+3216760.00ns INFO     cocotb.tb                          restart (N=3, shift=12, chunks=[1, 2]): matches Python, 12924 cycles
+3284710.00ns INFO     cocotb.tb                          after abort (N=2, shift=14, chunks=[3]): matches Python, 6404 cycles
+3284710.00ns INFO     cocotb.regression                  top.test_top_qspi.continue_runs_share_pass_one passed
+3284710.00ns INFO     cocotb.regression                  skipping top.test_top_qspi.real_smollm_head (4/4)
+                                                             One real SmolLM-135M head (layer 14, head 4, last of 16 tokens) through the pins.
+3284710.00ns INFO     cocotb.regression                  *********************************************************************************************************
+                                                         ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                         *********************************************************************************************************
+                                                         ** top.test_top_qspi.end_to_end_flash_and_host       PASS      708170.00          46.14      15348.78  **
+                                                         ** top.test_top_qspi.hardware_matches_python_model   PASS      931750.00          54.45      17112.56  **
+                                                         ** top.test_top_qspi.continue_runs_share_pass_one    PASS     1644790.00          91.34      18007.32  **
+                                                         ** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+                                                         *********************************************************************************************************
+                                                         ** TESTS=4 PASS=3 FAIL=0 SKIP=1                               3284710.00         191.93      17114.16  **
+                                                         *********************************************************************************************************
+clk 0->1 rst_n=0 ena=1 ui[2:0]=110 cs_sync=111 sck_sync=000 state=0000 fo=0 cfg=000000000 uio_oe=11001001 uio_out=11000001
+GVX 649676000 (reset release) xflops=0
+RESETEND 649680000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+GVX 708196000 (reset release) xflops=0
+RESETEND 708200000 edges(0->1 while low)=2 edges(x->1 while low)=0 of which CS#-high 0->1=2
+GVX 1639946000 (reset release) xflops=0
+RESETEND 1639950000 edges(0->1 while low)=2 edges(x->1 while low)=0 of which CS#-high 0->1=2
+GVX 3220666000 (reset release) xflops=0
+RESETEND 3220670000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+GLV_RC=0 GLV_SECONDS=195

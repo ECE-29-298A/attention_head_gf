@@ -1,0 +1,5 @@
+step3_run_tests rc=0 (27 s)
+step4_block_tests rc=0 (18 s)
+step5_controller rc=0 (25 s)
+step6_divider rc=0 (13 s)
+step7_spi_byte rc=0 (0 s)

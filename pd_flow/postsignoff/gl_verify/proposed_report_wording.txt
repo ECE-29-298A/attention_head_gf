@@ -1,0 +1,22 @@
+Proposed replacement for pd_flow/REPORT.md lines 110-116 (gl_verify). Assumes gl_test_v2.patch lands; with
+gl_test.patch as is, drop "set once".
+
+- **Regression:** every project test passes (test/top carries the GL fix). Verilator lint is clean; `-Wall` shows the same 3 style
+  warnings as the golden.
+- **Gate-level smoke (TT GL test, PDK UDP models):**
+  - HEAD's test fails at 31 ns (final: `uio_oe[1]`; baseline/CI: `uio_out[3]`). Its reset gives 2 rising clock edges, not the
+    documented 3: the clock starts high, and the UDP flops ignore that first X-to-1 step. The CS# edge-detect flop keeps its
+    power-up value, so the start decision is X; a 0 there is a false start. Tests 2 and 3 take a real false start from the
+    CS# low that test 1 left.
+  - With 0/1 power-up values and that reset, the failures are this false start, not golden behaviour. Zero-init passes only
+    because its false start (config 0) equals the first query.
+  - Fixed test (3 real edges; random 0/1 power-up, set once, for the flops the UDP leaves X): 3 pass, 1 skip on the final
+    netlist and on the baseline netlist, which is also the CI artifact. Each run samples one power-up state
+    (`COCOTB_RANDOM_SEED`).
+  - Single-gate netlist mutants fail. A power-up fault fails only for some power-up states (the 2-edge reset; a missing
+    `spi_sck` reset), so power-up is covered by the formal check below, not by this test (`postsignoff/gl_test/`,
+    `postsignoff/gl_verify/`).
+  - Formal: two `src/` copies from any power-up states give equal pins when three conditions hold (the documented protocol):
+    the first 3 edges have `rst_n` low with CS# high, every start follows a config frame, and a continue run follows a run
+    since the last reset. The chip EQY carries this to the shipped netlist. It does not cover the baseline/CI netlist,
+    which is built from older RTL.

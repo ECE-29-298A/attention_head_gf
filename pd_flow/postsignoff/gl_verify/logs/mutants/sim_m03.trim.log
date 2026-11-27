@@ -1,0 +1,10 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+6.00ns INFO     cocotb.tb                          power-up: 314 of 314 gate-level flops set at random (151 ones)
+AssertionError: largest representable INT8 dot product gap chunk 0 (N=2, slow): hardware=[848, 976, -1520, -1392, -48, -1840, -160, -848], Python=[-16, 48, -144, 672, 0, 0, 0, 0]
+AssertionError: SCK high while CS# high or falling (mode 0)
+** top.test_top_qspi.end_to_end_flash_and_host       PASS      708180.00          15.02      47163.45  **
+** top.test_top_qspi.hardware_matches_python_model   FAIL      262970.00           4.04      65076.21  **
+** top.test_top_qspi.continue_runs_share_pass_one    FAIL        1341.00           0.02      56794.36  **
+** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+** TESTS=4 PASS=1 FAIL=2 SKIP=1                                972491.00          19.08      50961.37  **
+GLV_RC=2 GLV_SECONDS=22

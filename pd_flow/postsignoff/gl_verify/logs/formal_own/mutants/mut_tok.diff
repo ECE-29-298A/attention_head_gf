@@ -1,0 +1,6 @@
+diff -r rtl/attention_controller.sv mut_tok/rtl/attention_controller.sv
+136,137c136
+<                 IDLE: if (start) begin
+<                     token <= 4'd0;
+---
+>                 IDLE: if (start) begin // gl_verify MUTANT: token not cleared at start

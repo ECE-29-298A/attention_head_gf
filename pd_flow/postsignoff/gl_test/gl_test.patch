@@ -1,0 +1,81 @@
+--- a/test/top/test_top_qspi.py
++++ b/test/top/test_top_qspi.py
+@@ -6,6 +6,7 @@
+ 
+ import cocotb
+ from cocotb.clock import Clock
++from cocotb.handle import HierarchyObject
+ from cocotb.triggers import FallingEdge, RisingEdge, Timer
+ 
+ sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python/src"))
+@@ -223,16 +224,68 @@
+         assert False, what
+ 
+ 
++FLOP_CELL = "gf180mcu_fd_sc_mcu7t5v0__dffq_"  # every flop of the gate-level netlist
++
++
++def gate_flops(dut):
++    """The PDK flop cells of a gate-level top; none for the RTL. Fails on any other sequential cell."""
++    flops = []
++    for child in getattr(dut, "user_project", dut):  # tb.v wraps the top; test/top/run.py does not
++        if isinstance(child, HierarchyObject):
++            if child._def_name.startswith(FLOP_CELL):
++                flops.append(child)
++            else:
++                assert not any(s in child._def_name for s in ("__dff", "__sdff", "__lat", "__icg")), \
++                    f"no power-up model for {child._def_name}"
++    return flops
++
++
++async def power_up(dut):
++    """Gate level only: give every flop that is still X a random power-up value, as silicon has.
++
++    The PDK flop model powers up X, and 4-state logic keeps the unreset registers' X through
++    reconvergent gates (pos[0] stays X across the start that clears it), so with X flops SCK,
++    IO0 and DRDY go X whatever the stimulus. With 0/1 values they do not: under the documented
++    protocol, which this test follows, every power-up state gives the same pins (two-copy
++    formal proof of src/, carried to the netlist by the chip EQY; pd_flow/postsignoff/gl_test).
++    The value goes on the UDP output IQ1 (Q = !IQ1). The UDP itself still holds X, so its
++    first capture differs and overwrites the deposit: that is why only X flops are set (the
++    first test), and why no D may be X at that capture. Later tests keep the state the
++    previous one left, as before. COCOTB_RANDOM_SEED reproduces the state."""
++    flops = gate_flops(dut)
++    bits = []
++    for flop in flops:
++        iq = flop.gf180mcu_fd_sc_mcu7t5v0__dffq_inst.IQ1
++        if str(iq.value) not in ("0", "1"):
++            bits.append(random.getrandbits(1))
++            iq.value = bits[-1]
++    await Timer(1, unit="ns")
++    unknown = [flop._name for flop in flops if not {str(flop.D.value), str(flop.Q.value)} <= {"0", "1"}]
++    assert not unknown, f"X left in {len(unknown)} flops after power-up, e.g. {unknown[:4]}"
++    if bits:
++        dut._log.info("power-up: %d of %d gate-level flops set at random (%d ones)",
++                      len(bits), len(flops), sum(bits))
++
++
+ async def start_harness(dut):
+-    """Power-up: rst_n low for exactly 3 clk (the documented minimum) with CS# high."""
++    """Power-up: rst_n low with CS# high for 3 real rising clk edges (the documented minimum).
++
++    Only 0-to-1 edges count. The clock starts high, so its first level is not an edge: the
++    gate-level flop models ignore that X-to-1 step at t = 0 (only behavioural RTL clocks on
++    it), and a later test may restart the clock while it is already high. Three edges with
++    CS# high fill the two CS# synchronizer flops and the edge-detect flop; with two, the
++    power-up value of the oldest one can start a run the host never asked for."""
+     dut.rst_n.value = 0
+     dut.ena.value = 1
+     dut.ui_in.value = 0b100
+     dut.uio_in.value = 0
+     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
+     h = Harness(dut)
++    await FallingEdge(dut.clk)  # the clock is running; every rising edge from here is real
++    await power_up(dut)
+     for _ in range(3):
+-        await FallingEdge(dut.clk)
++        await RisingEdge(dut.clk)
++    await FallingEdge(dut.clk)
+     dut.rst_n.value = 1
+     return h
+ 

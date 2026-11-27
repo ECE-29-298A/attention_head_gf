@@ -1,0 +1,12 @@
+286c286,294
+<     for _ in range(3):
+---
+>     # NEGATIVE CONTROL (glt_v_r2 only): the original test's 2 real reset edges; with R2_FORCE=1
+>     # also power cs_sync[0] (final netlist flop _2070_) up at 0, the formal counterexample's state.
+>     import os
+>     if os.environ.get("R2_FORCE") == "1" and not getattr(start_harness, "forced", False):
+>         start_harness.forced = True  # first test only, while the UDPs still hold X
+>         flop = next(c for c in dut.user_project if c._name == "_2070_")
+>         flop.gf180mcu_fd_sc_mcu7t5v0__dffq_inst.IQ1.value = 1  # Q = !IQ1 = 0
+>         dut._log.info("NEGCTL: cs_sync[0] powered up 0")
+>     for _ in range(2):

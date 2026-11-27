@@ -1,0 +1,52 @@
+# gl_verify own checks on the two-copy miters (copies of chip_proto.sv / chip_miter.sv in this dir)
+#   indep    cover: at step 0 every tapped state bit differs between copies (no flop shared)
+#   diffcov  cover: at an accepted start (A1+A2+H1) ring, M, L, q, dq differ in every bit, pos differs
+#   noa1     bmc, task m properties without A1 (no reset): must FAIL
+#   a1two    bmc, task m properties with A1 for only 2 edges: must FAIL
+#   noh1     prove, task m properties and lemmas without the H1 assumption: must not PASS
+[tasks]
+indep cover
+diffcov cover
+noa1 bmc
+a1two bmc
+noh1 prove
+
+[options]
+cover: mode cover
+indep: depth 2
+diffcov: depth 40
+bmc: mode bmc
+bmc: depth 12
+prove: mode prove
+prove: depth 4
+
+[engines]
+smtbmc z3
+
+[script]
+indep: read_verilog -formal -sv -DINDEP -DNO_LEMMAS -DH1 chip_proto_v.sv
+diffcov: read_verilog -formal -sv -DDIFFCOV -DNO_LEMMAS -DH1 chip_proto_v.sv
+noa1: read_verilog -formal -sv -DNO_A1 -DNO_LEMMAS -DH1 chip_proto_v.sv
+a1two: read_verilog -formal -sv -DRSTC=2 -DNO_LEMMAS -DH1 chip_proto_v.sv
+noh1: read_verilog -formal -sv -DH1 -DNO_H1_ASSUME chip_proto_v.sv
+read_verilog -sv project.v attention_controller.sv mac_unit.v ripple_add.v max_reg.v exp_lut.v divider.v
+hierarchy -check -top chip_proto
+proc -norom
+select -assert-none t:$mem*
+flatten
+script proto_taps.ys
+select -assert-none w:a.* w:b.* %u a:init %i
+select -assert-none c:a.* c:b.* %u t:$assert t:$assume t:$cover t:$anyseq t:$anyconst t:$anyinit t:$allseq t:$allconst %u %u %u %u %u %u %u %i
+opt_clean
+prep -top chip_proto
+
+[files]
+chip_proto_v.sv
+proto_taps.ys
+rtl/project.v
+rtl/attention_controller.sv
+rtl/mac_unit.v
+rtl/ripple_add.v
+rtl/max_reg.v
+rtl/exp_lut.v
+rtl/divider.v

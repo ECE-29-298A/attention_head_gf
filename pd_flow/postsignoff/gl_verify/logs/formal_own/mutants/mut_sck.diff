@@ -1,0 +1,6 @@
+diff -r rtl/attention_controller.sv mut_sck/rtl/attention_controller.sv
+123,124c123
+<             spi_sck <= 1'b0;
+<             score_done <= 1'b0;
+---
+>             score_done <= 1'b0; // gl_verify MUTANT: spi_sck not reset

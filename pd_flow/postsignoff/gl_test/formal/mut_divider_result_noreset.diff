@@ -1,0 +1,10 @@
+--- divider.v
++++ divider.v
+@@ -84,7 +84,6 @@
+         if (!rst_n) begin
+             step <= 5'd24;
+             done <= 1'b0;
+-            result <= 12'sd0;
+         end else begin
+             step <= idle ? {~start, ~start, 3'd0} : step + 5'd1;
+             done <= round_step;

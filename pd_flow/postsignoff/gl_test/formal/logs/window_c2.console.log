@@ -1,0 +1,39 @@
+SBY  1:59:04 [window_c2] Removing directory '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/chip_miter.sv' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/chip_miter.sv'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/chip_miter_taps.ys' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/chip_miter_taps.ys'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/chip_miter_wlemmas.ys' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/chip_miter_wlemmas.ys'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/project.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/project.v'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/attention_controller.sv' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/attention_controller.sv'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/mac_unit.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/mac_unit.v'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/ripple_add.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/ripple_add.v'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/max_reg.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/max_reg.v'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/exp_lut.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/exp_lut.v'.
+SBY  1:59:04 [window_c2] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/rtl/divider.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/window_c2/src/divider.v'.
+SBY  1:59:04 [window_c2] engine_0: smtbmc z3
+SBY  1:59:04 [window_c2] base: starting process "cd window_c2/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  1:59:04 [window_c2] base: finished (returncode=0)
+SBY  1:59:04 [window_c2] prep: starting process "cd window_c2/model; yosys -ql design_prep.log design_prep.ys"
+SBY  1:59:04 [window_c2] prep: finished (returncode=0)
+SBY  1:59:04 [window_c2] smt2: starting process "cd window_c2/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  1:59:04 [window_c2] smt2: finished (returncode=0)
+SBY  1:59:04 [window_c2] engine_0: starting process "cd window_c2; yosys-smtbmc -s z3 --presat -c --noprogress -t 12  --append 0 --dump-vcd engine_0/trace%.vcd --dump-yw engine_0/trace%.yw --dump-vlogtb engine_0/trace%_tb.v --dump-smtc engine_0/trace%.smtc model/design_smt2.smt2"
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Solver: z3
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Checking cover reachability in step 0..
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Checking cover reachability in step 1..
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Checking cover reachability in step 2..
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Checking cover reachability in step 3..
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Checking cover reachability in step 4..
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Reached cover statement in step 4 at chip_miter: c_io0
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace0.vcd
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace0_tb.v
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace0.smtc
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace0.yw
+SBY  1:59:04 [window_c2] engine_0: ##   0:00:00  Status: passed
+SBY  1:59:04 [window_c2] engine_0: finished (returncode=0)
+SBY  1:59:04 [window_c2] engine_0: Status returned by engine: pass
+SBY  1:59:04 [window_c2] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:59:04 [window_c2] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:59:04 [window_c2] summary: engine_0 (smtbmc z3) returned pass
+SBY  1:59:04 [window_c2] summary: cover trace: window_c2/engine_0/trace0.vcd
+SBY  1:59:04 [window_c2] summary:   reached cover statement chip_miter.c_io0 at chip_miter.sv:88.23-88.66 step 4
+SBY  1:59:04 [window_c2] DONE (PASS, rc=0)

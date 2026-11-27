@@ -1,0 +1,86 @@
+gl_verify STAGE 2 / A (the patch) and C (the proposed REPORT wording)
+Inputs: gl_test.patch 2f31ba3e (patched test bb137f5e; HEAD test b8b50e1a). HEAD is now 70bf335; src/ RTL,
+test/top, test/Makefile and test/tb.v are unchanged since 4f61220 and the patch applies cleanly to it.
+Scratch: ~/ttharden/glv_pt, glv_seeds, glv_inj, glv_mut, glv_v2, glv_ci.  Labels: [PROVED] [OBSERVED] [INFERRED].
+
+A1 Behaviour diff
+   Only start_harness changes (3 RisingEdge after a FallingEdge, then a FallingEdge, rst_n=1) and power_up /
+   gate_flops are added; every pin check is unchanged. RTL (gate_flops = []): PASS PASS PASS SKIP, each test
+   +10 ns (708180/931760/1644800 vs HEAD 708170/931750/1644790), logs/readback/patched_rtl.log, v2/v2_rtl_seed11.log.
+
+A2 Does the deposit act as a power-up state? [OBSERVED, all flops, 38+4 runs]
+   - RBAT at 5.9 ns (deposit at 5 ns): Qx=0 Dx=0 IQ1x=0 and Q == !IQ1 for all 314 (final) / 329 (baseline) flops.
+   - Edges 1..8 (seed 1, both netlists) and edges 1..4 (all 38 seeds): Qx before the edge 0, and Q after the edge
+     equals D 0.1 ns before it for every flop (0 mismatches) (logs/readback/, logs/seeds/).
+   - 126/314 (final) and 135/329 (baseline) flops have a D that depends on their own Q; they too capture the D
+     computed from the deposited Q. Every CLK pin is driven from clk through clkbuf_4/8 (final, 20 nets) or
+     clkbuf_8/16 (baseline, 16 nets): no gating, no inversion, every flop clocked every cycle.
+   - Only dffq_1/_2 (final) and dffq_1/_2/_4 (baseline) exist; gate_flops fails closed on __dff/__sdff/__lat/
+     __icg names (it would miss e.g. a __hold keeper; none is present).
+   - The only later mismatches (2788 per run, identical in every seed): sck_sync[0] and cs_sync[0], whose D is
+     the raw pin. The host's edge-aligned profile changes the pin in the same time step as the clock edge, so
+     the synchronizer samples the new value: an input race by design, not a deposit effect. (An earlier report
+     of "ring[38]" was my own index-order bug in gen_readback.py, fixed; logs/readback/trace_ring38_namebug.log.)
+
+A3 Injected X (logs/inject/)
+   skip  power_up leaves cs_sync[2] (_2072_) X -> "X left in 1 flops after power-up, e.g. ['_2072_']", FAIL 6 ns.
+   mid   X on spi_sck IQ1 at 50010.6 ns -> next pin check: "Cannot convert Logic('X') to int", FAIL 50011 ns.
+   carry X on mac.M[5] (_2041_) before test 2's power_up -> the patch logs "power-up: 1 of 314 ... set at random"
+         and PASSES 3/3: an X present at a later test start is silently replaced.   <- FINDING
+         With gl_test_v2.patch: test 2 FAIL "X left in 1 flops after power-up, e.g. ['_2041_']" (v2_carry.log).
+
+A4 Reset edges [OBSERVED]: every reset (start_harness and abort, 8 per run) in RTL, all 38 GL seeds and the v2
+   runs: 3 0->1 edges with rst_n low and CS# high. Test 1 also has the t=0 X->1 step, which the UDP flops ignore
+   and the RTL counts (RTL test 1 gets 4 captures). The exact documented minimum is exercised at gate level.
+
+A5 Seeds (logs/seeds/seeds_table.txt): final 1..30, baseline 101..108: 38/38 PASS 3, FAIL 0, SKIP 1. No failing
+   seed. Protocol monitor in every run: A1_bad=0 A2_bad=0 H1_bad=0, accepts 35, cont_accepts 11, X_samples 0.
+   262-416 s per run on a loaded machine.
+
+A6 Mutants (logs/mutants/): 20 single-cell edits of the shipped pnl.v; 18 at random sites (picker seed 2026,
+   3 per block: SPI target, controller, MAC, max register, exp table, divider) + 2 targeted (start decode;
+   spi_sck reset removed = the RTL mutant mut_sck). Chip EQY on each: all 20 FAIL (none is equivalent).
+   Patched test, seed 1: 20/20 killed (each by a pin/protocol or result assertion; RESULTS.txt).
+   m19 (spi_sck reset removed), seeds 1..6: killed by 1 and 5, PASSES 2, 3, 4, 6. A power-up-dependent fault is
+   caught only for some power-up samples; the formal suite kills its RTL twin at step 1 for all states.
+   The author's own 2-edge negative control with a random power-up also passes
+   (gl_test/sim/negctl_2edges_random_final.log); it fails only with cs_sync[0] forced to 0.
+
+A7 CI replay (logs/ci_replay/; tools/ci_replay.sh = the CI steps: git archive, cp tt_submission/*.v, make clean,
+   GATES=yes make, check_results; cocotb 2.1.0, Icarus 13.0, Python 3.12 on macOS arm64; CI: 3.11 on x86-64)
+   HEAD test, CI netlist 18497563: FAIL x3 at 31 ns, line 112 (= CI run 45930433662).
+   Patched test, CI netlist: PASS 3 SKIP 1, exit 0; final netlist: PASS 3 SKIP 1, exit 0.
+   v2 test, CI netlist: PASS 3 SKIP 1, exit 0.
+
+A8 Proposed change: gl_test_v2.patch (full, vs HEAD; applies cleanly) = gl_test.patch + gl_test_v2_delta.patch:
+   power_up sets random values only on its first call (the first test); a later call adds no values, so any X
+   flop fails the existing assertion. Docstring: "carried to the shipped netlist". Passing runs are unchanged
+   (in every passing run tests 2 and 3 find no X flop). Checked: final + baseline (seed 11, full monitors),
+   RTL, CI replay on the CI netlist: PASS 3 SKIP 1; carry injection: FAIL as it should.
+
+C  Proposed REPORT wording, sentence by sentence
+   1 "HEAD's test fails at 31 ns (final: uio_oe[1]; baseline/CI: uio_out[3])"                 CORRECT
+   2 "its reset has 2 rising clock edges, not the documented 3"                                 CORRECT (all 3
+     tests; test 1 also has the t=0 X->1 step, which the UDP ignores)
+   3 "so a stale CS# synchronizer fakes a start"                                                IMPRECISE: in
+     test 1 the edge-detect flop cs_sync[2] holds its power-up X, so the start decision is X (a false start
+     only if it powered up 0: window c2 cover, my all-0 run); tests 2 and 3 take a real false start from the
+     CS# low the failed test 1 left.
+   4 "The random-init failures are the same false start after reset, not golden behaviour"      CONSISTENT with
+     my one random-init failure (baseline, seed 1, HEAD reset: false start with power-up config 001111010);
+     the author's wc_ref2/final failures were not re-run by me.
+   5 "zero-init passes only because that start equals the first query"                          CONFIRMED on the
+     final netlist (false start at 30 ns with config 0 = N=1, shift 0, cont 0); the baseline also passes, with a
+     shorter run (3281600 vs 3284710 ns), consistent but not traced.
+   6 "3 pass, 1 skip on final, baseline and CI netlists"                                        CORRECT as samples
+     (30 + 8 seeds, CI replay); the baseline and CI netlists are the same file (18497563).
+   7 "mutants fail (postsignoff/gl_test/)"                                                      OVERSTATED: the cited
+     evidence is one netlist mutant plus a 2-edge control that passes for a random power-up; my 20/20 at seed 1
+     holds, but m19 passes 4 of 6 seeds.
+   8 "two src/ copies from any power-up states give equal pins under the documented protocol"   CORRECT (k-induction,
+     re-run; assumptions A1/A2/H1; H1 is a reading of two doc sentences)
+   9 "chip EQY carries it to the netlist"                                                       CORRECT for the shipped
+     netlist only; not the baseline/CI netlist (older RTL), not a future CI rebuild unless identical.
+   line 110 "passes (test/top carries the GL fix)": the patched top test passes in RTL; I did not re-run the
+     other project tests.
+   Suggested text: proposed_report_wording.txt.

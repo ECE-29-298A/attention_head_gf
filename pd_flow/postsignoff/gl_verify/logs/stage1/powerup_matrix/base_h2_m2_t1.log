@@ -1,0 +1,47 @@
+rm -f results.xml
+"/Applications/Xcode.app/Contents/Developer/usr/bin/make" -f Makefile results.xml
+mkdir -p sim_build/gl
+/opt/homebrew/bin/iverilog -o sim_build/gl/sim.vvp -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -I../src -g2012 -f sim_build/gl/cmds.f  /Users/samuelzhang/ttharden/glv_pdk_beh/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v /Users/samuelzhang/ttharden/glv_pdk_beh/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v gate_level_netlist.v tb.v
+warning: Found both default and explicit timescale based delays. Use
+       : -Wtimescale to find the design element(s) with no explicit
+       : timescale.
+rm -f results.xml
+COCOTB_TEST_MODULES=top.test_top_qspi COCOTB_TESTCASE=end_to_end_flash_and_host COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /opt/homebrew/bin/vvp -M /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/gl/sim.vvp +MON_UNTIL=60 +GV_MODE=2 +GV_SEED=1 -none 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:94   in _embed_init_python              Using Python 3.12.10 interpreter at /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795764406
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.0 from /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb
+     0.00ns WARNING  py.warnings                        /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/_init.py:102: DeprecationWarning: COCOTB_TESTCASE is deprecated in favor of COCOTB_TEST_FILTER
+                                                          _setup_regression_manager()
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running top.test_top_qspi.end_to_end_flash_and_host (1/1)
+248320.00ns WARNING  ..d_host.end_to_end_flash_and_host query chunk 0 (N=1, limit): hardware=[-464, -176, 1120, 912, -2048, 1456, -1472, 1120], Python=[-2048, -16, 0, 2032, 0, 0, 0, 0]
+                                                        assert [-464, -176, 1120, 912, -2048, 1456, ...] == [-2048, -16, 0, 2032, 0, 0, ...]
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/glv_runs2/base_h2_m2_t1/test/top/test_top_qspi.py", line 243, in end_to_end_flash_and_host
+                                                            await h.query([1, 0, 0, 0], [[-128, 0, 0, 0]], [[-128, -1, 0, 127]])
+                                                          File "/Users/samuelzhang/ttharden/glv_runs2/base_h2_m2_t1/test/top/test_top_qspi.py", line 205, in query
+                                                            await self.head(q, k, v, shift, (chunk,), name=name)
+                                                          File "/Users/samuelzhang/ttharden/glv_runs2/base_h2_m2_t1/test/top/test_top_qspi.py", line 196, in head
+                                                            await self.run(len(k), shift, int(i > 0), expected, f"{name} chunk {chunk}")
+                                                          File "/Users/samuelzhang/ttharden/glv_runs2/base_h2_m2_t1/test/top/test_top_qspi.py", line 184, in run
+                                                            assert actual == expected, f"{name} (N={n}, {self.profile}): hardware={actual}, Python={expected}"
+                                                        AssertionError: query chunk 0 (N=1, limit): hardware=[-464, -176, 1120, 912, -2048, 1456, -1472, 1120], Python=[-2048, -16, 0, 2032, 0, 0, 0, 0]
+                                                        assert [-464, -176, 1120, 912, -2048, 1456, ...] == [-2048, -16, 0, 2032, 0, 0, ...]
+248320.00ns WARNING  cocotb.regression                  top.test_top_qspi.end_to_end_flash_and_host failed
+248320.00ns INFO     cocotb.regression                  *****************************************************************************************************
+                                                        ** TEST                                         STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *****************************************************************************************************
+                                                        ** top.test_top_qspi.end_to_end_flash_and_host   FAIL      248320.00           9.45      26269.77  **
+                                                        *****************************************************************************************************
+                                                        ** TESTS=1 PASS=0 FAIL=1 SKIP=0                            248320.00           9.45      26265.48  **
+                                                        *****************************************************************************************************
+VCD info: dumping is suppressed.
+GVX 1000 xflops=0 of 329 mode=2 seed=-918059610
+GVX 26000 (reset release) xflops=0
+RESETEND 30000 edges(0->1 while low)=2 edges(x->1 while low)=1 of which CS#-high 0->1=2
+make[1]: *** [results.xml] Error 1
+make: *** [sim] Error 2
+GLV_RC=2 GLV_SECONDS=11

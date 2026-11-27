@@ -1,0 +1,39 @@
+SBY  1:59:23 [proto_mut_mut_mb] Removing directory '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/chip_proto.sv' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/chip_proto.sv'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_taps.ys' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/proto_taps.ys'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/rtl/project.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/project.v'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/rtl/attention_controller.sv' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/attention_controller.sv'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/rtl/mac_unit.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/mac_unit.v'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/rtl/ripple_add.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/ripple_add.v'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/rtl/max_reg.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/max_reg.v'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/rtl/exp_lut.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/exp_lut.v'.
+SBY  1:59:23 [proto_mut_mut_mb] Copy '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/rtl/divider.v' to '/Users/samuelzhang/ttharden/glt_formal_rerun/mut/proto_mut_mut_mb/src/divider.v'.
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: smtbmc z3
+SBY  1:59:23 [proto_mut_mut_mb] base: starting process "cd proto_mut_mut_mb/src; yosys -ql ../model/design.log ../model/design.ys"
+SBY  1:59:23 [proto_mut_mut_mb] base: finished (returncode=0)
+SBY  1:59:23 [proto_mut_mut_mb] prep: starting process "cd proto_mut_mut_mb/model; yosys -ql design_prep.log design_prep.ys"
+SBY  1:59:23 [proto_mut_mut_mb] prep: finished (returncode=0)
+SBY  1:59:23 [proto_mut_mut_mb] smt2: starting process "cd proto_mut_mut_mb/model; yosys -ql design_smt2.log design_smt2.ys"
+SBY  1:59:23 [proto_mut_mut_mb] smt2: finished (returncode=0)
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: starting process "cd proto_mut_mut_mb; yosys-smtbmc -s z3 --presat --noprogress -t 20  --append 0 --dump-vcd engine_0/trace.vcd --dump-yw engine_0/trace.yw --dump-vlogtb engine_0/trace_tb.v --dump-smtc engine_0/trace.smtc model/design_smt2.smt2"
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Solver: z3
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Checking assumptions in step 0..
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Checking assertions in step 0..
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Checking assumptions in step 1..
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Checking assertions in step 1..
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  BMC failed!
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Assert failed in chip_proto: p_miso
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Writing trace to VCD file: engine_0/trace.vcd
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Writing trace to Verilog testbench: engine_0/trace_tb.v
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Writing trace to constraints file: engine_0/trace.smtc
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Writing trace to Yosys witness file: engine_0/trace.yw
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: ##   0:00:00  Status: failed
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: finished (returncode=1)
+SBY  1:59:23 [proto_mut_mut_mb] engine_0: Status returned by engine: FAIL
+SBY  1:59:23 [proto_mut_mut_mb] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:59:23 [proto_mut_mut_mb] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
+SBY  1:59:23 [proto_mut_mut_mb] summary: engine_0 (smtbmc z3) returned FAIL
+SBY  1:59:23 [proto_mut_mut_mb] summary: counterexample trace: proto_mut_mut_mb/engine_0/trace.vcd
+SBY  1:59:23 [proto_mut_mut_mb] summary:   failed assertion chip_proto.p_miso at chip_proto.sv:124.13-124.48 step 1
+SBY  1:59:23 [proto_mut_mut_mb] DONE (FAIL, rc=2)
+SBY  1:59:23 The following tasks failed: ['mut_mb']

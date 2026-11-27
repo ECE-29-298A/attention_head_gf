@@ -1,0 +1,16 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 11
+RESETEND 40000 edges(0->1 while low)=3 edges(x->1 while low)=1 of which CS#-high 0->1=3
+RESETEND 521210000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+RESETEND 561710000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+RESETEND 602860000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+** top.test_top_qspi.end_to_end_flash_and_host       PASS      708180.00           7.52      94214.74  **
+** top.test_top_qspi.hardware_matches_python_model   PASS      931760.00          12.14      76740.21  **
+** top.test_top_qspi.continue_runs_share_pass_one    PASS     1644800.00          24.35      67546.37  **
+** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+** TESTS=4 PASS=3 FAIL=0 SKIP=1                               3284740.00          44.02      74626.24  **
+RESETEND 649690000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+RESETEND 708220000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+RESETEND 1639980000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+RESETEND 3220700000 edges(0->1 while low)=3 edges(x->1 while low)=0 of which CS#-high 0->1=3
+PMFINAL cycles=328474 accepts=35 cont_accepts=11 A1_bad=0 A2_bad=0 H1_bad=0 X_samples=74
+GLV_RC=0 GLV_SECONDS=46

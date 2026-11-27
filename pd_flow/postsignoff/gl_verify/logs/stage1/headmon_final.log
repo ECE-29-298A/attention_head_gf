@@ -1,0 +1,110 @@
+rm -f results.xml
+"/Applications/Xcode.app/Contents/Developer/usr/bin/make" -f Makefile results.xml
+mkdir -p sim_build/gl
+/opt/homebrew/bin/iverilog -o sim_build/gl/sim.vvp -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -I../src -g2012 -f sim_build/gl/cmds.f  /Users/samuelzhang/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v /Users/samuelzhang/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v gate_level_netlist.v tb.v
+/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb_tools/makefiles/simulators/Makefile.icarus:65: Using PLUSARGS is deprecated, please use COCOTB_PLUSARGS instead.
+rm -f results.xml
+COCOTB_TEST_MODULES=top.test_top_qspi COCOTB_TESTCASE= COCOTB_TEST_FILTER= COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog \
+         /opt/homebrew/bin/vvp -M /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/libs -m libcocotbvpi_icarus   sim_build/gl/sim.vvp +MON_UNTIL=100 -none 
+     -.--ns INFO     gpi                                ..mbed/gpi_embed.cpp:94   in _embed_init_python              Using Python 3.12.10 interpreter at /Library/Frameworks/Python.framework/Versions/3.12/bin/python3.12
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:79   in gpi_print_registered_impl       VPI registered
+     0.00ns INFO     cocotb                             Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb                             Seeding Python random module with 1795763394
+     0.00ns INFO     cocotb                             Initialized cocotb v2.0.0 from /Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb                             Running tests
+     0.00ns INFO     cocotb.regression                  running top.test_top_qspi.end_to_end_flash_and_host (1/4)
+    31.00ns WARNING  cocotb.Task 3.Harness.clock_side   Can't convert LogicArray to int: it contains non-0/1 values
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/glv_s1/final_mon/test/top/test_top_qspi.py", line 104, in clock_side
+                                                            oe, out = int(d.uio_oe.value), d.uio_out.value
+                                                                      ^^^^^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 777, in __int__
+                                                            return self.to_unsigned()
+                                                                   ^^^^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 645, in to_unsigned
+                                                            return self._get_int()
+                                                                   ^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 294, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    31.00ns WARNING  cocotb.regression                  top.test_top_qspi.end_to_end_flash_and_host failed
+    31.00ns INFO     cocotb.regression                  running top.test_top_qspi.hardware_matches_python_model (2/4)
+    62.00ns WARNING  cocotb.Task 6.Harness.clock_side   Can't convert LogicArray to int: it contains non-0/1 values
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/glv_s1/final_mon/test/top/test_top_qspi.py", line 104, in clock_side
+                                                            oe, out = int(d.uio_oe.value), d.uio_out.value
+                                                                      ^^^^^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 777, in __int__
+                                                            return self.to_unsigned()
+                                                                   ^^^^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 645, in to_unsigned
+                                                            return self._get_int()
+                                                                   ^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 294, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    62.00ns WARNING  cocotb.regression                  top.test_top_qspi.hardware_matches_python_model failed
+    62.00ns INFO     cocotb.regression                  running top.test_top_qspi.continue_runs_share_pass_one (3/4)
+                                                            Several chunks of one head: a fresh run, then cont runs that reuse the maximum and the open read.
+    93.00ns WARNING  cocotb.Task 9.Harness.clock_side   Can't convert LogicArray to int: it contains non-0/1 values
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/glv_s1/final_mon/test/top/test_top_qspi.py", line 104, in clock_side
+                                                            oe, out = int(d.uio_oe.value), d.uio_out.value
+                                                                      ^^^^^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 777, in __int__
+                                                            return self.to_unsigned()
+                                                                   ^^^^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 645, in to_unsigned
+                                                            return self._get_int()
+                                                                   ^^^^^^^^^^^^^^^
+                                                          File "/Library/Frameworks/Python.framework/Versions/3.12/lib/python3.12/site-packages/cocotb/types/_logic_array.py", line 294, in _get_int
+                                                            raise ValueError(
+                                                        ValueError: Can't convert LogicArray to int: it contains non-0/1 values
+    93.00ns WARNING  cocotb.regression                  top.test_top_qspi.continue_runs_share_pass_one failed
+    93.00ns INFO     cocotb.regression                  skipping top.test_top_qspi.real_smollm_head (4/4)
+                                                            One real SmolLM-135M head (layer 14, head 4, last of 16 tokens) through the pins.
+    93.00ns INFO     cocotb.regression                  *********************************************************************************************************
+                                                        ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************
+                                                        ** top.test_top_qspi.end_to_end_flash_and_host       FAIL          31.00           0.00      16002.88  **
+                                                        ** top.test_top_qspi.hardware_matches_python_model   FAIL          31.00           0.00      38559.73  **
+                                                        ** top.test_top_qspi.continue_runs_share_pass_one    FAIL          31.00           0.00      11751.94  **
+                                                        ** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+                                                        *********************************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=3 SKIP=1                                    93.00           0.01      13329.64  **
+                                                        *********************************************************************************************************
+VCD info: dumping is suppressed.
+MON 0 clk x->1 rst_n=0 ena=1 ui[2:0]=100 cs_sync=xxx sck_sync=xxx state=xxx fo=x cfg=xxxxxxxxx uio_oe=110010x1 uio_out=1100x0xx
+AFTER 1000 cs_sync=xxx sck_sync=xxx state=xxx fo=x
+MON 5000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=xxx sck_sync=xxx state=xxx fo=x cfg=xxxxxxxxx uio_oe=110010x1 uio_out=1100x0xx
+MON 10000 clk 0->1 rst_n=0 ena=1 ui[2:0]=100 cs_sync=xxx sck_sync=xxx state=xxx fo=x cfg=xxxxxxxxx uio_oe=110010x1 uio_out=1100x0xx
+AFTER 11000 cs_sync=xx1 sck_sync=xx0 state=000 fo=0
+MON 15000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=xx1 sck_sync=xx0 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1
+MON 20000 clk 0->1 rst_n=0 ena=1 ui[2:0]=100 cs_sync=xx1 sck_sync=xx0 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1
+AFTER 21000 cs_sync=x11 sck_sync=x00 state=000 fo=0
+MON 25000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=x11 sck_sync=x00 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1
+RESETEND 30000 edges(0->1 while low)=2 edges(x->1 while low)=1 of which CS#-high 0->1=2
+POST 30000 clk 0->1 ui[2:0]=000 cs_sync=x11 sck_sync=x00 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1 uo=00000000
+AFTER 31000 cs_sync=110 sck_sync=000 state=xxx fo=0
+MON 36000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=110 sck_sync=000 state=xxx fo=0 cfg=xxxxxxxxx uio_oe=110010x1 uio_out=1100x0x1
+MON 41000 clk 0->1 rst_n=0 ena=1 ui[2:0]=100 cs_sync=110 sck_sync=000 state=xxx fo=0 cfg=xxxxxxxxx uio_oe=110010x1 uio_out=1100x0x1
+AFTER 42000 cs_sync=101 sck_sync=000 state=000 fo=0
+MON 46000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=101 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1
+MON 51000 clk 0->1 rst_n=0 ena=1 ui[2:0]=100 cs_sync=101 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1
+AFTER 52000 cs_sync=011 sck_sync=000 state=000 fo=0
+MON 56000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=011 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1
+RESETEND 61000 edges(0->1 while low)=2 edges(x->1 while low)=0 of which CS#-high 0->1=2
+POST 61000 clk 0->1 ui[2:0]=000 cs_sync=011 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=110000x1 uo=00000000
+AFTER 62000 cs_sync=110 sck_sync=000 state=x1x fo=0
+MON 67000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=110 sck_sync=000 state=x1x fo=0 cfg=xxxxxxxxx uio_oe=110010x1 uio_out=1100x001
+MON 72000 clk 0->1 rst_n=0 ena=1 ui[2:0]=100 cs_sync=110 sck_sync=000 state=x1x fo=0 cfg=xxxxxxxxx uio_oe=110010x1 uio_out=1100x001
+AFTER 73000 cs_sync=101 sck_sync=000 state=000 fo=0
+MON 77000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=101 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=11000001
+MON 82000 clk 0->1 rst_n=0 ena=1 ui[2:0]=100 cs_sync=101 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=11000001
+AFTER 83000 cs_sync=011 sck_sync=000 state=000 fo=0
+MON 87000 clk 1->0 rst_n=0 ena=1 ui[2:0]=100 cs_sync=011 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=11000001
+RESETEND 92000 edges(0->1 while low)=2 edges(x->1 while low)=0 of which CS#-high 0->1=2
+POST 92000 clk 0->1 ui[2:0]=000 cs_sync=011 sck_sync=000 state=000 fo=0 cfg=xxxxxxxxx uio_oe=11001001 uio_out=11000001 uo=00000000
+AFTER 93000 cs_sync=110 sck_sync=000 state=x1x fo=0
+make[1]: *** [results.xml] Error 3
+make: *** [sim] Error 2

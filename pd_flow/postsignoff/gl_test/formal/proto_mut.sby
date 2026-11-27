@@ -1,0 +1,42 @@
+# MUTANT (negative control for proto.sby): the divider result is NOT reset
+# (mut_divider_result_noreset.diff on src/divider.v), so MISO after the reset shows the power-up
+# value. Both tasks must FAIL:
+#   mut_m   task m of proto.sby (A1 + A2 + H1, k-induction with the lemmas): fails;
+#   mut_mb  bmc of the pin properties alone (no lemmas): p_miso fails.
+[tasks]
+mut_m prove
+mut_mb bmc
+
+[options]
+prove: mode prove
+prove: depth 4
+bmc: mode bmc
+bmc: depth 20
+
+[engines]
+smtbmc z3
+
+[script]
+mut_m: read_verilog -formal -sv -DH1 chip_proto.sv
+mut_mb: read_verilog -formal -sv -DH1 -DNO_LEMMAS chip_proto.sv
+read_verilog -sv project.v attention_controller.sv mac_unit.v ripple_add.v max_reg.v exp_lut.v divider.v
+hierarchy -check -top chip_proto
+proc -norom
+select -assert-none t:$mem*
+flatten
+script proto_taps.ys
+select -assert-none w:a.* w:b.* %u a:init %i
+select -assert-none c:a.* c:b.* %u t:$assert t:$assume t:$cover t:$anyseq t:$anyconst t:$anyinit t:$allseq t:$allconst %u %u %u %u %u %u %u %i
+opt_clean
+prep -top chip_proto
+
+[files]
+chip_proto.sv
+proto_taps.ys
+rtl/project.v
+rtl/attention_controller.sv
+rtl/mac_unit.v
+rtl/ripple_add.v
+rtl/max_reg.v
+rtl/exp_lut.v
+rtl/divider.v

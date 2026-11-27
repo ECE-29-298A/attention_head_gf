@@ -1,0 +1,11 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+6.00ns INFO     cocotb.tb                          power-up: 314 of 314 gate-level flops set at random (151 ones)
+AssertionError: SCK high while CS# high or falling (mode 0)
+AssertionError: SCK high while CS# high or falling (mode 0)
+AssertionError: SCK high while CS# high or falling (mode 0)
+** top.test_top_qspi.end_to_end_flash_and_host       FAIL          41.00           0.25        163.19  **
+** top.test_top_qspi.hardware_matches_python_model   FAIL          41.00           0.00      11778.37  **
+** top.test_top_qspi.continue_runs_share_pass_one    FAIL          41.00           0.01       7277.30  **
+** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+** TESTS=4 PASS=0 FAIL=3 SKIP=1                                   123.00           0.26        467.67  **
+GLV_RC=2 GLV_SECONDS=2

@@ -107,13 +107,27 @@ all six report all_ok (`final_assembly/contracts/SUMMARY`):
     **PASS**, 314/314 flops matched.
   - Negative control: one mux2_1 has its inputs swapped, and the check **FAILS** as it should.
   - LVS 0.
-- **Regression:** every project test passes unmodified. Verilator lint is clean; `-Wall` shows the same 3 style
-  warnings as the golden.
-- **Gate-level smoke (non-gating):**
-  - Zero-initialised flop models: 3 pass, 1 skip.
-  - The TT GL test with PDK UDP models fails at 31 ns with X values. The golden baseline netlist fails identically.
-  - Random-initialised models fail on wc_ref2 and on the final netlist alike: a pre-reset SCK pulse, which is golden
-    behaviour.
+- **Regression:** every project test passes. Two tests changed after signoff: `test/divider` (its end-of-file
+  check; section 9) and `test/top` (the gate-level fix below). Verilator lint is clean; `-Wall` shows the same
+  3 style warnings as the golden.
+- **Gate-level smoke (TT GL test, PDK UDP models)** (corrected 2026-11-27; `postsignoff/gl_test/`,
+  `postsignoff/gl_verify/`):
+  - The test as it was at signoff fails at 31 ns (final: `uio_oe[1]`; baseline, which is also the CI artifact:
+    `uio_out[3]`). Its reset gave 2 rising clock edges, not the documented 3: the clock starts high, and the UDP
+    flops ignore that first X-to-1 step. The CS# edge-detect flop keeps its power-up value, so the start
+    decision is X; a 0 there is a false start. Tests 2 and 3 take a real false start from the CS# low that
+    test 1 left.
+  - The random-init failures reported here before ("a pre-reset SCK pulse, which is golden behaviour") are this
+    false start after reset, not golden behaviour. Zero-init passes only because its false start (config 0)
+    equals the first query.
+  - Fixed test (3 real edges; a random 0 or 1, set once, for each flop the UDP leaves X): 3 pass, 1 skip on the
+    final netlist and on the baseline netlist. Each run samples one power-up state (`COCOTB_RANDOM_SEED`).
+  - Single-gate netlist mutants fail. A power-up fault fails only for some power-up states (the 2-edge reset; a
+    missing `spi_sck` reset), so power-up is covered by the formal check, not by this test.
+  - Formal: two copies of `src/` from any power-up states give equal pins when three conditions hold (the
+    documented protocol): the first 3 edges have `rst_n` low with CS# high, every start follows a config frame,
+    and a continue run follows a run since the last reset. The chip EQY carries this to the shipped netlist. It
+    does not cover the baseline netlist, which is built from older RTL.
 
 ## 4. Placement: not accepted
 - **Reference:** `fa_ref`, equal to wc_cap_f. Records: `chip_tetris/PLAN.md` and `logs/replay_fin*`.
@@ -161,7 +175,8 @@ all six report all_ok (`final_assembly/contracts/SUMMARY`):
 - **Slew at ss:** worst 4.63 ns against the 3.0 ns limit. The D15 fix will cost area and requires re-running the
   placement replay.
 - **Hold margin:** +0.099 ns at max_ff.
-- **Pre-existing failures:** the TT GL test and `--check-docs` fail, as they did before.
+- **Pre-existing failures:** the TT GL test and `--check-docs` failed at signoff, as they did before. Both are
+  fixed since (section 9).
 - **Mirror provenance:** the mirror's `commit_id.json` is stale (03de4ac); its content is the repo's `src/`.
 - **Commit history:** the accepted `src/` RTL and `config.json` changes landed in commit 2488a75, which is labelled
   as a docs commit. That commit used `git commit -a` by mistake. Its content is the verified final content; only
@@ -196,6 +211,8 @@ has the same netlist, DEF and GDS geometry (timestamp-free GDS hash `8bfc0042...
   hash of every field.
 - **Datasheet** (`postsignoff/docs/`): `docs/info.md` is written from the RTL; `--check-docs` passes, so the
   failure listed in section 1 is gone.
-- **Gate-level test** (`postsignoff/gl_test/`): root cause found and a test fix proposed; it is under
-  independent verification and is not applied yet. Until then the bullets in section 3 stand as written.
+- **Gate-level test** (`postsignoff/gl_test/`, `postsignoff/gl_verify/`): the 31 ns failure was a fault of the
+  test (a 2-edge reset) plus X pessimism of the 4-state simulation, not a chip defect. The test is fixed and
+  the fix independently verified; section 3's gate-level bullets are rewritten accordingly. The chip is
+  unchanged.
 - **Still open:** slew at the slow corners (D15), now being worked as phase 2 of `POSTSIGNOFF_PLAN.md`.

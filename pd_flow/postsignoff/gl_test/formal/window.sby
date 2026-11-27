@@ -1,0 +1,53 @@
+# Reset window of the gate-level test (chip_miter.sv): two copies, free independent power-up states.
+#   w3k  the documented reset (3 edges, rst_n low, CS# high): k-induction (depth 4) with the
+#        WLEMMAS helper assertions. PASS = unbounded proof. (abc pdr without the lemmas had not
+#        converged after 4 min and was stopped.)
+#   w2   the test's effective reset (2 real edges): bmc; must FAIL with a counterexample.
+#   c2   the same reset, CS# held high at every clock: cover a flash read the host never asked
+#        for (CS0# low, IO0 driven); a reached cover is a witness trace.
+[tasks]
+w3k kind
+w2 bmc
+c2 cov
+
+[options]
+kind: mode prove
+kind: depth 4
+bmc: mode bmc
+bmc: depth 12
+cov: mode cover
+cov: depth 12
+
+[engines]
+kind: smtbmc z3
+bmc: smtbmc z3
+cov: smtbmc z3
+
+[script]
+w3k: read_verilog -formal -sv -DRST_CYCLES=3 -DWLEMMAS chip_miter.sv
+w2: read_verilog -formal -sv -DRST_CYCLES=2 chip_miter.sv
+c2: read_verilog -formal -sv -DRST_CYCLES=2 -DCOVER_IO0 chip_miter.sv
+read_verilog -sv project.v attention_controller.sv mac_unit.v ripple_add.v max_reg.v exp_lut.v divider.v
+hierarchy -check -top chip_miter
+proc -norom
+select -assert-none t:$mem*
+flatten
+script chip_miter_taps.ys
+w3k: script chip_miter_wlemmas.ys
+# the copies carry no initial value and no formal cell; only the harness does
+select -assert-none w:a.* w:b.* %u a:init %i
+select -assert-none c:a.* c:b.* %u t:$assert t:$assume t:$cover t:$anyseq t:$anyconst t:$anyinit t:$allseq t:$allconst %u %u %u %u %u %u %u %i
+opt_clean
+prep -top chip_miter
+
+[files]
+chip_miter.sv
+chip_miter_taps.ys
+chip_miter_wlemmas.ys
+rtl/project.v
+rtl/attention_controller.sv
+rtl/mac_unit.v
+rtl/ripple_add.v
+rtl/max_reg.v
+rtl/exp_lut.v
+rtl/divider.v

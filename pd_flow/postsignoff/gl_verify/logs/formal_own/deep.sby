@@ -1,0 +1,36 @@
+# gl_verify deeper BMCs
+#   noh1b   task m properties (plain MISO equality) without H1 and without lemmas: is H1 needed?
+#   muttokb (run in mut_tok) task m BMC deeper than 12
+[tasks]
+noh1b
+muttokb
+
+[options]
+mode bmc
+depth 44
+
+[engines]
+smtbmc z3
+
+[script]
+noh1b: read_verilog -formal -sv -DH1 -DNO_H1_ASSUME -DNO_LEMMAS chip_proto_v.sv
+muttokb: read_verilog -formal -sv -DH1 -DNO_LEMMAS chip_proto_v.sv
+read_verilog -sv project.v attention_controller.sv mac_unit.v ripple_add.v max_reg.v exp_lut.v divider.v
+hierarchy -check -top chip_proto
+proc -norom
+flatten
+script proto_taps.ys
+select -assert-none w:a.* w:b.* %u a:init %i
+opt_clean
+prep -top chip_proto
+
+[files]
+chip_proto_v.sv
+proto_taps.ys
+rtl/project.v
+rtl/attention_controller.sv
+rtl/mac_unit.v
+rtl/ripple_add.v
+rtl/max_reg.v
+rtl/exp_lut.v
+rtl/divider.v

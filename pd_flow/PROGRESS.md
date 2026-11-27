@@ -2,7 +2,7 @@
 
 - Current module: 2 max_reg (module 1 ripple_add COMPLETE, `modules/ripple_add/REPORT.md`)
 - Phase: FINAL ASSEMBLY DONE (3dbdad1). Signoff 43,295.9 um2 (-7.53%), cap 0, KLayout DRC clean on final GDS, TT precheck 12/12, chip EQY PASS. Review page: https://claude.ai/artifact/9RzCmkTox6NV165Q66Xpje. Open: D15 zero slew (deferred by user).
-- Post-signoff work (2026-11-27): plan and live status in `POSTSIGNOFF_PLAN.md`; evidence in `postsignoff/`. Phase 1 (fix what the log review found) is applied except the gate-level test fix, which is under independent verification. Phase 2 (waived items, D15 slew first) and phase 3 (repo audit, clean submission branch) follow.
+- Post-signoff work (2026-11-27): plan and live status in `POSTSIGNOFF_PLAN.md`; evidence in `postsignoff/`. Phase 1 (fix what the log review found) is applied in full: the gate-level test fix landed after its independent verification. Phase 2 (waived items, D15 slew first) is running; phase 3 (repo audit, clean submission branch) follows.
 - Golden RTL: `pd_flow/baseline/original_rtl` (hashes in `pd_flow/baseline/SHA256SUMS`, HEAD 03de4ac)
 - Baseline: `PHASE0_AUDIT.md` (synthesis, harden, regression all recorded)
 
@@ -209,6 +209,13 @@
   end of file in Verilator 5.020 and -1 in 5.046. `test/divider/` now checks the exact vector count and a hash of
   every field instead. The divider RTL was never at fault.
 - Datasheet (2026-11-27, `postsignoff/docs/`): `docs/info.md` is written from the RTL and passes TT's docs check.
+- Gate-level test (2026-11-27, `postsignoff/gl_test/`, `postsignoff/gl_verify/`): the TT gate-level test failed at
+  31 ns because the test's reset gave the flops 2 rising clock edges, not the documented 3; with a compliant
+  reset the X power-up of the PDK flop models still fails on 4-state pessimism. Not a chip defect: two copies of
+  `src/` from any power-up states give equal pins under the documented protocol (formal), and the chip EQY carries
+  that to the shipped netlist. `test/top/test_top_qspi.py` now resets for 3 real edges and, at gate level, gives
+  each X flop a random 0 or 1 once. An independent verifier approved with one change (an X at a later test start
+  fails instead of being replaced), and that version landed. RTL and layout untouched.
 
 ## Blockers as raised at Phase 0 (resolved by D1 to D3)
 1. No SPICE simulator (ngspice/Xyce) on host or in the LibreLane container. Phase 4 requires
@@ -222,8 +229,7 @@
    reduces area, and otherwise keep the flat flow and report the macro as evidence.
 
 ## Exact next action
-See `POSTSIGNOFF_PLAN.md` (status line and the phase tables). In short: land the gate-level test fix once its
-independent verifier approves; run phase 2 (two Opus agents on the waived items, slew first, architect plus
+See `POSTSIGNOFF_PLAN.md` (status line and the phase tables). In short: run phase 2 (two Opus agents on the waived items, slew first, architect plus
 independent verifier); re-sign off the final layout from a clean commit (`mirror_sync.sh`, harden,
 `signoff_gate.py`, `tt_precheck.sh`, chip EQY, gate-level test); then phase 3 (two-agent repo audit, clean
 submission branch). Never push.

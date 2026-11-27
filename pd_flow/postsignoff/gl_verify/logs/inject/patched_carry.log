@@ -1,0 +1,10 @@
+0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1
+6.00ns INFO     cocotb.tb                          power-up: 314 of 314 gate-level flops set at random (151 ones)
+708186.00ns INFO     cocotb.tb                          GLV_INJ: X put on _2041_ before power_up of test 2: Q=X
+708187.00ns INFO     cocotb.tb                          power-up: 1 of 314 gate-level flops set at random (0 ones)
+** top.test_top_qspi.end_to_end_flash_and_host       PASS      708180.00          21.16      33461.73  **
+** top.test_top_qspi.hardware_matches_python_model   PASS      931760.00          27.91      33386.13  **
+** top.test_top_qspi.continue_runs_share_pass_one    PASS     1644800.00          74.37      22117.59  **
+** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+** TESTS=4 PASS=3 FAIL=0 SKIP=1                               3284740.00         123.44      26609.78  **
+GLV_RC=0 GLV_SECONDS=125

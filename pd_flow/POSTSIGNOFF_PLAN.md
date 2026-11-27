@@ -1,9 +1,10 @@
 # Post-signoff fixes: scoping and agent plan (2026-11-26)
 
-**Status (2026-11-27 02:25 EST): phase 1 applied except the gate-level test fix.** All seven phase-1 agents
-have reported and been checked (table "Phase 1 results"). The patches of D, F and G are applied and committed
-with the evidence. B's `gl_test.patch` is with an independent verifier (Opus, xhigh, workspace
-`postsignoff/gl_verify/`) and lands only if it approves. Phases 2 and 3 follow (see "Queued phases").
+**Status (2026-11-27 05:35 EST): phase 1 complete; phase 2 running.** All seven phase-1 agents have reported
+and been checked (table "Phase 1 results"). The patches of D, F and G are applied and committed with the
+evidence. B's gate-level test fix landed in the version its independent verifier approved
+(`postsignoff/gl_verify/gl_test_v2.patch`). Phase 2 is at its planning round (section "Phase 2"); phase 3
+follows (see "Queued phases").
 
 ## Queued phases (user, 2026-11-27, while phase 1 was running)
 > "when this task is done, spawn 2 agents at opus 5.5 max to attempt to fix every waviered issue. For the slew
@@ -126,7 +127,7 @@ Protocol for the two phase-2 agents (Opus 5.5, max), following MASTER_WORKFLOW p
 4. The same pair handles the other waived items (density markers, `[RSZ-0065]`), creator then verifier.
 | A `ci_parity` | done 01:23 | CI's amd64 image under emulation reproduces CI's baseline bit for bit and builds HEAD to the shipped layout; precheck 12/12 on that GDS; no config change needed | Image architectures and nix env hashes checked; baseline (CI, emulated, arm64) and HEAD (arm64, emulated) hashes recomputed; metrics diffed (only leakage, 8th digit); gate run by me on the amd64 build: PASS 11/11 |
 | G `klayout_drc` | done 01:53 | `klayout_drc/klayout_drc.patch` (not yet applied): wrapper runset + TT's e8daeda deck vendored in `src/klayout_drc/`, `RUN_KLAYOUT_DRC` 1; in-flow result equals TT precheck; violations fail the flow | Wrapper read in full; 47 deck files byte-identical to the installed e8daeda deck (own comparison); commands match `precheck.py`; LibreLane step code read; clean run: same 739 + 24 categories as the shipped precheck, 0 items; layout equals shipped; negative-control and failure-path logs read |
-| B `gl_test` | reported 02:02; fix NOT applied | Root cause claimed: HEAD's test gives the gate-level flops 2 rising edges in reset, not the documented 3; with a compliant reset the X-power-up simulation still fails on 4-state pessimism. `gl_test/gl_test.patch` (test only): 3 real edges, random 0/1 power-up for X flops, then a no-X assertion. Two-copy formal miters in `gl_test/formal/` | Patch and miters read. Independent verifier launched 02:15; nothing of B's lands before its verdict |
+| B `gl_test` | done; fix landed 05:35 | Root cause: HEAD's test gave the gate-level flops 2 rising edges in reset, not the documented 3; with a compliant reset the X-power-up simulation still fails on 4-state pessimism. Test-only fix: 3 real edges, a random 0 or 1 once for each X flop, then a no-X assertion. Two-copy formal miters in `gl_test/formal/` | Independent verifier (Opus, xhigh): APPROVE WITH CHANGES; its `gl_verify/gl_test_v2.patch` landed (an X at a later test start now fails instead of being replaced) with its corrected report wording. Orchestrator: delta read; own gate-level runs (shipped netlist passes, HEAD's test fails at 31 ns, own mutant fails); `regress.sh` 6 of 6; CI-like container steps all pass |
 
 Integration check by the orchestrator (02:05): HEAD + the patches of D, G and F in scratch mirrors
 `~/ttharden/orch_p1_arm64` and `~/ttharden/orch_p1_amd64` (CI's image, emulated, 4 threads). Both hardens exit
@@ -153,3 +154,11 @@ checklist; (2) planning gate: the orchestrator passes the plan to the verifier a
 the verifier approves and the orchestrator has inspected both; (3) the creator implements; (4) physical gate:
 the verifier re-derives the evidence, the orchestrator runs the gate, the amd64 rebuild, TT precheck, chip
 EQY and the gate-level test, then commits and publishes the review page.
+
+Interruption (2026-11-27, between about 03:00 and 04:50 EST): the account's usage limit stopped all three
+running agents (gate-level test verifier, phase-2 creator, phase-2 verifier) mid-task. No container or
+simulator was left running. Their files were intact: the gate-level verifier had written its stage 1 and
+stage 2 notes and a revised patch (`gl_verify/gl_test_v2.patch`); the creator had 33 trial hardens
+(`~/ttharden/wv_t01` to `wv_t33`, `waived/plan/experiments.csv`) but no `PLAN.txt` yet; the phase-2 verifier
+had its violation tables and most of its tools. All three were resumed at 04:52 with their context, told to
+check for half-finished runs first and not to repeat completed work.

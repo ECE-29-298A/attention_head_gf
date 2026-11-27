@@ -1,0 +1,71 @@
+cocotb 2.1.0, Icarus Verilog version 13.0 (stable) (v13_0)
+rm -f results.xml
+mkdir -p sim_build/gl
+/opt/homebrew/bin/iverilog -o sim_build/gl/sim.vvp -s tb -g2012 -DGL_TEST -DFUNCTIONAL -DUSE_POWER_PINS -DSIM -DUNIT_DELAY=#1 -I../src -g2012 -f sim_build/gl/cmds.f  /Users/samuelzhang/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/primitives.v /Users/samuelzhang/ttsetup/pdk/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mcuD/libs.ref/gf180mcu_fd_sc_mcu7t5v0/verilog/gf180mcu_fd_sc_mcu7t5v0.v gate_level_netlist.v tb.v
+rm -f results.xml
+COCOTB_TEST_MODULES=top.test_top_qspi COCOTB_TESTCASE=  COCOTB_TOPLEVEL=tb TOPLEVEL_LANG=verilog COCOTB_RANDOM_SEED=20261127      \
+		 /opt/homebrew/bin/vvp -m /Users/samuelzhang/ttharden/glv_venv/lib/python3.12/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/gl/sim.vvp -fst   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/Library/Frameworks/Python.framework/Versions/3.12/Python'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:234  in gpi_load_users                  Running entry func 'initialize' from loaded library '/Users/samuelzhang/ttharden/glv_venv/lib/python3.12/site-packages/cocotb/simulator.cpython-312-darwin.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:115  in initialize                      Using Python 3.12.10 interpreter at /Users/samuelzhang/ttharden/glv_venv/bin/python3.12
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 20261127
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /Users/samuelzhang/ttharden/glv_venv/lib/python3.12/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 13.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running top.test_top_qspi.end_to_end_flash_and_host (1/4)
+     6.00ns INFO     cocotb.tb                          power-up: 314 of 314 gate-level flops set at random (153 ones)
+ 38490.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[0]): matches Python, 3845 cycles
+ 77170.00ns INFO     cocotb.tb                          query (N=1, shift=0, chunks=[1]): matches Python, 3868 cycles
+141430.00ns WARNING  cocotb.regression                  top.test_top_qspi.end_to_end_flash_and_host failed
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 304, in end_to_end_flash_and_host
+                                                            await h.query([1, 0, 0, 0], [[0, 0, 0, 0], [1, 0, 0, 0]],
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 206, in query
+                                                            await self.head(q, k, v, shift, (chunk,), name=name)
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 197, in head
+                                                            await self.run(len(k), shift, int(i > 0), expected, f"{name} chunk {chunk}")
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 185, in run
+                                                            assert actual == expected, f"{name} (N={n}, {self.profile}): hardware={actual}, Python={expected}"
+                                                        AssertionError: query chunk 0 (N=2, jitter): hardware=[99, 18, -404, 7, 0, 0, 0, 0], Python=[244, 9, -260, -2, 0, 0, 0, 0]
+                                                        assert [99, 18, -404, 7, 0, 0, ...] == [244, 9, -260, -2, 0, 0, ...]
+141430.00ns INFO     cocotb.regression                  running top.test_top_qspi.hardware_matches_python_model (2/4)
+179920.00ns INFO     cocotb.tb                          single token with signed extremes (N=1, shift=0, chunks=[0]): matches Python, 3845 cycles
+239790.00ns WARNING  cocotb.regression                  top.test_top_qspi.hardware_matches_python_model failed
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 341, in hardware_matches_python_model
+                                                            await h.query(
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 206, in query
+                                                            await self.head(q, k, v, shift, (chunk,), name=name)
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 197, in head
+                                                            await self.run(len(k), shift, int(i > 0), expected, f"{name} chunk {chunk}")
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 185, in run
+                                                            assert actual == expected, f"{name} (N={n}, {self.profile}): hardware={actual}, Python={expected}"
+                                                        AssertionError: equal scores with positive and negative rounding ties chunk 0 (N=2, aligned): hardware=[16, -8, 2016, -2032, 0, 0, 0, 0], Python=[8, -8, 2024, -2040, 0, 0, 0, 0]
+                                                        assert [16, -8, 2016, -2032, 0, 0, ...] == [8, -8, 2024, -2040, 0, 0, ...]
+239790.00ns INFO     cocotb.regression                  running top.test_top_qspi.continue_runs_share_pass_one (3/4)
+                                                            Several chunks of one head: a fresh run, then cont runs that reuse the maximum and the open read.
+595250.00ns WARNING  cocotb.regression                  top.test_top_qspi.continue_runs_share_pass_one failed
+                                                        Traceback (most recent call last):
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 395, in continue_runs_share_pass_one
+                                                            await h.head(vec(-40, 40) if n == 5 else vec(), [vec() for _ in range(n)], [vec() for _ in range(n)],
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 197, in head
+                                                            await self.run(len(k), shift, int(i > 0), expected, f"{name} chunk {chunk}")
+                                                          File "/Users/samuelzhang/ttharden/orch_glt/mut/test/top/test_top_qspi.py", line 185, in run
+                                                            assert actual == expected, f"{name} (N={n}, {self.profile}): hardware={actual}, Python={expected}"
+                                                        AssertionError: four chunks chunk 0 (N=16, limit): hardware=[244, -401, 1472, -89, 1020, 621, 1007, 233], Python=[-290, -385, 748, -669, 469, 46, 306, -119]
+                                                        assert [244, -401, 1472, -89, 1020, 621, ...] == [-290, -385, 748, -669, 469, 46, ...]
+595250.00ns INFO     cocotb.regression                  skipping top.test_top_qspi.real_smollm_head (4/4)
+                                                            One real SmolLM-135M head (layer 14, head 4, last of 16 tokens) through the pins.
+595250.00ns INFO     cocotb.regression                  *********************************************************************************************************
+                                                        ** TEST                                             STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *********************************************************************************************************
+                                                        ** top.test_top_qspi.end_to_end_flash_and_host       FAIL      141430.00           1.78      79299.33  **
+                                                        ** top.test_top_qspi.hardware_matches_python_model   FAIL       98360.00           1.17      84230.18  **
+                                                        ** top.test_top_qspi.continue_runs_share_pass_one    FAIL      355460.00           9.36      37989.11  **
+                                                        ** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
+                                                        *********************************************************************************************************
+                                                        ** TESTS=4 PASS=0 FAIL=3 SKIP=1                                595250.00          12.31      48348.42  **
+                                                        *********************************************************************************************************
+FST info: dumpfile tb.fst opened for output.
+make: *** [results.xml] Error 3
