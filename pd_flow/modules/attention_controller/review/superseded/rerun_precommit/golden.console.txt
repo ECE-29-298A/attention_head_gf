@@ -1,0 +1,65 @@
+DUT: /private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/snapshot/attention_controller.sv + frozen snapshot submodules: mac_unit ripple_add max_reg exp_lut divider
+golden RTL: 1 (golden-only internal items run1)
+configs (OUTPUTS): 8 4 2
+seq_eq lemmas: /private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/formal/golden_self_lemmas.sv
+output: /private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif
+build dir: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T//ctrl_verif.3TiVyM
+== phase build
+== phase sim
+== phase formal
+gen                    pass                pass-static       0.23s  RESULT vectors outputs=8 cases=3 runs=4;RESULT vectors outputs=4 cases=3 runs=4;RESULT vectors outputs=2 cases=3 runs=4;
+lemma_lint             pass                pass-static       0.04s  RESULT lemma_lint statements=24 errors=0; file=/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-
+lint_2                 pass-with-waiver    pass-static       0.19s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+lint_4                 pass-with-waiver    pass-static       0.19s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+lint_8                 pass-with-waiver    pass-static       0.25s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+e2e_2                  pass-sampled        pass-sampled      0.55s  sim=icarus outputs=2 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+e2e_4                  pass-sampled        pass-sampled      0.56s  sim=icarus outputs=4 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+e2e_8                  pass-sampled        pass-sampled      0.58s  sim=icarus outputs=8 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+fv_cov_g1_2            covered             bounded-pass      2.99s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g1_4            covered             bounded-pass      3.25s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g1_8            covered             bounded-pass      4.32s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g2_2            covered             bounded-pass      3.45s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g2_4            covered             bounded-pass      3.22s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g2_8            covered             bounded-pass      3.17s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g3_2            covered             bounded-pass      3.39s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g3_4            covered             bounded-pass      3.24s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g3_8            covered             bounded-pass      3.18s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g4_2            covered             bounded-pass      2.56s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g4_4            covered             bounded-pass      2.56s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g4_8            covered             bounded-pass      2.67s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g5_2            covered             bounded-pass      0.49s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g5_4            covered             bounded-pass      0.48s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g5_8            covered             bounded-pass      0.49s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g6_2            covered             bounded-pass      2.60s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g6_4            covered             bounded-pass      2.54s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g6_8            covered             bounded-pass      2.52s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g7_2            covered             bounded-pass      2.78s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g7_4            covered             bounded-pass      2.74s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g7_8            covered             bounded-pass      2.89s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g8_2            covered             bounded-pass      2.75s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g8_4            covered             bounded-pass      2.85s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g8_8            covered             bounded-pass      2.86s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g9_2            covered             bounded-pass      2.90s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g9_4            covered             bounded-pass      3.02s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_cov_g9_8            covered             bounded-pass      3.02s  sby_status=FAIL (expected FAIL = witness) asserts=1 covers=0 failed assertion cover_top.ctl.w_group at ctrl_int_props.vh
+fv_int_2               proven              proven            1.79s  sby_status=PASS asserts=54 covers=0 (expected asserts=54 covers=0); summary: successful proof by k-induction
+fv_int_4               proven              proven            2.01s  sby_status=PASS asserts=54 covers=0 (expected asserts=54 covers=0); summary: successful proof by k-induction
+fv_int_8               proven              proven            1.73s  sby_status=PASS asserts=54 covers=0 (expected asserts=54 covers=0); summary: successful proof by k-induction
+fv_sanity_cap_8        failed-as-expected  failed            0.43s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed assertion attention_controller.n_cap
+fv_sanity_mosi_8       failed-as-expected  failed            0.54s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed assertion attention_controller.n_mosi
+fv_sanity_sck_8        failed-as-expected  failed            0.61s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed assertion attention_controller.n_sck
+fv_sanity_top_8        failed-as-expected  failed            0.40s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed assertion tt_um_attention_head_gf.n_top
+fv_top_8               proven              proven            0.37s  sby_status=PASS asserts=4 covers=0 (expected asserts=4 covers=0); summary: successful proof by k-induction
+eqy_rtl_2              proven              proven        (non-gating)     2.46s  eqy_status=PASS partitions_proved=27 partitions_failed=0 matched_names=36 (strategy sat, depth 1, gold = golden RTL at O
+eqy_rtl_4              proven              proven        (non-gating)     2.36s  eqy_status=PASS partitions_proved=27 partitions_failed=0 matched_names=36 (strategy sat, depth 1, gold = golden RTL at O
+eqy_rtl_8              proven              proven        (non-gating)     2.43s  eqy_status=PASS partitions_proved=27 partitions_failed=0 matched_names=36 (strategy sat, depth 1, gold = golden RTL at O
+fv_sanity_seq_2        failed-as-expected  failed            0.43s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+fv_sanity_seq_4        failed-as-expected  failed            0.43s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+fv_sanity_seq_8        failed-as-expected  failed            0.47s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+seq_eq_2               proven              proven        (non-gating)     3.34s  sby_status=PASS asserts=20 covers=0 (a_eq + a_obs + 18 lemmas); basecase depth 3 from free independent start states + k-
+seq_eq_4               proven              proven        (non-gating)     2.78s  sby_status=PASS asserts=22 covers=0 (a_eq + a_obs + 20 lemmas); basecase depth 3 from free independent start states + k-
+seq_eq_8               proven              proven        (non-gating)     3.49s  sby_status=PASS asserts=26 covers=0 (a_eq + a_obs + 24 lemmas); basecase depth 3 from free independent start states + k-
+equiv_2                proven              proven            0.00s  eqy_rtl: proven; seq_eq_2: proven (ok if either is proven)
+equiv_4                proven              proven            0.00s  eqy_rtl: proven; seq_eq_4: proven (ok if either is proven)
+equiv_8                proven              proven            0.00s  eqy_rtl: proven; seq_eq_8: proven (ok if either is proven)
+TOTAL 49/49 gating ok, all_ok=True; 52.268 s

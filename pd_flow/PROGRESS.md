@@ -1,7 +1,7 @@
 # Workflow progress (MASTER_WORKFLOW.md)
 
 - Current module: 2 max_reg (module 1 ripple_add COMPLETE, `modules/ripple_add/REPORT.md`)
-- Phase: mac_unit Phases 1-2 PASSED (c09 accepted). divider PASSED (c06). Netlist c06+c09 = wc_ref2 43,429.8 um2 at signoff. Next: attention_controller and top Phases 1+2; whole-chip tetris on wc_ref2 running.
+- Phase: ALL module Phases 1-2 PASSED. Accepted: divider c06, mac_unit c09, controller a11; ripple_add, max_reg and exp_lut keep the original. Final netlist c06+c09+a11 with F3 (zero cap) = wc_cap_f 43,295.9 um2. Next: assembly (apply to src/), whole-chip placement replay, full regression, equivalence, signoff, report.
 - Golden RTL: `pd_flow/baseline/original_rtl` (hashes in `pd_flow/baseline/SHA256SUMS`, HEAD 03de4ac)
 - Baseline: `PHASE0_AUDIT.md` (synthesis, harden, regression all recorded)
 

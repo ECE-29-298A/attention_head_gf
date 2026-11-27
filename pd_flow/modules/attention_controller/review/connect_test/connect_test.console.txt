@@ -1,0 +1,22 @@
+RESULT lemma_gen config=00 lemmas=9 nets=13 errors=0
+div_c06_00: taps=13  undriven-warnings(set)=0 (nounset)=0  tap-driver-cells(set)=0 (nounset)=0
+div_c06_00: designs IDENTICAL up to statement order (-set == -nounset -set)
+RESULT lemma_gen config=11 lemmas=12 nets=18 errors=0
+div_c06_11: taps=18  undriven-warnings(set)=0 (nounset)=0  tap-driver-cells(set)=0 (nounset)=0
+div_c06_11: designs IDENTICAL up to statement order (-set == -nounset -set)
+RESULT lemma_gen config=00 lemmas=5 nets=10 errors=0
+div_golden_self_00: taps=10  undriven-warnings(set)=0 (nounset)=0  tap-driver-cells(set)=0 (nounset)=0
+div_golden_self_00: designs IDENTICAL up to statement order (-set == -nounset -set)
+RESULT lemma_gen config=8 lemmas=6 nets=6 errors=0
+mac_golden_self_8: taps=6  undriven-warnings(set)=0 (nounset)=0  tap-driver-cells(set)=0 (nounset)=0
+mac_golden_self_8: designs IDENTICAL up to statement order (-set == -nounset -set)
+RESULT lemma_gen config=2 lemmas=4 nets=6 errors=0
+mac_golden_self_2: taps=6  undriven-warnings(set)=0 (nounset)=0  tap-driver-cells(set)=0 (nounset)=0
+mac_golden_self_2: designs IDENTICAL up to statement order (-set == -nounset -set)
+RESULT lemma_gen config=8 lemmas=6 nets=6 errors=0
+mac_c09_8: taps=6  undriven-warnings(set)=0 (nounset)=0  tap-driver-cells(set)=0 (nounset)=0
+mac_c09_8: designs IDENTICAL up to statement order (-set == -nounset -set)
+toy set: FAIL 2 0
+toy nounset: PASS 0 0
+toy cover(t==3, unreachable) set: PASS 0 0
+toy cover(t==3, unreachable) nounset: FAIL 2 0

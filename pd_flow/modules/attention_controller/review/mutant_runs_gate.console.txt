@@ -1,0 +1,12 @@
+gate_g00_golden_agent1             equivalent           survived  7/7   17.1s killed_by=
+gate_g01_oe_pos6                   functional-bug       killed    5/7   16.7s killed_by=e2e_8,equiv_8
+gate_g02_mosi_sel1                 functional-bug       killed    5/7   17.5s killed_by=e2e_8,equiv_8
+gate_g03_flash_open_noreset        functional-bug       killed    4/7   16.1s killed_by=e2e_8,fv_top_8,equiv_8
+gate_g04_buf_sck                   equivalent           survived  7/7   16.5s killed_by=
+gate_g05_clkbuf                    equivalent           survived  7/7   16.7s killed_by=
+gate_g06_out_valid_and             functional-bug       killed    5/7   37.9s killed_by=e2e_8,equiv_8
+gate_g07_dffn_flash_open           functional-bug       killed    3/7   11.6s killed_by=lint_8,e2e_8,fv_top_8,equiv_8
+gate_s_e01_wait_not_busy           equivalent           killed    6/7   16.8s killed_by=equiv_8
+gate_s_m11_div_start_nophase       functional-bug       killed    6/7   17.2s killed_by=equiv_8
+gate_s_m17_powerup_flag            functional-bug       survived  7/7   16.4s killed_by=
+gate_s_m18_a1_early_start          functional-bug       killed    5/7   16.3s killed_by=e2e_8,equiv_8

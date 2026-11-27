@@ -1,0 +1,20 @@
+v01_le_cmp.sv rc=0 
+v02_assign.sv rc=1 REJECT single '=' (assignment) is not allowed
+v03_shr_asg.sv rc=1 REJECT l: token not allowed in a lemma expression: '= 1) || cand.pos == '
+v04_shl_asg.sv rc=1 REJECT l: token not allowed in a lemma expression: '= 1) == 0 || cand.po'
+v05_inc.sv rc=1 REJECT l: operator '++' is not allowed
+v06_assume.sv rc=1 REJECT forbidden keyword 'assume'
+v07_past.sv rc=1 REJECT l: token not allowed in a lemma expression: '$past(gold.pos)'
+v08_disable.sv rc=1 REJECT l: token not allowed in a lemma expression: 'disable iff (an) can'
+v09_impl.sv rc=1 REJECT forbidden token '|->'
+v10_obsdot.sv rc=1 REJECT l: token not allowed in a lemma expression: 'f_ring.x || cand.pos'
+v11_miter_in.sv rc=1 REJECT l: token not allowed in a lemma expression: 'rst_n || cand.pos =='
+v12_gtaps.sv rc=1 REJECT l: token not allowed in a lemma expression: 'g_load || cand.pos ='
+v13_escaped.sv rc=1 REJECT l: token not allowed in a lemma expression: 'cand.\pos  == gold.p'
+v14_initstate.sv rc=1 REJECT l: token not allowed in a lemma expression: '$initstate || cand.p'
+v15_comment.sv rc=0 
+v16_twostmt.sv rc=1 REJECT l: token not allowed in a lemma expression: 'l2: assert property '
+v17_ternary.sv rc=0 
+v18_index.sv rc=0 
+v19_nogold.sv rc=1 REJECT l: references no gold.* / cand.* name
+v20_eventually.sv rc=1 REJECT l: token not allowed in a lemma expression: 's_eventually cand.po'

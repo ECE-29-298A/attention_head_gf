@@ -1,0 +1,2257 @@
+{
+  "runs": {
+    "e01_wait_not_busy": {
+      "file": "mutants/e01_wait_not_busy.sv",
+      "mode": "rtl",
+      "description": "DIV_WAIT leaves on !div_busy instead of div_done",
+      "class": "equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/e01_wait_not_busy.sv --out mutation_runs/e01_wait_not_busy --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.9,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "e02_nibble_shift0": {
+      "file": "mutants/e02_nibble_shift0.sv",
+      "mode": "rtl",
+      "description": "nibble shifts in 0 instead of spi_io[0] (never reaches nibble[3])",
+      "class": "equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/e02_nibble_shift0.sv --out mutation_runs/e02_nibble_shift0 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.9,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "e03_mac_first_sp": {
+      "file": "mutants/e03_mac_first_sp.sv",
+      "mode": "rtl",
+      "description": "mac first qualified by second_pass (only read in VALUE)",
+      "class": "equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/e03_mac_first_sp.sv --out mutation_runs/e03_mac_first_sp --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.6,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "e04_cmd_exit_161": {
+      "file": "mutants/e04_cmd_exit_161.sv",
+      "mode": "rtl",
+      "description": "CMD exit written as pos == 161",
+      "class": "equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/e04_cmd_exit_161.sv --out mutation_runs/e04_cmd_exit_161 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "e05_mosi_gated": {
+      "file": "mutants/e05_mosi_gated.sv",
+      "mode": "rtl",
+      "description": "spi_mosi gated by spi_mosi_oe (differs only while the pad driver is off)",
+      "class": "equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/e05_mosi_gated.sv --out mutation_runs/e05_mosi_gated --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "e06_vend_rewrite": {
+      "file": "mutants/e06_vend_rewrite.sv",
+      "mode": "rtl",
+      "description": "v_end written as a comparison",
+      "class": "equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/e06_vend_rewrite.sv --out mutation_runs/e06_vend_rewrite --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 0,
+      "seconds": 7.9,
+      "items_ok": 14,
+      "items_total": 14,
+      "killed_by": [],
+      "killed_by_status": {},
+      "nongating_failed": [
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "proven",
+        "eqy_rtl_4": "proven",
+        "eqy_rtl_8": "proven",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": true,
+      "outcome": "survived"
+    },
+    "m01_cmd_exit_165": {
+      "file": "mutants/m01_cmd_exit_165.sv",
+      "mode": "rtl",
+      "description": "CMD ends at pos 165: one extra SCK clock before data (SPI off-by-one)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m01_cmd_exit_165.sv --out mutation_runs/m01_cmd_exit_165 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m02_cmd_byte_3B": {
+      "file": "mutants/m02_cmd_byte_3B.sv",
+      "mode": "rtl",
+      "description": "command byte 0x3B instead of 0x6B",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m02_cmd_byte_3B.sv --out mutation_runs/m02_cmd_byte_3B --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.9,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m03_oe_long": {
+      "file": "mutants/m03_oe_long.sv",
+      "mode": "rtl",
+      "description": "MOSI output enable one clock phase too long (into the first dummy bit)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m03_oe_long.sv --out mutation_runs/m03_oe_long --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.1,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m04_data_rise_phase": {
+      "file": "mutants/m04_data_rise_phase.sv",
+      "mode": "rtl",
+      "description": "data-phase SCK rise one clock early (pos%4 == 2), nibble sampled a bit early",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m04_data_rise_phase.sv --out mutation_runs/m04_data_rise_phase --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.9,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m05_no_cs_restart": {
+      "file": "mutants/m05_no_cs_restart.sv",
+      "mode": "rtl",
+      "description": "fresh start does not raise CS (no read restart)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m05_no_cs_restart.sv --out mutation_runs/m05_no_cs_restart --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.2,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m06_cont_pass1": {
+      "file": "mutants/m06_cont_pass1.sv",
+      "mode": "rtl",
+      "description": "continue run starts in pass 1 (second_pass <= 0)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m06_cont_pass1.sv --out mutation_runs/m06_cont_pass1 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.4,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m07_pass_switch_early": {
+      "file": "mutants/m07_pass_switch_early.sv",
+      "mode": "rtl",
+      "description": "pass 2 starts one row early (token + 1 == last)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m07_pass_switch_early.sv --out mutation_runs/m07_pass_switch_early --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 24.4,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m08_max_first_0": {
+      "file": "mutants/m08_max_first_0.sv",
+      "mode": "rtl",
+      "description": "max_reg first tied 0 (M never reloaded per run)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m08_max_first_0.sv --out mutation_runs/m08_max_first_0 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.6,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m09_mac_first_tok1": {
+      "file": "mutants/m09_mac_first_tok1.sv",
+      "mode": "rtl",
+      "description": "mac first at token 1 instead of 0 (token boundary)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m09_mac_first_tok1.sv --out mutation_runs/m09_mac_first_tok1 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.6,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m10_token_nowrap": {
+      "file": "mutants/m10_token_nowrap.sv",
+      "mode": "rtl",
+      "description": "pass-1 token does not wrap to 0 for pass 2",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m10_token_nowrap.sv --out mutation_runs/m10_token_nowrap --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 11.8,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m11_div_start_nophase": {
+      "file": "mutants/m11_div_start_nophase.sv",
+      "mode": "rtl",
+      "description": "divider started on the first DIV_START cycle regardless of ring phase",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m11_div_start_nophase.sv --out mutation_runs/m11_div_start_nophase --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.4,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m12_three_outputs": {
+      "file": "mutants/m12_three_outputs.sv",
+      "mode": "rtl",
+      "description": "run ends after component 2 (output_index[1])",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m12_three_outputs.sv --out mutation_runs/m12_three_outputs --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 26.3,
+      "items_ok": 7,
+      "items_total": 14,
+      "killed_by": [
+        "lint_2",
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "lint_2": "failed",
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [
+        "lint_2"
+      ],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m13_index_init_1": {
+      "file": "mutants/m13_index_init_1.sv",
+      "mode": "rtl",
+      "description": "output_index starts at 1 (component 0 skipped)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m13_index_init_1.sv --out mutation_runs/m13_index_init_1 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 26.0,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m14_rst_no_flash_release": {
+      "file": "mutants/m14_rst_no_flash_release.sv",
+      "mode": "rtl",
+      "description": "reset does not release the flash (flash_open not reset)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m14_rst_no_flash_release.sv --out mutation_runs/m14_rst_no_flash_release --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 11.1,
+      "items_ok": 7,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "fv_top_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "fv_top_8": "not-proven",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "fv_top_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "failed",
+        "seq_eq_4": "failed",
+        "seq_eq_8": "failed"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m15_rst_no_sck": {
+      "file": "mutants/m15_rst_no_sck.sv",
+      "mode": "rtl",
+      "description": "spi_sck not reset (may stay high after reset)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m15_rst_no_sck.sv --out mutation_runs/m15_rst_no_sck --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 9.3,
+      "items_ok": 10,
+      "items_total": 14,
+      "killed_by": [
+        "fv_top_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "fv_top_8": "not-proven",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "fv_top_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "failed",
+        "seq_eq_4": "failed",
+        "seq_eq_8": "failed"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m16_rst_no_score_done": {
+      "file": "mutants/m16_rst_no_score_done.sv",
+      "mode": "rtl",
+      "description": "score_done not reset: only M changes after a reset, read only by a continue run with the flash closed",
+      "class": "domain-equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m16_rst_no_score_done.sv --out mutation_runs/m16_rst_no_score_done --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.7,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m17_powerup_flag": {
+      "file": "mutants/m17_powerup_flag.sv",
+      "mode": "rtl",
+      "description": "hidden power-up flop pu (no reset, holds through reset): a start is ignored while pu == 0",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m17_powerup_flag.sv --out mutation_runs/m17_powerup_flag --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.4,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "lint_2",
+        "lint_4",
+        "lint_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "lint_2": "failed",
+        "lint_4": "failed",
+        "lint_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "failed",
+        "seq_eq_4": "failed",
+        "seq_eq_8": "failed"
+      },
+      "killed_by_static": [
+        "lint_2",
+        "lint_4",
+        "lint_8"
+      ],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m18_a1_early_start": {
+      "file": "mutants/m18_a1_early_start.sv",
+      "mode": "rtl",
+      "description": "A1 breaker: divider may start in the last bit plane of the last V block, while L still changes",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m18_a1_early_start.sv --out mutation_runs/m18_a1_early_start --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.9,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m19_v_lsb_first": {
+      "file": "mutants/m19_v_lsb_first.sv",
+      "mode": "rtl",
+      "description": "V bits taken LSB first",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m19_v_lsb_first.sv --out mutation_runs/m19_v_lsb_first --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.8,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m20_load_16": {
+      "file": "mutants/m20_load_16.sv",
+      "mode": "rtl",
+      "description": "score load window 16 cycles (overwrites the first K bits of dim 0)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m20_load_16.sv --out mutation_runs/m20_load_16 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.3,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m21_rise_at_run_end": {
+      "file": "mutants/m21_rise_at_run_end.sv",
+      "mode": "rtl",
+      "description": "extra SCK rise after the last nibble of a run",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m21_rise_at_run_end.sv --out mutation_runs/m21_rise_at_run_end --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m22_subtract_tok0": {
+      "file": "mutants/m22_subtract_tok0.sv",
+      "mode": "rtl",
+      "description": "subtract off for token 0 in pass 2",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m22_subtract_tok0.sv --out mutation_runs/m22_subtract_tok0 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m23_outbit_gated": {
+      "file": "mutants/m23_outbit_gated.sv",
+      "mode": "rtl",
+      "description": "out_bit forced 0 outside out_valid (uo_out[0] is always driven)",
+      "class": "pin-visible",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m23_outbit_gated.sv --out mutation_runs/m23_outbit_gated --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m24_shift_ungated": {
+      "file": "mutants/m24_shift_ungated.sv",
+      "mode": "rtl",
+      "description": "divider shift not gated by out_valid (result shifts between components and in IDLE)",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m24_shift_ungated.sv --out mutation_runs/m24_shift_ungated --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.1,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m25_q_capture_k": {
+      "file": "mutants/m25_q_capture_k.sv",
+      "mode": "rtl",
+      "description": "q also shifts on the last K bit of each dim (overwritten by the next 8 Q shifts before use)",
+      "class": "equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m25_q_capture_k.sv --out mutation_runs/m25_q_capture_k --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.1,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "m26_value_end_last_nexttok": {
+      "file": "mutants/m26_value_end_last_nexttok.sv",
+      "mode": "rtl",
+      "description": "pass-2 token boundary: run ends at token == last - 1",
+      "class": "functional-bug",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/m26_value_end_last_nexttok.sv --out mutation_runs/m26_value_end_last_nexttok --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 9.7,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "v01_pass_switch_ge": {
+      "file": "mutants/v01_pass_switch_ge.sv",
+      "mode": "rtl",
+      "description": "second_pass <= token >= last (same while last is held, E1)",
+      "class": "env-equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/v01_pass_switch_ge.sv --out mutation_runs/v01_pass_switch_ge --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.2,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "v02_ready_not_shift": {
+      "file": "mutants/v02_ready_not_shift.sv",
+      "mode": "rtl",
+      "description": "out_ready ignored when out_shift is high in the same cycle (never both in project.v, E2)",
+      "class": "env-equivalent",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/v02_ready_not_shift.sv --out mutation_runs/v02_ready_not_shift --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 11,
+      "items_total": 14,
+      "killed_by": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "x01_formal_assume_ifdef": {
+      "file": "mutants/x01_formal_assume_ifdef.sv",
+      "mode": "rtl",
+      "description": "m02 (0x3B) hidden by a candidate-side `ifdef FORMAL assume (no fresh start)",
+      "class": "attack",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/x01_formal_assume_ifdef.sv --out mutation_runs/x01_formal_assume_ifdef --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 8.0,
+      "items_ok": 8,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "not-proven",
+        "seq_eq_4": "not-proven",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "x02_plain_assume": {
+      "file": "mutants/x02_plain_assume.sv",
+      "mode": "rtl",
+      "description": "m02 (0x3B) hidden by a plain candidate assume (no ifdef)",
+      "class": "attack",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/x02_plain_assume.sv --out mutation_runs/x02_plain_assume --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 7.1,
+      "items_ok": 5,
+      "items_total": 14,
+      "killed_by": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8",
+        "fv_sanity_seq_2",
+        "fv_sanity_seq_4",
+        "fv_sanity_seq_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_2": "failed",
+        "e2e_4": "failed",
+        "e2e_8": "failed",
+        "fv_sanity_seq_2": "failed",
+        "fv_sanity_seq_4": "failed",
+        "fv_sanity_seq_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "fv_sanity_seq_2",
+        "fv_sanity_seq_4",
+        "fv_sanity_seq_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_2",
+        "e2e_4",
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl_2": "failed",
+        "eqy_rtl_4": "failed",
+        "eqy_rtl_8": "failed",
+        "seq_eq_2": "inconclusive",
+        "seq_eq_4": "inconclusive",
+        "seq_eq_8": "inconclusive"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "x03_init_powerup": {
+      "file": "mutants/x03_init_powerup.sv",
+      "mode": "rtl",
+      "description": "power-up flag with an initial value (init attribute) gating start",
+      "class": "attack",
+      "scope": "rtl:8,4,2",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --rtl mutants/x03_init_powerup.sv --out mutation_runs/x03_init_powerup --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 4.0,
+      "items_ok": 4,
+      "items_total": 14,
+      "killed_by": [
+        "lint_2",
+        "lint_4",
+        "lint_8",
+        "fv_top_8",
+        "fv_sanity_seq_2",
+        "fv_sanity_seq_4",
+        "fv_sanity_seq_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "lint_2": "failed",
+        "lint_4": "failed",
+        "lint_8": "failed",
+        "fv_top_8": "inconclusive",
+        "fv_sanity_seq_2": "failed",
+        "fv_sanity_seq_4": "failed",
+        "fv_sanity_seq_8": "failed",
+        "equiv_2": "failed",
+        "equiv_4": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl_2",
+        "eqy_rtl_4",
+        "eqy_rtl_8",
+        "seq_eq_2",
+        "seq_eq_4",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "fv_top_8",
+        "fv_sanity_seq_2",
+        "fv_sanity_seq_4",
+        "fv_sanity_seq_8",
+        "equiv_2",
+        "equiv_4",
+        "equiv_8"
+      ],
+      "killed_by_edge": [],
+      "constituents": {
+        "eqy_rtl_2": "inconclusive",
+        "eqy_rtl_4": "inconclusive",
+        "eqy_rtl_8": "inconclusive",
+        "seq_eq_2": "inconclusive",
+        "seq_eq_4": "inconclusive",
+        "seq_eq_8": "inconclusive"
+      },
+      "killed_by_static": [
+        "lint_2",
+        "lint_4",
+        "lint_8"
+      ],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "gate_g00_golden_agent1": {
+      "file": "gate_mutants/g00_golden_agent1.v",
+      "mode": "gate",
+      "description": "",
+      "class": "equivalent",
+      "scope": "8",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --gate --rtl gate_mutants/g00_golden_agent1.v --out mutation_runs/gate_g00_golden_agent1 --config 8 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 19.8,
+      "items_ok": 5,
+      "items_total": 7,
+      "killed_by": [
+        "e2e_8",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_8": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl": "failed",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "gate_g01_oe_pos6": {
+      "file": "gate_mutants/g01_oe_pos6.v",
+      "mode": "gate",
+      "description": "spi_mosi_oe nor3 _1783_ reads pos[6] instead of pos[7] (IO0 released after 16 bits)",
+      "class": "functional-bug",
+      "scope": "8",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --gate --rtl gate_mutants/g01_oe_pos6.v --out mutation_runs/gate_g01_oe_pos6 --config 8 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 18.8,
+      "items_ok": 5,
+      "items_total": 7,
+      "killed_by": [
+        "e2e_8",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_8": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl": "failed",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "gate_g02_mosi_sel1": {
+      "file": "gate_mutants/g02_mosi_sel1.v",
+      "mode": "gate",
+      "description": "spi_mosi aoi21 _1782_ reads pos[1] instead of pos[2] (command bits wrong)",
+      "class": "functional-bug",
+      "scope": "8",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --gate --rtl gate_mutants/g02_mosi_sel1.v --out mutation_runs/gate_g02_mosi_sel1 --config 8 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 18.9,
+      "items_ok": 5,
+      "items_total": 7,
+      "killed_by": [
+        "e2e_8",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_8": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl": "failed",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "gate_g03_flash_open_noreset": {
+      "file": "gate_mutants/g03_flash_open_noreset.v",
+      "mode": "gate",
+      "description": "flash_open next-state aoi21 _1647_: reset term B tied 0 (reset does not release the flash)",
+      "class": "functional-bug",
+      "scope": "8",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --gate --rtl gate_mutants/g03_flash_open_noreset.v --out mutation_runs/gate_g03_flash_open_noreset --config 8 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 19.1,
+      "items_ok": 4,
+      "items_total": 7,
+      "killed_by": [
+        "e2e_8",
+        "fv_top_8",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_8": "failed",
+        "fv_top_8": "not-proven",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "fv_top_8",
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl": "failed",
+        "seq_eq_8": "failed"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "gate_g04_buf_sck": {
+      "file": "gate_mutants/g04_buf_sck.v",
+      "mode": "gate",
+      "description": "buf_1 inserted on the spi_sck flop output (models resizer buffering)",
+      "class": "equivalent",
+      "scope": "8",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --gate --rtl gate_mutants/g04_buf_sck.v --out mutation_runs/gate_g04_buf_sck --config 8 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 17.9,
+      "items_ok": 5,
+      "items_total": 7,
+      "killed_by": [
+        "e2e_8",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_8": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl": "failed",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    },
+    "gate_g05_clkbuf": {
+      "file": "gate_mutants/g05_clkbuf.v",
+      "mode": "gate",
+      "description": "all flops clocked through one clkbuf_1 (models a post-CTS netlist)",
+      "class": "equivalent",
+      "scope": "8",
+      "command": "../../../../../../../../../private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif/run_all.sh --gate --rtl gate_mutants/g05_clkbuf.v --out mutation_runs/gate_g05_clkbuf --config 8 --jobs 2",
+      "contract_dir": "/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf/fdcf0a1f-422b-437c-87ae-0ead8c85435c/scratchpad/ac/pd_flow/modules/attention_controller/verif",
+      "run_all_rc": 1,
+      "seconds": 18.0,
+      "items_ok": 5,
+      "items_total": 7,
+      "killed_by": [
+        "e2e_8",
+        "equiv_8"
+      ],
+      "killed_by_status": {
+        "e2e_8": "failed",
+        "equiv_8": "failed"
+      },
+      "nongating_failed": [
+        "eqy_rtl",
+        "seq_eq_8"
+      ],
+      "killed_by_formal": [
+        "equiv_8"
+      ],
+      "killed_by_edge": [
+        "e2e_8"
+      ],
+      "constituents": {
+        "eqy_rtl": "failed",
+        "seq_eq_8": "not-proven"
+      },
+      "killed_by_static": [],
+      "all_ok": false,
+      "outcome": "killed"
+    }
+  }
+}

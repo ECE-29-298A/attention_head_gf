@@ -1,0 +1,10 @@
+# bulky run directories (regenerable: rerun_git_archive.sh, run_mutants.py, ref/run_ref*.sh, connect_test/run_connect_test.sh)
+mutation_runs/
+ref/runs/
+ref/mutdirs/
+connect_test/*/
+!connect_test/toy/
+connect_test/toy/toy_*/
+lemmas/runs/
+__pycache__/
+*.pyc

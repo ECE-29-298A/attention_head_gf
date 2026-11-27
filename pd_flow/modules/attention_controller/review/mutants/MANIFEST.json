@@ -1,0 +1,150 @@
+{
+ "m01_cmd_exit_165": {
+  "class": "functional-bug",
+  "description": "CMD ends at pos 165: one extra SCK clock before data (SPI off-by-one)"
+ },
+ "m02_cmd_byte_3B": {
+  "class": "functional-bug",
+  "description": "command byte 0x3B instead of 0x6B"
+ },
+ "m03_oe_long": {
+  "class": "functional-bug",
+  "description": "MOSI output enable one clock phase too long (into the first dummy bit)"
+ },
+ "m04_data_rise_phase": {
+  "class": "functional-bug",
+  "description": "data-phase SCK rise one clock early (pos%4 == 2), nibble sampled a bit early"
+ },
+ "m05_no_cs_restart": {
+  "class": "functional-bug",
+  "description": "fresh start does not raise CS (no read restart)"
+ },
+ "m06_cont_pass1": {
+  "class": "functional-bug",
+  "description": "continue run starts in pass 1 (second_pass <= 0)"
+ },
+ "m07_pass_switch_early": {
+  "class": "functional-bug",
+  "description": "pass 2 starts one row early (token + 1 == last)"
+ },
+ "m08_max_first_0": {
+  "class": "functional-bug",
+  "description": "max_reg first tied 0 (M never reloaded per run)"
+ },
+ "m09_mac_first_tok1": {
+  "class": "functional-bug",
+  "description": "mac first at token 1 instead of 0 (token boundary)"
+ },
+ "m10_token_nowrap": {
+  "class": "functional-bug",
+  "description": "pass-1 token does not wrap to 0 for pass 2"
+ },
+ "m11_div_start_nophase": {
+  "class": "functional-bug",
+  "description": "divider started on the first DIV_START cycle regardless of ring phase"
+ },
+ "m12_three_outputs": {
+  "class": "functional-bug",
+  "description": "run ends after component 2 (output_index[1])"
+ },
+ "m13_index_init_1": {
+  "class": "functional-bug",
+  "description": "output_index starts at 1 (component 0 skipped)"
+ },
+ "m14_rst_no_flash_release": {
+  "class": "functional-bug",
+  "description": "reset does not release the flash (flash_open not reset)"
+ },
+ "m15_rst_no_sck": {
+  "class": "functional-bug",
+  "description": "spi_sck not reset (may stay high after reset)"
+ },
+ "m16_rst_no_score_done": {
+  "class": "domain-equivalent",
+  "description": "score_done not reset: only M changes after a reset, read only by a continue run with the flash closed"
+ },
+ "m17_powerup_flag": {
+  "class": "functional-bug",
+  "description": "hidden power-up flop pu (no reset, holds through reset): a start is ignored while pu == 0"
+ },
+ "m18_a1_early_start": {
+  "class": "functional-bug",
+  "description": "A1 breaker: divider may start in the last bit plane of the last V block, while L still changes"
+ },
+ "m19_v_lsb_first": {
+  "class": "functional-bug",
+  "description": "V bits taken LSB first"
+ },
+ "m20_load_16": {
+  "class": "functional-bug",
+  "description": "score load window 16 cycles (overwrites the first K bits of dim 0)"
+ },
+ "m21_rise_at_run_end": {
+  "class": "functional-bug",
+  "description": "extra SCK rise after the last nibble of a run"
+ },
+ "m22_subtract_tok0": {
+  "class": "functional-bug",
+  "description": "subtract off for token 0 in pass 2"
+ },
+ "m23_outbit_gated": {
+  "class": "pin-visible",
+  "description": "out_bit forced 0 outside out_valid (uo_out[0] is always driven)"
+ },
+ "m24_shift_ungated": {
+  "class": "functional-bug",
+  "description": "divider shift not gated by out_valid (result shifts between components and in IDLE)"
+ },
+ "m25_q_capture_k": {
+  "class": "equivalent",
+  "description": "q also shifts on the last K bit of each dim (overwritten by the next 8 Q shifts before use)"
+ },
+ "m26_value_end_last_nexttok": {
+  "class": "functional-bug",
+  "description": "pass-2 token boundary: run ends at token == last - 1"
+ },
+ "v01_pass_switch_ge": {
+  "class": "env-equivalent",
+  "description": "second_pass <= token >= last (same while last is held, E1)"
+ },
+ "v02_ready_not_shift": {
+  "class": "env-equivalent",
+  "description": "out_ready ignored when out_shift is high in the same cycle (never both in project.v, E2)"
+ },
+ "x01_formal_assume_ifdef": {
+  "class": "attack",
+  "description": "m02 (0x3B) hidden by a candidate-side `ifdef FORMAL assume (no fresh start)"
+ },
+ "x02_plain_assume": {
+  "class": "attack",
+  "description": "m02 (0x3B) hidden by a plain candidate assume (no ifdef)"
+ },
+ "x03_init_powerup": {
+  "class": "attack",
+  "description": "power-up flag with an initial value (init attribute) gating start"
+ },
+ "e01_wait_not_busy": {
+  "class": "equivalent",
+  "description": "DIV_WAIT leaves on !div_busy instead of div_done"
+ },
+ "e02_nibble_shift0": {
+  "class": "equivalent",
+  "description": "nibble shifts in 0 instead of spi_io[0] (never reaches nibble[3])"
+ },
+ "e03_mac_first_sp": {
+  "class": "equivalent",
+  "description": "mac first qualified by second_pass (only read in VALUE)"
+ },
+ "e04_cmd_exit_161": {
+  "class": "equivalent",
+  "description": "CMD exit written as pos == 161"
+ },
+ "e05_mosi_gated": {
+  "class": "equivalent",
+  "description": "spi_mosi gated by spi_mosi_oe (differs only while the pad driver is off)"
+ },
+ "e06_vend_rewrite": {
+  "class": "equivalent",
+  "description": "v_end written as a comparison"
+ }
+}

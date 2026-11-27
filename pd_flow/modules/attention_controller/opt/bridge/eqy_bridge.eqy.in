@@ -1,0 +1,41 @@
+# Agent 3 (attention_controller): EQY form of the observer bridge. B (golden + observers) vs C' (candidate +
+# observers), top attention_controller, neighbours (wc_ref2) flattened, OUTPUTS=@O@. All same-named nets and flops
+# matched except the re-encoded/merged state (state, token, output_index) and nets derived from token
+# (first, run_end, mac.L_next); the observer ports carry the state relation. All partitions are joined
+# into one, so the SAT induction hypothesis contains every matched equality and every observer. No assumptions.
+[gold]
+read_verilog -sv gold.sv mac_unit.v ripple_add.v max_reg.v exp_lut.v divider.v
+chparam -set OUTPUTS @O@ attention_controller
+prep -flatten -top attention_controller
+memory_map
+opt_clean
+
+[gate]
+read_verilog -sv gate.sv mac_unit.v ripple_add.v max_reg.v exp_lut.v divider.v
+chparam -set OUTPUTS @O@ attention_controller
+prep -flatten -top attention_controller
+memory_map
+opt_clean
+
+[match *]
+gold-nomatch state
+gate-nomatch state
+gold-nomatch token
+gate-nomatch token
+gold-nomatch output_index
+gate-nomatch output_index
+gold-nomatch mac.first
+gate-nomatch mac.first
+gold-nomatch max_unit.first
+gate-nomatch max_unit.first
+gold-nomatch run_end
+gate-nomatch run_end
+gold-nomatch mac.L_next
+gate-nomatch mac.L_next
+
+[collect *]
+group *
+
+[strategy sat]
+use sat
+depth 1
