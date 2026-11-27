@@ -229,6 +229,8 @@ Placement, tetrising and floorplan agents run at effort **high** (was max). The 
   the LibreLane image's KLayout 0.30.7. About 1 minute; no harden slot needed; counts as one LibreLane container.
 - Put the evidence next to the experiment's signoff metrics (`results.md`, `results.xml`, `drc_*.xml`,
   `precheck.log`, `gds.sha256`). A review artifact's verification status names the precheck result.
+- **Superseded 2026-11-27 (see "Post-signoff rules" at the end):** the in-flow KLayout DRC is now on and runs
+  TT's deck. The precheck is still required for every accepted run. The older reasoning, kept for the record:
 - Why not the in-flow `RUN_KLAYOUT_DRC`: it sits below the TT template's "DO NOT CHANGE" line in `src/config.json`.
   The flow PDK (54435919) also ships the older deck interface (`feol`/`beol`/`offgrid`), not the deck the precheck
   runs. Magic DRC stays the in-flow check; the precheck is the KLayout gate.
@@ -244,3 +246,30 @@ Max-capacitance violations must be **0** at signoff (`design__max_cap_violation_
 
 ## KLayout DRC clean, zero slew (user decisions D14, D15, 2026-11-26)
 Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew is DEFERRED by the user ("We will handle that later"); until then slew stays inside the D2 band, and cap = 0 still holds.
+
+## Post-signoff rules (user requests of 2026-11-26 and 2026-11-27; `POSTSIGNOFF_PLAN.md`, PROGRESS.md P1, F4 to F6)
+- **No behaviour change, in every task** (user: "In all cases do not change the behaviour"). The RTL in `src/` is
+  not edited. A layout change is accepted only with the chip equivalence check passing against `src/`.
+- **The harden fails by itself** on a max-cap violation or a setup violation at any of the 9 corners, on a hold
+  violation, and on any in-flow KLayout DRC violation. Max slew only warns in the flow; the gate below checks it.
+- **In-flow KLayout DRC** (`RUN_KLAYOUT_DRC` 1, `KLAYOUT_DRC_RUNSET` = `src/klayout_drc/tt_precheck_drc.rb`): TT's
+  precheck deck (open_pdks e8daeda, vendored in `src/klayout_drc/deck`, verified against `deck.sha256` on every
+  run) and TT's two commands. Never edit the deck. Density is excluded, as in TT's precheck.
+- **Acceptance gate for any run:** `python3 pd_flow/scripts/signoff_gate.py <run_dir> --precheck <evidence_dir>`
+  must exit 0, where `<evidence_dir>` is the out_dir of `pd_flow/scripts/tt_precheck.sh <run_dir> <evidence_dir>`
+  on that same run. The gate checks cap 0, setup and hold >= 0 at 9 corners, route and Magic DRC, LVS, antenna,
+  in-flow KLayout DRC, the slew and fanout bands (`--slew-band`, `--fanout-band`), and that the precheck
+  belongs to the run's GDS.
+- **Building a commit:** `bash pd_flow/scripts/mirror_sync.sh <space-free dir under ~/ttharden>`, then in that
+  directory `python tt/tt_tool.py --create-user-config --pdk gf180mcuD` and `python tt/tt_tool.py --pdk gf180mcuD
+  --harden` (after `source ~/ttsetup/env.sh`). The script refuses the evidence mirrors
+  (`~/ttharden/attention_head_gf`, `baseline_h0`, `fa_ref`, `md_drc`, `wc_*`). For an experiment, sync a scratch
+  mirror and edit the mirror's own `src/config.json`, never the repo's.
+- **Two architectures:** CI builds on x86-64. A result counts only if the same layout comes out of CI's image
+  (`cip-librelane-amd64:3.0.14`, see `postsignoff/ci_parity/scripts/`). Never retag
+  `ghcr.io/librelane/librelane:3.0.14` (arm64).
+- **Comparing layouts:** a GDS records its write time. Compare `nl`, `pnl`, DEF and ODB by sha256 and the GDS
+  with timestamps zeroed (`postsignoff/flow_gate/scripts/gds_notime_sha.py`). The signed-off layout is
+  `8bfc0042...` (area 43,295.9 um2).
+- **Reports:** the harness may refuse to let a subagent write a report `.md` file. Then put the report in the
+  final message and keep evidence in `.txt`, `.log` and `.json` files; the orchestrator saves the report.

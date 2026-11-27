@@ -133,3 +133,23 @@ Integration check by the orchestrator (02:05): HEAD + the patches of D, G and F 
 0; `signoff_gate.py` passes 11/11 on both, in-flow KLayout DRC 0; `nl`, `pnl`, DEF, ODB equal to the shipped run;
 timestamp-free GDS hash `8bfc0042...` on both. D and G's patches give the same tree in either order.
 `regress.sh` on the patched tree: 6 of 6 suites pass.
+
+Clean rebuild of the phase-1 commit (02:33): `mirror_sync.sh ~/ttharden/orch_head_17808ff`, harden rc 0,
+`tt_precheck.sh` 12/12 (`postsignoff/integration/tt_precheck_17808ff/`), `signoff_gate.py` PASS 12/12 with the
+precheck bound to the run's GDS, `commit_id.json` = 17808ff. `nl`, `pnl`, DEF, ODB equal to the shipped run;
+timestamp-free GDS hash `8bfc0042...`. This run is the phase-2 reference (read only).
+
+## Phase 2 (launched 2026-11-27 02:40)
+Two Opus 5.5 agents at max effort, as the user specified. Phase 1's last item (the gate-level test fix) is
+still with its verifier; phase 2 does not depend on it, so the two run side by side.
+
+| Agent | Role | Workspace, scratch prefix |
+|---|---|---|
+| `waived_creator` | architect, then implementer (MASTER_WORKFLOW agents 4 and 6) | `postsignoff/waived/`, `~/ttharden/wv_*` |
+| `waived_verifier` | independent verifier (agent 5), plan and implementation | `postsignoff/waived_verify/`, `~/ttharden/wvv_*` |
+
+Rounds: (1) both work alone: the creator writes the plan, the verifier its own analysis and acceptance
+checklist; (2) planning gate: the orchestrator passes the plan to the verifier and the findings back, until
+the verifier approves and the orchestrator has inspected both; (3) the creator implements; (4) physical gate:
+the verifier re-derives the evidence, the orchestrator runs the gate, the amd64 rebuild, TT precheck, chip
+EQY and the gate-level test, then commits and publishes the review page.
