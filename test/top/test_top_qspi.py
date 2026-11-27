@@ -250,8 +250,8 @@ async def power_up(dut):
     reconvergent gates (pos[0] stays X across the start that clears it), so with X flops SCK,
     IO0 and DRDY go X whatever the stimulus. With 0/1 values they do not: under the documented
     protocol, which this test follows, every power-up state gives the same pins (two-copy
-    formal proof of src/, carried to the shipped netlist by the chip EQY; pd_flow/postsignoff/
-    gl_test). The value goes on the UDP output IQ1 (Q = !IQ1). The UDP itself still holds X, so
+    formal proof of src/, carried to the shipped netlist by an equivalence check). The value
+    goes on the UDP output IQ1 (Q = !IQ1). The UDP itself still holds X, so
     its first capture differs and overwrites the deposit: that is why only X flops are set, and
     why no D may be X at that capture. Only the first test powers up; later tests keep the state
     the previous one left, as before, and any X flop then fails the test instead of being

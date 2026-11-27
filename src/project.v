@@ -1,6 +1,6 @@
 // Tiny Tapeout wrapper: an SPI target (mode 0) for the host, and the quad SPI
 // flash controller for the Q/K/V tape on the TT QSPI Pmod pins.
-// docs/pin-protocol.md has the host timing rules.
+// docs/info.md has the host timing rules.
 // Config frame (16 bits, MSB first): 7 zeros, cont, shift[3:0], N-1[3:0]; the run
 // starts when CS# rises. Each result frame (16 bits, sent while DRDY is high) is a
 // signed 12-bit result, then 4 zeros; its CS# rise moves on to the next of the

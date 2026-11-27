@@ -12,7 +12,7 @@ module max_reg (
 );
 
 /*
-Every time we finished a score (from score_mac), max_reg compares to the biggest one it's seen so far and keep whichever one is larger.
+Every time we finished a score (from mac_unit), max_reg compares to the biggest one it's seen so far and keep whichever one is larger.
 After the last key it will hold M (top score). The first score is loaded
 directly, so no reset or sentinel value is needed.
 */

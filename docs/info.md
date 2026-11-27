@@ -1,8 +1,7 @@
 <!---
 Datasheet page for tt_um_attention_head_gf. Each fact on this page is traced to
-src/, info.yaml, test/top/test_top_qspi.py or python/src/attention_model.py in
-pd_flow/postsignoff/docs/SOURCES.md. Where older pages in docs/ disagree, the
-RTL in src/ is correct.
+src/, info.yaml, test/top/test_top_qspi.py or python/src/attention_model.py.
+Where this page and the RTL in src/ disagree, the RTL is correct.
 -->
 
 ## How it works

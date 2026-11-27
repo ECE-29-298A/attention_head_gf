@@ -21,7 +21,7 @@ are only 25 possible answers, so we just store them: W = round(255 · e^(-D'/4))
     W : 255 199 155 120 94 73 57 44 35 27 21 16 13 10  8  6  5  4  3  2  2  1  1  1  1 |  0
 
 (Originally /2 with 13 entries. /4 halves the score step, the largest error
-source on real SmolLM attention: see python/smollm_compare.py.)
+source on real SmolLM attention.)
 
 Must match exp_weight() / EXP_TABLE in python/src/attention_model.py.
 Checked at every shift over the score range plus random pairs: test/blocks/test_exp_lut.py.

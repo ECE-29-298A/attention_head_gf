@@ -79,8 +79,8 @@ if { [info exists ::env(OPENLANE_SDC_IDEAL_CLOCKS)] && $::env(OPENLANE_SDC_IDEAL
 }
 
 
-# ---- P&R only (W1, pd_flow/postsignoff/waived/plan/PLAN_round2.txt and
-# pd_flow/postsignoff/waived/plan/PLAN_round3.txt). Everything above is LibreLane 3.0.14 scripts/base.sdc byte for byte.
+# ---- P&R only.
+# Everything above is LibreLane 3.0.14 scripts/base.sdc byte for byte.
 # Signoff STA reads SIGNOFF_SDC_FILE (w1_signoff.sdc = base.sdc), not this file. set_load on a net replaces its
 # estimated wire parasitics in the P&R steps (a lumped C, no wire R), so RepairDesignPostGPL sizes these 33
 # drivers for the given load. Fitted over trial layouts, not the final RCX caps (on the shipped layout RCX wire

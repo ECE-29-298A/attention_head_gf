@@ -14,7 +14,7 @@ scores are far bigger than the LUT's 1 unit = 0.25 nat. score_round = True
 (the chip) rounds to nearest by adding 2^(k-1) before the shift; False
 truncates, which measurably hurt SmolLM accuracy.
 
-Accuracy fixes, measured on SmolLM by python/smollm_compare.py:
+Accuracy fixes, measured on SmolLM:
 1. Per-channel V scales: host side only, see quantize(). No chip change.
 2. lut_res: score units per nat. The LUT holds 255 · e^(-D / lut_res).
    4 = the chip (0.25-nat steps, 25 entries); 2 = the original chip (0.5 nat, 13).
