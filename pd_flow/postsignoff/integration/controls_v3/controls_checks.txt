@@ -1,0 +1,47 @@
+# controls_checks.sh ~/ttharden/orch_7026faf_arm64/runs/wokwi <scratch>   (2026-11-27 16:55; tools at the commit that adds this file)
+== clk_cone_check.py
+C00_shipped expected=PASS got=PASS rc=0 OK :: 
+C01_shipped_no_count expected=PASS got=PASS rc=0 OK :: 
+C02_wrong_flop_count expected=FAIL got=FAIL rc=1 OK :: VIOLATION  314 flops, expected 313
+C03_clk_on_data_net expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1942_: clock path net _0039_ is driven by _1497_ (aoi21_1), not a buffer
+C04_inverter_on_clock_path expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk is driven by clkbuf_leaf_7_clk (clkinv_4), not a buffer
+C05_second_driver_on_clock_net expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers
+C06_clock_used_as_data expected=FAIL got=FAIL rc=1 OK :: VIOLATION  clock-network net clknet_leaf_7_clk feeds _1024_ (nand2_1) pin A1: the clock is used as data
+C07_falling_edge_flop expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1942_ (dffnq_1, pins ['CLKN', 'D', 'Q']): not a plain dffq with pins D, CLK, Q
+C08_flop_with_async_reset expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1942_ (dffrnq_1, pins ['CLK', 'D', 'Q', 'RN']): not a plain dffq with pins D, CLK, Q
+C09_no_flops expected=FAIL got=FAIL rc=1 OK :: VIOLATION  the netlist has no flop
+C10_assign_on_clock_path expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1942_: its clock path goes through an assign (clknet_leaf_7_clk)
+C11_foreign_statement expected=FAIL got=FAIL rc=1 OK :: VIOLATION  line 7602: unrecognized statement: evil_cell u1 (.A(clk));
+C12_latch_added expected=FAIL got=FAIL rc=1 OK :: VIOLATION  evil (latq_1, pins ['D', 'E', 'Q']): not a plain dffq with pins D, CLK, Q
+C13_dummy_load_drives_a_net expected=FAIL got=FAIL rc=1 OK :: VIOLATION  clock-network net clknet_1_1__leaf_clk feeds clkload0 (inv_4) pin I: the clock is used as data
+C14_clock_gate_on_path expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk is driven by clkbuf_leaf_7_clk (and2_1), not a buffer
+C15_unknown_pin expected=FAIL got=FAIL rc=1 OK :: VIOLATION  _1024_ (nand2_1): unknown pin X9
+C16_flop_clocked_from_port_directly expected=PASS got=PASS rc=0 OK :: 
+C17_clock_net_to_output_port expected=FAIL got=FAIL rc=1 OK :: VIOLATION  clock-network net clknet_leaf_7_clk is used in an assign
+C18_missing_file expected=FAIL got=FAIL rc=2 OK :: 
+== run_complete_check.py
+R00_shipped expected=PASS got=PASS rc=0 OK :: 
+R01_copy expected=PASS got=PASS rc=0 OK :: 
+R02_no_flow_complete expected=FAIL got=FAIL rc=1 OK :: FAIL  flow-complete    flow.log has no 'Flow complete.' line
+R03_error_log_not_empty expected=FAIL got=FAIL rc=1 OK :: FAIL  error-log        error.log has 10 bytes
+R04_no_error_log expected=FAIL got=FAIL rc=1 OK :: FAIL  error-log        no error.log ([Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE-attention-head-gf
+R05_flow_errors expected=FAIL got=FAIL rc=1 OK :: FAIL  metrics          flow__errors__count=1
+R06_power_grid_net expected=FAIL got=FAIL rc=1 OK :: FAIL  metrics          design__power_grid_violation__count__net:VPWR=3
+R07_metric_missing expected=FAIL got=FAIL rc=1 OK :: FAIL  metrics          missing: synthesis__check_error__count
+R08_critical_disconnected expected=FAIL got=FAIL rc=1 OK :: FAIL  metrics          design__critical_disconnected_pin__count=1
+R09_unmapped expected=FAIL got=FAIL rc=1 OK :: FAIL  metrics          design__instance_unmapped__count=2
+R10_metric_not_a_number expected=FAIL got=FAIL rc=1 OK :: FAIL  metrics          missing: design__lint_error__count
+R11_no_metrics expected=FAIL got=FAIL rc=1 OK :: FAIL  metrics          cannot read final/metrics.json ([Errno 2] No such file or directory: '/private/tmp/claude-501/-Users-samuelzhang-Desktop-2B-ECE
+ALL-AS-INTENDED
+exit=0
+
+# output on the shipped run:
+netlist: ~/ttharden/orch_7026faf_arm64/runs/wokwi/final/nl/tt_um_attention_head_gf.nl.v
+instances: 2925 (1376 with pins, 1549 without: fill, tap, end cap); assigns: 18
+flops: 314 (dffq_1: 304, dffq_2: 10)
+clock network: 24 nets, 23 buffers; buffer levels from clk to a flop: {3: 314}; dummy loads: 2 (clkload0, clkload1)
+CLK_CONE: PASS
+PASS  flow-complete    flow.log has 'Flow complete.'
+PASS  error-log        error.log is empty
+PASS  metrics          20 metrics are 0 (312 keys in metrics.json)
+RUN_COMPLETE: PASS

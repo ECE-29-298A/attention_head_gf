@@ -1,0 +1,36 @@
+# controls_expect.sh ~/ttharden/orch_7026faf_arm64 ~/ttharden/wv_r3p_r3d_arm ~/ttharden/orch_head_17808ff <scratch>   (2026-11-27 16:55)
+== expect_compare.sh
+E01_identical_build expected rc=0 got rc=0 OK :: 10 SAME, 0 DIFFERENT: 
+E02_other_layout expected rc=1 got rc=1 OK :: 0 SAME, 10 DIFFERENT: final/nl/tt_um_attention_head_gf.nl.v final/pnl/tt_um_attention_head_gf.pnl.v final/def/tt_um_attention_head_gf.def final/odb/tt_um_attention_head_gf.odb gds_notime spef_nodate_max spef_nodate_nom spef_nodate_min metrics config_merged 
+E03_no_run expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: usage: ~/Desktop/2B ECE/attention_head_gf/pd_flow/pos
+E04_run_is_the_reference expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: REFUSED: this run is the expected run itself: ~/tthar
+E05_reference_without_gds expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: REFUSED: the expected run has no final GDS: /private/tmp/claude-501/-U
+E06_private_copy expected rc=0 got rc=0 OK :: 10 SAME, 0 DIFFERENT: 
+E07_one_metric_differs expected rc=1 got rc=1 OK :: 9 SAME, 1 DIFFERENT: metrics 
+E08_view_missing_in_run expected rc=1 got rc=1 OK :: 9 SAME, 1 DIFFERENT: final/odb/tt_um_attention_head_gf.odb 
+E09_view_missing_in_both expected rc=1 got rc=1 OK :: 9 SAME, 1 DIFFERENT: final/odb/tt_um_attention_head_gf.odb 
+E10_config_merged_differs expected rc=1 got rc=1 OK :: 9 SAME, 1 DIFFERENT: config_merged 
+E11_config_merged_absent_is_not_compared expected rc=0 got rc=0 OK :: 9 SAME, 0 DIFFERENT: 
+E12_metrics_missing expected rc=1 got rc=1 OK :: 9 SAME, 1 DIFFERENT: metrics 
+E13_spef_differs expected rc=1 got rc=1 OK :: 9 SAME, 1 DIFFERENT: spef_nodate_max 
+E14_only_the_spef_date_differs expected rc=0 got rc=0 OK :: 10 SAME, 0 DIFFERENT: 
+E15_two_runs_one_other_layout expected rc=1 got rc=1 OK :: 10 SAME, 10 DIFFERENT: final/nl/tt_um_attention_head_gf.nl.v final/pnl/tt_um_attention_head_gf.pnl.v final/def/tt_um_attention_head_gf.def final/odb/tt_um_attention_head_gf.odb gds_notime spef_nodate_max spef_nodate_nom spef_nodate_min metrics config_merged 
+== final_signoff.sh argument checks (nothing is built)
+F01_no_arguments expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: usage: EXPECT=<run dir>|none [REV=<commit>] ~/Desktop
+F02_expect_unset expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: EXPECT is required: a reference run directory (.../runs/wokwi), or EXP
+F03_expect_not_a_run expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: EXPECT is not a finished run directory: /private/tmp/claude-501/-Users
+F04_not_a_commit expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: 
+ALL-AS-INTENDED
+exit=0
+
+# output of E01 (an identical build against the reference):
+~/ttharden/orch_7026faf_arm64/runs/wokwi final/nl/tt_um_attention_head_gf.nl.v expect=faee98438c14315d got=faee98438c14315d SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi final/pnl/tt_um_attention_head_gf.pnl.v expect=39e40bccf5b20b9f got=39e40bccf5b20b9f SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi final/def/tt_um_attention_head_gf.def expect=ca68f66f6c46ab66 got=ca68f66f6c46ab66 SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi final/odb/tt_um_attention_head_gf.odb expect=a04a0edb51591ed0 got=a04a0edb51591ed0 SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi gds_notime expect=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf got=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi spef_nodate_max expect=b74f76b937893b97 got=b74f76b937893b97 SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi spef_nodate_nom expect=792333d3330a2e7d got=792333d3330a2e7d SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi spef_nodate_min expect=b3bc973b8dd56423 got=b3bc973b8dd56423 SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi metrics expect=312_keys_equal got=312_keys_equal SAME
+~/ttharden/orch_7026faf_arm64/runs/wokwi config_merged expect=16f3a7aa0ac1f649 got=16f3a7aa0ac1f649 SAME
