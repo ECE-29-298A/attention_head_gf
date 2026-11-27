@@ -176,6 +176,11 @@
   limit is the design-wide 0.2 pF, and the drivers are buf_3 rated 1.06 pF. Post-GRT repair, cap-pct 25, fanout 16
   or 18 alone, and wire length alone all still leave 1-2 violations (`pd_flow/chip_flow_area/cap_zero/RESULTS.md`).
 
+- D14 (user, 2026-11-26): "We need to run KLayout, thats for sure." Full KLayout DRC with TT-precheck decks must be
+  clean on the final GDS. An audit agent (effort medium) is running on wc_cap_f; it is rerun on the final GDS.
+- D15 (user, 2026-11-26): "We also want to fix slew vilations." The target is **0 max-slew violations at signoff**
+  (replaces the D2 waiver for slew), at the least area. Cap = 0 (D13) and timing >= 0 still hold.
+
 ## Blockers as raised at Phase 0 (resolved by D1 to D3)
 1. No SPICE simulator (ngspice/Xyce) on host or in the LibreLane container. Phase 4 requires
    post-layout SPICE verification and characterization. Proposed fix: `brew install ngspice`.
