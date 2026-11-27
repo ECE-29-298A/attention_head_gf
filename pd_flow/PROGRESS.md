@@ -180,6 +180,8 @@
   clean on the final GDS. An audit agent (effort medium) is running on wc_cap_f; it is rerun on the final GDS.
 - D15 (user, 2026-11-26): "We also want to fix slew vilations." The target is **0 max-slew violations at signoff**
   (replaces the D2 waiver for slew), at the least area. Cap = 0 (D13) and timing >= 0 still hold.
+  **DEFERRED** (user: "dont worry about the slew placement right now. We will handle that later"). The final
+  assembly ships with slew under the D2 band; the slew fix is a later task.
 
 ## Blockers as raised at Phase 0 (resolved by D1 to D3)
 1. No SPICE simulator (ngspice/Xyce) on host or in the LibreLane container. Phase 4 requires

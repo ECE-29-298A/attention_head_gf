@@ -243,4 +243,4 @@ Do not propose or use clock gating (icgtp/ICG cells, gated clocks). Power is nev
 Max-capacitance violations must be **0** at signoff (`design__max_cap_violation__count` = 0); this replaces the D2 waiver for cap. Slew and fanout stay inside the D2 band.
 
 ## KLayout DRC clean, zero slew (user decisions D14, D15, 2026-11-26)
-Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Max-slew violations must be 0 at signoff, together with cap = 0 and fanout 0. Minimise the area cost of getting there.
+Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew is DEFERRED by the user ("We will handle that later"); until then slew stays inside the D2 band, and cap = 0 still holds.

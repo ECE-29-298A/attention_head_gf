@@ -34,13 +34,19 @@ module mac_unit #(parameter OUTPUTS = 8) ( // 2, 4 or 8
     wire bit_on = accum_mode ? (accum_en && v[bit_sel]) : ki[bit_sel];
     wire top = bit_sel == 3'd7;
     wire neg = accum_mode ? (accum_en && top) : (top ^ subtract);
-    wire [21:0] term = bit_on ? ({{13{x[8]}}, x} << bit_sel) : 22'd0;
+    wire [8:0] xn = bit_on ? x ^ {9{neg}} : {9{neg}};
+    wire [28:0] t29 = {{13{xn[8]}}, xn, {7{neg}}};
+    wire [28:0] tsh = t29 >> (3'd7 - bit_sel);
+    wire [21:0] term = tsh[21:0];
+    wire _unused_t = &{tsh[28:22], 1'b0};
     wire load_o = accum_en && first && top;
     wire [21:0] a = accum_mode ? (load_o ? 22'd0 : {{2{O0[19]}}, O0}) : S;
     wire [21:0] sum;
-    ripple_add #(.N(22)) adder (.a(a), .b(neg ? ~term : term), .cin(neg), .s(sum));
+    ripple_add #(.N(22)) adder (.a(a), .b(term), .cin(neg), .s(sum));
     wire [11:0] L_next;
-    ripple_add #(.N(12)) l_adder (.a(first ? 12'd0 : L), .b({4'b0, W}), .cin(1'b0), .s(L_next));
+    wire [11:0] L_sum;
+    ripple_add #(.N(12)) l_adder (.a(L), .b({4'b0, W}), .cin(1'b0), .s(L_sum));
+    assign L_next = first ? {4'b0, W} : L_sum;
     wire _unused = &{sum[21:20], 1'b0};
     always @(posedge clk) begin
         ring <= {accum_mode ? sum[19:0] : O0, ring[20*OUTPUTS-1:20]};

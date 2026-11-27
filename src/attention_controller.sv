@@ -48,9 +48,8 @@ module attention_controller #(parameter int OUTPUTS = 8) ( // 2, 4 or 8
     output wire       out_bit
 );
     localparam int P = $clog2(OUTPUTS); // ring phase bits
-    localparam [2:0] IDLE = 3'd0, RESTART = 3'd1, CMD = 3'd2, SCORE = 3'd3,
-                     VALUE = 3'd4, DIV_START = 3'd5, DIV_WAIT = 3'd6, OUTPUT = 3'd7;
-    logic [2:0] state;
+    localparam [2:0] IDLE = 3'd0, RESTART = 3'd2, CMD = 3'd6, SCORE = 3'd7, VALUE = 3'd3, DIV_START = 3'd1, DIV_WAIT = 3'd5, OUTPUT = 3'd4;
+    (* fsm_encoding = "none" *) logic [2:0] state;
     logic flash_open;   // read transaction in progress (CS low)
     // IO3..IO0 sampled at the SCK rising edge, then shifted up one bit per clock.
     // nibble[0] samples IO0 every clock; only the value from the rise is used.
@@ -68,7 +67,7 @@ module attention_controller #(parameter int OUTPUTS = 8) ( // 2, 4 or 8
     logic signed [7:0] q; // current Q byte
     logic [3:0] token;
     logic second_pass, score_done;
-    logic [P-1:0] output_index;
+    /* verilator lint_off UNUSEDSIGNAL */ wire [P-1:0] output_index = token[P-1:0]; /* verilator lint_on UNUSEDSIGNAL */ // the output index lives in token[P-1:0] from DIV_START to OUTPUT
 
     wire cmd = state == CMD;
     wire v_end = &pos[P+2:0]; // last bit of a V block
@@ -111,7 +110,7 @@ module attention_controller #(parameter int OUTPUTS = 8) ( // 2, 4 or 8
         .done(exp_done), .W(weight)
     );
     divider #(.LATCH_DENOMINATOR(0), .CHECK_INVALID(0)) divider_unit (
-        .clk(clk), .rst_n(rst_n), .start(state == DIV_START && pos[P-1:0] == output_index),
+        .clk(clk), .rst_n(rst_n), .start(state == DIV_START && pos[P-1:0] == token[P-1:0]),
         .sum_in(o0), .denominator(weight_sum), .shift(out_shift && out_valid),
         .busy(div_busy), .done(div_done), .result(result)
     );
@@ -153,14 +152,14 @@ module attention_controller #(parameter int OUTPUTS = 8) ( // 2, 4 or 8
                 end
                 VALUE: if (v_end) begin
                     pos <= 10'd0;
-                    if (token == last) begin output_index <= '0; state <= DIV_START; end
+                    if (token == last) begin token <= 4'd0; state <= DIV_START; end
                     else begin token <= token + 4'd1; state <= SCORE; end
                 end
-                DIV_START: if (pos[P-1:0] == output_index) state <= DIV_WAIT;
+                DIV_START: if (pos[P-1:0] == token[P-1:0]) state <= DIV_WAIT;
                 DIV_WAIT: if (div_done) state <= OUTPUT;
                 OUTPUT: if (out_ready) begin
-                    output_index <= output_index + 1'b1;
-                    state <= &output_index ? IDLE : DIV_START;
+                    token <= token + 4'd1;
+                    state <= &token[P-1:0] ? IDLE : DIV_START;
                 end
                 default: state <= IDLE;
             endcase
