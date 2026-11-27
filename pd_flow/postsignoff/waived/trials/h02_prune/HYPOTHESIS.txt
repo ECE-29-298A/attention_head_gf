@@ -1,7 +1,0 @@
-h02_prune (parent: g04_mgp34c0; sibling of h01_prune_fix without the _0735_ fix). Same pruning (-68.06) and the two
-cheap near-limit nets (+6.59); _0735_ (3.001 ns in g04) left to the new routes and to the post-GRT repair.
-Hypothesis: about +252.5 if _0735_ comes back under 3.0 ns (it was 2.940 in f04 and 2.927 in f03); otherwise a
-_0735_-only residual, and h01 (with the +24.15 fix) is the answer.
-Addendum after the probe (measured): step 32 +182.20 against the reference (-68.05 against g03); _1158_ and _1162_ not
-upsized there (as in h01), _1165_/_1169_ back at their reference sizes. Expected about +294 if the post-GRT repair
-takes _0563_/_0567_ and _0735_ stays under 3.0 ns. Built from HEAD 2416bc5 with MAX_SLEW_VIOLATION_CORNERS ["*"].

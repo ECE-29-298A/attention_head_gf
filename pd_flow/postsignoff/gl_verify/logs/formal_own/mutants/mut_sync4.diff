@@ -1,7 +1,0 @@
-diff -r rtl/project.v mut_sync4/rtl/project.v
-36c36,38
-<     wire cs_rise = cs_sync[1] && !cs_sync[2];
----
->     reg cs_extra; // gl_verify MUTANT: a 4th CS# stage that the 3-clk reset does not flush
->     always @(posedge clk) cs_extra <= cs_sync[2];
->     wire cs_rise = cs_sync[2] && !cs_extra;

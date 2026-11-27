@@ -1,6 +1,0 @@
-f03_it1 (parent: f01_fz20; one change of the spec: + the 4 nets violating in f01 (_0476_, _0563_, _0878_,
-core.mac.sel[1]) with f01's max_ss RCX wire caps, 27 nets; placement regenerated from the new step-32 netlist
-(probe p01_it1, s32 9ea94bd3dfefc59b) with flops held (freeze.py --flop-weight 50, default)).
-Config: no LAYERS_RC, no post-GRT repair (f02 showed the post-GRT repair resizes FIRM cells in place and fails DPL).
-Hypothesis: step-32 delta +283.18 (measured from the probe); if the flop set equals the reference's, CTS returns to
-the reference's tree (+0 or +4.39) instead of f01's +30.73; slew 0 at 9 corners if the frozen routes hold.

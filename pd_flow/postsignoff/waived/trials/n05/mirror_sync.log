@@ -1,2 +1,0 @@
-mirror_sync: /Users/samuelzhang/ttharden/wv_n05 at b8492f46d7160582fc339c4a3397c7bddf50e5af (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
-next: cd /Users/samuelzhang/ttharden/wv_n05 && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden

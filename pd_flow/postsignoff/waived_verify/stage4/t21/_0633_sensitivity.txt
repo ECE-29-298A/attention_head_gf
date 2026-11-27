@@ -1,7 +1,0 @@
-net _0633_ (driver _1228_ nor4_1, 1 load) at max_ss, my STA on each run's own SPEF (stage4/t21/<run>)
-run                wire pF  total pF   ZN slew   A4 slew
-wv_r3a            0.006490  0.011197  2.896223  2.608712
-wv_r3c            0.006489  0.011196  2.895397  2.550370
-wv_r3p_r3d_arm    0.006599  0.011306  2.914827  2.593162
-slope d(slew)/d(load): r3a->r3d 0.171 ns/fF, r3c->r3d 0.177 ns/fF (r3a and r3c: same load, A4 slew differs by 0.058 ns, ZN by 0.0008 ns)
-r3d margin 85 ps = about 0.50 fF of extra load at 0.171 ns/fF = 7.6 % of its RCX wire cap, 4.4 % of its total load

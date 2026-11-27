@@ -1,7 +1,0 @@
-SBY  2:44:02 [mine_noh1] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:02 (2)
-SBY  2:44:02 [mine_noh1] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:02 (2)
-SBY  2:44:02 [mine_noh1] summary: engine_0 (smtbmc z3) returned pass for basecase
-SBY  2:44:02 [mine_noh1] summary: engine_0 (smtbmc z3) returned FAIL for induction
-SBY  2:44:02 [mine_noh1] summary: counterexample trace [induction]: mine_noh1/engine_0/trace_induct.vcd
-SBY  2:44:02 [mine_noh1] summary:   failed assertion chip_proto.j_m at chip_proto_v.sv:201.13-204.36
-SBY  2:44:02 [mine_noh1] DONE (UNKNOWN, rc=4)

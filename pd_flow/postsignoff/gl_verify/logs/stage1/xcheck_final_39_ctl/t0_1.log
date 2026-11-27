@@ -1,5 +1,0 @@
-set-constraints: 60
-Import proof-constraint: \gvt0 = 1'1
-Solving problem with 25088 variables and 56914 clauses..
-SAT proof finished - model found: FAIL!
-[trimmed to result lines; regenerate with tools/xcheck.py]

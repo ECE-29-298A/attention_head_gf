@@ -1,6 +1,0 @@
-std-cell area delta at each step (cumulative): {'step32': 289.77, 'cts': 298.55, 'postgrt': None, 'final': 298.55}
-resized drivers of set_load nets: 37, +406.13 um2 (up 37, down 0)
-resized other cells: 7, -24.15 um2: _1162_ oai21_2->oai21_4, _1165_ nor3_4->nor3_2, _1169_ aoi21_4->aoi21_2, clkload1 inv_4->clkinv_4, tt_um_attention_head_gf_52 tiel->tieh, tt_um_attention_head_gf_53 tiel->tieh, tt_um_attention_head_gf_54 tiel->tieh
-added 15 instances +302.94 um2: {'clkinv_1': 1, 'buf_3': 8, 'clkbuf_4': 2, 'buf_4': 1, 'tiel': 3}
-removed 17 instances -386.36 um2: {'buf_3': 8, 'clkbuf_4': 2, 'buf_4': 3, 'clkbuf_3': 1, 'tieh': 3}
-sum +298.56 um2; metrics design__instance__area__stdcell +298.60 um2 -> reconciled

@@ -1,8 +1,0 @@
-g04_mgp34c0 (parent: g03_mgp34; one change: GRT_DESIGN_REPAIR_MAX_CAP_PCT 10 -> 0, i.e. the post-GRT repair works
-to the exact 0.2 pF limit, as t30 already does for slew with GRT_DESIGN_REPAIR_MAX_SLEW_PCT 0).
-Observation behind it (measured): g03's post-GRT repair found 5 slew and 1 capacitance violation; the capacitance one
-is net24 (fanout24 buf_3, 16 loads; RCX total 0.1914 pF in f04, between the margined 0.18 and the 0.2 limit) and
-its fix was wire58 clkbuf_8 = +57.08 um2. Steps 1-40 are unchanged (same step-32 DEF, same placement fz34).
-Hypothesis: the same 5 slew repairs (+59.27) without the clkbuf_8: area about +313.9, slew 0 and cap 0 at 9 corners
-(net24 0.191 pF < 0.2). If net24 or another net then violates cap or slew at signoff, the cap margin is needed and
-g03 stands.

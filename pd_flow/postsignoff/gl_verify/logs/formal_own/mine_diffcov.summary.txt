@@ -1,6 +1,0 @@
-SBY  2:43:58 [mine_diffcov] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:05 (5)
-SBY  2:43:58 [mine_diffcov] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
-SBY  2:43:58 [mine_diffcov] summary: engine_0 (smtbmc z3) returned pass
-SBY  2:43:58 [mine_diffcov] summary: cover trace: mine_diffcov/engine_0/trace0.vcd
-SBY  2:43:58 [mine_diffcov] summary:   reached cover statement chip_proto.c_diff at chip_proto_v.sv:150.9-151.80 step 22
-SBY  2:43:58 [mine_diffcov] DONE (PASS, rc=0)

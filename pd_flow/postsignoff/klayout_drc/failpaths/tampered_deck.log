@@ -1,6 +1,0 @@
-ERROR: RuntimeError: deck/rule_decks/antenna.rb differs from deck.sha256
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/tamper/klayout_drc/tt_precheck_drc.rb:69:in `block in verify_deck!'
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/tamper/klayout_drc/tt_precheck_drc.rb:68:in `each'
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/tamper/klayout_drc/tt_precheck_drc.rb:68:in `verify_deck!'
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/tamper/klayout_drc/tt_precheck_drc.rb:113:in `run'
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/tamper/klayout_drc/tt_precheck_drc.rb:151:in `<main>'

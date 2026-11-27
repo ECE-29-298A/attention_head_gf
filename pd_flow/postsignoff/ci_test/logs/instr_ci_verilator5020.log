@@ -1,6 +1,0 @@
-INSTR loop exit: status=0 checked=1099545 feof=1
-[276725350000] %Fatal: tb_divider.sv:87: Assertion failed in TOP.tb_divider: Incomplete vector file
-%Error: /work/test/divider/tb_divider.sv:87: Verilog $stop
-Aborting...
-Simulation exited with -6
-ci rc=1

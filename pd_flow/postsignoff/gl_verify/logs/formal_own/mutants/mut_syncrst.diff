@@ -1,9 +1,0 @@
-diff -r rtl/project.v mut_syncrst/rtl/project.v
-59,60c59,62
-<         sck_sync <= {sck_sync[1:0], ui_in[0]};
-<         cs_sync <= {cs_sync[1:0], ui_in[2]};
----
->         if (rst_n) begin // gl_verify MUTANT: the synchronizers do not shift during reset
->             sck_sync <= {sck_sync[1:0], ui_in[0]};
->             cs_sync <= {cs_sync[1:0], ui_in[2]};
->         end

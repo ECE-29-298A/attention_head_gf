@@ -1,9 +1,0 @@
-uname: aarch64
-os: Ubuntu 24.04.5 LTS
-python: Python 3.11.18 (/opt/py311/bin/python)
-iverilog: Icarus Verilog version 12.0 (stable) ()
-verilator: Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
-dpkg: iverilog 12.0-2build2  verilator 5.020-1  
-cocotb         2.1.0
-numpy          2.4.6
-pytest         8.4.2

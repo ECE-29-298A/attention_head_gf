@@ -1,3 +1,0 @@
-shipped vs new (timestamps zeroed): SAME
-shipped vs baseline GDS (negative control, must DIFF): DIFF
-shipped vs new with one bit flipped mid-stream (must DIFF): DIFF

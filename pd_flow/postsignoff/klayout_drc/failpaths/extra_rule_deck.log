@@ -1,4 +1,0 @@
-ERROR: RuntimeError: deck/ has rule decks not in deck.sha256: rule_decks/zz_extra.rb
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/extra/klayout_drc/tt_precheck_drc.rb:72:in `verify_deck!'
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/extra/klayout_drc/tt_precheck_drc.rb:113:in `run'
-  /Users/samuelzhang/ttharden/kdrc_work/tests/failpaths/extra/klayout_drc/tt_precheck_drc.rb:151:in `<main>'

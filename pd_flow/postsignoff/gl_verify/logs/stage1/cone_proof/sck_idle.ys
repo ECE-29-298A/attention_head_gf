@@ -1,8 +1,0 @@
-read_verilog -sv final_x.v
-hierarchy -check -top tt_um_attention_head_gf
-proc; flatten; opt_clean; expose -evert-dff; opt_clean
-# Claim: with rst_n = ena = 1, state = IDLE (000) and no CS# rise (cs_sync[1] = cs_sync[2] = 1),
-# the D input of the spi_sck flop (_0164_) is 0 for EVERY value of all other flops and inputs.
-sat -set rst_n 1 -set ena 1 -set m_st0 0 -set m_st1 0 -set m_st2 0 -set m_cs1 1 -set m_cs2 1 -prove m_dsck 0
-# Control: drop the cs_sync constraint (start may be 1): must find a counterexample.
-sat -set rst_n 1 -set ena 1 -set m_st0 0 -set m_st1 0 -set m_st2 0 -prove m_dsck 0

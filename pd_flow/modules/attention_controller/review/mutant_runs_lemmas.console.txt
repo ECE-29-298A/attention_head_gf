@@ -1,9 +1,0 @@
-e01_wait_not_busy__golden_lemmas   equivalent           survived  15/15   13.3s killed_by=
-e02_nibble_shift0__golden_lemmas   equivalent           killed    12/15    5.9s killed_by=equiv_2,equiv_4,equiv_8
-e03_mac_first_sp__golden_lemmas    equivalent           killed    12/15    7.3s killed_by=equiv_2,equiv_4,equiv_8
-e04_cmd_exit_161__golden_lemmas    equivalent           killed    12/15    7.3s killed_by=equiv_2,equiv_4,equiv_8
-e05_mosi_gated__golden_lemmas      equivalent           survived  15/15   10.0s killed_by=
-m16_rst_no_score_done__golden_lemmas domain-equivalent    killed    12/15    5.8s killed_by=equiv_2,equiv_4,equiv_8
-v01_pass_switch_ge__golden_lemmas  env-equivalent       killed    12/15    7.7s killed_by=equiv_2,equiv_4,equiv_8
-v02_ready_not_shift__golden_lemmas env-equivalent       killed    12/15    6.9s killed_by=equiv_2,equiv_4,equiv_8
-m25_q_capture_k__m25_lemmas        equivalent           killed    -/-    0.0s killed_by=run_all (no results.json: unknown argument ECE/attention_head_gf/pd_flow/modules/attention_controller/review/lemmas/m25_lemmas.sv)

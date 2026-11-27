@@ -1,5 +1,0 @@
-g02_mgpit1 (parent: f03_it1; changes: handoff through MANUAL_GLOBAL_PLACEMENTS instead of the r32 substitution,
-plus the t30 cleanup: LAYERS_RC 0.85 and post-GRT repair margin 0). Spec fz_it1 (27 nets), placements/fz_it1.
-Hypothesis: step 32 +283.18 and CTS +4.39 as in f03; the post-GRT repair fixes f03's residual violators
-(_0009_, _0888_ (needs a buffer: nor4_4 is the largest nor4), core.out_valid, core.divider_unit.dq[9]) for
-about +60; total about +350, below t30's +397.4, with slew 0 at 9 corners.

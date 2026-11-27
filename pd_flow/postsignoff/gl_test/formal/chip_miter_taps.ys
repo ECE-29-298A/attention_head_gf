@@ -1,5 +1,0 @@
-# chip_miter observer taps: the copies' internal nets after flatten (read-only)
-connect -nounset -set a_sck_sync a.sck_sync chip_miter
-connect -nounset -set b_sck_sync b.sck_sync chip_miter
-connect -nounset -set a_cs_sync a.cs_sync chip_miter
-connect -nounset -set b_cs_sync b.cs_sync chip_miter

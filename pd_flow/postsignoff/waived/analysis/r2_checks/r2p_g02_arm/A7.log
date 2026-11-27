@@ -1,3 +1,0 @@
-eqy_rc=0 netlist_flops=314 unmatched_flops=0 matched_entities=326 negctl=0
-eqy_rc=2 netlist_flops=314 unmatched_flops=0 matched_entities=326 negctl=1
-PASS: equivalent (plain rc=0, eqy_rc=0); negative control fails as it must (rc=1, eqy_rc=2); netlist 9ba1aa4769eb50f26ac3a0fe8b47e63497d9979289a84d61e25f3003c19d4060

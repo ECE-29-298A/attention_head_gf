@@ -1,6 +1,0 @@
-SBY  2:43:59 [mine_a1two] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY  2:43:59 [mine_a1two] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY  2:43:59 [mine_a1two] summary: engine_0 (smtbmc z3) returned FAIL
-SBY  2:43:59 [mine_a1two] summary: counterexample trace: mine_a1two/engine_0/trace.vcd
-SBY  2:43:59 [mine_a1two] summary:   failed assertion chip_proto.p_ctl at chip_proto_v.sv:127.13-128.75 step 3
-SBY  2:43:59 [mine_a1two] DONE (FAIL, rc=2)

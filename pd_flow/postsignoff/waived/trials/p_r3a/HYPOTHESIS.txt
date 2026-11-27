@@ -1,6 +1,0 @@
-p_r3a (round 3, experiment a; parent p_n01). Step-32 probe of n03's spec minus the four set_loads the verifier's
-what-if found unneeded on n03's routes (_0865_, _0009_, _0659_, _0633_; stage3/review.txt E5): 33 nets.
-Hypothesis: step 32 leaves their drivers _1479_, _1152_, _1254_, _1228_ at the reference masters (aoi21_1, oai21_1,
-and2_1, nor4_1) and changes nothing else, so the step-32 delta is about +289.77 - 46.1 = +243.7 um2 and the
-instance names of p_n01's step 32 are unchanged (the --heavy list then stays valid). If other cells change, the
-probe shows it and the placement is regenerated from this DEF either way.

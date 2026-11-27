@@ -1,9 +1,0 @@
-** top.test_top_qspi.end_to_end_flash_and_host       FAIL          31.00           0.00       8809.18  **
-** top.test_top_qspi.hardware_matches_python_model   FAIL          31.00           0.00      17949.12  **
-** top.test_top_qspi.continue_runs_share_pass_one    FAIL          31.00           0.00       8192.52  **
-** top.test_top_qspi.real_smollm_head                SKIP           0.00           0.00          -.--  **
-** TESTS=4 PASS=0 FAIL=3 SKIP=1                                    93.00           0.01       8641.53  **
-RESULT end_to_end_flash_and_host FAIL 31.0
-RESULT hardware_matches_python_model FAIL 30.999999999999996
-RESULT continue_runs_share_pass_one FAIL 30.999999999999993
-RESULT real_smollm_head SKIP 0

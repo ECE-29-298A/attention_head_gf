@@ -1,1 +1,0 @@
-seq_eq_4	seq	proven	true	1.957	logs/seq_eq_4.log	sby_status=PASS asserts=1 covers=0 (a_eq + 0 lemmas); basecase depth 7 from free independent start states + k-induction; flush-anchored; lemmas=none

@@ -1,1 +1,0 @@
-seq_eq_4	seq	proven	true	2.737	logs/seq_eq_4.log	sby_status=PASS asserts=24 covers=0 (a_eq + a_obs + 22 lemmas); basecase depth 3 from free independent start states + k-induction; reset-anchored; lemmas=attention_controller_lemmas.sv

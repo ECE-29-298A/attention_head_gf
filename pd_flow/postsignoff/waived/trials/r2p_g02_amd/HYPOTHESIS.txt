@@ -1,2 +1,0 @@
-amd64 parity of the alternative proposal: the same patch, CI's amd64 image (cip_harden.sh, shim_ci4). Expected:
-identical to r2p_g02_arm in the same views; metrics equal except power__leakage__total.

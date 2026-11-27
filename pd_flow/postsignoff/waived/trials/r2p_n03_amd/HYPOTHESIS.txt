@@ -1,3 +1,0 @@
-amd64 parity of the primary proposal: the same patch on a clean mirror of HEAD, hardened with CI's amd64 LibreLane
-image (cip_harden.sh, shim_ci4). Expected: identical to r2p_n03_arm (and n03) in the same views; metrics equal
-except power__leakage__total (8th digit, as t38 vs t37).

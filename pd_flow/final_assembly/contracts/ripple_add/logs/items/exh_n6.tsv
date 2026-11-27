@@ -1,1 +1,0 @@
-exh_n6	exh	pass-exhaustive	true	0.553	logs/exh_n6.log	RESULT mode=exhaustive N=6 vectors=8192 applied=8192 mismatches=0 checksum=0x9b07f433a9504163; model_checksum=0x9b07f433a9504163

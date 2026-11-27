@@ -1,8 +1,0 @@
-[INFO] Using clock clk…
-[INFO] Setting output delay to: 20.0
-[INFO] Setting input delay to: 20.0
-[INFO] Setting load to: 0.07291
-[INFO] Setting clock uncertainty to: 0.25
-[INFO] Setting clock transition to: 0.1499999999999999944488848768742172978818416595458984375
-[INFO] Setting timing derate to: 5.0%
-net_report: corner max_ss_125C_3v00 parasitics /Users/samuelzhang/ttharden/wv_f03_it1/runs/wokwi/53-openroad-rcx/max/tt_um_attention_head_gf.max.spef rows 1396 max_slew_violation_count 17

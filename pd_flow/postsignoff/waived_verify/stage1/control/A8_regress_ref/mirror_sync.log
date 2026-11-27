@@ -1,2 +1,0 @@
-mirror_sync: /Users/samuelzhang/ttharden/wvv_regress_ref at 17808ffdaf7e59dbb790bbdf6c789b55ff8f03ed (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
-next: cd /Users/samuelzhang/ttharden/wvv_regress_ref && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden

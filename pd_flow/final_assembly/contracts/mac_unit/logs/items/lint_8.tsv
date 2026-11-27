@@ -1,1 +1,0 @@
-lint_8	lint	pass-with-waiver	true	0.232	logs/lint_8.log	RESULT lint mode=rtl warnings=1 netlist=0 library=0 waived=1 errors=0; RESULT interface top=mac_unit outputs=8 ports=17 params={'OUTPUTS': 8} flop_bits=194 errors=0; RESULT default_param top=mac_unit outputs=8 ports=17 params={'OUTPUTS': 8} flop_bits=194 errors=0

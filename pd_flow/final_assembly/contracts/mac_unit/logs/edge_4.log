@@ -1,2 +1,0 @@
-RESULT sim=icarus outputs=4 cycles=10792 checked=10762 partial=30 errors=0
-/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/modules/mac_unit/verif/sim/tb_edge.sv:74: $finish called at 107920000 (1ps)

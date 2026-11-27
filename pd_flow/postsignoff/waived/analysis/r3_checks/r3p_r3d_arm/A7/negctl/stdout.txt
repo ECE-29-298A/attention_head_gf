@@ -1,5 +1,0 @@
-NEGCTL: swapped I0/I1 of _1074_
-eqy_rc=2 netlist_flops=314 unmatched_flops=0 matched_entities=326 negctl=1
-EQY  8:31:33 [chip] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:03 (3)
-EQY  8:31:33 [chip] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:03 (3)
-EQY  8:31:33 [chip] DONE (FAIL, rc=2)

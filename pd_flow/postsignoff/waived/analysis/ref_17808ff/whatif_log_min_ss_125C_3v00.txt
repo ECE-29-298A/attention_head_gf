@@ -1,8 +1,0 @@
-[INFO] Using clock clk…
-[INFO] Setting output delay to: 20.0
-[INFO] Setting input delay to: 20.0
-[INFO] Setting load to: 0.07291
-[INFO] Setting clock uncertainty to: 0.25
-[INFO] Setting clock transition to: 0.1499999999999999944488848768742172978818416595458984375
-[INFO] Setting timing derate to: 5.0%
-whatif: 23 nets written to /Users/samuelzhang/ttharden/wv_tools/wi_out_27766/whatif_min_ss_125C_3v00.tsv

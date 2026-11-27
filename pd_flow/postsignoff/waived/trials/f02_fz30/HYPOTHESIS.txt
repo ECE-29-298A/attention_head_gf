@@ -1,6 +1,0 @@
-f02_fz30 (parent: t30_cl85, the W1 proposal; one change: the placement is handed off after step 32 as the
-reference layout frozen, placements/fz30, from t30's own step-32 DEF).
-Config = t30 (30-net set_load spec, LAYERS_RC 0.85 calibration, post-GRT repair, slew margin 0) + cfg + meta.
-Hypothesis: the 7 extra nets of t30 and the post-GRT cleanup were needed only because the layout moved; frozen,
-the post-GRT repair should find (almost) nothing, so the area is about +311.7 (t30's step-32 delta) + CTS.
-Also tests whether the post-GRT repair resizes FIRM cells (it would show as 'resized' in check_frozen.json).

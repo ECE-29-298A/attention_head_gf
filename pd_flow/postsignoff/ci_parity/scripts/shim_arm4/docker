@@ -1,8 +1,0 @@
-#!/bin/bash
-# docker shim (cip_ agent, control run): native arm64, 4 threads (-e _OPENLANE_MAX_CORES=4).
-REAL=/Applications/Docker.app/Contents/Resources/bin/docker
-if [ "${1:-}" = "run" ]; then
-    shift
-    exec "$REAL" run -e _OPENLANE_MAX_CORES=4 "$@"
-fi
-exec "$REAL" "$@"

@@ -1,7 +1,0 @@
-A=arm64  /Users/samuelzhang/ttharden/wv_r2p_n03_arm/runs/wokwi
-B=amd64  /Users/samuelzhang/ttharden/wv_r2p_n03_amd/runs/wokwi
-final/ files: 38, normalized differences: 0
-   provenance commit_id.json {'raw_equal': True, 'norm_a': '3a2d72ff9f480345', 'norm_b': '3a2d72ff9f480345', 'raw_a': '3a2d72ff9f480345', 'raw_b': '3a2d72ff9f480345'}
-steps: 74, steps with differing design data: 0; first: None
-resolved.json keys differing after path normalization: 0
-metric differences in signoff table: 0

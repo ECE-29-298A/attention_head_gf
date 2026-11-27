@@ -1,4 +1,0 @@
-Rehearsal of the primary proposal (plan/proposed_r2/primary_n03/primary_n03.patch) from its exact text on a clean
-mirror of HEAD (arm64). Expected: identical to trial n03 in nl, pnl, DEF, ODB, timestamp-free GDS, SPEFs without
-*DATE and every final/metrics.json key (the comments differ from the trial's config.json and w1_pnr.sdc, which
-must not matter). If anything differs, the trial's numbers do not belong to the proposal text.

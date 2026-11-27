@@ -1,7 +1,0 @@
-uname -m: x86_64
-[06:45:16] ERROR 5 KLayout DRC errors found. - deferred checker.py:124
- One or more deferred errors were 
- 5 KLayout DRC errors found. 
-[06:45:16] ERROR LibreLane will now quit. __main__.py:190
-cgroup memory.peak 1482764288
-librelane exit: rc=2

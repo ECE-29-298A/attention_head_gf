@@ -1,6 +1,0 @@
-SBY  2:43:52 [mine_indep] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY  2:43:52 [mine_indep] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:00 (0)
-SBY  2:43:52 [mine_indep] summary: engine_0 (smtbmc z3) returned pass
-SBY  2:43:52 [mine_indep] summary: cover trace: mine_indep/engine_0/trace0.vcd
-SBY  2:43:52 [mine_indep] summary:   reached cover statement chip_proto.c_indep at chip_proto_v.sv:141.26-145.102
-SBY  2:43:52 [mine_indep] DONE (PASS, rc=0)

@@ -1,5 +1,0 @@
-ANT.1	tt_um_attention_head_gf	[#agate] float: 0.3 | [#ametal_eff] float: 80.2 | [#max_ratio] float: 200 | [#pmetal] float: 401 | [#pmetal_factor] float: 0.2 | [#ratio] float: 267.333333333 | polygon: (-40.25,0;-40.25,200;-39.75,200;-39.75,0)
-DF.14_LV	tt_um_attention_head_gf	polygon: (-40.75,100;-40.75,100.6;-39.25,100.6;-39.25,100)
-M1.2a	tt_um_attention_head_gf	edge-pair: (-18.9,10;-18.9,11)|(-19,11;-19,10)
-M2.1	tt_um_attention_head_gf	edge-pair: (-20,20;-20,22)|(-19.9,22;-19.9,20)
-PL.1_LV	tt_um_attention_head_gf	edge-pair: (-20,30;-20,32)|(-19.9,32;-19.9,30)
