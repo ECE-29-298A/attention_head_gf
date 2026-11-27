@@ -1,0 +1,2 @@
+dut expected=proven got=proven run_all_rc=0 OK :: TOTAL 15/15 gating ok, all_ok=True; 7.128 s :: fv_top_8=proven seq_eq_2=proven seq_eq_4=proven seq_eq_8=proven equiv_2=proven equiv_4=proven equiv_8=proven 
+COMPOSE: AS-INTENDED

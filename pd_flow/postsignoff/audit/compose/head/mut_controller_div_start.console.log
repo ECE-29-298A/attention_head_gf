@@ -1,0 +1,31 @@
+DUT: ~/ttharden/orch_compose/head/mut_controller_div_start.sv
+golden RTL: no (golden-only internal items skipped)
+configs (OUTPUTS): 8 4 2
+seq_eq lemmas: ~/ttharden/orch_compose/head/core_lemmas.sv
+output: ~/ttharden/orch_compose/head/mut_controller_div_start
+build dir: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T//ctrl_verif.Jmdi0g
+== phase build
+== phase sim
+== phase formal
+gen                    pass                pass-static       0.24s  RESULT vectors outputs=8 cases=3 runs=4;RESULT vectors outputs=4 cases=3 runs=4;RESULT vectors outputs=2 cases=3 runs=4;
+lemma_lint             pass                pass-static       0.04s  RESULT lemma_lint statements=30 errors=0; file=~/ttharden/orch_compose/head/core_lemmas.sv; 
+lint_2                 pass-with-waiver    pass-static       0.19s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+lint_4                 pass-with-waiver    pass-static       0.18s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+lint_8                 pass-with-waiver    pass-static       0.25s  RESULT lint mode=rtl warnings=2 netlist=0 library=0 waived=2 errors=0; RESULT interface top=attention_controller outputs
+e2e_2                  pass-sampled        pass-sampled      0.66s  sim=icarus outputs=2 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+e2e_4                  pass-sampled        pass-sampled      0.67s  sim=icarus outputs=4 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+e2e_8                  pass-sampled        pass-sampled      0.68s  sim=icarus outputs=8 cases=3 runs=4 errors=0 (expected cases=3 runs=4)
+fv_top_8               proven              proven            0.38s  sby_status=PASS asserts=4 covers=0 (expected asserts=4 covers=0); summary: successful proof by k-induction
+eqy_rtl_2              failed              failed        (non-gating)     0.95s  eqy_status=FAIL partitions_proved=0 partitions_failed=1 matched_names=34 (strategy sat, depth 1, gold = golden RTL at OU
+eqy_rtl_4              failed              failed        (non-gating)     1.00s  eqy_status=FAIL partitions_proved=0 partitions_failed=1 matched_names=34 (strategy sat, depth 1, gold = golden RTL at OU
+eqy_rtl_8              failed              failed        (non-gating)     1.10s  eqy_status=FAIL partitions_proved=0 partitions_failed=1 matched_names=34 (strategy sat, depth 1, gold = golden RTL at OU
+fv_sanity_seq_2        failed-as-expected  failed            0.47s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+fv_sanity_seq_4        failed-as-expected  failed            0.47s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+fv_sanity_seq_8        failed-as-expected  failed            0.46s  sby_status=FAIL (expected FAIL) asserts=1 covers=0 failed: a_wrong_eq 
+seq_eq_2               not-proven          inconclusive  (non-gating)     1.47s  induction did not close (basecase passed; add or strengthen lemmas): asserts=24 covers=0; failed in induction: l_rst ; l
+seq_eq_4               not-proven          inconclusive  (non-gating)     1.89s  induction did not close (basecase passed; add or strengthen lemmas): asserts=26 covers=0; failed in induction: l_rst ; l
+seq_eq_8               not-proven          inconclusive  (non-gating)     2.48s  induction did not close (basecase passed; add or strengthen lemmas): asserts=30 covers=0; failed in induction: l_rst ; l
+equiv_2                failed              failed            0.00s  eqy_rtl: failed; seq_eq_2: not-proven (ok if either is proven)
+equiv_4                failed              failed            0.00s  eqy_rtl: failed; seq_eq_4: not-proven (ok if either is proven)
+equiv_8                failed              failed            0.00s  eqy_rtl: failed; seq_eq_8: not-proven (ok if either is proven)
+TOTAL 12/15 gating ok, all_ok=False; 4.919 s

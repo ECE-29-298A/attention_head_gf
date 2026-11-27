@@ -1,0 +1,47 @@
+a: c12a48b6b36593e9d94cee10522fc7d1b9a2c5a8d09c1d805f1a0c0541326a68  ~/ttharden/orch_clean_wt/gds/tt_um_attention_head_gf.gds
+b: af4ddfd3dbd7db735bec14aa35ee421f5258b084015215338e33dfdd736666fa  ~/ttharden/orch_sub_ca67175_arm64/runs/wokwi/final/klayout_gds/tt_um_attention_head_gf.klayout.gds
+--- Running XOR for layer 0/0 ---
+XOR differences: 0
+--- Running XOR for layer 112/1 ---
+XOR differences: 0
+--- Running XOR for layer 204/0 ---
+XOR differences: 0
+--- Running XOR for layer 204/10 ---
+XOR differences: 0
+--- Running XOR for layer 21/0 ---
+XOR differences: 0
+--- Running XOR for layer 21/10 ---
+XOR differences: 0
+--- Running XOR for layer 22/0 ---
+XOR differences: 0
+--- Running XOR for layer 30/0 ---
+XOR differences: 0
+--- Running XOR for layer 31/0 ---
+XOR differences: 0
+--- Running XOR for layer 32/0 ---
+XOR differences: 0
+--- Running XOR for layer 33/0 ---
+XOR differences: 0
+--- Running XOR for layer 34/0 ---
+XOR differences: 0
+--- Running XOR for layer 34/10 ---
+XOR differences: 0
+--- Running XOR for layer 35/0 ---
+XOR differences: 0
+--- Running XOR for layer 36/0 ---
+XOR differences: 0
+--- Running XOR for layer 38/0 ---
+XOR differences: 0
+--- Running XOR for layer 40/0 ---
+XOR differences: 0
+--- Running XOR for layer 42/0 ---
+XOR differences: 0
+--- Running XOR for layer 46/0 ---
+XOR differences: 0
+--- Running XOR for layer 46/10 ---
+XOR differences: 0
+--- Running XOR for layer 55/0 ---
+XOR differences: 0
+--- Running XOR for layer 63/63 ---
+XOR differences: 0
+Total XOR differences: 0

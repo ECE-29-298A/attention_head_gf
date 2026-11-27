@@ -1,0 +1,57 @@
+%Warning-WIDTHTRUNC: /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:29:21: Logical operator COND expects 1 bit on the Conditional Test, but Conditional Test's MODDIVS generates 32 bits.
+PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2239397
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 23ms; walltime 0.751 s; speed 30.103 ms/s
+- Verilator: cpu 0.749 s on 1 threads; allocated 2 MB
+PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2238419
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 23ms; walltime 0.740 s; speed 30.484 ms/s
+- Verilator: cpu 0.739 s on 1 threads; allocated 2 MB
+PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2239449
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 23ms; walltime 0.748 s; speed 30.163 ms/s
+- Verilator: cpu 0.748 s on 1 threads; allocated 2 MB
+%Warning-WIDTHTRUNC: /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:29:21: Logical operator COND expects 1 bit on the Conditional Test, but Conditional Test's MODDIVS generates 32 bits.
+PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2275902
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 23ms; walltime 0.808 s; speed 28.516 ms/s
+- Verilator: cpu 0.803 s on 1 threads; allocated 2 MB
+PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2275491
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 23ms; walltime 0.901 s; speed 27.446 ms/s
+- Verilator: cpu 0.834 s on 1 threads; allocated 2 MB
+PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2276241
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 23ms; walltime 0.797 s; speed 28.803 ms/s
+- Verilator: cpu 0.795 s on 1 threads; allocated 2 MB
+%Warning-WIDTHTRUNC: /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:29:21: Logical operator COND expects 1 bit on the Conditional Test, but Conditional Test's MODDIVS generates 32 bits.
+PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2582246
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 26ms; walltime 0.907 s; speed 28.671 ms/s
+- Verilator: cpu 0.906 s on 1 threads; allocated 2 MB
+PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2582133
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 26ms; walltime 0.905 s; speed 28.776 ms/s
+- Verilator: cpu 0.902 s on 1 threads; allocated 2 MB
+PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, continue runs, intermediate results and outputs
+METRICS total_cycles=2581984
+- /Users/samuelzhang/ttharden/orch_sub_ca67175_regress/test/controller/tb_controller.sv:222: Verilog $finish
+- S i m u l a t i o n   R e p o r t: Verilator 5.046 2026-02-28
+- Verilator: $finish at 26ms; walltime 0.932 s; speed 28.051 ms/s
+- Verilator: cpu 0.926 s on 1 threads; allocated 2 MB

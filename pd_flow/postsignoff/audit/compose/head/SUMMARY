@@ -1,0 +1,9 @@
+dut expected=proven got=proven run_all_rc=0 OK :: TOTAL 15/15 gating ok, all_ok=True; 7.236 s :: fv_top_8=proven seq_eq_2=proven seq_eq_4=proven seq_eq_8=proven equiv_2=proven equiv_4=proven equiv_8=proven 
+mut_controller_div_start expected=not-proven got=not-proven run_all_rc=1 OK :: TOTAL 12/15 gating ok, all_ok=False; 4.919 s :: fv_top_8=proven seq_eq_2=not-proven seq_eq_4=not-proven seq_eq_8=not-proven equiv_2=failed equiv_4=failed equiv_8=failed 
+mut_divider_result_sign expected=not-proven got=not-proven run_all_rc=1 OK :: TOTAL 9/15 gating ok, all_ok=False; 5.154 s :: fv_top_8=proven seq_eq_2=not-proven seq_eq_4=not-proven seq_eq_8=not-proven equiv_2=failed equiv_4=failed equiv_8=failed 
+mut_divider_quotient_bit expected=not-proven got=not-proven run_all_rc=1 OK :: TOTAL 9/15 gating ok, all_ok=False; 5.622 s :: fv_top_8=proven seq_eq_2=not-proven seq_eq_4=not-proven seq_eq_8=not-proven equiv_2=failed equiv_4=failed equiv_8=failed 
+mut_mac_unit_l_first expected=not-proven got=not-proven run_all_rc=1 OK :: TOTAL 9/15 gating ok, all_ok=False; 4.983 s :: fv_top_8=proven seq_eq_2=not-proven seq_eq_4=not-proven seq_eq_8=not-proven equiv_2=failed equiv_4=failed equiv_8=failed 
+mut_ripple_add_carry expected=not-proven got=not-proven run_all_rc=1 OK :: TOTAL 9/15 gating ok, all_ok=False; 4.226 s :: fv_top_8=proven seq_eq_2=not-proven seq_eq_4=not-proven seq_eq_8=not-proven equiv_2=failed equiv_4=failed equiv_8=failed 
+mut_max_reg_compare expected=not-proven got=not-proven run_all_rc=1 OK :: TOTAL 9/15 gating ok, all_ok=False; 5.648 s :: fv_top_8=proven seq_eq_2=not-proven seq_eq_4=not-proven seq_eq_8=not-proven equiv_2=failed equiv_4=failed equiv_8=failed 
+mut_exp_lut_entry expected=not-proven got=not-proven run_all_rc=1 OK :: TOTAL 12/15 gating ok, all_ok=False; 5.875 s :: fv_top_8=proven seq_eq_2=not-proven seq_eq_4=not-proven seq_eq_8=not-proven equiv_2=failed equiv_4=failed equiv_8=failed 
+COMPOSE: AS-INTENDED

@@ -100,7 +100,9 @@ files. Run at most 2 at once (Docker memory). Use `synth_area.py` for module-lev
   Before calling a difference "noise", diff the netlists. A pin swap is not noise.
 - **Integration mechanism for fixed std-cell placement:** `MACRO_PLACEMENT_CFG`, which keeps the
   cells FIXED at exact coordinates through the flow. `MANUAL_GLOBAL_PLACEMENTS` is only a hint
-  (the detailed placer moves and mirrors cells). `RSZ_DONT_TOUCH_RX` breaks the resizer
+  when its positions are not legal (the detailed placer then moves and mirrors cells). The shipped flow
+  uses it with 1,351 legal positions, and detailed placement keeps every one (see "The slew fix belongs
+  to this netlist" below). `RSZ_DONT_TOUCH_RX` breaks the resizer
   (RSZ-3006). The chip's fixed tap cells leave windows exactly 33 sites wide.
 - **Unit of tetrising:** a frozen leaf block cannot absorb the surrounding logic that ABC folds
   into it (operand inversion, muxes, constants). Evaluate tetris gains at mac_unit bit-slice
@@ -237,7 +239,8 @@ Placement, tetrising and floorplan agents run at effort **high** (was max). The 
   runs. Magic DRC stays the in-flow check; the precheck is the KLayout gate.
 - Validated 2026-11-26: x0 (`md_x0_full`) and `xpk20_s1` (`dp_xpk20`) pass 12/12. A negative control (xpk20 GDS
   plus two Metal1 squares 0.1 µm apart) fails the KLayout GF180MCU DRC with exactly M1.2a = 1
-  (`clusters/datapath/signoff/tt_precheck{,_negctl}/`).
+  (`clusters/datapath/signoff/tt_precheck{,_negctl}/`; these two directories are not tracked in git, they
+  exist only in the owner's working tree).
 
 ## No clock gating, no power optimization (user decision D12, 2026-11-26)
 Do not propose or use clock gating (icgtp/ICG cells, gated clocks). Power is never an objective or a tiebreak; it is reported as a diagnostic only. Area is the only objective.
@@ -296,3 +299,24 @@ Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew w
   - No flow step checks fanout. Only `scripts/signoff_gate.py` does, and CI does not run it.
 - **Reports:** the harness may refuse to let a subagent write a report `.md` file. Then put the report in the
   final message and keep evidence in `.txt`, `.log` and `.json` files; the orchestrator saves the report.
+
+## Acceptance script, clean branch, audits (phase 3, 2026-11-27)
+- **Full acceptance of a commit:** `postsignoff/integration/final_signoff.sh <repo> <tag> <evidence dir>` with
+  `EXPECT=<reference run>` (required; the signed-off reference is `~/ttharden/orch_7026faf_arm64/runs/wokwi`) and
+  `REV=<commit>`. It builds on arm64 and on CI's amd64 image and ends `FINAL_SIGNOFF: PASS` or `FAIL (...)`; the
+  exit status is the verdict. It refuses to count a run made with tools that differ from the repo's HEAD, so
+  commit script changes first. Run it with `physical-design` checked out: the tools come from the working tree,
+  also when the commit under test is on another branch.
+- **Two checks sit beside the pinned gate scripts** (`postsignoff/integration/`): `run_complete_check.py` (the flow
+  finished; 20 checker metrics the gate does not read are 0) and `clk_cone_check.py` (every flop is a plain `dffq`
+  clocked from `clk` through buffers; the chip equivalence does not check clock connectivity).
+- **Do not edit** `scripts/signoff_gate.py`, `scripts/tt_precheck.sh`, `final_assembly/eqy_chip/run_chip_equiv.sh`
+  or `postsignoff/flow_gate/scripts/gds_notime_sha.py` without the verifier: its pin check
+  (`postsignoff/waived_verify/stage5/gate/pins_check.sh`) pins their hashes, and the CI fallback needs that check.
+  Their known gaps are listed in `postsignoff/audit/TRIAGE.md` (G1, G2, G3, G7).
+- **The clean branch** is the local branch `submission`: `physical-design` at 25c9e22f without `pd_flow/`, without
+  documents except `docs/info.md`, with comment-only edits and the signed-off GDS in `gds/`
+  (`postsignoff/submission/REPORT.md`). A change to the design goes to `physical-design` first; rebuild the clean
+  branch from it with `postsignoff/submission/edits.py`, then run the acceptance script on its head.
+- **Audits:** `postsignoff/audit/` (two reports as handed back, `TRIAGE.md`, the whole-core proof in `compose/`,
+  the GDS XOR in `xor/`).

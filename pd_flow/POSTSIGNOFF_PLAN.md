@@ -1,6 +1,7 @@
 # Post-signoff fixes: scoping and agent plan (2026-11-26)
 
-**Status (2026-11-27 10:10 EST): phases 1 and 2 complete; phase 3 next.**
+**Status (2026-11-27 17:15 EST): phases 1, 2 and 3 complete. Open: the first real TT CI build, which waits for
+the owner's push.**
 - **Phase 1:** all seven agents reported and were checked (table "Phase 1 results"). The patches of D, F and G
   are applied and committed with the evidence. B's gate-level test fix landed in the version its independent
   verifier approved (`postsignoff/gl_verify/gl_test_v2.patch`).
@@ -8,7 +9,9 @@
   cap and fanout violations at all 9 corners). The verifier passed the physical gate on both architectures.
   Density stays waived. Open condition: the first real TT CI build (section "Phase 2, implementation and
   physical gate").
-- **Phase 3:** repo audit by two Fable agents, then the clean submission branch (see "Queued phases").
+- **Phase 3:** done. Two audits found no blocker (`postsignoff/audit/`). The clean local branch `submission`
+  (ca67175f) rebuilds to the identical layout on both architectures (`postsignoff/submission/REPORT.md`).
+  Section "Phase 3" at the end.
 
 ## Queued phases (user, 2026-11-27, while phase 1 was running)
 > "when this task is done, spawn 2 agents at opus 5.5 max to attempt to fix every waviered issue. For the slew
@@ -342,3 +345,25 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
   (generator inputs), `~/ttharden/orch_7026faf_arm64` and `_amd64` (the accepted builds),
   `~/ttharden/wv_r3p_r3d_arm` and `_amd` (rehearsals), `~/ttharden/orch_c4643b6_arm64` (previous layout).
 
+## Phase 3 (2026-11-27, 10:35 to 17:15; interrupted by the usage limit from 11:15)
+- **Audits** (two Fable 5.2 agents at default effort, on commit 25c9e22f; reports as handed back in
+  `postsignoff/audit/`):
+  - A, design and submission readiness: no blocker. It produced the keep and remove lists the clean branch
+    follows and showed that the files to remove are read by nothing that stays.
+  - B, the `pd_flow/` evidence, the behaviour chain and the gates: no blocker. It reproduced every quoted hash
+    and metric from the two clean builds. It found two gaps in the evidence (the composition step was prose; the
+    chip equivalence does not check clocks), fail-open paths in the gate and acceptance scripts (none taken at
+    7026faf), and stale text.
+  - What each finding led to: `postsignoff/audit/TRIAGE.md`.
+- **Acceptance tooling** (commit 8429e61c): `final_signoff.sh` and `expect_compare.sh` reworked, new
+  `clk_cone_check.py` and `run_complete_check.py`, 50 control cases plus a wrong-reference run of the whole script.
+  The four scripts the verifier pins are unchanged, so its pin check still holds (71 of 71 on both 7026faf
+  builds, `postsignoff/audit/pins_head/`).
+- **Clean branch `submission`** (local, ca67175f; `postsignoff/submission/REPORT.md`): removals, comment-only
+  edits, the signed-off GDS and LEF. Acceptance of its head: `FINAL_SIGNOFF: PASS`, 20 of 20 items identical to
+  the signed-off build on arm64 and on CI's amd64 image.
+- **Kept outside the repo, in addition to the list above:** `~/ttharden/orch_sub_ca67175_arm64` and `_amd64` (the
+  clean branch's builds).
+- **Not done, on purpose:** nothing was pushed; the pinned gate scripts were not edited; the untracked files that
+  were in the working tree before this work (`TEST_PLAN.md`, two precheck directories, one layout review
+  directory) were left alone.

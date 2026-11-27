@@ -1,9 +1,11 @@
 # Workflow progress (MASTER_WORKFLOW.md)
 
-- Current module: 2 max_reg (module 1 ripple_add COMPLETE, `modules/ripple_add/REPORT.md`)
-- Phase: FINAL ASSEMBLY DONE (3dbdad1). Signoff 43,295.9 um2 (-7.53%), cap 0, KLayout DRC clean on final GDS, TT precheck 12/12, chip EQY PASS. Review page: https://claude.ai/artifact/9RzCmkTox6NV165Q66Xpje. Open: D15 zero slew (deferred by user).
+- Module work: closed. The chip integrates attention_controller a11, mac_unit c09 and divider c06; `project.v`,
+  ripple_add, max_reg and exp_lut keep the golden text (`FINAL_EQUIVALENCE.md` sections 1 and 2). The ripple_add
+  standalone block was not integrated (D3; `modules/ripple_add/REPORT.md`).
+- Previous layout (superseded by the next line): final assembly done (3dbdad1). Signoff 43,295.9 um2 (-7.53%), cap 0, KLayout DRC clean on final GDS, TT precheck 12/12, chip EQY PASS. Review page: https://claude.ai/artifact/9RzCmkTox6NV165Q66Xpje. D15 (zero slew) was open at that point; the next line's layout meets it.
 - **Current layout (2026-11-27, commit 7026faf): 43,544.0 um2 (-7.00% against the baseline; +248.1 for the slew fix). Slew, cap and fanout violations 0 at all 9 corners (D15 met), setup +41.29 ns, hold +0.116 ns, DRC/LVS/antenna 0, TT precheck 12/12, chip EQY PASS.** Timestamp-free GDS hash `2b6f65fe...`. It replaces the layout of the line above. `REPORT.md` section 10; review page https://claude.ai/artifact/Rk7eWafJ4TnfLiz5T7PAkd.
-- Post-signoff work (2026-11-27): plan and live status in `POSTSIGNOFF_PLAN.md`; evidence in `postsignoff/`. Phase 1 (fix what the log review found) is applied in full: the gate-level test fix landed after its independent verification. Phase 2 (waived items) is complete: slew and the `RSZ-0065` warning are fixed (F7), density stays waived. Phase 3 (repo audit, clean submission branch) follows.
+- Post-signoff work (2026-11-27): plan and live status in `POSTSIGNOFF_PLAN.md`; evidence in `postsignoff/`. Phase 1 (fix what the log review found) is applied in full: the gate-level test fix landed after its independent verification. Phase 2 (waived items) is complete: slew and the `RSZ-0065` warning are fixed (F7), density stays waived. Phase 3 is complete (F8): two audits without a blocker (`postsignoff/audit/TRIAGE.md`) and the clean local branch `submission` (ca67175f), which rebuilds to the identical layout on both architectures (`postsignoff/submission/REPORT.md`).
 - Golden RTL: `pd_flow/baseline/original_rtl` (hashes in `pd_flow/baseline/SHA256SUMS`, HEAD 03de4ac)
 - Baseline: `PHASE0_AUDIT.md` (synthesis, harden, regression all recorded)
 
@@ -243,6 +245,19 @@
   - **Open condition:** the first real TT CI build must give the timestamp-free GDS hash `2b6f65fe...`
     (`REPORT.md` section 10). It needs a push, which is the user's call.
   - Density markers: still waived; nothing in the tile was changed for them.
+- F8 (P2, phase 3; 2026-11-27; `postsignoff/audit/`, `postsignoff/submission/`): **audits and clean branch.**
+  - Two Fable 5.2 audits of the repository at 25c9e22f: no blocker. Every hash and metric quoted for the
+    shipped layout reproduced from the two clean builds.
+  - Closed from the audits: the composition of the three changed modules is now one machine proof
+    (`postsignoff/audit/compose/`); clock connectivity of the netlist is checked (`clk_cone_check.py`); the
+    acceptance script no longer has a fail-open path (commit 8429e61c); stale text corrected.
+  - Not changed, known: the pinned gate scripts keep the gaps the audit lists (an unfinished run passes
+    `signoff_gate.py` alone; `tt_precheck.sh` can leave stale results in a reused directory). The acceptance
+    script covers both.
+  - Clean branch `submission` (local, ca67175f): 88 files; no `pd_flow/`, no documents except `docs/info.md`
+    (Tiny Tapeout requires it), comment-only edits, the signed-off GDS and LEF in `gds/` and `lef/`.
+    `FINAL_SIGNOFF: PASS` against the signed-off build: 20 of 20 items identical on arm64 and amd64.
+  - Not pushed. Open, as before: the first real TT CI build (F7).
 
 ## Blockers as raised at Phase 0 (resolved by D1 to D3)
 1. No SPICE simulator (ngspice/Xyce) on host or in the LibreLane container. Phase 4 requires
@@ -256,13 +271,18 @@
    reduces area, and otherwise keep the flat flow and report the macro as evidence.
 
 ## Exact next action
-See `POSTSIGNOFF_PLAN.md` (status line and the phase tables). Phases 1 and 2 are done. Next: phase 3, a
-two-agent audit of the whole repo, then a cleaned-up local branch for submission (final code and GDS only),
-proven to build the identical layout. Never push: the first real CI build (F7's open condition) waits for the
-user.
+Nothing is queued. Phases 1 to 3 of `POSTSIGNOFF_PLAN.md` are done and committed locally; nothing is pushed.
+What remains is the owner's:
+- push (the clean branch `submission`, or a merge into `main`), after re-checking Tiny Tapeout's moving
+  references (`postsignoff/audit/TRIAGE.md`, F2);
+- then the first real CI build: `gds`, `docs` and `test` green, and the artifact's timestamp-free GDS hash equal
+  to `2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf`. If it is not, the fallback of F7 applies.
 
 ## Completed modules
 - ripple_add: golden retained; standalone tetris block signed off (DRC/LVS clean, SPICE characterized); not integrated (D3).
+- max_reg, exp_lut: golden retained (contracts 17/17 and 16/16 on the shipped files).
+- mac_unit: c09 integrated (contract 24/24). divider: c06 integrated (23/23). attention_controller: a11 integrated
+  (15/15). The three together are proven against the golden core in one run (`postsignoff/audit/compose/`).
 
 ## Environment workarounds in place
 - sby/eqy: run with `/usr/local/bin/python3 ~/.local/bin/{sby,eqy}`

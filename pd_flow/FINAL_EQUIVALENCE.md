@@ -1,5 +1,9 @@
 # Final full-chip equivalence (chip assembly, 2026-11-26)
 
+**Updated 2026-11-27 for the shipped layout** (commit 7026faf, the slew fix; `REPORT.md` section 10). The RTL in
+`src/` has not changed since assembly, so sections 1 to 3 stand as written; section 3 now also has a machine proof.
+Section 4 names the results for the shipped netlist. The assembly-time results stay listed as history.
+
 **Claim.** The shipped chip (`src/` at assembly, top `tt_um_attention_head_gf`, OUTPUTS = 8) behaves like the golden
 top (`pd_flow/baseline/original_rtl/`, HEAD 03de4ac) at every pin from the first reset on, for every input sequence
 and every power-up state. The exceptions are the ones the frozen contracts already define: they are listed under
@@ -59,7 +63,7 @@ exp_lut gating 16/16 (+ smoke), all `all_ok` (`final_assembly/contracts/SUMMARY`
 | info.yaml | `4527249f645aa08cfaf1ced9b8c55da80dba6347ce6a680f3a87163884140f58` | `original_config/info.yaml`, same | identical (source list, pins, top) |
 
 `src/config.json` and `src/pnr_exclude_md.cells` are flow configuration (F1, F2, F3 and the placement lines); they do
-not enter the RTL. `src/accum.v` is untracked, empty, not in `info.yaml`, and not read by synthesis.
+not enter the RTL. Since the slew fix the flow configuration also includes `src/w1_pnr.sdc` and `src/w1_signoff.sdc`.
 
 ## 3. Composition: the RTL top equals the golden top
 
@@ -78,11 +82,21 @@ text. Substitute one changed module at a time:
 Each substitution keeps the module's port behaviour, so by transitivity the composed top equals the golden top at
 the pins from the first reset on, subject to the caveats below.
 
+**Machine proof of the composition (added 2026-11-27; audit B, finding B1).** The substitution above is an argument
+in prose: each contract proves one changed module with the golden versions of the others around it. One run now
+proves the three together. `postsignoff/audit/compose/run_compose.sh` builds the core from the six module files of
+`src/` (nothing from the frozen snapshot) and runs the controller contract on it against the golden snapshot:
+`seq_eq_8`, `seq_eq_4` and `seq_eq_2` are proven by k-induction and `fv_top_8` is proven, gating 15 of 15
+(`postsignoff/audit/compose/head/SUMMARY`). Seven single-line mutants, at least one in each of the six modules,
+are not proven. The lemma file is the tracked controller lemma file with the divider relations of the tracked
+divider lemma file. Every lemma is an assertion proven together with the port equality; nothing is assumed.
+
 ## 4. Shipped netlist ≡ composed RTL top; layout ≡ shipped netlist
 
 **Chip-level EQY** (`pd_flow/final_assembly/eqy_chip/run_chip_equiv.sh`, new at assembly): the signoff run's
 **post-route** netlist `final/nl/tt_um_attention_head_gf.nl.v` (with CTS buffers, repair buffers, resized cells and
-ties; the 1,579 portless filler, endcap and tap instances removed), against the 7 `src/` files.
+ties; the portless filler, endcap and tap instances removed: 1,579 at assembly, 1,549 in the shipped layout),
+against the 7 `src/` files.
 - Recipe: the frozen contracts' `eqy_rtl` recipe at tile level: GF180 7-track Verilog models for combinational cells
   plus liberty models for the flops (the controller contract's `gate/extract_cells.py`, read-only), EQY strategy sat,
   depth 1, every port and register bit matched by name and merged into one partition. That proves the next-state and
@@ -91,16 +105,36 @@ ties; the 1,579 portless filler, endcap and tap instances removed), against the 
   (314 of 314, 0 unmatched; 326 matched entities with the ports).
 - **Negative control:** the same netlist with `I0`/`I1` of one `mux2_1` (`_1074_`) swapped **FAILS** (EQY rc 2).
 - Results:
-  - **final signoff run** `/Users/samuelzhang/ttharden/attention_head_gf/runs/wokwi`: **PASS**
+  - **shipped layout** (commit 7026faf; clean builds on arm64 and on CI's amd64 image give the same netlist,
+    `faee98438c14315d`): **PASS** (`postsignoff/integration/signoff_7026faf/eqy_chip/RESULT`: eqy_rc=0, 314 flops,
+    0 unmatched, 326 matched entities); negative control FAIL as expected (`eqy_chip_negctl/`, eqy_rc=2). The
+    verifier's own run agrees (`postsignoff/waived_verify/stage5/review.txt`, check A7);
+  - assembly-time signoff run (the previous layout) `/Users/samuelzhang/ttharden/attention_head_gf/runs/wokwi`: **PASS**
     (`final_assembly/eqy_chip/final_signoff/RESULT`: eqy_rc=0, 314 flops, 0 unmatched); negative control FAIL as
     expected (`final_signoff_negctl/`, eqy_rc=2);
   - reference fa_ref (= wc_cap_f): PASS (`fa_ref/`); negative control FAIL (`fa_ref_negctl/`).
 - This needs the netlist to keep the RTL register names. It does for this chip (a11's `fsm_encoding = "none"` keeps
   `core.state`); it would not for the golden netlist, where Yosys recodes the FSM one-hot.
+- **What it does not cover: which net clocks a flop** (audit B, finding B2). The check compares next-state and
+  output functions; a netlist with one flop's CLK pin moved to a data net still passes it. The structural check
+  `postsignoff/integration/clk_cone_check.py` covers that part. On the shipped netlist every sequential cell is a
+  plain rising-edge `dffq` (no latch, clock gate, scan or falling-edge flop, no asynchronous set or reset), all
+  314 are clocked from port `clk` through 3 levels of non-inverting clock buffers (23 buffers), and the clock
+  network feeds nothing else except two dummy loads that the clock tree step adds (`clkload0`, `clkload1`,
+  outputs unconnected). Its controls: 3 correct inputs pass and 16 mutated or mis-specified ones fail
+  (`postsignoff/integration/controls_v3/`). It is a step of `postsignoff/integration/final_signoff.sh`.
 
 **LVS** (Netgen, in the signoff harden) compares the layout against the shipped power-aware netlist
 (`final/pnl/*.pnl.v`): `design__lvs_error__count` 0 at the final signoff (all LVS difference counts 0,
-`final_assembly/signoff/final_metrics.json`).
+`final_assembly/signoff/final_metrics.json`), and 0 again for the shipped layout (`final/metrics.json` of both
+7026faf builds).
+
+**The GDS** (audit B, finding X1). LVS extracts from the DEF (`MAGIC_EXT_USE_GDS` is off, the default), and the
+flow's XOR of the Magic and KLayout streams is off in the Tiny Tapeout template (`RUN_KLAYOUT_XOR` 0). So no flow
+step compares the final GDS, which is Magic's stream, with an independent stream of the same DEF. Run by hand
+with LibreLane's own XOR script: the shipped GDS against KLayout's stream of a clean rebuild differs on 0 of
+22 layers; against the previous layout it differs in 31,078 places (`postsignoff/audit/xor/`). The in-flow
+KLayout DRC and the Tiny Tapeout precheck both read the final GDS.
 
 ## 5. Caveats
 
@@ -122,9 +156,11 @@ ties; the 1,579 portless filler, endcap and tap instances removed), against the 
   holds without T1; T1 matters only for the golden's own functional spec.
 - **Gate-level contracts** were run by the module agents on contract-recipe netlists, not on the shipped netlist;
   the shipped netlist is covered by §4 and LVS.
-- **Testbench limits (not part of the argument).** The TT GL test (`test/` `make GATES=yes`) fails at 31 ns on the
-  golden baseline netlist as well (X from unreset flops with the PDK UDP models). With zero-initialised flop models
-  the project's gate-level top test passes on the shipped netlist (nl and pnl: 3 pass, 1 skip). With random-initialised
-  models it fails at 31 ns on the shipped netlist and on wc_ref2 (golden controller) alike: those models ignore the
-  t = 0 clock edge, so the harness's 3-clock reset gives only 2 real edges, the unreset `cs_sync[2]` can still read 0,
-  and `idle && start && cont` pulses SCK with CS# high. Golden behaviour, not an assembly change (REPORT.md).
+- **Testbench limits (not part of the argument; corrected 2026-11-27, `REPORT.md` section 3).** The TT GL test as
+  it was at assembly failed at 31 ns, on the golden baseline netlist as well. The cause was the test, not the
+  design: its reset gave 2 rising clock edges instead of the documented 3 (the clock starts high, and the PDK UDP
+  flops ignore that first X-to-1 step), so the unreset CS# edge-detect flop kept its power-up value and a false
+  start followed. The random-init failures this paragraph used to call "golden behaviour" were that false start.
+  With the fixed test (3 real edges; a random 0 or 1, set once, for each flop the UDP leaves X) the gate-level
+  test passes on the shipped netlist and on the baseline netlist: 3 pass, 1 skip (`postsignoff/gl_test/`,
+  `postsignoff/gl_verify/`).

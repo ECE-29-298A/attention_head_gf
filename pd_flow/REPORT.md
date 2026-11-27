@@ -1,6 +1,6 @@
 # MASTER_WORKFLOW: consolidated report (`tt_um_attention_head_gf`, GF180)
 
-Date: 2026-11-26 (sections 1 to 8); sections 9 and 10 added 2026-11-27. Branch: `physical-design`.
+Date: 2026-11-26 (sections 1 to 8); sections 9 to 11 added 2026-11-27. Branch: `physical-design`.
 - **Objective:** area only.
 - **Constraints:**
   - cap = 0 (D13);
@@ -108,6 +108,10 @@ all six report all_ok (`final_assembly/contracts/SUMMARY`):
 
 - **ripple_add contract:** it still has its frozen exhaustive items (N ≤ 12). That module was not changed, so D9's
   amendment was never applied to it.
+- **Simulation items that still gate** (D9 allows sampled simulation as non-gating smoke only): max_reg's frozen
+  contract has 4 simulation items, and the controller contract counts its three sampled end-to-end simulations
+  (`e2e_8/4/2`) among its 15 gating items. Each contract's proofs gate as well, so no acceptance rests on a
+  simulation.
 - **Full-chip equivalence:** see `FINAL_EQUIVALENCE.md`.
   - Chip EQY (`final_assembly/eqy_chip/`) proves the shipped post-route netlist equivalent to the `src/` RTL top:
     **PASS**, 314/314 flops matched.
@@ -293,7 +297,8 @@ capacitance signoff extracts, and nothing repairs slew afterwards.
   found a warning class the first proposal added, found that the placement step fails open in three directions
   (and wrote the check that closes them), and found 46 µm² of unneeded upsizing.
 - **Physical gate, verifier: PASS on both builds** (`postsignoff/waived_verify/stage5/review.txt`). Its whole
-  checklist passes with its own tools, its pin check passes 67 of 67 on each build, and every output equals
+  checklist passes with its own tools, its pin check passes 67 of 67 on each build (71 of 71 with the stage-5 script at the commits after 7026faf:
+  `postsignoff/audit/pins_head/`), and every output equals
   the rehearsal's apart from the raw GDS hash (timestamps) and, on amd64, the thread numbers in the file names of one step's
   per-corner environment dumps.
 - **Acceptance of commit 7026faf, orchestrator** (`postsignoff/integration/signoff_7026faf/SUMMARY`):
@@ -302,7 +307,8 @@ capacitance signoff extracts, and nothing repairs slew afterwards.
   - both equal to the rehearsal the verifier reviewed, in all 8 layout views;
   - TT precheck 12/12 and the signoff gate 12/12 with zero slew and fanout bands;
   - chip equivalence of the shipped netlist to `src/` passes, and its negative control fails;
-  - gate-level test 3 pass, 1 skip; regression suites 6 of 6.
+  - gate-level test 3 pass, 1 skip; regression suites 6 of 6 (`signoff_7026faf/regress/SUMMARY`; that run tested
+    the repository working tree at the commit, not the clean mirrors).
 - **Identity of the layout:** netlist `faee98438c14315d`, powered netlist `39e40bccf5b20b9f`, DEF
   `ca68f66f6c46ab66`, ODB `a04a0edb51591ed0`, GDS without timestamps
   `2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf`.
@@ -341,3 +347,36 @@ against.
 
 **Review page:** `review_artifacts/slew_fix_r3d.html`, from spec `review_artifacts/specs/slew_fix_r3d.json`;
 published privately at https://claude.ai/artifact/Rk7eWafJ4TnfLiz5T7PAkd.
+
+## 11. Audits and the clean submission branch (2026-11-27, phase 3)
+
+**Result: no blocker from two independent audits, and a clean local branch `submission` that rebuilds to the
+identical layout.** Nothing was pushed.
+
+**Audits** (`postsignoff/audit/`; what each finding led to is in `TRIAGE.md` there):
+- Every hash and metric this report quotes for the shipped layout was reproduced from the two clean builds.
+- Two gaps in the evidence were closed. Neither was a defect of the design:
+  - the step "the three changed modules together equal the golden" was an argument in prose. It is now one
+    machine proof: the whole core against the golden core, `seq_eq_8/4/2` and `fv_top_8` proven, seven mutants not
+    proven (`postsignoff/audit/compose/`);
+  - the chip equivalence does not check which net clocks a flop. A structural check now does: all 314 flops are
+    plain D flops clocked from `clk` through 3 levels of buffers (`postsignoff/integration/clk_cone_check.py`).
+- The acceptance script had paths on which it could pass without checking (none was taken when 7026faf was
+  accepted). They are closed in commit 8429e61c, with controls.
+- **Known and left:** `scripts/signoff_gate.py` on its own passes a run whose flow did not finish, and
+  `scripts/tt_precheck.sh` can leave stale results in a reused output directory. Both scripts are pinned by the
+  verifier's pin check, which the CI fallback needs, so they were not edited. The acceptance script covers both
+  cases (`run_complete_check.py`, fresh precheck directories).
+- The final GDS is Magic's stream, and the flow's XOR against KLayout's stream is off in the template. Run by
+  hand: 0 differences on 22 layers (`postsignoff/audit/xor/`).
+
+**Clean branch** (`postsignoff/submission/REPORT.md`): `submission` at ca67175f, 88 files.
+- Removed: `pd_flow/`, every document except `docs/info.md` (Tiny Tapeout's docs action requires it), the sources
+  that are not in the design with their test, the 4.8 GB PDK submodule, older studies and tool leftovers.
+- Edited: comments only, in ten files, where they cited removed material.
+- Added: the signed-off GDS and LEF (`gds/`, `lef/`).
+- Acceptance of its head (`postsignoff/submission/signoff_ca67175/SUMMARY`): `FINAL_SIGNOFF: PASS`. Both clean
+  builds equal the signed-off build in all eight layout views and all 312 metrics; precheck 12/12, gate 12/12,
+  chip equivalence, clock check, gate-level test and the 6 regression suites pass.
+
+**Open:** the first real TT CI build, as in section 10. Pushing is the owner's decision.

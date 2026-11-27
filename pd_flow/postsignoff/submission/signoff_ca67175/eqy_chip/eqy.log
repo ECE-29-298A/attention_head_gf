@@ -1,0 +1,18 @@
+EQY 16:58:58 [chip] read_gold: starting process "yosys -ql chip/gold.log chip/gold.ys"
+EQY 16:58:58 [chip] read_gold: finished (returncode=0)
+EQY 16:58:58 [chip] read_gate: starting process "yosys -ql chip/gate.log chip/gate.ys"
+EQY 16:58:59 [chip] read_gate: finished (returncode=0)
+EQY 16:58:59 [chip] combine: starting process "yosys -ql chip/combine.log chip/combine.ys"
+EQY 16:58:59 [chip] combine: finished (returncode=0)
+EQY 16:59:00 [chip] partition: starting process "cd chip; yosys -ql partition.log partition.ys"
+EQY 16:59:01 [chip] partition: finished (returncode=0)
+EQY 16:59:01 [chip] run: starting process "make -C chip -f strategies.mk"
+EQY 16:59:01 [chip] run: Running strategy 'sat' on 'tt_um_attention_head_gf.config_chain.0'..
+EQY 16:59:03 [chip] run: Proved equivalence of partition 'tt_um_attention_head_gf.config_chain.0' using strategy 'sat'
+EQY 16:59:03 [chip] run: /Applications/Xcode.app/Contents/Developer/usr/bin/make -f strategies.mk summary
+EQY 16:59:03 [chip] run: finished (returncode=0)
+EQY 16:59:03 [chip] Successfully proved equivalence of partition tt_um_attention_head_gf.config_chain.0
+EQY 16:59:03 [chip] Successfully proved designs equivalent
+EQY 16:59:03 [chip] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:04 (4)
+EQY 16:59:03 [chip] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:04 (4)
+EQY 16:59:03 [chip] DONE (PASS, rc=0)
