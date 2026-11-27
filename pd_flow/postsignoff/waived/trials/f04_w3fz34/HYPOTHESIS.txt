@@ -1,0 +1,6 @@
+f04_w3fz34 (parent: t34_w3it, the W3 candidate; changes: placement frozen after step 32 (placements/fz34 from
+t34's own step-32 DEF), and no LAYERS_RC / no post-GRT repair (frozen placement cannot take post-GRT resizes)).
+Config: 33-net set_load spec of t34, DESIGN_REPAIR_MAX_WIRE_LENGTH unset (no RSZ-0065).
+Hypothesis: step-32 delta +250.25 (t34's, measured); without F3 the step-32 netlist re-buffers ~14 nets, placed by
+freeze.py at their own step-32 positions. If slew is 0 the W3 cost drops from +414.9 to about +250; residual
+violators feed the next spec iteration.

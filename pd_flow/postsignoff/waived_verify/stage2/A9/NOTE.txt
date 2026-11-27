@@ -1,0 +1,8 @@
+A9 (stage 2): gate-level test with HEAD's committed test (c4643b6: 3 real reset edges), no GL_PATCH.
+- tools/gl_test.sh takes test/ from TEST_FROM=~/ttharden/wvv_head (HEAD mirror; test tree sha 9366259371c54ba5) and
+  src/ from the run's own mirror; the signature records the test tree and the comparison requires it to match.
+- Reference: orch_head_17808ff (REF) with HEAD's test -> ref_headtest/gl_signature.json: make_rc 0,
+  end_to_end_flash_and_host pass @708,180 ns, hardware_matches_python_model pass @931,760 ns,
+  continue_runs_share_pass_one pass @1,644,800 ns, real_smollm_head skip. The script exits 1 in this
+  no-reference mode only because it counts the skip as "not pass" (ref_headtest.stdout); the test itself passed.
+- wv_t38_amd64 and wv_t34_w3it against that signature: SAME (rc 0), see *.stdout.

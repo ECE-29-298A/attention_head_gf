@@ -1,0 +1,9 @@
+after the handoff (step 33 output) per step: moved / flipped in place / flipped total / added / removed (std cells, FIXED excluded)
+n03  34 DPL  moved   0 (max  0.00 um)  flipped in place  67  flipped total  67  added  0 {}  removed 0
+n03  35 CTS  moved   7 (max  8.96 um)  flipped in place  22  flipped total  27  added 26 {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'clkinv_4': 1, 'clkinv_1': 1}  removed 0
+r3a  34 DPL  moved   0 (max  0.00 um)  flipped in place  59  flipped total  59  added  0 {}  removed 0
+r3a  35 CTS  moved   7 (max  8.96 um)  flipped in place  24  flipped total  29  added 26 {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'clkinv_4': 1, 'clkinv_1': 1}  removed 0
+r3c  34 DPL  moved   0 (max  0.00 um)  flipped in place  62  flipped total  62  added  0 {}  removed 0
+r3c  35 CTS  moved   7 (max  8.96 um)  flipped in place  23  flipped total  28  added 26 {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'clkinv_4': 1, 'clkinv_1': 1}  removed 0
+r3d  34 DPL  moved   0 (max  0.00 um)  flipped in place  63  flipped total  63  added  0 {}  removed 0
+r3d  35 CTS  moved  81 (max 19.60 um)  flipped in place  29  flipped total  78  added 25 {'clkbuf_8': 3, 'clkbuf_4': 20, 'inv_4': 2}  removed 0

@@ -1,0 +1,11 @@
+r3a (round 3, experiment a; parent n03). One variable against n03: the set_load spec drops _0865_, _0009_, _0659_
+and _0633_ (33 nets; verifier stage3/review.txt E5). The placement is regenerated with n03's freeze.py arguments
+from this spec's own step-32 DEF (probe p_r3a, sha16 dd4683e6f65f76d9: same instance names and connectivity as
+p_n01, only _1152_, _1479_, _1228_, _1254_ back at their REF masters, step-32 delta +243.67 against n03's +289.77),
+so the --heavy list (scripts/tetris/heavy_n03.txt) is unchanged. fz_r3a differs from fz_n03 in 34 cells (the
+legalizer settles differently around the narrower cells); the HPWL of n03's 40 worst nets is unchanged except
+core.pos[5] (+2.8 um) and _0891_/_0871_ (shorter); net24 290.4 um in both.
+Hypothesis: about +252.5 um2 (+243.67 at step 32 plus n03's CTS +8.78 if the leaf assignment repeats), slew, cap
+and fanout 0 at all 9 corners, worst slew near n03's 2.93 ns; the four nets stay below 3.0 ns (the verifier's
+what-if on n03's routes gave 2.49 / 2.62 / 2.72 / 2.76 ns). Risk: the 34 moved cells re-roll some routes, and
+net24's cap ratio (0.9949 in n03) may go over the limit, which fails the harden (MAX_CAP_VIOLATION_CORNERS *).

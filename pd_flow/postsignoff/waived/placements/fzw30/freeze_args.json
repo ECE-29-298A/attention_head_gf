@@ -1,0 +1,10 @@
+{
+ "argv": [
+  "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi",
+  "/Users/samuelzhang/ttharden/wv_t30_cl85/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def",
+  "placements/fzw30"
+ ],
+ "ref_def": "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi/35-openroad-cts/tt_um_attention_head_gf.def",
+ "ref32_def": "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def",
+ "s32_def": "/Users/samuelzhang/ttharden/wv_t30_cl85/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def"
+}

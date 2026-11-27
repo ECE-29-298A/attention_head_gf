@@ -1,0 +1,101 @@
+{
+ "placement_dir": "/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/placements/fz_h03",
+ "run": "/Users/samuelzhang/ttharden/wv_h03/runs/wokwi",
+ "placed": 1349,
+ "s32_sha16": "2d9d88b24c408fdd",
+ "s32_expected": "2d9d88b24c408fdd",
+ "s32_match": true,
+ "unresolved": [],
+ "s32_not_placed": [],
+ "landed": true,
+ "not_landed": [],
+ "not_landed_count": 0,
+ "after_handoff": [
+  {
+   "step": "34-openroad-detailedplacement",
+   "moved": 0,
+   "max_um": 0,
+   "total_um": 0,
+   "flipped": 57,
+   "resized": {},
+   "added": {}
+  },
+  {
+   "step": "35-openroad-cts",
+   "moved": 50,
+   "max_um": 21.28,
+   "total_um": 417.2,
+   "flipped": 58,
+   "resized": {},
+   "added": {
+    "clkbuf_8": 3,
+    "clkbuf_4": 20,
+    "inv_4": 2
+   }
+  },
+  {
+   "step": "41-openroad-repairdesignpostgrt",
+   "moved": 15,
+   "max_um": 20.16,
+   "total_um": 140.56,
+   "flipped": 15,
+   "resized": {
+    "_1052_": [
+     "oai21_1",
+     "oai21_2"
+    ],
+    "_1073_": [
+     "xor2_1",
+     "xor2_2"
+    ],
+    "_1167_": [
+     "xor2_1",
+     "xor2_2"
+    ],
+    "_1228_": [
+     "nor4_1",
+     "nor4_2"
+    ],
+    "_1605_": [
+     "clkinv_1",
+     "inv_2"
+    ]
+   },
+   "added": {
+    "buf_3": 1
+   }
+  }
+ ],
+ "final_vs_handoff": {
+  "moved": 62,
+  "max_um": 21.28,
+  "total_um": 548.8,
+  "flipped": 82,
+  "resized": {
+   "_1052_": [
+    "oai21_1",
+    "oai21_2"
+   ],
+   "_1073_": [
+    "xor2_1",
+    "xor2_2"
+   ],
+   "_1167_": [
+    "xor2_1",
+    "xor2_2"
+   ],
+   "_1228_": [
+    "nor4_1",
+    "nor4_2"
+   ],
+   "_1605_": [
+    "clkinv_1",
+    "inv_2"
+   ]
+  }
+ },
+ "final_overlaps": [],
+ "final_overlap_count": 0,
+ "final_offgrid": [],
+ "PASS": true
+}

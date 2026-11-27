@@ -1,0 +1,16 @@
+h01_prune_fix (parent: g04_mgp34c0, +313.9, slew 2/0/0: _0735_ 3.001 ns at max_ss). Config = g04 (no F3, LAYERS_RC
+x0.85, post-GRT repair with slew and cap margins 0) with the set_load spec changed (scripts/sdc/h01_prune_fix):
+  - removed 5 nets whose step-32 upsize the per-instance downsize what-if on g03's signoff parasitics shows unneeded
+    (worst ss slew after downsizing 2.70-2.79 ns: _0009_/_1152_, _0771_/_1373_, _0633_/_1228_, dq[9]/_2082_,
+    _0811_/_1417_; together 68.06 um2), analysis/down_g03;
+  - added _0735_ (g04's one violator, _1335_ oai221_1 -> oai221_2 expected, +24.15) and two cheap near-limit nets
+    (core.mac.sel[1] 2.937 ns, _1948_ dffq_1->2 +4.39; _0659_ 2.887 ns, _1254_ and2_1->2 +2.20).
+New step-32 netlist, so a new probe (p_h01_prune_fix) and a new frozen placement (placements/fzh01) first.
+Hypothesis: about +313.9 - 68.06 + 30.74 = +276.6 with slew 0 at 9 corners; the post-GRT repair re-fixes any pruned
+net its global-route estimate flags (cost then shows as a post-GRT resize). If pruned nets violate at signoff, the
+what-if margin (7-10 %) is not enough under the route changes and the pruned set must shrink.
+Addendum after the probe (measured, before the harden): step 32 is order-dependent. p_h01 gives +219.52 at step 32
+(-30.73 against g03, not -37.32): _1158_ (nand2, net _0563_) and _1162_ (oai21, net _0567_) are no longer upsized
+there (lighter loads after the pruning), _1334_ goes aoi211_2 -> _4. The g03 what-if says both nets violate without
+their upsizes (3.47 and 3.82 ns), so the post-GRT repair has to take them (+8.78, +26.34): expected total about
++318, slew 0. Built from HEAD 2416bc5 with MAX_SLEW_VIOLATION_CORNERS ["*"] (checker only).

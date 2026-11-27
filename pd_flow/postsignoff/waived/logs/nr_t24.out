@@ -1,0 +1,3 @@
+net_report: corner max_ss_125C_3v00 parasitics /Users/samuelzhang/ttharden/wv_t24_cl/runs/wokwi/55-openroad-rcx/max/tt_um_attention_head_gf.max.spef rows 1400 max_slew_violation_count 0
+net_report: corner min_ss_125C_3v00 parasitics /Users/samuelzhang/ttharden/wv_t24_cl/runs/wokwi/55-openroad-rcx/min/tt_um_attention_head_gf.min.spef rows 1400 max_slew_violation_count 0
+net_report: corner nom_ss_125C_3v00 parasitics /Users/samuelzhang/ttharden/wv_t24_cl/runs/wokwi/55-openroad-rcx/nom/tt_um_attention_head_gf.nom.spef rows 1400 max_slew_violation_count 0

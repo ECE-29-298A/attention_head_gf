@@ -1,0 +1,7 @@
+t24_cl     MATCH  area 43904 (+608.1) slew 0/0/0 ttff 0 cap 0 fo 0 setup 41.002 hold 0.0958 drc 0/0/0 lvs 0 ant 0/0 wl 48986 rsz65 1 nl 2ea5789c7e34b482 rc 0
+t30_cl85   MATCH  area 43693.3 (+397.4) slew 0/0/0 ttff 0 cap 0 fo 0 setup 40.99 hold 0.1002 drc 0/0/0 lvs 0 ant 0/0 wl 48624 rsz65 1 nl 31ab40362ff60565 rc 0
+t34_w3it   MATCH  area 43710.8 (+414.9) slew 0/0/0 ttff 0 cap 0 fo 0 setup 40.785 hold 0.1037 drc 0/0/0 lvs 0 ant 0/0 wl 48666 rsz65 None nl ffd2e4cee240ff46 rc 0
+t26_cl90   MATCH  area 43697.7 (+401.8) slew 10/0/0 ttff 0 cap 0 fo 0 setup 40.776 hold 0.0954 drc 0/0/0 lvs 0 ant 0/0 wl 48701 rsz65 1 nl 85942a8b1f4199ea rc 0
+t27_cl80   MATCH  area 43693.3 (+397.4) slew 2/0/0 ttff 0 cap 0 fo 0 setup 40.847 hold 0.1 drc 0/0/0 lvs 0 ant 0/0 wl 48564 rsz65 1 nl a503eb569cee8360 rc 0
+t33_w3b    MATCH  area 43680.1 (+384.2) slew 13/2/0 ttff 0 cap 0 fo 0 setup 40.896 hold 0.0998 drc 0/0/0 lvs 0 ant 0/0 wl 48886 rsz65 None nl 666dcdf7e927462d rc 0
+ALL MATCH

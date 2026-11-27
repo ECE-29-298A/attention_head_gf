@@ -1,0 +1,5 @@
+n03 (sibling of n05, parent n01). n05's two moves plus --heavy on the 42 drivers and loads of the nets at >= 2.6 ns
+(fanout <= 4) in n01/h05/h06 (scripts/tetris/heavy_n03.txt): the legalizer shoves other cells first.
+HPWL (derived) vs n01: _0735_ 26.3, _0572_ 22.7 (25.5), _0380_ 34.2 (38.6), _0337_ 8.4 (12.9), core.pos[5] 70.8
+(61.3; 2.48 ns in n01), core.state[2] 56.8 (53.5; 2.57 ns). Hypothesis: +294.2, slew 0 with more margin on
+_0380_/_0572_ than n05; if n05 passes and n03 fails, the heavy list is not useful.

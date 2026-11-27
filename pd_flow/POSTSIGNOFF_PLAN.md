@@ -268,3 +268,24 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
   spent on cap margin: D13 is zero violations, met at every corner, and phase 1 showed the emulated CI image
   reproduces real CI artifacts bit for bit. The thin cap margin is reported to the owner. Sent to the creator
   at 08:04 as the final planning round, with the required corrections.
+
+### Phase 2, planning round 3 and gate closure (09:53)
+- **Experiment (creator, 3 hardens).** n03 without the four unneeded loads gave +252.5 but failed on one of the
+  four nets (`_0009_`, 3.083 ns). Keeping that one load passes at +267.8 (r3c). Moving the flop it drives 69 µm
+  toward its driver instead passes at **+248.1 (r3d)**, the final candidate.
+- **r3d:** 43,544.0 µm² (+0.57 %). Slew, cap and fanout 0 at all 9 corners. Worst slew 2.9148 ns (85 ps
+  margin); worst cap ratio 0.9776 (`fanout24/Z`, 0.1955 of 0.2 pF, 4.5 fF margin); setup 41.290 ns, hold
+  0.1164 ns. 33 P&R-only loads, 1,351 placed cells. No warning added; `RSZ-0065` removed.
+  `postsignoff/waived/plan/PLAN_round3.txt`, patch `plan/proposed_r3/final_r3d/final_r3d.patch`.
+- **Verifier, stage 4** (`postsignoff/waived_verify/stage4/review.txt`): **close the planning gate, approve
+  with changes.** Its full checklist passes on both rehearsals with r3d's pins, its controls fail as they
+  must, and it names no further experiment (what is left is at most 30.7 µm² at margins smaller than this
+  round's prediction errors). Required: its pin check on the implementation build, a complete fallback if a
+  real CI build is not hash-identical, and telling the owner that both margins are within route noise.
+- **Orchestrator checks on r3d:** patch applies at HEAD; rehearsal mirrors are HEAD plus the patch; my own
+  hashes agree across the trial and both rehearsals; my own computation of the dictionary pin matches; gate
+  12/12 with zero bands.
+- **Owner told** (session message, 09:53) that the cap and slew margins are thin and acceptance rests on an
+  identical build.
+- **Implementation:** the exact patch applied on a temporary local branch `w1-impl` with the two agents'
+  workspaces; `physical-design` moves to it only if the physical gate passes.

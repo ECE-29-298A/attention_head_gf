@@ -1,0 +1,6 @@
+g03_mgp34 (parent: t34_w3it, the W3 candidate; one change: the reference layout frozen with t34's step-32
+masters (placements/fz34) handed off through MANUAL_GLOBAL_PLACEMENTS). Config otherwise t34: 33-net spec,
+DESIGN_REPAIR_MAX_WIRE_LENGTH unset (no RSZ-0065), LAYERS_RC 0.85, post-GRT repair margin 0.
+Hypothesis: f04 (same placement, no post-GRT) left 13 pins on 3 nets (_0888_, _0476_, _0292_) at max_ss; the
+post-GRT repair fixes them (a buffer on _0888_, upsizes of _1052_ and _1780_): about +254.7 + 40 = +295, below
+both t34 (+414.9) and t30 (+397.4), with slew 0 at 9 corners and no RSZ-0065.

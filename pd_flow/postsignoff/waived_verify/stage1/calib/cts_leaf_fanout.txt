@@ -1,0 +1,7 @@
+Clock leaf nets (clknet_leaf*): fanout histogram and leaves carrying a CTS dummy load (clkload*), from each run's
+final/nl netlist; CTS-0207 count from its 35-openroad-cts log. Type: measured.
+  orch_head_17808ff  leaves 20  fanout [(11, 1), (16, 19)]  with dummy [(11, 1)]  CTS-0207 2
+  wvv_e0             leaves 20  fanout [(11, 1), (16, 19)]  with dummy [(11, 1)]  CTS-0207 2
+  wvv_e1             leaves 20  fanout [(11, 1), (16, 9), (17, 10)]  with dummy [(11, 1), (17, 10)]  CTS-0207 12
+  wvv_e2             leaves 20  fanout [(11, 1), (16, 9), (17, 10)]  with dummy [(11, 1), (17, 10)]  CTS-0207 12
+  wvv_e3             leaves 20  fanout [(11, 1), (16, 9), (17, 10)]  with dummy [(11, 1), (17, 10)]  CTS-0207 12

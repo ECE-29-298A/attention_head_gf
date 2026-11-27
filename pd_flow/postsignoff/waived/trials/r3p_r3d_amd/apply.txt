@@ -1,0 +1,17 @@
+mirror HEAD 7b53fead75b013dfccb0be8b9273aaf54d339b02
+before: ?? MIRROR_SYNC.txt
+/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/plan/proposed_r3/final_r3d/final_r3d.patch:1454: trailing whitespace.
+} 
+/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/plan/proposed_r3/final_r3d/final_r3d.patch:1579: trailing whitespace.
+} 
+/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/plan/proposed_r3/final_r3d/final_r3d.patch:1629: new blank line at EOF.
++
+warning: 3 lines add whitespace errors.
+git apply: OK
+after:  M src/config.json
+after: ?? MIRROR_SYNC.txt
+after: ?? src/w1_pnr.sdc
+after: ?? src/w1_signoff.sdc
+98d7c357d0276a80dead1a2b89e1facc7f41f20724b4fa63f53841ff614228f3  src/config.json
+9c6ef1228ebed4938b2fe88fc2bc3217483188247422cf80fb080bb7c287b8bd  src/w1_pnr.sdc
+34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78  src/w1_signoff.sdc

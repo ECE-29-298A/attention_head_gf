@@ -1,0 +1,479 @@
+WAIVED ITEMS W1 / W2 / W3: PLAN, ROUND 2 (planning round; supersedes the parts of PLAN.txt listed in §1)
+=========================================================================================================
+>>> SUPERSEDED (round 3): this file is the round-2 plan, kept for the record. The current plan is
+    plan/PLAN_round3.txt, an addendum (final candidate r3d, plan/proposed_r3/final_r3d/); the passages it
+    supersedes or corrects are marked like this one. Nothing was deleted.
+
+Status: planning round. The proposals below are patch files; nothing in the repo outside
+        pd_flow/postsignoff/waived/ was changed. Each patch was rehearsed from its exact text.
+Base:   repo HEAD b8492f4 (2416bc5 + one docs commit; src/, test/, info.yaml and tt/ are those of 2416bc5).
+        LibreLane 3.0.14, gf180mcuD, 1x1 tile, CLOCK_PERIOD 100 ns.
+Reference: ~/ttharden/orch_head_17808ff/runs/wokwi, 43,295.9 um2 (as in round 1).
+Labels: [measured] read from a named run or file; [derived] computed from measured data; [estimated] judgement.
+Paths are relative to pd_flow/postsignoff/waived/ unless they start with ~ or pd_flow/.
+Generated tables: plan/r2_tables.txt (scripts/plan_tables.py) holds every per-corner number quoted here.
+
+
+0. PROPOSAL IN BRIEF
+--------------------
+>>> SUPERSEDED (round 3): the primary below (n03, +298.6) is now the fallback. The proposal is r3d
+    (PLAN_round3.txt R3.0): +248.1 um2, 33 set_loads instead of 37, and one more placement move.
+    Correction (verifier stage 3, required change 10): "Cap 0" for n03 holds with a worst cap ratio of 0.9949
+    (net24, fanout24/Z 0.198989 of 0.2 pF at max_ss: 1.0 fF of margin); t36, which removed only the 300 um
+    limit from HEAD, violated on the same buffer (0.204261 pF).
+PRIMARY (W1 + W3): plan/proposed_r2/primary_n03/primary_n03.patch (trial n03)          [measured]
+  Area           43,594.5 um2, +298.6 (+0.69 %) against the reference.
+  Worst slew     2.9279 ns at max_ss (_1361_/S, net24), 72 ps under 3.0 ns; 29 pins above 2.85 ns, 0 above
+                 2.95 ns. 0 violations at all 9 corners. Cap 0, fanout 0.
+  Timing         setup WS min 41.374 ns (max_ss), hold WS min 0.1109 ns (max_ff).
+  Warnings       added: none. Removed: RSZ-0065 (W3). EST-0026: 0 (no post-GRT step).
+                 Log lines: ORD-0039 7 -> 8 (step 33 now runs; its metric stays 1).
+  Step list      identical to the reference's (74 steps, same names, nothing substituted, added or removed).
+  What it changes (only src/config.json plus two new SDC files):
+    - PNR_SDC_FILE: base.sdc + set_load on 37 nets (P&R only); SIGNOFF_SDC_FILE = byte copy of base.sdc;
+    - DESIGN_REPAIR_MAX_WIRE_LENGTH 300 -> 0 (W3: F3 off, so no RSZ-0065);
+    - MAX_SLEW_VIOLATION_CORNERS ["*"] (tightening: any slew violation fails the harden);
+    - MANUAL_GLOBAL_PLACEMENTS: all 1,351 std cells of the RepairDesignPostGPL netlist at legal sites
+      (the reference placement; the step-32 resized/added cells re-legalized; 2 loads moved next to their
+      drivers), applied by the stock step Odb.ManualGlobalPlacement right after RepairDesignPostGPL.
+    - No LAYERS_RC, no *_WIRE_RC_LAYERS, no post-GRT repair (round 1 needed all three).
+  Evidence level (t30's, plus round 2's additions): rehearsal from the exact patch on a clean HEAD mirror
+  (r2p_n03_arm) and CI's amd64 image (r2p_n03_amd) are identical to the trial in nl, pnl, DEF, ODB,
+  timestamp-free GDS and SPEFs without *DATE, and in all 312 metrics (the leakage digit too); A1 PASS,
+  A2 PASS, A3 v2 FAIL on exactly one key (MANUAL_GLOBAL_PLACEMENTS, §6 check 9), A7 EQY PASS with NEGCTL
+  failing, A9 GL test SAME as the reference, A11 PASS, TT precheck 12/12, signoff gate 12/12 with zero
+  bands, check_mgp PASS, area reconciled.
+
+ALTERNATIVE (W1 only, the 300 um F3 limit kept): plan/proposed_r2/alt_g02/alt_g02.patch (trial g02_mgpit1)
+  Area           43,675.7 um2, +379.8 (+0.88 %).                                         [measured]
+  Worst slew     2.9877 ns at max_ss (_1026_/ZN), 12 ps under the limit; 12 pins above 2.85 ns, 4 above
+                 2.95 ns. 0 violations at 9 corners. Cap 0, fanout 0.
+  Timing         setup WS min 41.599 ns, hold WS min 0.0946 ns.
+  Warnings       added: EST-0026 x1001 (in RepairDesignPostGRT's global route; rule in §5 R5).
+                 RSZ-0065 stays (1).
+  Step list      reference + openroad-repairdesignpostgrt (as round 1's t30).
+  What it changes: round 1's t30/t37 configuration (27-net PnR SDC here, LAYERS_RC 0.85 calibration, post-GRT
+  repair at 0 % slew margin, MAX_SLEW_VIOLATION_CORNERS ["*"]) plus MANUAL_GLOBAL_PLACEMENTS (1,354 cells).
+  Evidence: the same chain as the primary (identity arm64 and amd64, A1, A2, A3 (one key), A7, A9,
+  precheck, gate, check_mgp, area); A11 fails as it must (F3 kept). See plan/r2_tables.txt.
+
+PRIMARY AGAINST ALTERNATIVE: -81.2 um2, +60 ps of slew margin, no EST-0026, no RSZ-0065, 3 fewer config
+  keys of the P&R estimate (LAYERS_RC, SIGNAL/CLOCK_WIRE_RC_LAYERS) and no post-GRT step. Against round 1's
+  proposal t30/t37 (+397.4, 43 ps): -98.8 um2 and +29 ps.
+
+Every zero-slew result measured (cap 0, fanout 0, timing legal, all 9 corners)          [measured]
+    trial          area     worst slew (margin)   EST-0026  RSZ-0065  post-GRT  F3
+    n03 (primary)  +298.6   2.9279 (72 ps)        0         0         no        no
+    h05            +311.7   2.9683 (32 ps)        1001      0         yes       no
+    h06            +316.1   2.9668 (33 ps)        1001      0         yes       no
+    g03_mgp34      +371.0   2.9797 (20 ps)        0         0         yes       no
+    g02 (alt)      +379.8   2.9877 (12 ps)        1001      1         yes       yes
+    t30 / t37      +397.4   2.9569 (43 ps)        1001      1         yes       yes   (round 1)
+    t34            +414.9   2.9888 (11 ps)        1001      0         yes       no    (round 1)
+  Worst slews: scripts/net_report.sh on each run (analysis/<trial>/nets_spef_*_ss_*.tsv); for n03 it equals
+  the independent A2 value (2.927922 ns). t30/t34 values are the verifier's A2.
+  Cost of avoiding EST-0026: none in the no-F3 family. The least-area zero-slew result is also the one
+  without it (n03, 13.1 um2 below h05, the cheapest with it). In the F3 family every zero-slew result has it,
+  and an F3 build without the post-GRT step was not made (§11).
+
+W2 (density): unchanged recommendation, change nothing in the tile; text corrected as the verifier asked (§8).
+W3 (RSZ-0065): now in scope and removed by the primary (§9).
+
+
+1. WHAT CHANGED SINCE ROUND 1 (verifier stage 2 and the orchestrator's decisions)
+---------------------------------------------------------------------------------
+Superseded in PLAN.txt (kept there for the record; marked at its top):
+  - §0 W3 "keep F3" and §9's recommendation: superseded by measurement. The no-F3 primary is cheaper than
+    every F3 result (§0 table).
+  - §0/§2.3 "each net's signoff (OpenRCX) wire cap" and "only the PnR steps read it": wrong (W1-2, §2.2).
+  - §4 point 4 (TT CI cannot run re-sequenced stock steps; buf_3 the smallest buffer): corrected in §4.
+  - §6 gate list: replaced by §6 here (fail-closed).
+  - §7 "Tetris: not used": the round-2 proposals hand a placement to the flow (§7).
+  - R5 EST-0026 "estimated harmless": replaced by the measured rule (§5 R5).
+Verifier items and where each is answered:
+  W1-1 Built on HEAD (b8492f4, later than 2416bc5) and reproduced exactly on arm64 and amd64 (§3.1).
+  W1-2 Config comments and §2 corrected: who reads PNR_SDC_FILE; set_load values are fitted loads, not
+       the final RCX caps (shipped ratio measured, §2.2).
+  W1-3 Gate fail-closed: A3 v2 replaces check 9; A1's per-corner env and SDC hash in check 6;
+       SIGNOFF_SDC_FILE pinned (§6). A3 v2 needs one new, conditional allowance (§6 check 9).
+  W1-4 GL test unconditional (§6 check 11); run on both rehearsals: SAME as the reference.
+  W1-5 EST-0026 reported as a new warning with the measured rule (§5 R5); absent in the primary.
+  W1-6 Gate item for the first real TT CI build (§6 check 15).
+  W1-7 §4 claims corrected (§4).
+  W2   Metal4 fill built and precheck-clean (verifier's), margin quoted for the chosen candidate (§8).
+  W3   In scope; primary removes RSZ-0065, measured alternative kept with the same evidence (§9).
+  r32  Not used by either proposal. Both use the stock step Odb.ManualGlobalPlacement with no meta change,
+       so the r32 condition list does not apply; its analogue for this handoff is §6 check 9/10.
+Orchestrator decisions:
+  1 W3 in scope, least area with slew/cap/fanout 0, no RSZ-0065: primary n03.
+  2 EST-0026 counted for every candidate (§0 table, plan/experiments.csv column est0026_warnings).
+  3 Every candidate built from HEAD with mirror_sync, MAX_SLEW_VIOLATION_CORNERS ["*"] (g02's trial lacked it;
+    its rehearsal carries it and is identical to the trial), comments matching what the config does
+    (MAX_FANOUT comment and the F3 lines reworded in the primary; kept in the alternative, which keeps F3).
+
+
+2. THE PRIMARY FIX, EXACT
+-------------------------
+2.1 Files (plan/proposed_r2/primary_n03/; MANIFEST.txt lists the same hashes)            [measured]
+    primary_n03.patch  sha256 2fbdb26242caa1e6c4621ce2cd285e0f5a404381bf5684020150003e4d3b494d
+                       `git apply --check` passes at the repo root (HEAD b8492f4).
+    src/config.json    6ddb25a8cc17ee39... (1,514 lines; HEAD's is 138)
+    src/w1_pnr.sdc     7c4e5015398dc625... (base.sdc byte for byte, then 1 blank line, 5 comment lines and
+                       37 set_load lines; the alternative's: the same with 27)
+    src/w1_signoff.sdc 34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78 (= base.sdc)
+    MANUAL_GLOBAL_PLACEMENTS: 1,351 entries; sha256 of its canonical JSON (sort_keys)
+                       0848c84e8a9b2afc59d38ea3d5305bd0f1cef6c0d881ae78999b4a9c1a42f2bd
+    Generator: scripts/make_patch.py primary_n03 <dir>. It asserts that the new config.json, with comments
+    removed, equals the config the trial was built from, and that the SDC set_load lines equal the trial's.
+    Apply with plain `git apply` (default whitespace handling). base.sdc has trailing spaces and a final
+    blank line; `--whitespace=fix` would change w1_signoff.sdc, and A1/check 6 would then fail.
+    The new comments in src/config.json and w1_pnr.sdc cite pd_flow/postsignoff/waived/plan/PLAN_round2.txt and
+    scripts/tetris/freeze.py, which are untracked today; the implementation round has to commit them with the
+    patch (or change the citation).
+2.2 What each key does, and who reads it
+    PNR_SDC_FILE (w1_pnr.sdc). OpenSTA's set_load on a net replaces that net's estimated parasitics with a
+      lumped C (no wire R) in every P&R step. The 37 values were fitted over trial layouts: t34's 33 nets
+      (round 1) minus _0888_ (its driver nor4_4 is already the largest; fixed by placement, §2.3), plus
+      core.mac.sel[1] and _0659_ (added in h01) and _0476_, _0497_, _0080_ (fixed by h05/h06's post-GRT repair,
+      as was _0633_, already in t34's list), with _0563_ raised from 0.012299 to 0.022 pF
+      (scripts/sdc/n01/spec.json). They are not the nets' final RCX caps. On the shipped layout, RCX wire
+      cap / set_load = 0.53 to 1.44 (median 0.95; 11 of 37 nets above 1; -12.8 to +6.8 fF) [derived,
+      analysis/n03 net report, max_ss SPEF]; alternative 0.82 to 1.17 (12 of 27 above 1; -4.3 to +3.0 fF). The zero rests on the drivers being upsized enough, which the signoff
+      measures directly.
+      Readers [verifier stage 2 probes, on t37]: the P&R steps; RCX, CheckAntennas and FillInsertion
+      (RCX and antenna results unchanged; FillInsertion not probed, a geometric step); IRDropReport (its
+      power and IR drop include the set_loads, +1.1 to +1.7 %; power__total comes from STAPostPNR and is
+      unchanged). Signoff STA reads SIGNOFF_SDC_FILE.
+    SIGNOFF_SDC_FILE (w1_signoff.sdc = base.sdc byte for byte). Load-bearing: without it signoff reads the
+      P&R SDC (verifier probe p2). Pinned by A1 and A3.
+    DESIGN_REPAIR_MAX_WIRE_LENGTH 0: W3 (§9).
+    MAX_SLEW_VIOLATION_CORNERS ["*"]: Checker.MaxSlewViolations fails the harden on a violation at any of
+      the 9 corners. Layout-neutral (round 1: t30 = t37).
+    MANUAL_GLOBAL_PLACEMENTS: read only by Odb.ManualGlobalPlacement (step 33). It is present, non-null, in
+      that step's config.json alone among the 74 [measured, wv_h05 and the rehearsal]. Before W1 the step
+      existed in the reference and was skipped (variable unset).
+2.3 The placement (placements/fz_n03; freeze.py arguments in freeze_args.json; regenerated byte-identically)
+    freeze.py <ref run> <p_n01 step-32 DEF> placements/fz_n03 --move _1583_:34:383 --move _1336_:27:360
+             --heavy <scripts/tetris/heavy_n03.txt>
+    - Starting point: the reference harden's post-CTS placement (step 35 DEF of orch_head_17808ff), every
+      cell at its reference site; the reference's CTS cell sites kept free for CTS.
+    - The 40 cells step 32 resized and the 39 buffers it added are legalized by a per-row minimum-
+      displacement DP (order kept, taps respected), with single-cell hops between rows where they lower the
+      total. Flops weigh 50 (CTS sink set kept), as do 42 drivers and loads of nets at 2.6 ns or more in
+      n01/h05/h06 (--heavy). 121 existing cells moved, 527.5 um in total, at most 18.48 um [measured,
+      freeze_report.json].
+    - Two loads moved next to their drivers (--move):
+        _1583_ (nand2_1, load of _0888_) row 32 x 171.92 -> row 34 x 220.08 (asked site 383, legalized 387):
+          _0888_ HPWL 139.4 -> 95.2 um. Its other two nets lengthen: _0941_ 14.8 -> 55.2 um and
+          core.score_done 16.5 -> 69.4 um (signoff slew 0.59 / 0.60 ns in h06, 1.04 / 1.09 ns in n03).
+        _1336_ (xor2_1, the only load of _0735_) row 20 x 212.24 -> row 27 x 204.96: _0735_ 46.5 -> 26.3 um
+          (3.007 ns in n01, 2.644 in n03); _0736_ 19.3 -> 43.4 um (1.71 -> 2.20 ns).
+      HPWL: scripts/tetris/hpwl_cmp.py on fz_h06 / fz_n01 / fz_n03 [derived]; slews: analysis/<trial> max_ss
+      net reports [measured].
+    - The flow then: DPL moves nothing and flips 67 cells (mirroring), CTS legalization moves 7 cells (max
+      8.96 um) and adds its 26 cells; no later step moves, resizes or adds anything [measured, check_mgp].
+>>> SUPERSEDED (round 3, verifier stage 3 required change 10): CTS also flips 22 cells it does not move (27
+    counting the moved ones) and adds 26. The final candidate's numbers: PLAN_round3.txt R3.2.
+    Why this works [derived]: step 32 still runs at the reference's GPL positions (the step-32 DEF hash is
+    the one the placement was made from), so the set_loads upsize the same 37 drivers; then every cell sits
+    at its reference site, so the routes, and therefore the RCX loads, stay close to those the set_load values
+    were fitted on. No post-GRT clean-up is needed, so no EST-0026 and no LAYERS_RC calibration.
+2.4 Area against HEAD (scripts/tetris/area_recon.py; analysis/r2_checks/r2p_n03_arm/area_recon.txt) [derived]
+    step 32 +289.77, CTS +8.78 (one more dummy load, clkload2 clkinv_1 = 8.78 um2; clkload1 is clkinv_4
+    instead of inv_4, the same area), nothing after: +298.55, reconciled with the metric (+298.6, rounded to 0.1).
+    By class at final: 37 set_load drivers upsized +406.13; 7 other cells -24.15 (_1162_ oai21_2 -> _4 up,
+    _1165_ nor3_4 -> _2 and _1169_ aoi21_4 -> _2 down; clkload1 and 3 renumbered tie cells, area-neutral);
+    15 instances added +302.94 and 17 removed -386.36 (net by master: buf_4 -2, clkbuf_3 -1, clkinv_1 +1;
+    buf_3, clkbuf_4 and the tie cells renumbered, net 0).
+    CTS census (pd_flow/chip_tetris/scripts/cts_leaves.py, analysis/r2_checks/cts_*.json): 20 leaves in both,
+    3 clkbuf_8 + 20 clkbuf_4 and clkload0 clkinv_3 in both; leaf histogram 18x16, 1x(11 + clkinv_4),
+    1x(15 + clkinv_1) against the reference's 19x16, 1x(10 + inv_4). CTS area 834.18 vs 825.40. The alternative
+    keeps the reference histogram (19x16, 1x(10 + inv_4); clkload0 inv_4), CTS area 829.79.
+
+
+3. RESULTS AT EVERY CORNER
+--------------------------
+3.1 Identity (scripts/identity.py; analysis/r2_checks/identity_*.json)                    [measured]
+    Primary: trial n03 (arm64, edits applied by script) = r2p_n03_arm (arm64, exact patch, clean HEAD mirror)
+    = r2p_n03_amd (CI's amd64 image cip-librelane-amd64:3.0.14, shim_ci4):
+      nl   eaa25ce31f403d0fcf41c17c044f259a065abd876982579eb94dbacd929bd9cd
+      pnl  5ae52314bff47581af3193a709aee33371054204138f999353b35058bdc89f47
+      DEF  72e7bcb04b054ee1d3ba7e5099a383a6c1d89a10a7a16f26812a5c453d57c48b
+      ODB  a14117d48fb52cf6d96ab542843ed52fd5e5b57ba57bddf4748dde9291838d91
+      GDS, timestamp-free (gds_notime_sha.py)  49b2c275da2a3271d5987cfd76aff96fbd8b185ac096f6d67d96e0259bb4cd80
+      SPEF without *DATE (grep -v, the verifier's method): max 6b8d394b3e1a6029, nom 2e7d28a918f3a76c,
+      min a3345afc180f7343
+      final/metrics.json: all 312 keys equal in the three builds (no leakage-digit difference this time).
+      cip_compare.py arm64 vs amd64: 38 final files, 0 normalized differences; 74 steps, 0 differing.
+    Alternative: trial g02 = r2p_g02_arm = r2p_g02_amd (CI's amd64 image):
+      nl 9ba1aa4769eb50f2, pnl 569a10260d2aa7e1, DEF 6939d70144b2c5a4, ODB 594616d4984d5fca,
+      gds_notime 125775cc75d24f5da06e306876424a42b506c9f168b8a3fbf05538f2f1db91ed, SPEF without *DATE
+      max c9f645ece1164870, nom a46983f1145b0cc2, min dde2882a8d41b2e0. Metrics: trial = arm64 rehearsal in
+      all 314 keys; amd64 differs only in power__leakage__total (exempt, as t38 against t37). cip_compare:
+      0 differing steps of 75; the only normalized final/ differences are metrics.json and metrics.csv.
+3.2 Per corner: plan/r2_tables.txt (from A2, the verifier's independent OpenSTA with the frozen reference
+    environment, on the rehearsal builds). Primary: slew/cap/fanout 0 at all 9 corners; setup WS min 41.3737
+    (max_ss); hold WS min 0.1109 (max_ff); worst slew max_ss 2.927922, nom_ss 2.782124, min_ss 2.72486, tt/ff
+    none above 2.5 ns probed. Unannotated drivers 12, none with loads: 9 unused input ports and the outputs of
+    the three CTS dummies clkload0-2 (the alternative and the verifier's t34/t37 have 11; clkload2/ZN is new). Alternative: setup WS min 41.5992 (max_ss), hold WS min 0.0946 (max_ff), worst slew
+    max_ss 2.987697, nom_ss 2.817431, min_ss 2.746003; unannotated drivers 11, none with loads.
+3.3 Physical: route DRC 0, Magic DRC 0, KLayout DRC 0 (in-flow TT deck), illegal overlap 0, LVS 0, antenna 0;
+    TT precheck 12/12 and signoff gate 12/12 with --slew-band 0 --fanout-band 0 (A4/A5), both proposals.
+
+
+4. AREA, AND THE CORRECTED §4 CLAIMS (W1-7)
+-------------------------------------------
+Round-2 methods [measured, plan/experiments.csv]:
+  - Frozen reference placement handed off after step 32 (1a). Two handoffs:
+      r32 (MACRO_PLACEMENT_CFG + meta.substituting_steps, FIRM): f01-f04. Without post-GRT repair none reached
+      zero (f01 +276.6, 25/7/7 pins at max/nom/min ss; f03 +287.6, 17/7/0; f04 +254.7, 13/0/0). With it (f02)
+      RepairDesignPostGRT's own placement check failed (DPL-0033, 3 overlaps, rc 1) after it resized cells that
+      FIRM keeps in place (mechanism inferred), so r32 cannot use the post-GRT repair.
+      mgp33 (stock step Odb.ManualGlobalPlacement, PLACED, no step substituted): g01-n05. Works with and
+      without post-GRT repair.
+  - Results by family (slew pins at max/nom/min ss):
+      with post-GRT repair, F3:    g01 +388.6 11/0/0; g02 +379.8 0/0/0 (alternative)
+      with post-GRT repair, no F3: g03 +371.0 0/0/0; g04 +313.9 2/0/0; h01 +309.6 10/0/0; h02 +272.2 3/0/0;
+                                   h03 +300.8 5/2/0; h04 +296.4 2/0/0; h05 +311.7 0/0/0; h06 +316.1 0/0/0
+      no post-GRT repair, no F3:   n01 +294.2 2/0/0 (_0735_ 3.007 ns); n05 +294.2 2/0/0 (_0380_ 3.065 ns);
+                                   n03 +298.6 0/0/0 (primary); n02 step-32 probe only (+364.40 at step 32)
+  - What did not work, and why [derived from the net reports]:
+      pruning set_loads by a downsize what-if (h01/h02): the pruned nets drifted back over 3.0 ns with the
+      routes (+-10-20 % wire cap between trials on the same placement, e.g. _0572_ 0.0030-0.0052 pF);
+      insuring _0735_ with a set_load (n02): step 32 added 14 more buffers and upsized _1334_ (+74.6 at step
+      32) [measured]; the likely path (inferred, not traced) is the larger _1335_ input pins on net29 (fanout
+      16) and _0397_ (fanout 13), which step 32 then rebuffers. Placement fixed _0735_ instead (n03).
+  - The CTS lever is at most 8.78 um2 here (the reference's 825.40 at 20 leaves; 314 sinks at <= 16 per leaf
+    need 20).
+Corrected round-1 §4 statements:
+  - "+397.4 is the least area measured" stood for round 1; round 2 measured +298.6 (n03) and +379.8 (g02, F3).
+  - "The stock TT CI cannot run it without changing tt/ or .github/": wrong. LibreLane builds the flow from
+    meta (meta.flow may be a list of stock step IDs; meta.substituting_steps can remove, replace, append "+ID"
+    or prepend "-ID"), and tt_tool.py passes meta unchanged. Only a non-stock step would need tt/ changes.
+    The primary needs no meta at all.
+  - "buf_3 is the smallest buffer": true only under the project's EXTRA_EXCLUDED_CELLS. PDK LEF: buf_1 13.17,
+    buf_2 17.56, buf_3 21.95 um2.
+  - There is no stock in-place master swap after routing. Odb.InsertECOBuffers exists (experimental), but 23
+    buffers cost at least 504.9 with buf_3 and 403.9 with buf_2, above +397.4 (verifier's arithmetic).
+  - The in-place bound of round 1 (+256.85 / +270.02 [derived]) is still not reached: n03 is 28.6 above the
+    larger figure. The cheapest attempts below n03 each missed on one net (2-3 pins) at max_ss: h02 +272.2
+    (_0771_ 3.041 ns), n01 +294.2 (_0735_ 3.007), n05 +294.2 (_0380_ 3.065), h04 +296.4 (_0009_ 3.020).
+
+
+5. RISKS
+--------
+R1 Thin, chaotic margin. Primary 72 ps (29 pins above 2.85 ns at max_ss); alternative 12 ps. Any change to a
+   P&R input re-rolls the routes (n01 -> n05 -> n03 differ by placement edits of 1-2 cells, and their worst nets
+   differ). Mitigation: the build is deterministic (three identical builds of the primary on two
+   architectures), and MAX_SLEW_VIOLATION_CORNERS ["*"] fails a regressed harden instead of shipping it.
+   T14 (worst slew within 50 ps of 3.0 ns) flags the alternative (12 ps), not the primary (72 ps). Both meet
+   its condition anyway: amd64 parity and a second identical harden (trial = arm64 rehearsal = amd64).
+R2 Tied to synthesized names and to this netlist. The 37 set_load nets and the 1,351 placement names are yosys/
+   resizer names. Any change that reaches synthesis or step 32 (RTL, synthesis or repair config, LibreLane,
+   PDK) invalidates both.
+   - Placement: an unknown instance name exits step 33 with an error (placers.py), so the harden fails. A
+     netlist that keeps the names but changes elsewhere is caught by check_mgp (the step-32 DEF hash must be
+     the one the placement was generated from; every step-32 instance must be placed).
+   - set_load: OpenSTA only warns on an unmatched get_nets; check 8 counts the resolved set_loads.
+   - Regenerate both with scripts/tetris/freeze.py and the spec scripts after such a change.
+R3 Calibration (alternative only): LAYERS_RC 0.85 is empirical, as in round 1.
+R4 final/sdc carries the P&R constraints (61 set_load lines: 37 nets + 24 ports in the primary) [measured];
+   TT's submission does not ship it. Re-run STA by hand with base.sdc (w1_signoff.sdc), not final/sdc.
+R5 EST-0026 (W1-5). Measured rule (verifier, 19 of 19 trials; my round-2 runs agree, 12 of 12): the
+   RepairDesignPostGRT step prints 1,001 lines of "[WARNING EST-0026] Missing route to pin" (message limit)
+   when its global route needs a 3rd overflow-removal iteration ("Start extra iteration 3/50"), and 0 when it
+   needs 1 or 2. g01, g02, h01-h06 and both g02 rehearsals reached iteration 3 and have 1,001; g03 and g04
+   stopped at 2 and have 0. The final route ends with 0 overflow, and DRT, LVS, antenna and A1's annotation are clean, so
+   it does not reach the shipped layout. Primary: the step is not run, so 0 by construction. Alternative:
+   1,001, a new warning class to put to the owner as a waived item if the alternative is chosen.
+R6 CI architecture: identity shown on CI's amd64 image under emulation (§3.1); check 15 compares the first
+   real CI build.
+R7 signoff_gate.py defaults to --slew-band 381; run it with --slew-band 0 --fanout-band 0 (or change the
+   default, a tightening).
+R8 src/config.json grows to 1,514 lines, 1,351 of them placement data. It is generated, not hand-edited.
+R9 `git apply --whitespace=fix` would alter base.sdc's bytes in w1_signoff.sdc (fails closed at A1/check 6).
+R10 IR-drop report: includes the set_loads (+1.1 to +1.7 % on t37, verifier); informational only.
+
+
+6. PHYSICAL-GATE CHECKS FOR THE IMPLEMENTATION ROUND (fail-closed; replaces PLAN.txt §6)
+-----------------------------------------------------------------------------------------
+>>> SUPERSEDED (round 3): this gate list is replaced by PLAN_round3.txt R3.5 (checks 0-16 with the verifier's
+    stage-3 tools: input pins, A3 v3 with the dictionary pin, A13, step parity, the cap margin,
+    warning_census.py, netlist_diff.py; check 15 hard with a fallback).
+Every check below was run on both rehearsals in this round (results: analysis/r2_checks/<run>/, summary
+plan/r2_tables.txt).
+ 1. Clean build of the patched commit: mirror_sync without --allow-dirty; harden rc 0 with
+    MAX_SLEW_VIOLATION_CORNERS ["*"] (so rc 0 already means slew 0 at 9 corners).
+ 2. Layout identity with the rehearsal, on arm64 and on CI's amd64 image (W1-1): nl, pnl, DEF, ODB,
+    timestamp-free GDS and the three SPEFs without *DATE equal §3.1's hashes; final/metrics.json equal, with
+    power__leakage__total exempt on amd64. Tool: scripts/identity.py <a> <b> [--amd64]. Anything else: the
+    commit is not the rehearsed text; stop.
+ 3. pd_flow/scripts/signoff_gate.py <run> --slew-band 0 --fanout-band 0 --precheck <dir>: 12/12.
+ 4. pd_flow/scripts/tt_precheck.sh: 12/12 (3 and 4 together = the verifier's gate_physical.sh, A4/A5).
+ 5. Chip EQY plus NEGCTL (A7, eqy_check.sh): equivalent, and the negative control fails.
+ 6. Signoff SDC and environment (A1, check_drv_reports.py): at each of the 9 corners the step env sets the
+    reference values, sta.log read exactly one SDC with sha256 34c8f331..., the shipped netlist and SPEF were
+    read, 0 unannotated nets; slew 0, cap 0, fanout 0; report tables, counts and metrics agree.
+    SIGNOFF_SDC_FILE stays pinned.
+ 7. Independent STA (A2, check_independent_sta.py): PASS; unannotated drivers with loads 0; worst slew and the
+    pins above 2.85/2.95 ns reported (near-limit flag, R1).
+ 8. set_load resolution: the step-32 SDC (write_sdc) holds exactly 37 (alternative 27) set_load lines on nets,
+    plus the 24 on ports. Primary: 37 + 24 [measured].
+ 9. Nothing signoff measures changed (A3 v2, diff_signoff_config.py <ref> <run> --test-baseline <HEAD mirror>),
+    with the P&R SDC content rule, tighten-only *_VIOLATION_CORNERS and test/ against HEAD. Both rehearsals
+    differ from REF in allowed keys only, except MANUAL_GLOBAL_PLACEMENTS, which A3 v2 rejects (it is not on
+    PNR_ALLOW). Primary: 39 differences, that one not allowed; alternative: 86, the same one.
+    Proposed allowance (for the verifier to add, like the r32 flag): accept MANUAL_GLOBAL_PLACEMENTS only if
+      (a) it is non-null in exactly one step config, *-odb-manualglobalplacement (measured: 1 of 74), and
+          meta.flow and meta.substituting_steps are null;
+      (b) the step list equals REF's (alternative: plus openroad-repairdesignpostgrt), nothing substituted;
+      (c) the canonical sha256 of the dict equals the gate's pinned value (§2.1; alternative 715e7f40...);
+      (d) check 10 passes.
+    The handoff acts before routing and only on placement; every signoff step stays pinned by A3.
+10. Placement handoff (scripts/tetris/check_mgp.py <placement dir> <run>): the run's step-32 DEF hash is the
+    one the placement was generated from; every placement name resolves and every step-32 instance is placed;
+    in the step-33 DEF every instance is PLACED at its listed position and orientation with its step-32
+    master; final DEF without overlaps and on the site grid. Both PASS.
+11. GL test (A9, gl_test.sh), unconditional: SAME as the reference signature: pass at 708,180 / 931,760 /
+    1,644,800 ns, one skip.
+12. Warnings review against REF (metric classes, warning.log and step logs): primary none added; removed
+    RSZ-0065, the two "SDC_FILE is not defined" fallbacks and the max-slew corner list; ORD-0039 step-log lines
+    7 -> 8 (metric 1 in both). No LibreLane deprecation warning (unlike r32's MACRO_PLACEMENT_CFG). Alternative:
+    EST-0026 x1001 added, STA-1140 log lines +2 per library (metric 6 in both), RSZ-0065 kept.
+13. W3 (A11, check_w3.py), primary: 0 RSZ-0065 anywhere, DESIGN_REPAIR_MAX_WIRE_LENGTH 0, cap 0 at 9 corners.
+14. Area reconciliation (A6 analogue, scripts/tetris/area_recon.py): sum of resizes and added/removed cells
+    equals the metric delta to 0.1 um2.
+15. First real TT CI build of the implementation commit (W1-6): its timestamp-free GDS hash must equal §3.1's
+    (primary 49b2c275da2a3271...) before the GDS counts as signed off.
+16. Review page (analysis/review_r2/): placement drawn from the final DEFs, metrics against REF, verification
+    and decision; saved to pd_flow/review_artifacts/ and published privately when the change is committed.
+Tool note: the verifier's gl_test.sh, gate_physical.sh and run_sta_spef.sh create ~/ttharden/wvv_* scratch
+dirs, which this agent may not write. They were run from copies (scripts/vtools_r2/) whose only change is the
+scratch-dir and container prefix (scripts/vtools_r2/CHANGES.diff).
+
+
+7. TETRIS (method steps 1-12 and gates G0-G4; area objective of pd_flow/TETRIS_AREA_OBJECTIVE.md)
+------------------------------------------------------------------------------------------------
+Scope: a whole-chip placement handed to the flow after step 32. Its goal is not to save cell area (the
+handoff comes after the step that sets the cell area); it keeps the routes close to the reference's so that
+the step-32 sizing holds at signoff, and it shortens nets near the slew limit.
+ 1 Neighbours: the 17808ff harden is the contract: die, pins, PDN, taps/endcaps, rows and IO placement are
+   unchanged; steps 1-32 run as in the reference (the DEFs are identical through step 28, verifier).
+ 2 Real graph: the step-32 netlist of the candidate's own run (probe p_n01, s32_sha16 in freeze_report.json),
+   every non-fixed instance placed (check_mgp: 0 unresolved, 0 unplaced).
+ 3 Routing census: not redone; the reference routes this chip DRC-clean, and every trial routed DRC-clean.
+ 4 Grammar: not applicable (flat netlist, tool placement kept as the seed).
+ 5 Bounds: cell area is set at step 32 (+289.77 for this spec) and CTS (floor 825.40 at 20 leaves); the
+   placement can move neither below that. The W1 in-place bound is +256.85 / +270.02 [derived, round 1].
+ 6 Place for wires, then Tetris: minimum-displacement row DP for the resized/added cells, flops and near-limit
+   cells held, two loads moved to their drivers (§2.3).
+ 7 One reproducible trial: freeze.py with recorded arguments (freeze_args.json); fz_n03 regenerated byte-
+   identically from them; the generator's validator checks rows, sites, taps, reserved CTS sites, overlaps and
+   widths, and rejects a planted overlap (self-test) before writing.
+ 8 Route with placement fixed: the handoff is PLACED, not FIRM: DPL may flip (67) and CTS may legalize (7 moved,
+   <= 8.96 um); routing is the tool's. FIRM (r32) was tried (f01-f04) and dropped (it blocks the post-GRT
+   repair, f02).
+ 9 Classify failures with data: per-net signoff reports on every trial (analysis/<trial>/). n01: _0735_, a
+   46.5 um net to a far load; n05: _0380_, its driver shoved 6 um by a legalizer hop; h01/h02: pruned nets
+   returning with route noise.
+10 One relaxation at a time: n01 -> n05 (one move) -> n03 (cells held); n01 -> n02 (one spec net); each trial
+   records its parent and hypothesis (trials/<t>/HYPOTHESIS.txt).
+11 Finish the route: the stock flow's fill, DRC (route/Magic/KLayout), stream-out and LVS: all 0; TT precheck
+   12/12.
+12 Repeated object: not applicable (one tile; the precheck checks its boundary).
+Gates:
+ G0  chip EQY PASS with NEGCTL failing (A7); GL test SAME (A9). Behaviour unchanged.
+ G1  row/site legality: freeze.py validator and check_mgp (landed, 0 overlaps, on grid).
+ G2  DRC-clean with fill: route 0, Magic 0, KLayout 0 (in-flow TT deck), precheck 12/12.
+ G2.5 LVS 0.
+ G3  (area, replaces energy) +298.6 against the reference, attributed by class and step (§2.4), timing legal
+     at 9 corners, slew/cap/fanout 0. Against the alternative -81.2. Stop condition met: the last trials gave
+     no zero-slew result below +298.6 (§4), and the remaining levers are below 9 um2 (CTS) or untested (§11).
+ G4  not applicable (single tile).
+ Two placements worth keeping: the tool's own placement (the reference) and the frozen variant; compared by
+ signoff area (no dry run was needed: a full arm64 harden takes 1.7-1.9 minutes, trials/<t>/start,end;
+ 5.6-5.8 minutes on the emulated amd64 image).
+Replay (round-2 task 1b): pd_flow/chip_tetris/scripts/replay.py was not run. It writes to ~/ttharden/wc_work
+and wc_*_win (protected), its dry runs (dryrun.py) reuse the reference's per-step configs with fixed step
+numbers and the r32 FIRM handoff, so they would not carry this fix's P&R SDC, and its area levers (CTS search,
+anneal of non-flop cells) act after step 32, where only CTS can still change area (bound 8.78 um2 here). The
+gate it would have added (slew 0 at all 9 corners) is in every round-2 trial (MAX_SLEW_VIOLATION_CORNERS
+["*"]). Whether a replay rebuilt around this flow would find less area is in §11.
+
+
+8. W2: DENSITY (text change only)
+---------------------------------
+Recommendation unchanged: change nothing in the tile. Corrected reason: a Metal4 fill can be built (the
+verifier built one, stage1/w2_fill: Metal4_Dummy 33.35 %, and TT's real precheck passes it 12/12,
+stage1/w2_fill/precheck_fill_m4relaxed), so this is not about feasibility. It should not be added because TT
+owns chip density (TT runs the precheck with all,-density,-antenna and fills at chip level) and because the
+flow's RCX does not extract the fill's coupling, which the chosen candidate's slew margin (72 ps for the
+primary; 12 ps for the alternative) would have to absorb unmeasured. M2.4/M3.4 (25.7 / 29.6 % upper bounds),
+M5.4/MT.3 (Metal5, forbidden for TT) are as in PLAN.txt §8.
+
+
+9. W3: RSZ-0065 (F3 = DESIGN_REPAIR_MAX_WIRE_LENGTH 300)
+--------------------------------------------------------
+In scope (orchestrator decision 1). The primary sets DESIGN_REPAIR_MAX_WIRE_LENGTH 0: RSZ-0065 is gone for a
+real reason (A11 PASS: 0 occurrences in every log, metric and warning.log; length 0; cap 0 at all 9 corners).
+The 300 um limit was below the resizer's own threshold (14,352 um with this PDK's default RC), so it printed
+the warning on every harden; its split buffers are not needed for cap 0 once W1's loads and placement are in.
+>>> SUPERSEDED (round 3, verifier stage 3 required change 10): "cap 0" for n03 holds with a worst ratio of
+    0.9949 (net24 0.198989 of 0.2 pF at max_ss) and t36, with only the limit removed, violated (0.204261 pF):
+    the split buffers are not needed for cap 0 on this layout only. Final candidate r3d: 0.9776 (PLAN_round3.txt
+    R3.3).
+t34 (round 1's no-F3 trial, +414.9, 11 ps; approved with changes by the verifier) is superseded rather than
+re-rehearsed: n03 is 116.3 um2 cheaper with 61 ps more margin, and meets t34's conditions (a)-(f) itself (exact
+patch rehearsed on HEAD, a second identical harden, amd64 parity, MAX_SLEW_VIOLATION_CORNERS ["*"], the F3 and
+MAX_FANOUT comments reworded, the PNR SDC comment giving its net count and IR drop, warnings review, plan text).
+Measured alternative that keeps the limit: alt_g02, +81.2 um2 and 60 ps less margin than the primary, with
+EST-0026 added. If the owner prefers to keep F3, that is the question to ask: +81.2 um2, -60 ps, one more
+warning class.
+
+
+10. FILES
+---------
+plan/proposed_r2/{primary_n03,alt_g02}/  config.json, w1_pnr.sdc, w1_signoff.sdc, <name>.patch, MANIFEST.txt
+plan/r2_tables.txt                       generated per-corner tables and check summary (scripts/plan_tables.py)
+plan/experiments.csv                     every trial and probe (make_experiments.py; new columns est0026_warnings
+                                         and step32_delta_um2; probes listed with their step-32 delta only;
+                                         rsz0065_warnings now 0, not blank, where the metric is absent)
+trials/<t>/                              HYPOTHESIS.txt (written before each run), edits, config.diff, rc, logs,
+                                         summary.json, check_mgp.json; r2p_*: patch.sha256, apply.txt
+placements/fz_*/                         freeze.py outputs (manual_global_placements.json, placement.json,
+                                         freeze_args.json, freeze_report.json)
+analysis/r2_checks/                      A1, A2, A3, A7, A9, A11, A4/A5 outputs per rehearsal, identity_*.json,
+                                         cip_compare_{n03,g02}.*, cts_*.json, area_recon.txt, check_mgp.json
+analysis/<trial>/                        per-net signoff reports (net_report.sh)
+analysis/review_r2/                      spec_r2.json and review_r2.html (pd_flow/scripts/review_artifact.py;
+                                         not published, not in pd_flow/review_artifacts/: nothing is committed)
+plan/PLAN.txt                            round 1, kept; superseded passages marked ">>> SUPERSEDED (round 2)"
+logs/*before*                            copies of the files this round changed (descriptions.json,
+                                         make_experiments.py, PLAN.txt before its markers)
+scripts/                                 make_patch.py, run_rehearsal.sh, identity.py, plan_tables.py,
+                                         tetris/{freeze.py (--move, --heavy added), hpwl_cmp.py, area_recon.py,
+                                         check_mgp.py, run_mgp.sh, s32_probe.sh, table.py}, vtools_r2/
+
+
+11. WHAT I COULD NOT DETERMINE
+------------------------------
+>>> SUPERSEDED (round 3): PLAN_round3.txt R3.7 lists what is still open; two items here were
+    measured in round 3 (the spec shrink to 33 nets, and a CTS dummy change: r3d +4.39 against n03 +8.78).
+- An F3 build without the post-GRT step (the n-method with the 300 um limit). So the F3 cost quoted (+81.2) is
+  against the best F3 result measured, not a bound; and whether keeping F3 can avoid EST-0026 is open.
+- Whether a replay or anneal rebuilt around this flow (mgp33 handoff, the candidate's P&R SDC) would let the
+  spec shrink (fewer set_loads) and reach the +257 to +270 bound. Not built.
+- Recovering n03's 8.78 um2 of CTS dummies: the leaf assignment changed with DPL's mirroring flips; a
+  PL_OPTIMIZE_MIRRORING or flop-orientation trial would re-roll the routes. Not run.
+- Why _0572_'s wire cap varies 0.0030-0.0052 pF on an identical placement (router choice); inferred only.
+- The real TT CI build (check 15) and the amd64 image digest of TT's CI (as in round 1).
+- OpenROAD internals of EST-0026 (rule measured, not traced).
+- FillInsertion with and without the P&R SDC (not probed, as for the verifier).
+
+
+12. BUDGET
+----------
+>>> round 3 used 3 full hardens for exploration, 2 rehearsals and 3 step-32 probes (PLAN_round3.txt R3.8).
+Round 2 used 21 full hardens (f01-f04, g01-g04, h01-h06, n01, n03, n05, four rehearsals) and 10 step-32
+probes (p00, p01, p_h01-p_h06, p_n01, p_n02), at most 2 containers at a time. Exploration stopped when the last
+four trials (n01, n05, n03 and the n02 probe) gave nothing below +298.6 that passes.

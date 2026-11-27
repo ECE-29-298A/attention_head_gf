@@ -1,0 +1,4 @@
+eqy_rc=0 netlist_flops=314 unmatched_flops=0 matched_entities=326 negctl=0
+EQY  3:01:40 [chip] summary: Elapsed clock time [H:MM:SS (secs)]: 0:00:06 (6)
+EQY  3:01:40 [chip] summary: Elapsed process time [H:MM:SS (secs)]: 0:00:05 (5)
+EQY  3:01:40 [chip] DONE (PASS, rc=0)

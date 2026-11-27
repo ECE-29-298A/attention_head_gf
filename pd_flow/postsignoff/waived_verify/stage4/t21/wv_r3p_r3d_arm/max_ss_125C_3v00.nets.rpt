@@ -1,0 +1,91 @@
+Net _0009_
+ Pin capacitance: 0.002342
+ Wire capacitance: 0.015586
+ Total capacitance: 0.017928
+ Number of drivers: 1
+ Number of loads: 1
+ Number of pins: 2
+
+Driver pins
+ _1152_/ZN output (gf180mcu_fd_sc_mcu7t5v0__oai21_1)
+
+Load pins
+ _2091_/D input (gf180mcu_fd_sc_mcu7t5v0__dffq_1) 0.002342
+
+Net _0633_
+ Pin capacitance: 0.004707
+ Wire capacitance: 0.006599
+ Total capacitance: 0.011306
+ Number of drivers: 1
+ Number of loads: 1
+ Number of pins: 2
+
+Driver pins
+ _1228_/ZN output (gf180mcu_fd_sc_mcu7t5v0__nor4_1)
+
+Load pins
+ _1229_/A2 input (gf180mcu_fd_sc_mcu7t5v0__aoi21_1) 0.004707
+
+Net _0659_
+ Pin capacitance: 0.018313
+ Wire capacitance: 0.039052
+ Total capacitance: 0.057365
+ Number of drivers: 1
+ Number of loads: 4
+ Number of pins: 5
+
+Driver pins
+ _1254_/Z output (gf180mcu_fd_sc_mcu7t5v0__and2_1)
+
+Load pins
+ _1305_/A2 input (gf180mcu_fd_sc_mcu7t5v0__nand2_1) 0.004454
+ _1313_/A2 input (gf180mcu_fd_sc_mcu7t5v0__nand2_1) 0.004454
+ _1330_/A2 input (gf180mcu_fd_sc_mcu7t5v0__nand2_1) 0.004454
+ fanout8/I input (gf180mcu_fd_sc_mcu7t5v0__buf_3) 0.004951
+
+Net _0865_
+ Pin capacitance: 0.014728
+ Wire capacitance: 0.010186
+ Total capacitance: 0.024914
+ Number of drivers: 1
+ Number of loads: 4
+ Number of pins: 5
+
+Driver pins
+ _1479_/ZN output (gf180mcu_fd_sc_mcu7t5v0__aoi21_1)
+
+Load pins
+ _1481_/B input (gf180mcu_fd_sc_mcu7t5v0__aoi21_1) 0.003940
+ _1482_/A1 input (gf180mcu_fd_sc_mcu7t5v0__or2_1) 0.002908
+ _1841_/B input (gf180mcu_fd_sc_mcu7t5v0__aoi21_1) 0.003940
+ _1845_/B input (gf180mcu_fd_sc_mcu7t5v0__aoi21_1) 0.003940
+
+Net net24
+ Pin capacitance: 0.098519
+ Wire capacitance: 0.096996
+ Total capacitance: 0.195515
+ Number of drivers: 1
+ Number of loads: 16
+ Number of pins: 17
+
+Driver pins
+ fanout24/Z output (gf180mcu_fd_sc_mcu7t5v0__buf_3)
+
+Load pins
+ _1168_/A1 input (gf180mcu_fd_sc_mcu7t5v0__nor2_1) 0.004447
+ _1170_/A1 input (gf180mcu_fd_sc_mcu7t5v0__oai21_4) 0.018530
+ _1240_/A2 input (gf180mcu_fd_sc_mcu7t5v0__or2_1) 0.002698
+ _1254_/A1 input (gf180mcu_fd_sc_mcu7t5v0__and2_1) 0.002747
+ _1256_/A2 input (gf180mcu_fd_sc_mcu7t5v0__oai21_1) 0.004835
+ _1361_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1378_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1391_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1404_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1423_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1441_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1456_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1469_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+ _1472_/A2 input (gf180mcu_fd_sc_mcu7t5v0__oai21_1) 0.004835
+ _1480_/A2 input (gf180mcu_fd_sc_mcu7t5v0__nor2_1) 0.004195
+ _1486_/S input (gf180mcu_fd_sc_mcu7t5v0__mux2_1) 0.006248
+

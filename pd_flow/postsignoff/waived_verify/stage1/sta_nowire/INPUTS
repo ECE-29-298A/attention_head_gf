@@ -1,0 +1,6 @@
+run: /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi
+netlist sha256: acc8c3b2c366edd7f21fdfb41ea8e201168ceba56d3867abe1091bc2476e087a
+spef max_ss_125C_3v00: 5cfcb0fe259ac8aae69e62ce3ce2408ab137713ac0b0daa11a3794fbcff1964f
+spef max_ff_n40C_3v60: 5cfcb0fe259ac8aae69e62ce3ce2408ab137713ac0b0daa11a3794fbcff1964f
+spef max_tt_025C_3v30: 5cfcb0fe259ac8aae69e62ce3ce2408ab137713ac0b0daa11a3794fbcff1964f
+eco: none

@@ -1,0 +1,12 @@
+COMMANDS: not judged
+_env.tcl: not judged
+config.json: not judged
+openroad-checkantennas.log: DIFF (1 lines; first at line 4: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+openroad-checkantennas.process_stats.json: not judged
+or_metrics_out.json: SAME
+reports/antenna.rpt: SAME
+reports/antenna_summary.rpt: SAME
+runtime.txt: not judged
+state_in.json: not judged
+state_out.json: SAME (metrics 161 keys)
+5 judged files, 1 differ

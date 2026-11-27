@@ -1,0 +1,4 @@
+h04 (parent: h02_prune; sibling of h03 with one more net): h03's spec plus _0811_ restored (t34 value 0.020572,
+_1417_ oai21_1 -> _2, +15.37). Hypothesis: about +311.7 with slew 0 unless _0735_ (2.999 ns in h02) flips.
+Addendum after the probe (measured): step 32 = +219.52 against the reference (+37.32 against h02): _1158_, _1162_,
+_1373_, _1417_ upsized, _1165_/_1169_ back to their t20 sizes. Expected about +283 with slew 0.

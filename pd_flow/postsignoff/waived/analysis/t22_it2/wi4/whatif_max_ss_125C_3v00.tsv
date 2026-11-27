@@ -1,0 +1,6 @@
+net	driver	cell	base_slew	nowire_slew	next_cell	upsize_slew	limit
+_0884_	_1501_	gf180mcu_fd_sc_mcu7t5v0__xor2_1	2.3339	1.9705	gf180mcu_fd_sc_mcu7t5v0__xor2_2	0.6013	3.0
+_0885_	_1502_	gf180mcu_fd_sc_mcu7t5v0__xor2_1	2.1903	1.9489	gf180mcu_fd_sc_mcu7t5v0__xor2_2	0.5747	3.0
+_0886_	_1503_	gf180mcu_fd_sc_mcu7t5v0__xor2_1	1.9891	1.9298	gf180mcu_fd_sc_mcu7t5v0__xor2_2	0.5233	3.0
+_0887_	_1504_	gf180mcu_fd_sc_mcu7t5v0__xor2_1	2.0045	1.9012	gf180mcu_fd_sc_mcu7t5v0__xor2_2	0.5323	3.0
+REPORT:_0888_				3.4628		3.4630	3.0

@@ -1,0 +1,3 @@
+STALE - do not use. The per-corner .counts here came from a multi-corner OpenROAD process, where
+sta::max_*_violation_count is the worst over ALL corners, not the named one. Superseded by ../est2/ (or ../../est2/),
+which has a global est.all_corners.counts plus per-corner violator reports counted by tools/count_checks.py.

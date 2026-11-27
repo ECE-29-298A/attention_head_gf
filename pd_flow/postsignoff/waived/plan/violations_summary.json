@@ -1,0 +1,35 @@
+{
+ "run": "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi",
+ "summary": {
+  "max_ss_125C_3v00": {
+   "nets": 23,
+   "violating_pins": 124,
+   "primary_causes": {
+    "long-wire": 12,
+    "weak-driver": 10,
+    "high-fanout": 1
+   },
+   "estimate_blind": 23
+  },
+  "nom_ss_125C_3v00": {
+   "nets": 20,
+   "violating_pins": 111,
+   "primary_causes": {
+    "long-wire": 10,
+    "weak-driver": 9,
+    "high-fanout": 1
+   },
+   "estimate_blind": 20
+  },
+  "min_ss_125C_3v00": {
+   "nets": 15,
+   "violating_pins": 87,
+   "primary_causes": {
+    "long-wire": 6,
+    "weak-driver": 8,
+    "high-fanout": 1
+   },
+   "estimate_blind": 15
+  }
+ }
+}

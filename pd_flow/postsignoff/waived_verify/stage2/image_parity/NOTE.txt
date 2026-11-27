@@ -1,0 +1,14 @@
+Image parity, LibreLane 3.0.14 (stage 2, verifier)
+- amd64_librelane.sha / arm64_librelane.sha: sha256 of every file of the librelane python package inside
+  the amd64 image used for t38 (cip-librelane-amd64:3.0.14) and inside ghcr.io/librelane/librelane:3.0.14 (arm64),
+  175 files each. host_fx_src.sha: the same for the host copy ~/ttharden/fx_src/librelane that my tools read.
+- arm64_vs_host.diff is empty: the host copy is byte-identical to the arm64 image.
+- amd64_vs_arm64.diff: 4 files differ (scripts/klayout/insert_cell.py, render.py, stream_out.py, xor.drc).
+  amd64_vs_arm64_content.diff shows the only difference in each is line 1, the interpreter shebang
+  (/nix/store/<hash>-python3-3.13.9 or -ruby-3.3.10, a per-architecture store path).
+- The python env path also differs per image: arm64 f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env,
+  amd64 8y4m6wgn5kqlbig1qwnwbxijqqp0jwib-python3-3.13.9-env (read from the step logs of t37 and t38).
+  stage2/tools/diff_signoff_config.py normalises both to <LL_ENV>; check_drv_reports.py hashes an SDC read from
+  either image through the host copy.
+- t38 (amd64) reproduces t37 (arm64): same final nl/pnl/DEF/ODB sha256 and timestamp-free GDS ee162c7b...
+  (stage2/identity/hashes.txt).

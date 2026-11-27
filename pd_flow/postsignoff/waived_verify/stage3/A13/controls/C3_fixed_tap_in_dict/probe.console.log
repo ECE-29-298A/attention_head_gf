@@ -1,0 +1,103 @@
+─────────────────────────── Manual Global Placement ────────────────────────────
+[12:42:13] VERBOSE  Running 'Odb.ManualGlobalPlacement' at 'step'…  step.py:1138
+[12:42:13] VERBOSE  Logging subprocess to                           step.py:1338
+                    'step/odb-manualglobalplacement.log'…                       
+[12:42:13] ERROR    [ODB-0359] Attempt to change the origin of LOCKED  odb.py:69
+                    instance TAP_TAPCELL_ROW_0_78                               
+terminate called after throwing an instance of 'std::runtime_error'             
+  what():  ODB-0359                                                             
+Signal 6 received                                                               
+Stack trace:                                                                    
+ 0# 0x0000AAAADFD51490 in                                                       
+/nix/store/75ljw0l8zqmdc6gmh0ri2mjq35wlz2i9-openroad-2026-02-17/bin/openroad    
+ 1# __kernel_rt_sigreturn in linux-vdso.so.1                                    
+ 2# 0x0000FFFF8F6B2134 in                                                       
+/nix/store/89n0gcl1yjp37ycca45rn50h7lms5p6f-glibc-2.40-66/lib/libc.so.6         
+ 3# gsignal in                                                                  
+/nix/store/89n0gcl1yjp37ycca45rn50h7lms5p6f-glibc-2.40-66/lib/libc.so.6         
+ 4# abort in                                                                    
+/nix/store/89n0gcl1yjp37ycca45rn50h7lms5p6f-glibc-2.40-66/lib/libc.so.6         
+ 5# __gnu_cxx::__verbose_terminate_handler() in                                 
+/nix/store/qipd93x9gjyiygqk673rd2ssnf8y7jj0-gcc-14.3.0-lib/lib/libstdc++.so.6   
+ 6# 0x0000FFFF8F8B110C in                                                       
+/nix/store/qipd93x9gjyiygqk673rd2ssnf8y7jj0-gcc-14.3.0-lib/lib/libstdc++.so.6   
+ 7# std::unexpected() in                                                        
+/nix/store/qipd93x9gjyiygqk673rd2ssnf8y7jj0-gcc-14.3.0-lib/lib/libstdc++.so.6   
+ 8# __cxa_rethrow in                                                            
+/nix/store/qipd93x9gjyiygqk673rd2ssnf8y7jj0-gcc-14.3.0-lib/lib/libstdc++.so.6   
+ 9# void utl::Logger::error<char const*, std::__cxx11::basic_string<char,       
+std::char_traits<char>, std::allocator<char> > >(utl::ToolId, int,              
+std::__cxx11::basic_string<char, std::char_traits<char>, std::allocator<char> > 
+const&, char const* const&, std::__cxx11::basic_string<char,                    
+std::char_traits<char>, std::allocator<char> > const&) in                       
+/nix/store/75ljw0l8zqmdc6gmh0ri2mjq35wlz2i9-openroad-2026-02-17/bin/openroad    
+10# odb::dbInst::setOrigin(int, int) in                                         
+/nix/store/75ljw0l8zqmdc6gmh0ri2mjq35wlz2i9-openroad-2026-02-17/bin/openroad    
+11# odb::dbInst::setLocation(int, int) in                                       
+/nix/store/75ljw0l8zqmdc6gmh0ri2mjq35wlz2i9-openroad-2026-02-17/bin/openroad    
+12# 0x0000AAAAE1948E0C in                                                       
+/nix/store/75ljw0l8zqmdc6gmh0ri2mjq35wlz2i9-openroad-2026-02-17/bin/openroad    
+13# 0x0000FFFF8FE6A18C in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+14# _PyObject_MakeTpCall in                                                     
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+15# _PyEval_EvalFrameDefault in                                                 
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+16# 0x0000FFFF8FE61D7C in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+17# 0x0000FFFF8FD7AF9C in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+18# _PyEval_EvalFrameDefault in                                                 
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+19# 0x0000FFFF8FE61DEC in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+20# _PyEval_EvalFrameDefault in                                                 
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+21# 0x0000FFFF8FD7CB38 in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+22# 0x0000FFFF8FD7CE9C in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+23# _PyObject_MakeTpCall in                                                     
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+24# _PyEval_EvalFrameDefault in                                                 
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+25# PyEval_EvalCode in                                                          
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+26# 0x0000FFFF8FFC6378 in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+27# 0x0000FFFF8FFC6618 in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+28# 0x0000FFFF8FFC8DAC in                                                       
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+29# Py_RunMain in                                                               
+/nix/store/lp1pfxqrslwn57x9n4lfvwfsmqdkvwhj-python3-3.13.9/lib/libpython3.13.so.
+1.0                                                                             
+30# main in                                                                     
+/nix/store/75ljw0l8zqmdc6gmh0ri2mjq35wlz2i9-openroad-2026-02-17/bin/openroad    
+31# 0x0000FFFF8F6462B4 in                                                       
+/nix/store/89n0gcl1yjp37ycca45rn50h7lms5p6f-glibc-2.40-66/lib/libc.so.6         
+32# __libc_start_main in                                                        
+/nix/store/89n0gcl1yjp37ycca45rn50h7lms5p6f-glibc-2.40-66/lib/libc.so.6         
+33# _start in                                                                   
+/nix/store/75ljw0l8zqmdc6gmh0ri2mjq35wlz2i9-openroad-2026-02-17/bin/openroad    
+[12:42:14] ERROR    An error occurred while executing your step: __main__.py:155
+[12:42:14] ERROR    Odb.ManualGlobalPlacement failed with the    __main__.py:156
+                    following errors:                                           
+                    [ODB-0359] Attempt to change the origin of                  
+                    LOCKED instance TAP_TAPCELL_ROW_0_78                        

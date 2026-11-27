@@ -1,0 +1,15 @@
+Near-limit max-slew distribution (pins whose transition exceeds each level; my OpenSTA on the shipped netlist + RCX SPEF,
+frozen reference SDC env). Sources: sta_full/ (reference), eco_upsize/sta_probe/ (reference + the 23-cell ECO as replace_cell,
+parasitics held fixed), calib/e3/sta_probe/ (E3 harden). Type: measured (STA).
+  reference        max_ss_125C_3v00   pins  4663  worst  4.626 ns  >3: 124  >2.95: 129  >2.9: 131  >2.85: 162  >2.7: 220  >2.5: 291
+  reference        nom_ss_125C_3v00   pins  4663  worst  4.219 ns  >3: 111  >2.95: 118  >2.9: 121  >2.85: 126  >2.7: 176  >2.5: 229
+  reference        min_ss_125C_3v00   pins  4663  worst  3.999 ns  >3:  87  >2.95:  93  >2.9: 113  >2.85: 123  >2.7: 145  >2.5: 208
+  reference        max_tt_025C_3v30   pins  4663  worst  2.328 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:   0  >2.7:   0  >2.5:   0
+  ref+ECO(+270.0)  max_ss_125C_3v00   pins  4663  worst  2.978 ns  >3:   0  >2.95:  12  >2.9:  27  >2.85:  64  >2.7: 108  >2.5: 171
+  ref+ECO(+270.0)  nom_ss_125C_3v00   pins  4663  worst  2.868 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:  12  >2.7:  80  >2.5: 117
+  ref+ECO(+270.0)  min_ss_125C_3v00   pins  4663  worst  2.868 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:   5  >2.7:  27  >2.5: 105
+  ref+ECO(+270.0)  max_tt_025C_3v30   pins  4663  worst  1.593 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:   0  >2.7:   0  >2.5:   0
+  E3 harden        max_ss_125C_3v00   pins  4731  worst  2.874 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:   4  >2.7:  60  >2.5: 144
+  E3 harden        nom_ss_125C_3v00   pins  4731  worst  2.777 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:   0  >2.7:   7  >2.5:  92
+  E3 harden        min_ss_125C_3v00   pins  4731  worst  2.696 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:   0  >2.7:   0  >2.5:  44
+  E3 harden        max_tt_025C_3v30   pins  4731  worst  1.524 ns  >3:   0  >2.95:   0  >2.9:   0  >2.85:   0  >2.7:   0  >2.5:   0

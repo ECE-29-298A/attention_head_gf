@@ -1,0 +1,55 @@
+{
+ "a": "/Users/samuelzhang/ttharden/wvv_q0_ir/step",
+ "b": "/Users/samuelzhang/ttharden/wvv_q3_ir/step",
+ "files": [
+  [
+   "COMMANDS",
+   "not judged"
+  ],
+  [
+   "_env.tcl",
+   "not judged"
+  ],
+  [
+   "config.json",
+   "not judged"
+  ],
+  [
+   "irdrop.rpt",
+   "SAME"
+  ],
+  [
+   "net-VGND.csv",
+   "SAME"
+  ],
+  [
+   "net-VPWR.csv",
+   "SAME"
+  ],
+  [
+   "openroad-irdropreport.log",
+   "SAME"
+  ],
+  [
+   "openroad-irdropreport.process_stats.json",
+   "not judged"
+  ],
+  [
+   "or_metrics_out.json",
+   "SAME"
+  ],
+  [
+   "runtime.txt",
+   "not judged"
+  ],
+  [
+   "state_in.json",
+   "not judged"
+  ],
+  [
+   "state_out.json",
+   "SAME (metrics 303 keys)"
+  ]
+ ],
+ "differ": 0
+}

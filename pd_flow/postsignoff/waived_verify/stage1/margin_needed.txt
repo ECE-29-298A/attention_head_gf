@@ -1,0 +1,9 @@
+Derived on the REFERENCE layout only (S1/slew_models_max_ss.csv, S1/calib/slew_k311.csv; max_ss). For each parasitic
+estimate: the smallest repair_design slew margin m such that every net that violates at signoff (RCX > 3.0 ns)
+has estimated slew >= 3.0*(1-m), and how many signal nets the estimate puts above that target (= nets a repair
+with that margin would have to touch). Type: derived, sampled (one layout; a re-run with the margin re-places).
+signal nets 1354; nets with RCX slew > 3.0 ns: 23
+  placement estimate, step-32 ODB, default RC   : margin  37.5 % (target 1.874 ns) ->  80 nets above target
+  placement estimate, final ODB, default RC     : margin  37.5 % (target 1.874 ns) ->  80 nets above target
+  global-route estimate, step-39 ODB, default RC: margin  29.6 % (target 2.113 ns) ->  64 nets above target
+  placement estimate, final ODB, LAYERS_RC k311 : margin  13.2 % (target 2.605 ns) ->  41 nets above target

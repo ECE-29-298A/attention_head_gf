@@ -1,0 +1,56 @@
+reference /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi
+candidate /Users/samuelzhang/ttharden/wvv_negcfg/runs/wokwi
+17 differences, 16 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: False
+  [allowed P&R] resolved.json: DESIGN_REPAIR_MAX_SLEW_PCT
+      ref:  0
+      cand: 20
+  [NOT ALLOWED] resolved.json: MAX_TRANSITION_CONSTRAINT
+      ref:  3
+      cand: 3.5
+  [NOT ALLOWED] resolved.json: meta
+      ref:  {"version": 1, "flow": null, "substituting_steps": null, "step": null, "librelane_version": "3.0.14"}
+      cand: {"version": 1, "flow": null, "substituting_steps": {"Checker.MaxSlewViolations": null}, "step": null, "librelane_version": "3.0.14"}
+  [NOT ALLOWED] steps: checker-maxslewviolations
+      ref:  "only in reference"
+      cand: ""
+  [NOT ALLOWED] signoff STA: corner dirs
+      ref:  ["max_ff_n40C_3v60", "max_ss_125C_3v00", "max_tt_025C_3v30", "min_ff_n40C_3v60", "min_ss_125C_3v00", "min_tt_025C_3v30", "nom_ff_n40C_3v60", "nom_ss_125C_3v00",
+      cand: ["max_ff_n40C_3v60", "max_ss_125C_3v00", "max_tt_025C_3v30", "min_ss_125C_3v00", "min_tt_025C_3v30", "nom_ff_n40C_3v60", "nom_ss_125C_3v00", "nom_tt_025C_3v30"]
+  [NOT ALLOWED] signoff STA env: max_ff_n40C_3v60:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff STA env: max_ss_125C_3v00:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff STA env: max_ss_125C_3v00:SIGNOFF_SDC_FILE
+      ref:  null
+      cand: "<MIRROR>/src/relaxed.sdc"
+  [NOT ALLOWED] signoff STA: max_ss_125C_3v00 SDC read
+      ref:  [["/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc", "34c8f331c366db51a78ed8a0d2a7bbac3b6
+      cand: [["/Users/samuelzhang/ttharden/wvv_negcfg/src/relaxed.sdc", "59665f886c80adc943728aad346c9c039cf89f08e4902b5436ca1cf0972e6130"]]
+  [NOT ALLOWED] signoff STA env: max_tt_025C_3v30:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff STA env: min_ss_125C_3v00:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff STA env: min_tt_025C_3v30:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff STA env: nom_ff_n40C_3v60:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff STA env: nom_ss_125C_3v00:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff STA env: nom_tt_025C_3v30:MAX_TRANSITION_CONSTRAINT
+      ref:  "3.0"
+      cand: "3.5"
+  [NOT ALLOWED] signoff steps: checker-maxslewviolations
+      ref:  "present"
+      cand: "absent"
+  [NOT ALLOWED] src/klayout_drc: tt_precheck_drc.rb
+      ref:  "b1b096954bd873b795bc02635aa0eb1919968be13a51c9d32d43caa0c3348ae1"
+      cand: "487beaba305bdade31eba95f6d5d6345a0ee0ad4ff2b88d45959b5f821a44d52"
+src/config.json text diff: none
+FAIL

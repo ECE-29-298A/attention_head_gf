@@ -1,0 +1,37 @@
+== openroad -version
+dcf36133a369abc8f3c5e5738cd4d82e4903c0e0 
+== info body rsz::check_max_wire_length
+
+  if { [est::wire_signal_resistance [sta::cmd_corner]] > 0 } {
+    set min_delay_max_wire_length [rsz::find_max_wire_length]
+    if { $max_wire_length > 0 } {
+      if { $max_wire_length < $min_delay_max_wire_length } {
+        set wire_length_fmt [format %.0fu [sta::distance_sta_ui $min_delay_max_wire_length]]
+        utl::warn RSZ 65 "max wire length less than $wire_length_fmt increases wire delays."
+      }
+    } else {
+      if { $use_default } {
+        set max_wire_length $min_delay_max_wire_length
+        set max_wire_length_fmt [format %.0f [sta::distance_sta_ui $max_wire_length]]
+        utl::info RSZ 58 "Using max wire length ${max_wire_length_fmt}um."
+      }
+    }
+  }
+  return $max_wire_length
+
+== help clock_tree_synthesis
+clock_tree_synthesis [-wire_unit unit] [-buf_list buflist] [-root_buf buf]
+   [-clk_nets nets] [-tree_buf buf] [-distance_between_buffers]
+   [-branching_point_buffers_distance] [-clustering_exponent]
+   [-clustering_unbalance_ratio] [-sink_clustering_size]
+   [-sink_clustering_max_diameter] [-macro_clustering_size]
+   [-macro_clustering_max_diameter] [-sink_clustering_enable] [-balance_levels]
+   [-sink_clustering_levels levels] [-num_static_layers]
+   [-sink_clustering_buffer] [-obstruction_aware] [-no_obstruction_aware]
+   [-apply_ndr strategy] [-sink_buffer_max_cap_derate] [-dont_use_dummy_load]
+   [-delay_buffer_derate] [-library] [-repair_clock_nets] [-no_insertion_delay] 
+
+== help repair_design
+repair_design [-max_wire_length max_wire_length] [-max_utilization util]
+   [-slew_margin slack_margin] [-cap_margin cap_margin] [-buffer_gain gain]
+   [-pre_placement] [-match_cell_footprint] [-verbose] 

@@ -1,0 +1,4 @@
+run: /Users/samuelzhang/ttharden/wv_r2p_n03_arm/runs/wokwi
+netlist sha256: eaa25ce31f403d0fcf41c17c044f259a065abd876982579eb94dbacd929bd9cd
+spef max_ss_125C_3v00: 0f71f2c84d5bd16199f2cd6c6c0a2fa2c4050824247e404059aa22d6fdd7c8e4
+eco: /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived_verify/stage3/area_whatif/eco_single__2082_.txt

@@ -1,0 +1,10 @@
+--- a/src/config.json
++++ b/src/config.json
+@@ -95,6 +95,7 @@
+   "SETUP_VIOLATION_CORNERS": ["*"],
+   "//": "Max slew stays at the default (no corner, warn only): slow-corner slew is waived (D15).",
+ 
++  "RUN_POST_GRT_DESIGN_REPAIR": true,
+   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
+ 
+   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",

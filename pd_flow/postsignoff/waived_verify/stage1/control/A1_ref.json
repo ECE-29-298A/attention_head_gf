@@ -1,0 +1,68 @@
+{
+ "run": "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi",
+ "step": "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi/55-openroad-stapostpnr",
+ "corners": [
+  {
+   "corner": "nom_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "nom_ss_125C_3v00",
+   "slew": 111,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "nom_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "min_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "min_ss_125C_3v00",
+   "slew": 87,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "min_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "max_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "max_ss_125C_3v00",
+   "slew": 124,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "max_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  }
+ ],
+ "totals": {
+  "slew": 322,
+  "cap": 0,
+  "fanout": 0
+ },
+ "notes": [],
+ "problems": [],
+ "pass_": false
+}

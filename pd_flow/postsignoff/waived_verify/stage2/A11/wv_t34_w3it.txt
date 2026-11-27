@@ -1,0 +1,8 @@
+RSZ-0065 in logs: 0 ; metric flow__warnings__count:RSZ-0065 = 0
+DESIGN_REPAIR_MAX_WIRE_LENGTH = 0
+RUN_POST_GRT_DESIGN_REPAIR on; GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH = 0
+max-cap violations per corner: {'nom_tt_025C_3v30': 0, 'nom_ss_125C_3v00': 0, 'nom_ff_n40C_3v60': 0, 'min_tt_025C_3v30': 0, 'min_ss_125C_3v00': 0, 'min_ff_n40C_3v60': 0, 'max_tt_025C_3v30': 0, 'max_ss_125C_3v00': 0, 'max_ff_n40C_3v60': 0}
+NOTE LAYERS_RC set for ['*_ff_*', '*_tt_*', 'max_ss_*', 'min_ss_*', 'nom_ss_*']; all res/cap > 0
+NOTE SIGNAL_WIRE_RC_LAYERS = ['Metal4', 'Metal5'] (reference null): review the RC of those layers
+NOTE CLOCK_WIRE_RC_LAYERS = ['Metal4', 'Metal5'] (reference null): review the RC of those layers
+PASS

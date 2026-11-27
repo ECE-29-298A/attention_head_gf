@@ -1,0 +1,1 @@
+check_frozen: s32 match True, unresolved 0, held True over 5 DEFs, overlaps 0, offgrid 0, added {'clkbuf_8': 3, 'clkbuf_4': 21, 'inv_4': 1, 'inv_3': 1}, CTS holes reused 12/25 -> PASS

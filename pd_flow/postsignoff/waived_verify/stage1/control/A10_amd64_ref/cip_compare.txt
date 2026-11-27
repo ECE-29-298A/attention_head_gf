@@ -1,0 +1,9 @@
+A=arm64  /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi
+B=amd64  /Users/samuelzhang/ttharden/wvv_ref_amd64/runs/wokwi
+final/ files: 38, normalized differences: 2
+   provenance commit_id.json {'raw_equal': True, 'norm_a': '4600b8af898088e4', 'norm_b': '4600b8af898088e4', 'raw_a': '4600b8af898088e4', 'raw_b': '4600b8af898088e4'}
+   DIFF metrics.csv {'raw_equal': False, 'note': 'compared as a sorted set of rows'}
+   DIFF metrics.json {'raw_equal': False, 'differing_keys': 1}
+steps: 74, steps with differing design data: 0; first: None
+resolved.json keys differing after path normalization: 0
+metric differences in signoff table: 0

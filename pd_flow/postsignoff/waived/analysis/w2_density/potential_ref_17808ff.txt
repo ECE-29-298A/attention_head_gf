@@ -1,0 +1,6 @@
+tile 346.640 x 160.720 um = 55712.0 um2 (bbox of tt_um_attention_head_gf)
+Metal1  drawn  37.15 %  fillable(same-layer 2um)   2.78 %  fillable(DM.4-7)   2.77 %  best after fill <=  38.24 % /  38.23 %
+Metal2  drawn  12.08 %  fillable(same-layer 2um)  13.64 %  fillable(DM.4-7)   2.74 %  best after fill <=  17.41 % /  13.15 %
+Metal3  drawn  12.96 %  fillable(same-layer 2um)  16.66 %  fillable(DM.4-7)   8.85 %  best after fill <=  19.48 % /  16.42 %
+Metal4  drawn   8.58 %  fillable(same-layer 2um)  70.90 %  fillable(DM.4-7)  14.12 %  best after fill <=  36.30 % /  14.10 %
+Metal5  drawn   0.00 %  fillable(same-layer 2um) 100.00 %  fillable(DM.4-7)  70.90 %  best after fill <=  39.10 % /  27.72 %

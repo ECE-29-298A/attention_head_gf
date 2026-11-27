@@ -1,0 +1,51 @@
+{
+ "a": "/Users/samuelzhang/ttharden/wv_n03/runs/wokwi",
+ "b": "/Users/samuelzhang/ttharden/wv_r2p_n03_arm/runs/wokwi",
+ "amd64": false,
+ "views": {
+  "nl": {
+   "a": "eaa25ce31f403d0fcf41c17c044f259a065abd876982579eb94dbacd929bd9cd",
+   "b": "eaa25ce31f403d0fcf41c17c044f259a065abd876982579eb94dbacd929bd9cd",
+   "equal": true
+  },
+  "pnl": {
+   "a": "5ae52314bff47581af3193a709aee33371054204138f999353b35058bdc89f47",
+   "b": "5ae52314bff47581af3193a709aee33371054204138f999353b35058bdc89f47",
+   "equal": true
+  },
+  "def": {
+   "a": "72e7bcb04b054ee1d3ba7e5099a383a6c1d89a10a7a16f26812a5c453d57c48b",
+   "b": "72e7bcb04b054ee1d3ba7e5099a383a6c1d89a10a7a16f26812a5c453d57c48b",
+   "equal": true
+  },
+  "odb": {
+   "a": "a14117d48fb52cf6d96ab542843ed52fd5e5b57ba57bddf4748dde9291838d91",
+   "b": "a14117d48fb52cf6d96ab542843ed52fd5e5b57ba57bddf4748dde9291838d91",
+   "equal": true
+  },
+  "gds_notime": {
+   "a": "49b2c275da2a3271d5987cfd76aff96fbd8b185ac096f6d67d96e0259bb4cd80",
+   "b": "49b2c275da2a3271d5987cfd76aff96fbd8b185ac096f6d67d96e0259bb4cd80",
+   "equal": true
+  },
+  "spef_nodate_max": {
+   "a": "6b8d394b3e1a6029370aec31cf7fda2b98b2cc0c67e405fa170486f6ece76987",
+   "b": "6b8d394b3e1a6029370aec31cf7fda2b98b2cc0c67e405fa170486f6ece76987",
+   "equal": true
+  },
+  "spef_nodate_nom": {
+   "a": "2e7d28a918f3a76cecb2568f8cf79e1a8e72b431e6811137b089414d203e2877",
+   "b": "2e7d28a918f3a76cecb2568f8cf79e1a8e72b431e6811137b089414d203e2877",
+   "equal": true
+  },
+  "spef_nodate_min": {
+   "a": "a3345afc180f73439489ba8cffdb33423e6ac5c62e72f871386395b8cd4429e6",
+   "b": "a3345afc180f73439489ba8cffdb33423e6ac5c62e72f871386395b8cd4429e6",
+   "equal": true
+  }
+ },
+ "metrics_keys": 312,
+ "metrics_differ": {},
+ "metrics_differ_not_exempt": {},
+ "PASS": true
+}

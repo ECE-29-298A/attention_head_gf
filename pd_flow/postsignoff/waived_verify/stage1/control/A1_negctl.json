@@ -1,0 +1,76 @@
+{
+ "run": "/Users/samuelzhang/ttharden/wvv_negcfg/runs/wokwi",
+ "step": "/Users/samuelzhang/ttharden/wvv_negcfg/runs/wokwi/55-openroad-stapostpnr",
+ "corners": [
+  {
+   "corner": "nom_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "nom_ss_125C_3v00",
+   "slew": 111,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "nom_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "min_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "min_ss_125C_3v00",
+   "slew": 87,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "max_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "max_ss_125C_3v00",
+   "slew": 43,
+   "cap": 0,
+   "fanout": 0
+  },
+  {
+   "corner": "max_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0
+  }
+ ],
+ "totals": {
+  "slew": 241,
+  "cap": 0,
+  "fanout": 0
+ },
+ "notes": [],
+ "problems": [
+  "resolved.json meta {'version': 1, 'flow': None, 'substituting_steps': {'Checker.MaxSlewViolations': None}, 'step': None, 'librelane_version': '3.0.14'} (expected LibreLane 3.0.14, stock flow, no substituting_steps)",
+  "corner dirs in 55-openroad-stapostpnr are ['max_ff_n40C_3v60', 'max_ss_125C_3v00', 'max_tt_025C_3v30', 'min_ss_125C_3v00', 'min_tt_025C_3v30', 'nom_ff_n40C_3v60', 'nom_ss_125C_3v00', 'nom_tt_025C_3v30'], expected the 9 reference corners",
+  "nom_tt_025C_3v30: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'",
+  "nom_ss_125C_3v00: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'",
+  "nom_ff_n40C_3v60: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'",
+  "min_tt_025C_3v30: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'",
+  "min_ss_125C_3v00: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'",
+  "min_ff_n40C_3v60: no checks.rpt",
+  "max_tt_025C_3v30: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'",
+  "max_ss_125C_3v00 slew: 43 rows carry a limit other than 3.0 (e.g. ('_1029_/ZN', 3.5, 4.62577, -1.62577))",
+  "max_ss_125C_3v00: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'",
+  "max_ss_125C_3v00: SDC read /Users/samuelzhang/ttharden/wvv_negcfg/src/relaxed.sdc (hashed at /Users/samuelzhang/ttharden/wvv_negcfg/src/relaxed.sdc) differs from the frozen base.sdc",
+  "max_ff_n40C_3v60: env MAX_TRANSITION_CONSTRAINT = '3.5', reference '3.0'"
+ ],
+ "pass_": false
+}

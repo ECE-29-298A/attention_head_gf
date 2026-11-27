@@ -1,0 +1,303 @@
+{
+ "run": "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi",
+ "iterations": [
+  {
+   "iter": 0,
+   "changes": 0,
+   "area_delta_um2": 0,
+   "slew": {
+    "nom_tt_025C_3v30": 0,
+    "nom_ss_125C_3v00": 111,
+    "nom_ff_n40C_3v60": 0,
+    "min_tt_025C_3v30": 0,
+    "min_ss_125C_3v00": 87,
+    "min_ff_n40C_3v60": 0,
+    "max_tt_025C_3v30": 0,
+    "max_ss_125C_3v00": 124,
+    "max_ff_n40C_3v60": 0
+   },
+   "cap": {
+    "nom_tt_025C_3v30": 0,
+    "nom_ss_125C_3v00": 0,
+    "nom_ff_n40C_3v60": 0,
+    "min_tt_025C_3v30": 0,
+    "min_ss_125C_3v00": 0,
+    "min_ff_n40C_3v60": 0,
+    "max_tt_025C_3v30": 0,
+    "max_ss_125C_3v00": 0,
+    "max_ff_n40C_3v60": 0
+   },
+   "fanout": {
+    "nom_tt_025C_3v30": 0,
+    "nom_ss_125C_3v00": 0,
+    "nom_ff_n40C_3v60": 0,
+    "min_tt_025C_3v30": 0,
+    "min_ss_125C_3v00": 0,
+    "min_ff_n40C_3v60": 0,
+    "max_tt_025C_3v30": 0,
+    "max_ss_125C_3v00": 0,
+    "max_ff_n40C_3v60": 0
+   },
+   "violating_nets": [
+    "_0227_",
+    "_0233_",
+    "_0543_",
+    "_0558_",
+    "_0612_",
+    "_0619_",
+    "_0639_",
+    "_0642_",
+    "_0656_",
+    "_0685_",
+    "_0771_",
+    "_0779_",
+    "_0780_",
+    "_0795_",
+    "_0811_",
+    "_0875_",
+    "_0916_",
+    "_0929_",
+    "config_chain[4]",
+    "config_chain[5]",
+    "core.mac.sel[0]",
+    "core.mac.sel[2]",
+    "core.spi_mosi_oe"
+   ]
+  },
+  {
+   "iter": 1,
+   "changes": 23,
+   "area_delta_um2": 270.0096,
+   "slew": {
+    "nom_tt_025C_3v30": 0,
+    "nom_ss_125C_3v00": 0,
+    "nom_ff_n40C_3v60": 0,
+    "min_tt_025C_3v30": 0,
+    "min_ss_125C_3v00": 0,
+    "min_ff_n40C_3v60": 0,
+    "max_tt_025C_3v30": 0,
+    "max_ss_125C_3v00": 0,
+    "max_ff_n40C_3v60": 0
+   },
+   "cap": {
+    "nom_tt_025C_3v30": 0,
+    "nom_ss_125C_3v00": 0,
+    "nom_ff_n40C_3v60": 0,
+    "min_tt_025C_3v30": 0,
+    "min_ss_125C_3v00": 0,
+    "min_ff_n40C_3v60": 0,
+    "max_tt_025C_3v30": 0,
+    "max_ss_125C_3v00": 0,
+    "max_ff_n40C_3v60": 0
+   },
+   "fanout": {
+    "nom_tt_025C_3v30": 0,
+    "nom_ss_125C_3v00": 0,
+    "nom_ff_n40C_3v60": 0,
+    "min_tt_025C_3v30": 0,
+    "min_ss_125C_3v00": 0,
+    "min_ff_n40C_3v60": 0,
+    "max_tt_025C_3v30": 0,
+    "max_ss_125C_3v00": 0,
+    "max_ff_n40C_3v60": 0
+   },
+   "violating_nets": []
+  }
+ ],
+ "changes": [
+  {
+   "inst": "_1029_",
+   "from_cell": "nor3_1",
+   "to_cell": "nor3_2",
+   "area_delta_um2": 13.1712
+  },
+  {
+   "inst": "_1134_",
+   "from_cell": "oai31_1",
+   "to_cell": "oai31_2",
+   "area_delta_um2": 17.5616
+  },
+  {
+   "inst": "_1153_",
+   "from_cell": "nor2_1",
+   "to_cell": "nor2_2",
+   "area_delta_um2": 8.7808
+  },
+  {
+   "inst": "_1207_",
+   "from_cell": "nor2_1",
+   "to_cell": "nor2_2",
+   "area_delta_um2": 8.7808
+  },
+  {
+   "inst": "_1214_",
+   "from_cell": "oai21_1",
+   "to_cell": "oai21_2",
+   "area_delta_um2": 15.3664
+  },
+  {
+   "inst": "_1234_",
+   "from_cell": "nand2_1",
+   "to_cell": "nand2_2",
+   "area_delta_um2": 8.7808
+  },
+  {
+   "inst": "_1237_",
+   "from_cell": "aoi22_1",
+   "to_cell": "aoi22_2",
+   "area_delta_um2": 15.3664
+  },
+  {
+   "inst": "_1251_",
+   "from_cell": "and2_1",
+   "to_cell": "and2_2",
+   "area_delta_um2": 2.1952
+  },
+  {
+   "inst": "_1282_",
+   "from_cell": "aoi21_1",
+   "to_cell": "aoi21_2",
+   "area_delta_um2": 10.976
+  },
+  {
+   "inst": "_1373_",
+   "from_cell": "oai21_1",
+   "to_cell": "oai21_2",
+   "area_delta_um2": 15.3664
+  },
+  {
+   "inst": "_1382_",
+   "from_cell": "xor2_1",
+   "to_cell": "xor2_2",
+   "area_delta_um2": 13.1712
+  },
+  {
+   "inst": "_1383_",
+   "from_cell": "xor2_1",
+   "to_cell": "xor2_2",
+   "area_delta_um2": 13.1712
+  },
+  {
+   "inst": "_1399_",
+   "from_cell": "oai21_1",
+   "to_cell": "oai21_2",
+   "area_delta_um2": 15.3664
+  },
+  {
+   "inst": "_1417_",
+   "from_cell": "oai21_1",
+   "to_cell": "oai21_2",
+   "area_delta_um2": 15.3664
+  },
+  {
+   "inst": "_1490_",
+   "from_cell": "nor3_1",
+   "to_cell": "nor3_2",
+   "area_delta_um2": 13.1712
+  },
+  {
+   "inst": "_1542_",
+   "from_cell": "nor2_1",
+   "to_cell": "nor2_2",
+   "area_delta_um2": 8.7808
+  },
+  {
+   "inst": "_1567_",
+   "from_cell": "oai31_2",
+   "to_cell": "oai31_4",
+   "area_delta_um2": 35.1232
+  },
+  {
+   "inst": "_1703_",
+   "from_cell": "nor3_1",
+   "to_cell": "nor3_2",
+   "area_delta_um2": 13.1712
+  },
+  {
+   "inst": "_1709_",
+   "from_cell": "nor2_1",
+   "to_cell": "nor2_2",
+   "area_delta_um2": 8.7808
+  },
+  {
+   "inst": "_1947_",
+   "from_cell": "dffq_1",
+   "to_cell": "dffq_2",
+   "area_delta_um2": 4.3904
+  },
+  {
+   "inst": "_1949_",
+   "from_cell": "dffq_1",
+   "to_cell": "dffq_2",
+   "area_delta_um2": 4.3904
+  },
+  {
+   "inst": "_2062_",
+   "from_cell": "dffq_1",
+   "to_cell": "dffq_2",
+   "area_delta_um2": 4.3904
+  },
+  {
+   "inst": "_2063_",
+   "from_cell": "dffq_1",
+   "to_cell": "dffq_2",
+   "area_delta_um2": 4.3904
+  }
+ ],
+ "final_timing": {
+  "nom_tt_025C_3v30": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 71.298897,
+   "worst slack min": 0.406855
+  },
+  "nom_ss_125C_3v00": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 42.124805,
+   "worst slack min": 1.122351
+  },
+  "nom_ff_n40C_3v60": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 75.953918,
+   "worst slack min": 0.106732
+  },
+  "min_tt_025C_3v30": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 71.767532,
+   "worst slack min": 0.418071
+  },
+  "min_ss_125C_3v00": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 43.05117,
+   "worst slack min": 1.14439
+  },
+  "min_ff_n40C_3v60": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 76.044968,
+   "worst slack min": 0.113209
+  },
+  "max_tt_025C_3v30": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 70.728813,
+   "worst slack min": 0.393644
+  },
+  "max_ss_125C_3v00": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 41.003185,
+   "worst slack min": 1.097185
+  },
+  "max_ff_n40C_3v60": {
+   "tns max": 0.0,
+   "wns max": 0.0,
+   "worst slack max": 75.843887,
+   "worst slack min": 0.099103
+  }
+ }
+}

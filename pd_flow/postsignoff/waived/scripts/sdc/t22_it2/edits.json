@@ -1,0 +1,6 @@
+{
+ "set": {
+  "PNR_SDC_FILE": "dir::w1_pnr.sdc",
+  "SIGNOFF_SDC_FILE": "dir::w1_signoff.sdc"
+ }
+}

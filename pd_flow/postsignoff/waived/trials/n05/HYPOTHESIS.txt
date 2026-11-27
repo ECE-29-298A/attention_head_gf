@@ -1,0 +1,9 @@
+n05 (parent n01: +294.2, EST-0026 0, no post-GRT step; failed on _0735_ 3.007 ns at max_ss, _0572_ 2.993).
+One variable: _1336_ (xor2_1, the single load of _0735_) moved from row 20 (212.24, 82.32) to row 27 site 360
+(x 204.96, the row of its driver _1335_); freeze.py --move _1583_:34:383 --move _1336_:27:360, same step-32 netlist
+as n01 (p_n01, same PnR SDC and edits), so no probe. HPWL (derived): _0735_ 46.5 -> 27.4 um, _0736_ 19.3 -> 43.4,
+_0574_ unchanged (56.0); the 40 worst n01 nets are otherwise unchanged in length.
+Hypothesis: area +294.2 exactly (same masters), _0735_ about 2.4 ns, slew 0 at 9 corners if the routing of _0572_
+(same placement, 2.80-2.99 over h05/h06/n01) and _0380_ (2.95) do not get worse; EST-0026 0.
+If _0572_ or _0380_ fails: the remaining risk is route noise on unprotected nets, and n03 (sibling) tests holding
+their cells in place.

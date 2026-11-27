@@ -1,0 +1,6 @@
+RSZ-0065 in logs: 3 {'flow.log': 1, 'warning.log': 1, '32-openroad-repairdesignpostgpl/openroad-repairdesignpostgpl.log': 1}; metric flow__warnings__count:RSZ-0065 = 1
+DESIGN_REPAIR_MAX_WIRE_LENGTH = 300
+max-cap violations per corner: {'nom_tt_025C_3v30': 0, 'nom_ss_125C_3v00': 0, 'nom_ff_n40C_3v60': 0, 'min_tt_025C_3v30': 0, 'min_ss_125C_3v00': 0, 'min_ff_n40C_3v60': 0, 'max_tt_025C_3v30': 0, 'max_ss_125C_3v00': 0, 'max_ff_n40C_3v60': 0}
+PROBLEM RSZ-0065 still reported
+PROBLEM DESIGN_REPAIR_MAX_WIRE_LENGTH 300 is neither 0 nor >= 14352: the warning condition still holds
+FAIL

@@ -1,0 +1,50 @@
+{
+ "placement_dir": "/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/placements/fz_r3c",
+ "run": "/Users/samuelzhang/ttharden/wv_r3c/runs/wokwi",
+ "placed": 1351,
+ "s32_sha16": "1672528d88f1e529",
+ "s32_expected": "1672528d88f1e529",
+ "s32_match": true,
+ "unresolved": [],
+ "s32_not_placed": [],
+ "landed": true,
+ "not_landed": [],
+ "not_landed_count": 0,
+ "after_handoff": [
+  {
+   "step": "34-openroad-detailedplacement",
+   "moved": 0,
+   "max_um": 0,
+   "total_um": 0,
+   "flipped": 62,
+   "resized": {},
+   "added": {}
+  },
+  {
+   "step": "35-openroad-cts",
+   "moved": 7,
+   "max_um": 8.96,
+   "total_um": 44.8,
+   "flipped": 28,
+   "resized": {},
+   "added": {
+    "clkbuf_8": 3,
+    "clkbuf_4": 20,
+    "clkinv_3": 1,
+    "clkinv_4": 1,
+    "clkinv_1": 1
+   }
+  }
+ ],
+ "final_vs_handoff": {
+  "moved": 7,
+  "max_um": 8.96,
+  "total_um": 44.8,
+  "flipped": 56,
+  "resized": {}
+ },
+ "final_overlaps": [],
+ "final_overlap_count": 0,
+ "final_offgrid": [],
+ "PASS": true
+}

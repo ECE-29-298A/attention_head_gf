@@ -1,0 +1,55 @@
+{
+ "a": "/Users/samuelzhang/ttharden/wvv_q4c_ir/step",
+ "b": "/Users/samuelzhang/ttharden/wvv_q4_ir/step",
+ "files": [
+  [
+   "COMMANDS",
+   "not judged"
+  ],
+  [
+   "_env.tcl",
+   "not judged"
+  ],
+  [
+   "config.json",
+   "not judged"
+  ],
+  [
+   "irdrop.rpt",
+   "DIFF (6 lines; first at line 10: 'Average IR drop  : 1.81e-05 V' -> 'Average IR drop  : 1.80e-05 V')"
+  ],
+  [
+   "net-VGND.csv",
+   "DIFF (148 lines; first at line 129: 'FILLER_34_597,VSS,Metal1,339.4130,137.6615,0.000015' -> 'FILLER_34_597,VSS,Metal1,339.4130,137.6615,0.000014')"
+  ],
+  [
+   "net-VPWR.csv",
+   "DIFF (175 lines; first at line 151: 'FILLER_33_603,VDD,Metal1,341.6000,133.2800,3.299985' -> 'FILLER_33_603,VDD,Metal1,341.6000,133.2800,3.299986')"
+  ],
+  [
+   "openroad-irdropreport.log",
+   "DIFF (7 lines; first at line 4: \"Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'\u2026\" -> \"Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p\")"
+  ],
+  [
+   "openroad-irdropreport.process_stats.json",
+   "not judged"
+  ],
+  [
+   "or_metrics_out.json",
+   "DIFF (4 lines; first at line 4: '\\t\"design_powergrid__drop__worst__net:VPWR__corner:nom_tt_025C_3v30\": 4.21158e-05,' -> '\\t\"design_powergrid__drop__worst__net:VPWR__corner:nom_tt_025C_3v30\": 4.14216e-05,')"
+  ],
+  [
+   "runtime.txt",
+   "not judged"
+  ],
+  [
+   "state_in.json",
+   "not judged"
+  ],
+  [
+   "state_out.json",
+   "DIFF metrics: design_powergrid__drop__average__net:VGND__corner:nom_tt_025C_3v30: 1.80908e-05 -> 1.80428e-05; design_powergrid__drop__worst: 5.09088e-05 -> 5.03775e-05; design_powergrid__drop__worst__net:VGND: 5.09088e-05 -> 5.03775e-05; design_powergrid__drop__worst__net:VGND__corner:nom_tt_025C_3v30: 5.09088e-05 -> 5.03775e-05; design_powergrid__drop__worst__net:VPWR: 4.21158e-05 -> 4.14216e-05; design_powergrid__drop__worst__net:VPWR__corner:nom_tt_025C_3v30: 4.21158e-05 -> 4.14216e-05; design_powergrid__voltage__worst: 5.09088e-05 -> 5.03775e-05; design_powergrid__voltage__worst__net:VGND: 5.09088e-05 -> 5.03775e-05; design_powergrid__voltage__worst__net:VGND__corner:nom_tt_025C_3v30: 5.09088e-05 -> 5.03775e-05; ir__drop__avg: 1.81e-05 -> 1.8e-05; ir__drop__worst: 4.21e-05 -> 4.14e-05"
+  ]
+ ],
+ "differ": 6
+}

@@ -1,0 +1,214 @@
+COMMANDS: not judged
+config.json: not judged
+max_ff_n40C_3v60/_env_ThreadPoolExecutor-1_8.tcl: not judged
+max_ff_n40C_3v60/checks.rpt: DIFF (7 lines; first at line 34: '     1    0.031742    1.307752    0.924300    3.549380 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)' -> '     1    0.031742    1.350848    0.925415    3.550494 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)')
+max_ff_n40C_3v60/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 17.11 fmax = 58.44' -> 'clk period_min = 17.12 fmax = 58.43')
+max_ff_n40C_3v60/filter_unannotated.log: SAME
+max_ff_n40C_3v60/filter_unannotated.process_stats.json: not judged
+max_ff_n40C_3v60/filter_unannotated_metrics.json: SAME
+max_ff_n40C_3v60/max.rpt: DIFF (3458 lines; first at line 34: '     1    0.031742    1.307752    0.924300    3.549380 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)' -> '     1    0.031742    1.350848    0.925415    3.550494 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)')
+max_ff_n40C_3v60/min.rpt: DIFF (887 lines; first at line 10243: '     1    0.003998    0.104200    0.091331    2.000041 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)' -> '     1    0.003998    0.104457    0.091331    2.000041 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)')
+max_ff_n40C_3v60/power.rpt: DIFF (3 lines; first at line 10: 'Sequential           1.152267e-03 1.782351e-04 6.539126e-08 1.330567e-03  45.6%' -> 'Sequential           1.152267e-03 1.782861e-04 6.539126e-08 1.330619e-03  45.6%')
+max_ff_n40C_3v60/skew.max.rpt: SAME
+max_ff_n40C_3v60/skew.min.rpt: SAME
+max_ff_n40C_3v60/sta.log: DIFF (23941 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+max_ff_n40C_3v60/sta.process_stats.json: not judged
+max_ff_n40C_3v60/tns.max.rpt: SAME
+max_ff_n40C_3v60/tns.min.rpt: SAME
+max_ff_n40C_3v60/tt_um_attention_head_gf__max_ff_n40C_3v60.lib: DIFF (16 lines; first at line 113: '          values("1.85002");' -> '          values("1.85011");')
+max_ff_n40C_3v60/tt_um_attention_head_gf__max_ff_n40C_3v60.sdf: DIFF (798 lines; first at line 48: '    (INTERCONNECT _0971_.ZN _1926_.A1 (0.000:0.000:0.000) (0.000:0.000:0.000))' -> '    (INTERCONNECT _0971_.ZN _1926_.A1 (0.000:0.000:0.000))')
+max_ff_n40C_3v60/unpropagated.rpt: SAME
+max_ff_n40C_3v60/violator_list.rpt: SAME
+max_ff_n40C_3v60/wns.max.rpt: SAME
+max_ff_n40C_3v60/wns.min.rpt: SAME
+max_ff_n40C_3v60/ws.max.rpt: DIFF (1 lines; first at line 5: 'max_ff_n40C_3v60: 75.72779950792693' -> 'max_ff_n40C_3v60: 75.72819741187021')
+max_ff_n40C_3v60/ws.min.rpt: SAME
+max_ss_125C_3v00/_env_ThreadPoolExecutor-1_7.tcl: not judged
+max_ss_125C_3v00/checks.rpt: DIFF (240 lines; first at line 40: '     5    0.031361    1.002748    2.159273   15.186596 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)' -> '     5    0.031361    1.003451    2.159273   15.186596 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)')
+max_ss_125C_3v00/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 60.47 fmax = 16.54' -> 'clk period_min = 60.49 fmax = 16.53')
+max_ss_125C_3v00/filter_unannotated.log: SAME
+max_ss_125C_3v00/filter_unannotated.process_stats.json: not judged
+max_ss_125C_3v00/filter_unannotated_metrics.json: SAME
+max_ss_125C_3v00/max.rpt: DIFF (3646 lines; first at line 40: '     5    0.031361    1.002748    2.159273   15.186596 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)' -> '     5    0.031361    1.003451    2.159273   15.186596 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)')
+max_ss_125C_3v00/min.rpt: DIFF (204 lines; first at line 9985: '     1    0.003735    0.567305    0.714842    6.303611 ^ _1573_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai21_1)' -> '     1    0.003735    0.567878    0.714842    6.303611 ^ _1573_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai21_1)')
+max_ss_125C_3v00/power.rpt: DIFF (5 lines; first at line 10: 'Sequential           8.003208e-04 1.238904e-04 2.148697e-07 9.244260e-04  46.2%' -> 'Sequential           8.003208e-04 1.239257e-04 2.148697e-07 9.244614e-04  46.2%')
+max_ss_125C_3v00/skew.max.rpt: SAME
+max_ss_125C_3v00/skew.min.rpt: SAME
+max_ss_125C_3v00/sta.log: DIFF (4261 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+max_ss_125C_3v00/sta.process_stats.json: not judged
+max_ss_125C_3v00/tns.max.rpt: SAME
+max_ss_125C_3v00/tns.min.rpt: SAME
+max_ss_125C_3v00/tt_um_attention_head_gf__max_ss_125C_3v00.lib: DIFF (18 lines; first at line 103: '          values("1.21959");' -> '          values("1.21908");')
+max_ss_125C_3v00/tt_um_attention_head_gf__max_ss_125C_3v00.sdf: DIFF (816 lines; first at line 172: '    (INTERCONNECT _1026_.ZN _2279_.I (0.001:0.001:0.001))' -> '    (INTERCONNECT _1026_.ZN _2279_.I (0.000:0.000:0.000))')
+max_ss_125C_3v00/unpropagated.rpt: SAME
+max_ss_125C_3v00/violator_list.rpt: SAME
+max_ss_125C_3v00/wns.max.rpt: SAME
+max_ss_125C_3v00/wns.min.rpt: SAME
+max_ss_125C_3v00/ws.max.rpt: DIFF (1 lines; first at line 5: 'max_ss_125C_3v00: 39.532239933857355' -> 'max_ss_125C_3v00: 39.511058654305295')
+max_ss_125C_3v00/ws.min.rpt: SAME
+max_tt_025C_3v30/_env_ThreadPoolExecutor-1_6.tcl: not judged
+max_tt_025C_3v30/checks.rpt: DIFF (73 lines; first at line 37: '     2    0.010095    0.571185    1.222883    6.564448 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)' -> '     2    0.010095    0.571348    1.222883    6.564448 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)')
+max_tt_025C_3v30/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 29.98 fmax = 33.36' -> 'clk period_min = 29.99 fmax = 33.35')
+max_tt_025C_3v30/filter_unannotated.log: SAME
+max_tt_025C_3v30/filter_unannotated.process_stats.json: not judged
+max_tt_025C_3v30/filter_unannotated_metrics.json: SAME
+max_tt_025C_3v30/max.rpt: DIFF (3549 lines; first at line 37: '     2    0.010095    0.571185    1.222883    6.564448 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)' -> '     2    0.010095    0.571348    1.222883    6.564448 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)')
+max_tt_025C_3v30/min.rpt: DIFF (51 lines; first at line 9583: '     1    0.003933    0.171195    0.155137    3.365417 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)' -> '     1    0.003933    0.171572    0.155137    3.365417 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)')
+max_tt_025C_3v30/power.rpt: DIFF (3 lines; first at line 10: 'Sequential           9.531085e-04 1.491375e-04 5.837571e-08 1.102304e-03  45.8%' -> 'Sequential           9.531087e-04 1.491803e-04 5.837571e-08 1.102347e-03  45.8%')
+max_tt_025C_3v30/skew.max.rpt: SAME
+max_tt_025C_3v30/skew.min.rpt: SAME
+max_tt_025C_3v30/sta.log: DIFF (3684 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+max_tt_025C_3v30/sta.process_stats.json: not judged
+max_tt_025C_3v30/tns.max.rpt: SAME
+max_tt_025C_3v30/tns.min.rpt: SAME
+max_tt_025C_3v30/tt_um_attention_head_gf__max_tt_025C_3v30.lib: DIFF (17 lines; first at line 113: '          values("3.25615");' -> '          values("3.25630");')
+max_tt_025C_3v30/tt_um_attention_head_gf__max_tt_025C_3v30.sdf: DIFF (751 lines; first at line 172: '    (INTERCONNECT _1026_.ZN _2279_.I (0.001:0.001:0.001) (0.001:0.001:0.001))' -> '    (INTERCONNECT _1026_.ZN _2279_.I (0.000:0.000:0.000))')
+max_tt_025C_3v30/unpropagated.rpt: SAME
+max_tt_025C_3v30/violator_list.rpt: SAME
+max_tt_025C_3v30/wns.max.rpt: SAME
+max_tt_025C_3v30/wns.min.rpt: SAME
+max_tt_025C_3v30/ws.max.rpt: DIFF (1 lines; first at line 5: 'max_tt_025C_3v30: 70.02245381721887' -> 'max_tt_025C_3v30: 70.01162514561963')
+max_tt_025C_3v30/ws.min.rpt: SAME
+min_ff_n40C_3v60/_env_ThreadPoolExecutor-1_5.tcl: not judged
+min_ff_n40C_3v60/checks.rpt: DIFF (7 lines; first at line 34: '     1    0.025732    1.093072    0.787466    3.264487 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)' -> '     1    0.031742    1.350796    0.920015    3.397036 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)')
+min_ff_n40C_3v60/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 16.45 fmax = 60.78' -> 'clk period_min = 16.56 fmax = 60.40')
+min_ff_n40C_3v60/filter_unannotated.log: SAME
+min_ff_n40C_3v60/filter_unannotated.process_stats.json: not judged
+min_ff_n40C_3v60/filter_unannotated_metrics.json: SAME
+min_ff_n40C_3v60/max.rpt: DIFF (5031 lines; first at line 34: '     1    0.025732    1.093072    0.787466    3.264487 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)' -> '     1    0.031742    1.350796    0.920015    3.397036 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)')
+min_ff_n40C_3v60/min.rpt: DIFF (1109 lines; first at line 10141: '     1    0.003698    0.099956    0.088568    1.910474 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)' -> '     1    0.003698    0.100776    0.088568    1.910474 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)')
+min_ff_n40C_3v60/power.rpt: DIFF (5 lines; first at line 10: 'Sequential           1.146771e-03 1.620506e-04 6.539126e-08 1.308887e-03  46.4%' -> 'Sequential           1.146771e-03 1.637560e-04 6.539126e-08 1.310593e-03  46.3%')
+min_ff_n40C_3v60/skew.max.rpt: SAME
+min_ff_n40C_3v60/skew.min.rpt: SAME
+min_ff_n40C_3v60/sta.log: DIFF (24179 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+min_ff_n40C_3v60/sta.process_stats.json: not judged
+min_ff_n40C_3v60/tns.max.rpt: SAME
+min_ff_n40C_3v60/tns.min.rpt: SAME
+min_ff_n40C_3v60/tt_um_attention_head_gf__min_ff_n40C_3v60.lib: DIFF (17 lines; first at line 113: '          values("1.77450");' -> '          values("1.77490");')
+min_ff_n40C_3v60/tt_um_attention_head_gf__min_ff_n40C_3v60.sdf: DIFF (982 lines; first at line 171: '    (INTERCONNECT _1026_.ZN _1934_.A1 (0.000:0.000:0.000) (0.000:0.000:0.000))' -> '    (INTERCONNECT _1026_.ZN _1934_.A1 (0.000:0.000:0.000))')
+min_ff_n40C_3v60/unpropagated.rpt: SAME
+min_ff_n40C_3v60/violator_list.rpt: SAME
+min_ff_n40C_3v60/wns.max.rpt: SAME
+min_ff_n40C_3v60/wns.min.rpt: SAME
+min_ff_n40C_3v60/ws.max.rpt: DIFF (1 lines; first at line 5: 'min_ff_n40C_3v60: 76.01958389061905' -> 'min_ff_n40C_3v60: 75.88225729219484')
+min_ff_n40C_3v60/ws.min.rpt: SAME
+min_ss_125C_3v00/_env_ThreadPoolExecutor-1_4.tcl: not judged
+min_ss_125C_3v00/checks.rpt: DIFF (240 lines; first at line 40: '     5    0.030061    0.976840    2.128725   14.685497 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)' -> '     5    0.030061    0.979641    2.128725   14.685497 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)')
+min_ss_125C_3v00/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 58.26 fmax = 17.17' -> 'clk period_min = 58.60 fmax = 17.06')
+min_ss_125C_3v00/filter_unannotated.log: SAME
+min_ss_125C_3v00/filter_unannotated.process_stats.json: not judged
+min_ss_125C_3v00/filter_unannotated_metrics.json: SAME
+min_ss_125C_3v00/max.rpt: DIFF (5715 lines; first at line 40: '     5    0.030061    0.976840    2.128725   14.685497 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)' -> '     5    0.030061    0.979641    2.128725   14.685497 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)')
+min_ss_125C_3v00/min.rpt: DIFF (1356 lines; first at line 9991: '     1    0.002713    0.343069    0.306752    6.220678 v _1712_/Z (gf180mcu_fd_sc_mcu7t5v0__xor2_1)' -> '     1    0.002713    0.343241    0.306752    6.220678 v _1712_/Z (gf180mcu_fd_sc_mcu7t5v0__xor2_1)')
+min_ss_125C_3v00/power.rpt: DIFF (5 lines; first at line 10: 'Sequential           7.990216e-04 1.126511e-04 2.148697e-07 9.118876e-04  47.0%' -> 'Sequential           7.990243e-04 1.138354e-04 2.148697e-07 9.130745e-04  46.9%')
+min_ss_125C_3v00/skew.max.rpt: SAME
+min_ss_125C_3v00/skew.min.rpt: SAME
+min_ss_125C_3v00/sta.log: DIFF (25632 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+min_ss_125C_3v00/sta.process_stats.json: not judged
+min_ss_125C_3v00/tns.max.rpt: SAME
+min_ss_125C_3v00/tns.min.rpt: SAME
+min_ss_125C_3v00/tt_um_attention_head_gf__min_ss_125C_3v00.lib: DIFF (18 lines; first at line 103: '          values("1.15727");' -> '          values("1.15579");')
+min_ss_125C_3v00/tt_um_attention_head_gf__min_ss_125C_3v00.sdf: DIFF (1133 lines; first at line 172: '    (INTERCONNECT _1026_.ZN _2279_.I (0.001:0.001:0.001))' -> '    (INTERCONNECT _1026_.ZN _2279_.I (0.000:0.000:0.000))')
+min_ss_125C_3v00/unpropagated.rpt: SAME
+min_ss_125C_3v00/violator_list.rpt: SAME
+min_ss_125C_3v00/wns.max.rpt: SAME
+min_ss_125C_3v00/wns.min.rpt: SAME
+min_ss_125C_3v00/ws.max.rpt: DIFF (1 lines; first at line 5: 'min_ss_125C_3v00: 41.744500593358715' -> 'min_ss_125C_3v00: 41.398110999879094')
+min_ss_125C_3v00/ws.min.rpt: SAME
+min_tt_025C_3v30/_env_ThreadPoolExecutor-1_3.tcl: not judged
+min_tt_025C_3v30/checks.rpt: DIFF (73 lines; first at line 37: '     2    0.009187    0.551084    1.191142    6.317038 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)' -> '     2    0.009187    0.551498    1.191142    6.317038 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)')
+min_tt_025C_3v30/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 28.85 fmax = 34.66' -> 'clk period_min = 29.03 fmax = 34.45')
+min_tt_025C_3v30/filter_unannotated.log: SAME
+min_tt_025C_3v30/filter_unannotated.process_stats.json: not judged
+min_tt_025C_3v30/filter_unannotated_metrics.json: SAME
+min_tt_025C_3v30/max.rpt: DIFF (20962 lines; first at line 37: '     2    0.009187    0.551084    1.191142    6.317038 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)' -> '     2    0.009187    0.551498    1.191142    6.317038 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)')
+min_tt_025C_3v30/min.rpt: DIFF (1048 lines; first at line 9394: 'Startpoint: _1966_ (rising edge-triggered flip-flop clocked by clk)' -> 'Startpoint: _2076_ (rising edge-triggered flip-flop clocked by clk)')
+min_tt_025C_3v30/power.rpt: DIFF (4 lines; first at line 10: 'Sequential           9.503903e-04 1.355380e-04 5.837571e-08 1.085987e-03  46.6%' -> 'Sequential           9.503929e-04 1.369710e-04 5.837571e-08 1.087422e-03  46.5%')
+min_tt_025C_3v30/skew.max.rpt: SAME
+min_tt_025C_3v30/skew.min.rpt: SAME
+min_tt_025C_3v30/sta.log: DIFF (10147 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+min_tt_025C_3v30/sta.process_stats.json: not judged
+min_tt_025C_3v30/tns.max.rpt: SAME
+min_tt_025C_3v30/tns.min.rpt: SAME
+min_tt_025C_3v30/tt_um_attention_head_gf__min_tt_025C_3v30.lib: DIFF (17 lines; first at line 113: '          values("3.13043");' -> '          values("3.13109");')
+min_tt_025C_3v30/tt_um_attention_head_gf__min_tt_025C_3v30.sdf: DIFF (1042 lines; first at line 172: '    (INTERCONNECT _1026_.ZN _2279_.I (0.001:0.001:0.001) (0.001:0.001:0.001))' -> '    (INTERCONNECT _1026_.ZN _2279_.I (0.000:0.000:0.000))')
+min_tt_025C_3v30/unpropagated.rpt: SAME
+min_tt_025C_3v30/violator_list.rpt: SAME
+min_tt_025C_3v30/wns.max.rpt: SAME
+min_tt_025C_3v30/wns.min.rpt: SAME
+min_tt_025C_3v30/ws.max.rpt: DIFF (1 lines; first at line 5: 'min_tt_025C_3v30: 71.15126467173647' -> 'min_tt_025C_3v30: 70.97023258839957')
+min_tt_025C_3v30/ws.min.rpt: SAME
+nom_ff_n40C_3v60/_env_ThreadPoolExecutor-1_2.tcl: not judged
+nom_ff_n40C_3v60/checks.rpt: DIFF (7 lines; first at line 34: '     1    0.028482    1.191142    0.850118    3.394139 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)' -> '     1    0.031742    1.350819    0.922509    3.466529 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)')
+nom_ff_n40C_3v60/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 16.75 fmax = 59.70' -> 'clk period_min = 16.81 fmax = 59.49')
+nom_ff_n40C_3v60/filter_unannotated.log: SAME
+nom_ff_n40C_3v60/filter_unannotated.process_stats.json: not judged
+nom_ff_n40C_3v60/filter_unannotated_metrics.json: SAME
+nom_ff_n40C_3v60/max.rpt: DIFF (4830 lines; first at line 34: '     1    0.028482    1.191142    0.850118    3.394139 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)' -> '     1    0.031742    1.350819    0.922509    3.466529 ^ _1029_/ZN (gf180mcu_fd_sc_mcu7t5v0__nor3_1)')
+nom_ff_n40C_3v60/min.rpt: DIFF (1032 lines; first at line 10081: '     1    0.003831    0.101819    0.089805    1.951071 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)' -> '     1    0.003831    0.102385    0.089805    1.951071 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)')
+nom_ff_n40C_3v60/power.rpt: DIFF (4 lines; first at line 10: 'Sequential           1.149257e-03 1.693994e-04 6.539126e-08 1.318722e-03  46.0%' -> 'Sequential           1.149258e-03 1.703560e-04 6.539126e-08 1.319679e-03  46.0%')
+nom_ff_n40C_3v60/skew.max.rpt: SAME
+nom_ff_n40C_3v60/skew.min.rpt: SAME
+nom_ff_n40C_3v60/sta.log: DIFF (24101 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+nom_ff_n40C_3v60/sta.process_stats.json: not judged
+nom_ff_n40C_3v60/tns.max.rpt: SAME
+nom_ff_n40C_3v60/tns.min.rpt: SAME
+nom_ff_n40C_3v60/tt_um_attention_head_gf__nom_ff_n40C_3v60.lib: DIFF (17 lines; first at line 113: '          values("1.80915");' -> '          values("1.80941");')
+nom_ff_n40C_3v60/tt_um_attention_head_gf__nom_ff_n40C_3v60.sdf: DIFF (884 lines; first at line 47: '    (INTERCONNECT _0971_.ZN _1496_.A3 (0.000:0.000:0.000) (0.000:0.000:0.000))' -> '    (INTERCONNECT _0971_.ZN _1496_.A3 (0.000:0.000:0.000))')
+nom_ff_n40C_3v60/unpropagated.rpt: SAME
+nom_ff_n40C_3v60/violator_list.rpt: SAME
+nom_ff_n40C_3v60/wns.max.rpt: SAME
+nom_ff_n40C_3v60/wns.min.rpt: SAME
+nom_ff_n40C_3v60/ws.max.rpt: DIFF (1 lines; first at line 5: 'nom_ff_n40C_3v60: 75.8867195007016' -> 'nom_ff_n40C_3v60: 75.81248909899737')
+nom_ff_n40C_3v60/ws.min.rpt: SAME
+nom_ss_125C_3v00/_env_ThreadPoolExecutor-1_1.tcl: not judged
+nom_ss_125C_3v00/checks.rpt: DIFF (239 lines; first at line 40: '     5    0.030653    0.988650    2.142630   14.912861 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)' -> '     5    0.030653    0.990483    2.142630   14.912861 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)')
+nom_ss_125C_3v00/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 59.25 fmax = 16.88' -> 'clk period_min = 59.46 fmax = 16.82')
+nom_ss_125C_3v00/filter_unannotated.log: SAME
+nom_ss_125C_3v00/filter_unannotated.process_stats.json: not judged
+nom_ss_125C_3v00/filter_unannotated_metrics.json: SAME
+nom_ss_125C_3v00/max.rpt: DIFF (4281 lines; first at line 40: '     5    0.030653    0.988650    2.142630   14.912861 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)' -> '     5    0.030653    0.990483    2.142630   14.912861 v _1186_/Z (gf180mcu_fd_sc_mcu7t5v0__mux2_1)')
+nom_ss_125C_3v00/min.rpt: DIFF (1225 lines; first at line 9931: '     1    0.003625    0.560983    0.703719    6.182957 ^ _1573_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai21_1)' -> '     1    0.003625    0.561695    0.703719    6.182957 ^ _1573_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai21_1)')
+nom_ss_125C_3v00/power.rpt: DIFF (4 lines; first at line 10: 'Sequential           7.996088e-04 1.177546e-04 2.148697e-07 9.175782e-04  46.6%' -> 'Sequential           7.996103e-04 1.184188e-04 2.148697e-07 9.182440e-04  46.6%')
+nom_ss_125C_3v00/skew.max.rpt: SAME
+nom_ss_125C_3v00/skew.min.rpt: SAME
+nom_ss_125C_3v00/sta.log: DIFF (25497 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+nom_ss_125C_3v00/sta.process_stats.json: not judged
+nom_ss_125C_3v00/tns.max.rpt: SAME
+nom_ss_125C_3v00/tns.min.rpt: SAME
+nom_ss_125C_3v00/tt_um_attention_head_gf__nom_ss_125C_3v00.lib: DIFF (18 lines; first at line 103: '          values("1.18560");' -> '          values("1.18438");')
+nom_ss_125C_3v00/tt_um_attention_head_gf__nom_ss_125C_3v00.sdf: DIFF (1053 lines; first at line 172: '    (INTERCONNECT _1026_.ZN _2279_.I (0.001:0.001:0.001))' -> '    (INTERCONNECT _1026_.ZN _2279_.I (0.000:0.000:0.000))')
+nom_ss_125C_3v00/unpropagated.rpt: SAME
+nom_ss_125C_3v00/violator_list.rpt: SAME
+nom_ss_125C_3v00/wns.max.rpt: SAME
+nom_ss_125C_3v00/wns.min.rpt: SAME
+nom_ss_125C_3v00/ws.max.rpt: DIFF (1 lines; first at line 5: 'nom_ss_125C_3v00: 40.7541887328125' -> 'nom_ss_125C_3v00: 40.54398176392017')
+nom_ss_125C_3v00/ws.min.rpt: SAME
+nom_tt_025C_3v30/_env_ThreadPoolExecutor-1_0.tcl: not judged
+nom_tt_025C_3v30/checks.rpt: DIFF (73 lines; first at line 37: '     2    0.009599    0.560221    1.205541    6.429156 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)' -> '     2    0.009599    0.560518    1.205541    6.429156 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)')
+nom_tt_025C_3v30/clock.rpt: DIFF (1 lines; first at line 42: 'clk period_min = 29.36 fmax = 34.06' -> 'clk period_min = 29.46 fmax = 33.94')
+nom_tt_025C_3v30/filter_unannotated.log: SAME
+nom_tt_025C_3v30/filter_unannotated.process_stats.json: not judged
+nom_tt_025C_3v30/filter_unannotated_metrics.json: SAME
+nom_tt_025C_3v30/max.rpt: DIFF (5038 lines; first at line 37: '     2    0.009599    0.560221    1.205541    6.429156 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)' -> '     2    0.009599    0.560518    1.205541    6.429156 v _1185_/Z (gf180mcu_fd_sc_mcu7t5v0__mux4_1)')
+nom_tt_025C_3v30/min.rpt: DIFF (945 lines; first at line 9421: '     1    0.003766    0.167397    0.152541    3.284459 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)' -> '     1    0.003766    0.168213    0.152541    3.284459 v _1575_/ZN (gf180mcu_fd_sc_mcu7t5v0__oai32_1)')
+nom_tt_025C_3v30/power.rpt: DIFF (4 lines; first at line 10: 'Sequential           9.516198e-04 1.417131e-04 5.837571e-08 1.093391e-03  46.3%' -> 'Sequential           9.516212e-04 1.425169e-04 5.837571e-08 1.094196e-03  46.2%')
+nom_tt_025C_3v30/skew.max.rpt: SAME
+nom_tt_025C_3v30/skew.min.rpt: SAME
+nom_tt_025C_3v30/sta.log: DIFF (24112 lines; first at line 6: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+nom_tt_025C_3v30/sta.process_stats.json: not judged
+nom_tt_025C_3v30/tns.max.rpt: SAME
+nom_tt_025C_3v30/tns.min.rpt: SAME
+nom_tt_025C_3v30/tt_um_attention_head_gf__nom_tt_025C_3v30.lib: DIFF (17 lines; first at line 113: '          values("3.18767");' -> '          values("3.18810");')
+nom_tt_025C_3v30/tt_um_attention_head_gf__nom_tt_025C_3v30.sdf: DIFF (955 lines; first at line 172: '    (INTERCONNECT _1026_.ZN _2279_.I (0.001:0.001:0.001) (0.001:0.001:0.001))' -> '    (INTERCONNECT _1026_.ZN _2279_.I (0.000:0.000:0.000))')
+nom_tt_025C_3v30/unpropagated.rpt: SAME
+nom_tt_025C_3v30/violator_list.rpt: SAME
+nom_tt_025C_3v30/wns.max.rpt: SAME
+nom_tt_025C_3v30/wns.min.rpt: SAME
+nom_tt_025C_3v30/ws.max.rpt: DIFF (1 lines; first at line 5: 'nom_tt_025C_3v30: 70.64187657006357' -> 'nom_tt_025C_3v30: 70.53751205008349')
+nom_tt_025C_3v30/ws.min.rpt: SAME
+runtime.txt: not judged
+state_in.json: not judged
+state_out.json: DIFF metrics: design__max_slew_violation__count: 124 -> 139; design__max_slew_violation__count__corner:max_ss_125C_3v00: 124 -> 139; design__max_slew_violation__count__corner:min_ss_125C_3v00: 87 -> 139; design__max_slew_violation__count__corner:nom_ss_125C_3v00: 111 -> 139; power__internal__total: 0.0018408457981422544 -> 0.0018415962113067508; power__switching__total: 0.001076992368325591 -> 0.00107848783954978; power__total: 0.0029180189594626427 -> 0.002920264843851328; timing__setup__ws: 39.532239933857355 -> 39.511058654305295; timing__setup__ws__corner:max_ff_n40C_3v60: 75.72779950792693 -> 75.72819741187021; timing__setup__ws__corner:max_ss_125C_3v00: 39.532239933857355 -> 39.511058654305295; timing__setup__ws__corner:max_tt_025C_3v30: 70.02245381721887 -> 70.01162514561963; timing__setup__ws__corner:min_ff_n40C_3v60: 76.01958389061905 -> 75.88225729219484; timing__setup__ws__corner:min_ss_125C_3v00: 41.744500593358715 -> 41.398110999879094; timing__setup__ws__corner:min_tt_025C_3v30: 71.15126467173647 -> 70.97023258839957; timing__setup__ws__corner:nom_ff_n40C_3v60: 75.8867195007016 -> 75.81248909899737; timing__setup__ws__corner:nom_ss_125C_3v00: 40.7541887328125 -> 40.54398176392017; timing__setup__ws__corner:nom_tt_025C_3v30: 70.64187657006357 -> 70.53751205008349; timing__setup_r2r__ws: 39.532242 -> 39.511059; timing__setup_r2r__ws__corner:max_ff_n40C_3v60: 82.889786 -> 82.884254; timing__setup_r2r__ws__corner:max_ss_125C_3v00: 39.532242 -> 39.511059; timing__setup_r2r__ws__corner:max_tt_025C_3v30: 70.022453 -> 70.011627; timing__setup_r2r__ws__corner:min_ff_n40C_3v60: 83.547028 -> 83.444435; timing__setup_r2r__ws__corner:min_ss_125C_3v00: 41.744499 -> 41.398109; timing__setup_r2r__ws__corner:min_tt_025C_3v30: 71.151268 -> 70.97023; timing__setup_r2r__ws__corner:nom_ff_n40C_3v60: 83.25045 -> 83.191551; timing__setup_r2r__ws__corner:nom_ss_125C_3v00: 40.754189 -> 40.543983; timing__setup_r2r__ws__corner:nom_tt_025C_3v30: 70.641876 -> 70.537514
+summary.rpt: DIFF (10 lines; first at line 6: '│ Overall              │ 0.0991   │ 0.0991   │ 0.0000   │ 0        │ 0         │ 39.5322  │ 39.5322   │ 0.0000   │ 0    ' -> '│ Overall              │ 0.0991   │ 0.0991   │ 0.0000   │ 0        │ 0         │ 39.5111  │ 39.5111   │ 0.0000   │ 0    ')
+182 judged files, 83 differ

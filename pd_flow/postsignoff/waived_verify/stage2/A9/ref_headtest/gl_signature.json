@@ -1,0 +1,38 @@
+{
+ "netlist_sha256": "224cfa670d767517e6e7b079333fb486d5ad6cc1322ea0a10b09535fc3352502",
+ "make_rc": 0,
+ "tests": [
+  {
+   "name": "end_to_end_flash_and_host",
+   "outcome": "pass",
+   "message": "",
+   "sim_time_ns": "708180.0",
+   "ratio_time": null
+  },
+  {
+   "name": "hardware_matches_python_model",
+   "outcome": "pass",
+   "message": "",
+   "sim_time_ns": "931759.9999999999",
+   "ratio_time": null
+  },
+  {
+   "name": "continue_runs_share_pass_one",
+   "outcome": "pass",
+   "message": "",
+   "sim_time_ns": "1644799.9999999998",
+   "ratio_time": null
+  },
+  {
+   "name": "real_smollm_head",
+   "outcome": "skip",
+   "message": "",
+   "sim_time_ns": "0",
+   "ratio_time": null
+  }
+ ],
+ "test_from": "/Users/samuelzhang/ttharden/wvv_head",
+ "test_tree": "9366259371c54ba5",
+ "seed": "1",
+ "test_file_lines_in_tracebacks": []
+}

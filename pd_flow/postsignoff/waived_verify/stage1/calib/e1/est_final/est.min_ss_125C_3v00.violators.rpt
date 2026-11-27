@@ -1,0 +1,31 @@
+max slew
+
+Pin                                        Limit        Slew       Slack
+------------------------------------------------------------------------
+_1703_/ZN                               3.000000    3.096779   -0.096779 (VIOLATED)
+_1704_/A4                               3.000000    3.096779   -0.096779 (VIOLATED)
+_1707_/A4                               3.000000    3.096779   -0.096779 (VIOLATED)
+_1708_/A4                               3.000000    3.096779   -0.096779 (VIOLATED)
+_1028_/ZN                               3.000000    3.091098   -0.091098 (VIOLATED)
+_1513_/A2                               3.000000    3.091098   -0.091098 (VIOLATED)
+_1524_/A1                               3.000000    3.091098   -0.091098 (VIOLATED)
+_1525_/A1                               3.000000    3.091098   -0.091098 (VIOLATED)
+_1167_/Z                                3.000000    3.037191   -0.037192 (VIOLATED)
+_1168_/A2                               3.000000    3.037191   -0.037192 (VIOLATED)
+_1170_/A2                               3.000000    3.037191   -0.037192 (VIOLATED)
+
+max fanout
+
+Pin                                   Limit Fanout  Slack
+---------------------------------------------------------
+clkbuf_leaf_0_clk/Z                      16     17        (VIOLATED)
+clkbuf_leaf_16_clk/Z                     16     17        (VIOLATED)
+clkbuf_leaf_17_clk/Z                     16     17        (VIOLATED)
+clkbuf_leaf_18_clk/Z                     16     17        (VIOLATED)
+clkbuf_leaf_1_clk/Z                      16     17        (VIOLATED)
+clkbuf_leaf_2_clk/Z                      16     17        (VIOLATED)
+clkbuf_leaf_3_clk/Z                      16     17        (VIOLATED)
+clkbuf_leaf_4_clk/Z                      16     17        (VIOLATED)
+clkbuf_leaf_5_clk/Z                      16     17        (VIOLATED)
+clkbuf_leaf_6_clk/Z                      16     17        (VIOLATED)
+

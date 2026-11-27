@@ -1,0 +1,2 @@
+f04_w3fz34 rc=0
+check_frozen: s32 match True, unresolved 0, held True over 10 DEFs, overlaps 0, offgrid 0, added {'clkbuf_8': 3, 'clkbuf_4': 20, 'inv_4': 2}, CTS holes reused 16/25 -> PASS

@@ -1,0 +1,30 @@
+nom_tt_025C_3v30   slew    0  cap   0  fanout   0
+nom_ss_125C_3v00   slew    0  cap   0  fanout   0
+nom_ff_n40C_3v60   slew    0  cap   0  fanout   0
+min_tt_025C_3v30   slew    0  cap   0  fanout   0
+min_ss_125C_3v00   slew    0  cap   0  fanout   0
+min_ff_n40C_3v60   slew    0  cap   0  fanout   0
+max_tt_025C_3v30   slew    0  cap   0  fanout   0
+max_ss_125C_3v00   slew    0  cap   0  fanout   0
+max_ff_n40C_3v60   slew    0  cap   0  fanout   0
+step 55-openroad-stapostpnr; totals slew 0 cap 0 fanout 0
+NOTE nom_tt_025C_3v30: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE nom_tt_025C_3v30: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE nom_ss_125C_3v00: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE nom_ss_125C_3v00: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE nom_ff_n40C_3v60: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE nom_ff_n40C_3v60: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE min_tt_025C_3v30: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE min_tt_025C_3v30: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE min_ss_125C_3v00: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE min_ss_125C_3v00: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE min_ff_n40C_3v60: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE min_ff_n40C_3v60: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE max_tt_025C_3v30: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE max_tt_025C_3v30: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE max_ss_125C_3v00: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE max_ss_125C_3v00: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+NOTE max_ff_n40C_3v60: PNR_SDC_FILE = /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_pnr.sdc (P&R constraints; signoff judged by the SDC it read)
+NOTE max_ff_n40C_3v60: signoff read /Users/samuelzhang/ttharden/wv_r3p_r3d_arm/src/w1_signoff.sdc, a byte-identical copy of base.sdc
+PASS
+exit=0

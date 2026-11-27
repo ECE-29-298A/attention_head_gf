@@ -1,0 +1,6 @@
+p_r3c (round 3; parent p_r3a). r3a failed on one of the nets it touched: _0009_ (_1152_ oai21_1, one load, 165 um)
+at 3.0833 ns max_ss, because its RCX wire cap on r3a's routes is 0.029486 pF against 0.023873 on n03's, where the
+verifier's what-if gave 2.618 ns. The cheapest fix of that one net is to keep its set_load (n03's value 0.036675),
+so _1152_ stays oai21_2 (+15.37 um2). Probe of n03's spec minus _0865_, _0659_ and _0633_ (34 nets).
+Hypothesis: only _1479_, _1254_ and _1228_ change against p_n01 (back to aoi21_1, and2_1, nor4_1), step-32 delta
++289.77 - 30.74 = +259.03, names and connectivity unchanged.

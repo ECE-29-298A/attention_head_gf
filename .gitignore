@@ -70,3 +70,7 @@ pd_flow/chip_tetris/placements/*/manual_global_placements.json
 !pd_flow/chip_tetris/placements/ga1/placement.json
 pd_flow/chip_tetris/**/__pycache__/
 pd_flow/modules/attention_controller/opt/runs/
+# Post-signoff phase 2 (waived items): raw harden and probe console logs (kept on disk; the summaries, reports,
+# check outputs and per-net tables are tracked)
+pd_flow/postsignoff/waived/trials/*/harden.log
+pd_flow/postsignoff/waived/trials/*/probe.log

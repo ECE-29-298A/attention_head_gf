@@ -1,0 +1,186 @@
+{
+ "placement_dir": "/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/placements/fz30",
+ "run": "/Users/samuelzhang/ttharden/wv_f02_fz30/runs/wokwi",
+ "cfg_lines": 1354,
+ "s32_sha16": "0c2dcb6bcdbfff6a",
+ "s32_expected": "0c2dcb6bcdbfff6a",
+ "s32_match": true,
+ "cfg_names_unresolved": [],
+ "cfg_file_names": 1354,
+ "cfg_file_unresolved": [],
+ "handoff_step": "32-odb-manualmacroplacement",
+ "steps_before_handoff": [
+  "29-checker-powergridviolations",
+  "30-openroad-stamidpnr",
+  "31-openroad-repairdesignpostgpl"
+ ],
+ "defs_checked": 5,
+ "ALL_HELD": true,
+ "first_not_held": null,
+ "held_by_step": {
+  "32-odb-manualmacroplacement/tt_um_attention_head_gf.def": true,
+  "33-openroad-detailedplacement/tt_um_attention_head_gf.def": true,
+  "34-openroad-cts/tt_um_attention_head_gf.def": true,
+  "36-openroad-resizertimingpostcts/tt_um_attention_head_gf.def": true,
+  "38-openroad-globalrouting/tt_um_attention_head_gf.def": true
+ },
+ "final_overlaps": [],
+ "final_overlap_count": 0,
+ "final_offgrid": [],
+ "added_after_handoff": {
+  "clkbuf_0_clk": [
+   "clkbuf_8",
+   166.32,
+   78.4
+  ],
+  "clkbuf_1_0__f_clk": [
+   "clkbuf_8",
+   86.8,
+   74.48
+  ],
+  "clkbuf_1_1__f_clk": [
+   "clkbuf_8",
+   238.56,
+   74.48
+  ],
+  "clkbuf_leaf_0_clk": [
+   "clkbuf_4",
+   45.36,
+   31.36
+  ],
+  "clkbuf_leaf_10_clk": [
+   "clkbuf_4",
+   287.28,
+   98.0
+  ],
+  "clkbuf_leaf_11_clk": [
+   "clkbuf_4",
+   278.88,
+   74.48
+  ],
+  "clkbuf_leaf_12_clk": [
+   "clkbuf_4",
+   309.12,
+   62.72
+  ],
+  "clkbuf_leaf_13_clk": [
+   "clkbuf_4",
+   309.12,
+   23.52
+  ],
+  "clkbuf_leaf_14_clk": [
+   "clkbuf_4",
+   248.64,
+   19.6
+  ],
+  "clkbuf_leaf_15_clk": [
+   "clkbuf_4",
+   201.04,
+   19.6
+  ],
+  "clkbuf_leaf_16_clk": [
+   "clkbuf_4",
+   165.76,
+   50.96
+  ],
+  "clkbuf_leaf_17_clk": [
+   "clkbuf_4",
+   141.68,
+   19.6
+  ],
+  "clkbuf_leaf_18_clk": [
+   "clkbuf_4",
+   83.44,
+   23.52
+  ],
+  "clkbuf_leaf_19_clk": [
+   "clkbuf_4",
+   36.96,
+   11.76
+  ],
+  "clkbuf_leaf_1_clk": [
+   "clkbuf_4",
+   12.32,
+   62.72
+  ],
+  "clkbuf_leaf_2_clk": [
+   "clkbuf_4",
+   85.12,
+   62.72
+  ],
+  "clkbuf_leaf_3_clk": [
+   "clkbuf_4",
+   26.32,
+   90.16
+  ],
+  "clkbuf_leaf_4_clk": [
+   "clkbuf_4",
+   43.68,
+   125.44
+  ],
+  "clkbuf_leaf_5_clk": [
+   "clkbuf_4",
+   29.68,
+   148.96
+  ],
+  "clkbuf_leaf_6_clk": [
+   "clkbuf_4",
+   82.88,
+   141.12
+  ],
+  "clkbuf_leaf_7_clk": [
+   "clkbuf_4",
+   147.84,
+   129.36
+  ],
+  "clkbuf_leaf_8_clk": [
+   "clkbuf_4",
+   220.64,
+   133.28
+  ],
+  "clkbuf_leaf_9_clk": [
+   "clkbuf_4",
+   318.08,
+   141.12
+  ],
+  "clkload0": [
+   "inv_4",
+   225.68,
+   70.56
+  ],
+  "clkload1": [
+   "clkbuf_4",
+   141.68,
+   152.88
+  ],
+  "clkload2": [
+   "inv_3",
+   43.68,
+   23.52
+  ]
+ },
+ "added_masters": {
+  "clkbuf_8": 3,
+  "clkbuf_4": 21,
+  "inv_4": 1,
+  "inv_3": 1
+ },
+ "cts_holes_reused_same_master": 12,
+ "cts_holes": 25,
+ "cts_holes_not_reused": [
+  "clkbuf_1_1__f_clk",
+  "clkbuf_leaf_0_clk",
+  "clkbuf_leaf_11_clk",
+  "clkbuf_leaf_17_clk",
+  "clkbuf_leaf_18_clk",
+  "clkbuf_leaf_19_clk",
+  "clkbuf_leaf_1_clk",
+  "clkbuf_leaf_3_clk",
+  "clkbuf_leaf_4_clk",
+  "clkbuf_leaf_5_clk",
+  "clkbuf_leaf_7_clk",
+  "clkload0",
+  "clkload1"
+ ],
+ "PASS": true
+}

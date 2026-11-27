@@ -1,0 +1,9 @@
+candidate primary_n03 (trial n03, mirror /Users/samuelzhang/ttharden/wv_n03)
+HEAD b8492f46d7160582fc339c4a3397c7bddf50e5af
+git apply --check at the repo root: OK
+patch 2fbdb26242caa1e6c4621ce2cd285e0f5a404381bf5684020150003e4d3b494d  primary_n03.patch
+src/config.json 6ddb25a8cc17ee399baca9b8e547ac76cce059a825b1d1392fd66483c2d8e441  (1514 lines; HEAD 222dbedefc1cf92271c9845ec3df0ca62562b6c56125caea81b91d2a812e6ac8)
+src/w1_pnr.sdc 7c4e5015398dc625085d5cb07f8b4eb4189339fd1f91067c2e10dd534cee5918  (37 set_load lines)
+src/w1_signoff.sdc 34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78  (= base.sdc)
+MANUAL_GLOBAL_PLACEMENTS 1351 instances, sha256(json sort_keys) 0848c84e8a9b2afc59d38ea3d5305bd0f1cef6c0d881ae78999b4a9c1a42f2bd; placement file placements/fz_n03/manual_global_placements.json c125a6bf5b0694140d1cf46a00d657f6bd412af793986df2d98d7eef4a0eca17
+config keys equal to the built trial mirror (comments excluded)

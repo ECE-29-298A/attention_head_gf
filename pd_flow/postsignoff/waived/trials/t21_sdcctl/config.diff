@@ -1,0 +1,12 @@
+--- a/src/config.json
++++ b/src/config.json
+@@ -95,6 +95,8 @@
+   "SETUP_VIOLATION_CORNERS": ["*"],
+   "//": "Max slew stays at the default (no corner, warn only): slow-corner slew is waived (D15).",
+ 
++  "PNR_SDC_FILE": "dir::w1_signoff.sdc",
++  "SIGNOFF_SDC_FILE": "dir::w1_signoff.sdc",
+   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
+ 
+   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",
+copied scripts/sdc/t21_sdcctl/w1_signoff.sdc -> src/w1_signoff.sdc

@@ -1,0 +1,328 @@
+STAGE 2 REVIEW: PLANNING GATE, ROUND 1 (waived items W1 / W2 / W3), independent verifier
+=====================================================================================
+Plan reviewed: pd_flow/postsignoff/waived/plan/PLAN.txt and experiments.csv (read-only).
+Runs: REF = ~/ttharden/orch_head_17808ff; architect's trials ~/ttharden/wv_t* (read-only).
+My probes and fakes: ~/ttharden/wvv_*. Paths below are relative to this directory (stage2/) unless absolute.
+Every number comes from a named run directory or a file here.
+
+
+VERDICTS
+--------
+W1 (slow-corner max slew): APPROVE WITH CHANGES. Every check I can run on t37/t38 passes. The required changes:
+  W1-1 Build the implementation on HEAD (2416bc5 or later). t30, t37 and t34 were built from 70bf335, and A3 fails
+       them only on test/top/test_top_qspi.py (c4643b6 changed it).
+       The build must reproduce t38 exactly:
+       - nl 31ab40362ff60565, pnl caffc76e9c802e23, DEF d2c4633a64a37602, ODB 3824b0057b76533a;
+       - timestamp-free GDS ee162c7b1deb25d3...;
+       - the three SPEFs without *DATE (6330c9ae / 4234627d / 9a7dfcf0).
+       This must hold on arm64 and on amd64. Plan check 2 asks for "final/metrics.json equal to t30's". An amd64
+       build differs in power__leakage__total at the 8th digit (t38 against t37, as REF's amd64 control did in
+       stage 1), so that key must be exempt for amd64.
+  W1-2 Correct a false statement. The config comment "only the PnR steps read it" (and the plan's §2.3 wording) is
+       wrong.
+       - OpenROAD.IRDropReport reads PNR_SDC_FILE (read_current_odb -> _SDC_IN). Its power analysis and IR drop
+         see the set_loads, +1.1 to +1.7 % (probes q1, q2, q4).
+       - RCX, CheckAntennas and FillInsertion read the file too. RCX and the antenna check are unaffected (probes
+         r1, a1).
+       Also reword "(each net's signoff wire cap)". The values differ from REF's RCX net caps by -6.3 to +14.1 fF.
+       On the shipped layout, 14 of the 30 nets carry more RCX cap than their set_load (up to 1.47x)
+       (mechanism/mechanism_checks.txt §1).
+  W1-3 Make the gate fail-closed. Replace plan check 9, which lists only some keys, with A3 v2
+       (tools/diff_signoff_config.py), adding:
+       - the P&R SDC content rule: base.sdc byte prefix, then only positive set_loads or tighter limits;
+       - tighten-only *_VIOLATION_CORNERS;
+       - test/ judged against HEAD's tree.
+       Add A1's per-corner checks to check 6 (tools/check_drv_reports.py): the env values, and the hash of the SDC
+       that was read. base.sdc is env-driven, so hashing the file alone is not enough. Keep SIGNOFF_SDC_FILE
+       pinned: it is load-bearing (probe p2, below).
+  W1-4 Make the GL test (plan check 11) unconditional. POSTSIGNOFF_PLAN's re-signoff requires it, and it is
+       cheap. With HEAD's committed test, REF gives:
+       - pass at 708,180 / 931,760 / 1,644,800 ns, plus 1 skip;
+       - t38 and t34 give SAME (A9/).
+  W1-5 Report EST-0026 as a new warning, not a footnote. The W1 change adds a warning class with 1,001 lines
+       (message limit hit) in the new step.
+       - Correct R5 and §10 with the measured rule (point 6).
+       - Put it to the owner as a new waived item, with evidence that it does not reach the shipped layout. The
+         owner asked for waived items to be removed.
+  W1-6 Add a gate item: the first real TT CI build of the implementation commit must give the same timestamp-free
+       GDS hash before the GDS counts as signed off. The zero is a property of this exact layout (point 3).
+  W1-7 Correct the area claims of §4 (point 4).
+       - "+397.4 is the least area measured" stands.
+       - "The stock TT CI cannot run it without changing tt/ or .github/" is wrong. Re-sequenced stock steps run
+         unchanged.
+       - "buf_3 is the smallest buffer" holds only under the project's own EXTRA_EXCLUDED_CELLS.
+       - The frozen-placement (r32) route is still open: the architect is measuring it.
+
+W2 (density): APPROVE "change nothing in the tile". One text change: the plan should say that a Metal4 fill was
+  built and that TT's real precheck passes it 12/12 (stage1/w2_fill: 33.35 % M4). So "should not" rests on TT owning
+  chip density and on unextracted coupling, not on feasibility. The margin quoted in that reason must follow the
+  chosen candidate: 43 ps for t37, 11 ps for t34.
+
+W3 (RSZ-0065, F3 = DESIGN_REPAIR_MAX_WIRE_LENGTH 300): REJECT the keep-F3 recommendation.
+  The owner asked to attempt every waived item.
+  - t34 removes the warning for a real reason (A11 PASS: 0 RSZ-0065, wire length 0, cap 0 at 9 corners).
+  - It passes every check I could run.
+  - It costs +17.5 um2 over t30 (0.04 %).
+  - Its thinner margin does not put it in a new risk class: t37 (43 ps) is already flagged fragile under T14, so
+    both are acceptable only on exact reproduction.
+  t34 as the W3 implementation: APPROVE WITH CHANGES. Before the physical gate it needs the list in point 7. If the
+  owner prefers to keep the warning for 17.5 um2 and 32 ps, the plan must ask that question explicitly; it is not a
+  verifier decision.
+
+
+EVIDENCE
+--------
+1. Signoff integrity (A1, A2, A3, A11 on t37 and t38; A6, A7, A4/A5)
+   Results:
+   - A1 PASS on t37, t38, t30 and t34, with 0 slew, 0 cap and 0 fanout at all 9 corners (A1/). Every corner:
+     - read an SDC with sha256 34c8f331... (w1_signoff.sdc);
+     - ran with the reference env;
+     - read the shipped netlist and SPEFs byte-identically, with 0 unannotated nets.
+   - A2 (my OpenSTA, frozen env) PASS on t37/t38: worst slew 2.956927 ns at max_ss, flagged fragile. Unannotated
+     drivers with loads: 0 (A2/).
+   - A3 v2: t38 PASS, 85 differences, all allowed (A3/wv_t38_amd64.txt).
+     - resolved.json: 8 keys (CLOCK_/SIGNAL_WIRE_RC_LAYERS, GRT_DESIGN_REPAIR_MAX_SLEW_PCT, LAYERS_RC,
+       MAX_SLEW_VIOLATION_CORNERS [''] -> ['*'], a tightening, PNR_SDC_FILE, RUN_POST_GRT_DESIGN_REPAIR,
+       SIGNOFF_SDC_FILE).
+     - Step list: + repairdesignpostgrt.
+     - Signoff STA env x9 and SDC-read path x9.
+     - Step configs of checkantennas(-1), irdropreport, rcx, stapostpnr and the slew checker.
+     t37, t30 and t34 FAIL only on test/top/test_top_qspi.py (old commit).
+   - A6: t37 reconciled at +397.33 um2 (A6/t37_vs_ref.txt), t34 at +414.89 (A6/t34_vs_ref.txt).
+   - A7 PASS on t38 and t34, with NEGCTL failing as it must.
+   - A4/A5 PASS on t38 (precheck 12/12, gate 12/12, GDS 53b4570edc97) and t34 (12/12, 12/12, 6f1d393e4555).
+   - A11 FAILS t30/t37/t38 as expected (they keep F3) and PASSES t34.
+   Paths from the 8 keys, each probed by re-running one finished step on REF's or t37's inputs with and without
+   the keys (tools/step_probe.sh, tools/compare_step.py, probes/*.compare.txt):
+   - Signoff STA, p1 (all keys, REF layout): 182 files compared. The only difference is the SDC path line; every
+     report is identical.
+   - Signoff STA, p2 (keys without SIGNOFF_SDC_FILE): 83 files differ, because signoff then reads the set_load SDC.
+     This is why SIGNOFF_SDC_FILE must stay pinned. A1 and A3 catch it.
+   - RCX, r0/r1: identical SPEFs.
+   - Antenna, a0/a1: identical (log name and SDC path only).
+   - IR drop, q1/q2/q4: changed. The IR step's own power goes from 2.36 to 2.37 mW, and node voltages move. With
+     only the other 7 keys (q3), nothing differs. The control q4c is identical. power__total in final/metrics.json
+     comes from STAPostPNR and is unaffected (both steps report 2.9559 mW on t37).
+   - Checkers, DRC, LVS, Magic, KLayout: step configs identical to REF except MAX_SLEW_VIOLATION_CORNERS.
+   Controls for the new A3/A1 rules (control/):
+   - pnr_sdc_bad (a set_false_path appended to the P&R SDC): FAIL.
+   - cap_narrow (MAX_CAP_VIOLATION_CORNERS ['max_*']): FAIL.
+   - c3, a tighter-only P&R SDC: PASS, as designed.
+   - base copy: PASS.
+   - c4643b6 builds on arm64/amd64: A3 PASS; A1 FAIL on violations (expected).
+   - The r32 controls are under point 11.
+
+2. Mechanism
+   - set_load is present at every P&R stage. Every SDC that a P&R step writes carries 30 net and 24 port set_loads
+     (steps 13 to 53), with net names equal to w1_pnr.sdc and no unresolved-net warning.
+     - Steps covered: repair (32), CTS (35), post-CTS timing repair (37), GRT estimate, and post-GRT repair (41).
+     - IR drop (57) also reads the file.
+     - OpenSTA's set_load on a net overrides that net's parasitic estimate: it is a lumped C with no wire R.
+   - After buffering, the set_load stays on the driver-side net. On _0888_ the P&R saw 4.81x the shipped RCX cap
+     (mechanism §1): a pessimistic double count, which costs area, not signoff.
+   - Loads measured on other layouts do not transfer. On t37, RCX cap / set_load = 0.208 to 1.471 (median 0.986),
+     and 14 of 30 nets end with more cap than the P&R steps were told. The zero rests on the drivers having been
+     upsized enough, not on the loads being an upper bound.
+   - Hold. Step 37 reports "No hold violations found" and "No setup violations found" on REF, t37 and t34, and
+     inserts no hold buffers. Signoff hold WS minimum: REF 0.0991, t37 0.1002, t34 0.1037 ns. Setup WS minimum:
+     REF 39.53, t37 40.99, t34 40.79 ns.
+   - Where the layout diverges. GPL is not timing-driven (PL_TIMING_DRIVEN false), and DEFs are identical to REF
+     through step 28. The first divergence is step 32 (RepairDesignPostGPL).
+   - Effects outside the 30 nets (mechanism §2). 37 instances were resized:
+     - 29 drive a set_load net, +335.87 um2;
+     - 7 logic cells drive other nets, net +35.12 um2: 5 up and 2 down (_1052_, _1073_, _1162_, _1165_, _1167_,
+       _1169_, _1846_);
+     - the CTS dummy clkload0 changed clkinv_3 -> inv_4, +4.39 um2.
+     One buffer was added (wire61 buf_3, +21.95) and none removed. Total +397.33.
+
+3. Fragility (T14, T21)
+   - T14 (stage1/acceptance.txt): a worst slew within 50 ps of 3.0 ns flags fragile. That makes A10 (amd64) and a
+     second identical harden mandatory.
+     - t37: 2.956927 ns (43 ps), so flagged.
+     - Met for this configuration. t30 (arm64), t37 (arm64 rehearsal from the exact text) and t38 (amd64 image,
+       python env 8y4m6wgn..., against arm64's f8bhalkl...) are identical in nl/pnl/DEF/ODB, gds_notime and the
+       SPEFs without DATE (identity/hashes.txt).
+     - final/metrics.json: identical, except t38's leakage digit.
+   - T21 (per-net fixes keyed to names fitted to other runs): only the final counts matter (A1, A2), with A10 for
+     reproducibility. Met by t37/t38, with two facts that limit it.
+     - t27 and t30 have identical netlists: 1,380 non-fill instances, the same masters and connectivity, and
+       identical DEFs through step 39. They diverge only in step 41, where 10 instances are placed differently,
+       giving 2 vs 0 max_ss violations (mechanism §5; the plan's R1 says the same).
+     - The loads do not transfer between layouts (point 2).
+   - Consequence: any change that perturbs P&R voids the result and needs the full gate again. Examples are RTL,
+     config, image, PDK, or a TT tt/ update that changes user_config. Hence W1-1 and W1-6.
+
+4. Area: "nothing cheaper reaches zero"
+   - What TT passes. tt/project.py runs
+     `python -m librelane --dockerized --pdk gf180mcuD --run-tag wokwi --force-run-dir runs/wokwi
+     src/config_merged.json`, with no --flow, --from or initial state. config_merged = src/config.json overridden by
+     TT's user_config (die, pins, RT_MAX_LAYER, tech libs and corners); TT never sets meta.
+   - What LibreLane does with meta. LibreLane 3.0.14's __main__.py (lines 88-106) builds the flow from the config's
+     meta:
+     - meta.flow may be a registered flow name or a LIST of stock step IDs (SequentialFlow.Make);
+     - meta.substituting_steps can remove (null), replace, append ("+ID") or prepend ("-ID") steps, with fnmatch
+       patterns (flows/sequential.py).
+     So any re-sequencing of stock steps runs in TT's CI unchanged. The plan's §4.4 reason ("a custom step that
+     the stock TT CI cannot run without changing tt/ or .github/") is true only for a non-stock step.
+   - Stock steps that matter here:
+     - Odb.ManualMacroPlacement (FIRM replay, the r32 handoff);
+     - Odb.InsertECOBuffers (experimental: a named master, legalized, incremental GRT; DRT re-run after DRT).
+     There is no stock in-place master swap. So the +256.85 / +270.02 in-place bound stays unreachable as such.
+   - Buffer ECO arithmetic: with buf_3, 23 nets cost at least 504.9 um2. Even naming buf_2 (17.56) gives at least
+     403.9, which is above 397.4. The project bans buf_1/buf_2 for exactly this weakness (src/config.json comment:
+     3-8.6 ns slews).
+   - The plan's "buf_3 is the smallest buffer" holds only under EXTRA_EXCLUDED_CELLS. From the PDK LEF: buf_1
+     13.17, buf_2 17.56, buf_3 21.95 um2.
+   - I found no cheaper reachable route, and none was cheap to build beyond the architect's measurement (a).
+   - Where t37's +397.33 goes against the ECO bound: +335.87 on the 29 drivers, including 2-step upsizes; +39.51
+     off the 30 nets; +21.95 for the _0888_ buffer.
+
+5. Fanout (T10)
+   - 0 at all 9 corners on t37, t38 and t34 (A1, A2, gate fanout-band).
+   - CTS (mechanism §4) is the same in REF, t37 and t34: 316 sinks (314 flops + 2 dummies), 2 dummies on the same
+     hosts, and an identical leaf histogram: 19 leaves x 16 flops, 1 x (10 flops + dummy), 1 x (dummy only).
+     Stage-1 E1 had 12 dummies, 10 of them on 16-flop leaves, so fanout 17.
+   - Why. set_rc.tcl gives placement and CTS a wire RC averaged over the routing layers, or over
+     *_WIRE_RC_LAYERS, from the per-layer RCs.
+     - E1 changed LAYERS_RC with no replica, so CTS's estimate moved.
+     - t30/t37 pin CLOCK_/SIGNAL_WIRE_RC_LAYERS to Metal4/Metal5, and their LAYERS_RC rows carry today's H/V
+       averages, so CTS sees the same wire RC.
+     - Control t07 (the replica alone) is identical to REF in 313/313 metrics, the SPEFs and gds_notime 8bfc0042.
+     - The clkload0 master change is most likely from the 5 dffq_1 -> dffq_2 upsizes before CTS (sink pin caps).
+       This is an inference; I did not prove it.
+
+6. New warnings and step changes
+   - EST-0026 x1001 (metric; message limit 1000). All of it is inside the final global_route of
+     RepairDesignPostGRT (t37 lines 275-1275, between `+ global_route` at line 246 and GRT-0018 at line 1292).
+     - Measured rule, 19 of 19 trials with the step: 1001 when that global_route needs a 3rd overflow-removal
+       iteration, and the first warning follows "Start extra iteration 3/50". 0 when it needs 1 or 2 (t06, t11,
+       t24, t28, t33). See mechanism §3.
+     - Not tied to how much the repair did: t24 resized 14 and added 4 buffers with 0 warnings.
+     - Step 39's GRT also ran 3 iterations with none. My reading, inferred and not traced: in step 41,
+       `estimate_parasitics -global_routing` runs before the final GRT, so GRT-based parasitics are active during
+       its rip-up; in step 39 they are not.
+     - The final GRT ends with 0 overflow and 1,388 nets routed. DRT, LVS and antenna are 0, and A1 reports 0
+       unannotated nets. So it does not reach the shipped layout. The plan's §10 open question is answered by this
+       rule; the OpenROAD internals were not read.
+   - DRT: t37 needs one more iteration than REF (304/78/63/6/0 vs 295/90/51/0) and ends at 0. DRT warnings are only
+     DRT-0349 x8, the same as REF.
+   - Other warnings: STA-1140 log lines go from 18 to 24 (the new step re-reads the libs; the metric stays at 6).
+     t34 also loses RSZ-0065.
+   - Step-number shift (+1 from step 41): harmless.
+     - TT's tooling globs `*-openroad-stapostpnr`, `*-yosys-synthesis` and `*-openroad-globalplacement`
+       (tt/project.py print_warnings, print_stats).
+     - grep finds no hard-coded step numbers in tt/, .github/ or pd_flow/scripts/.
+     - The gate passes on t38 and t34.
+
+7. W3: my checklist on t34
+   - PASS: A1, A2, A4/A5, A6 (+414.89 reconciled), A7, A9 (SAME), A11.
+   - A2 flags it fragile: worst 2.988807 ns at max_ss, with 6 pins above 2.95 ns and 36 above 2.85 ns.
+   - A3: FAIL only on test/ (old commit).
+   t34 still needs:
+   (a) The exact patch text on HEAD, rehearsed, hash-identical to t34, plus a second identical harden (T14).
+   (b) amd64 parity, A10, with the same hashes.
+   (c) MAX_SLEW_VIOLATION_CORNERS ["*"]. t34 (like t30) lacks it; t37 added it, and it does not change the layout
+       (t30 = t37).
+   (d) Its config comments reworded. t34's src/config.json lines 29 and 37 still describe the 300 um F3 limit. The
+       PNR SDC comments must also say 33 nets and IR drop.
+   (e) Warnings review: EST-0026 x1001 is present (as in W1); RSZ-0065 is gone.
+   (f) The plan text (§9) and REPORT wording.
+   Coupling: t34's 3 extra set_loads (_0009_, _0865_, core.divider_unit.dq[9]) are fitted to t33. If W1's
+   placement changes (r32), the list has to be redone.
+
+8. W2
+   - The plan's table agrees with mine:
+     - M2.4/M3.4 upper bounds 25.72 / 29.62 %, the same as stage1/analysis.txt;
+     - M4.4 "could be met; should not";
+     - M5.4/MT.3 measure Metal5, which TT forbids.
+   - The plan did not build the fill (§10). I did: Metal4_Dummy 33.35 %, TT precheck 12/12
+     (stage1/w2_fill/precheck_fill_m4relaxed).
+   - TT runs `all,-density,-antenna` and fills at chip level. So the recommendation stands, with the text change in
+     the verdict.
+
+9. Gate lists: plan §6 vs stage1/acceptance.txt
+   Missing from the plan (add):
+   - A3 fail-closed, with the P&R SDC content rule. A set_false_path in w1_pnr.sdc passes plan checks 6-9; it fails
+     A3 v2 (control/A3_s2_pnr_sdc_bad).
+   - Tighten-only *_VIOLATION_CORNERS (check 9 names only MAX_CAP and SETUP).
+   - test/ against HEAD's tree.
+   - A1's per-corner env and SDC hash, and its table/count/metrics and shipped-view consistency.
+   - A2's unannotated-drivers check and the near-limit flag.
+   - A9 unconditional.
+   - A8 if anything beyond config/SDC changes.
+   - The IR-drop NOTE.
+   - A11 if t34 is adopted.
+   - The amd64 leakage-digit exemption.
+   Missing from mine (I adopt them; already applied by hand in this review):
+   - layout identity with the rehearsal (check 2);
+   - set_load resolution (check 8);
+   - the warnings review (check 12);
+   - clean build without --allow-dirty (check 1; my T22/A8 cover the commit);
+   - the review page (check 13).
+
+10. experiments.csv
+   - t24, t30, t34, t26, t27 and t33 re-derived from each run's final/metrics.json, the trials/<t>/rc file and the
+     final nl sha256. ALL MATCH (experiments_check/check.txt), covering:
+     - area, delta, slew per ss corner and tt/ff;
+     - cap, fanout, setup/hold WS;
+     - route/Magic/KLayout DRC, LVS, antenna, wirelength;
+     - RSZ-0065 and the nl hash.
+   - Configs match the descriptions:
+     - ss LAYERS_RC scale 1.00 / 0.90 / 0.85 / 0.80;
+     - wire length 300, or 0 for t33/t34;
+     - 30 set_load nets, or 33 for t34.
+   - t27 vs t30: identical cells (experiments_check/t27_vs_t30_netlist.txt).
+   - t07 and t21: identical to REF (313/313 metrics, SPEF, gds_notime).
+
+11. r32 handoff (MACRO_PLACEMENT_CFG + the pinned substituting_steps)
+   Implemented, default reject. `--allow-r32-handoff` in A1 v2 and A3 v2 accepts only:
+   - meta exactly {version 1, flow Classic, substituting_steps {Odb.ManualMacroPlacement: null,
+     Odb.ManualGlobalPlacement: Odb.ManualMacroPlacement}};
+   - MACRO_PLACEMENT_CFG;
+   - a step list equal to REF's with exactly that substitution applied (plus the allowed repairdesignpostgrt), with
+     the suffix from openroad-rcx unchanged.
+   Controls (fake runs, tools/make_negctl_stage2.py):
+   - r32 without the flag: A1 FAIL, A3 FAIL;
+   - r32 with the flag: A1 PASS, A3 PASS;
+   - r32_plus (adds Checker.MaxSlewViolations: null) with the flag: A3 FAIL.
+   New finding: why the full step list must stay pinned, not just the mapping.
+   - Substitutions apply in file order, and a null deletes every matching step.
+   - Reversed, the replacement first creates a second Odb.ManualMacroPlacement, then the null deletes both. The
+     replay silently vanishes while the harden succeeds.
+   - A dict comparison of the mapping ignores order. The step-list pin catches it.
+   To accept exactly this handoff I also need:
+   (a) The cfg committed under src/, with its sha256 pinned in the gate, and the placement step log reading
+       "Successfully placed N instances" with N = the cfg's lines. placers.py lines 63-120 exit 1 on any unknown
+       instance, so a stale cfg fails the harden rather than replaying part of it.
+   (b) The final DEF with those N instances FIRM at the gridified cfg positions.
+   (c) The step's deprecation warning ("Using 'MACRO_PLACEMENT_CFG' is deprecated") listed as a new warning.
+   (d) Everything else as for any candidate: A1, A2, A4/A5, A6, A7, A9, and identity on HEAD plus amd64 plus a
+       second harden.
+   tt_tool.py passes meta unchanged, so no tt/ or .github/ change is needed. With (a)-(d) the handoff does not need
+   to stay rejected: the substitution acts before routing and only on placement, and every signoff step stays
+   pinned.
+
+
+WHAT I COULD NOT CHECK
+----------------------
+- The architect's two parallel measurements: the r32 placement and frozen variants, and W3 brought to full
+  evidence. Delta review pending.
+- A second harden and an amd64 build of t34 (listed as needed). A8 regression (no RTL or test change is proposed).
+- FillInsertion with and without the P&R SDC (not probed; a geometric step). Whether TT CI's image digest equals
+  the cip-librelane-amd64 image. Phase 1's CI-parity work covers it; I only showed that the librelane sources
+  differ by shebang lines alone (image_parity/).
+- OpenROAD internals of EST-0026, the extra DRT iteration and the clkload0 master change (inferred, not traced).
+- Whether t30 is the area minimum, and whether an untried knob (e.g. GRT_DESIGN_REPAIR_BUFFER_GAIN) is cheaper.
+  Not built.
+- A GL-test mutant in stage 2. The phase-1 GL verifier's negative control is relied on.
+
+FILES
+-----
+A1/ A2/ A3/ A4A5/ A6/ A7/ A9/ A11/  per-check outputs (t37, t38, t30, t34)
+probes/        signoff-path probes p0-p2 (STA), q0-q4c (IR), r0-r1 (RCX), a0-a1 (antenna)
+control/       controls for A1/A3 v2
+mechanism/     mechanism_checks.txt (set_load vs RCX, resizes on and off the 30 nets, EST-0026 rule, CTS, t27 vs t30)
+identity/      hashes.txt
+experiments_check/  check.txt, t27_vs_t30_netlist.txt
+image_parity/  amd64 vs arm64 librelane sources
+tools/         stage-2 tools (stage1/tools unchanged)

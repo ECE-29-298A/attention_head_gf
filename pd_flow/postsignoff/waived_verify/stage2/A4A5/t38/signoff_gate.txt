@@ -1,0 +1,15 @@
+== signoff gate: /Users/samuelzhang/ttharden/wv_t38_amd64/runs/wokwi
+INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 40.9896 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1002 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations = 0 at all 9 corners and overall (worst 0)
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+PASS  tt-precheck      12/12 passed, GDS sha256 matches the run (53b4570edc97)
+SIGNOFF GATE: PASS (12/12 checks passed)

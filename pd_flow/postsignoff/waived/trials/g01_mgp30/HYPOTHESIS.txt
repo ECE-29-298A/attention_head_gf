@@ -1,0 +1,7 @@
+g01_mgp30 (parent: t30_cl85, the W1 proposal; one change: the reference layout, frozen with the step-32 masters
+(placements/fzw30, freeze.py from t30's own step-32 DEF), is handed off through the stock step
+Odb.ManualGlobalPlacement = MANUAL_GLOBAL_PLACEMENTS (PLACED, no step substituted), so CTS and the post-GRT repair
+may still legalize (f02 showed that FIRM cells cannot take post-GRT resizes).
+Config otherwise t30: 30-net set_load spec, LAYERS_RC 0.85, post-GRT repair with margin 0, F3.
+Hypothesis: same step-32 netlist (+311.72) and CTS (+4.39) as t30; the post-GRT cleanup is smaller than t30's
++81.22 because the routes stay the reference's; slew 0 at 9 corners as in t30.

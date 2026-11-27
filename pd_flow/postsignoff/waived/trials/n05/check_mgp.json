@@ -1,0 +1,48 @@
+{
+ "placement_dir": "/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/placements/fz_n05",
+ "run": "/Users/samuelzhang/ttharden/wv_n05/runs/wokwi",
+ "placed": 1351,
+ "s32_sha16": "1c5dc1726aa87a9c",
+ "s32_expected": "1c5dc1726aa87a9c",
+ "s32_match": true,
+ "unresolved": [],
+ "s32_not_placed": [],
+ "landed": true,
+ "not_landed": [],
+ "not_landed_count": 0,
+ "after_handoff": [
+  {
+   "step": "34-openroad-detailedplacement",
+   "moved": 0,
+   "max_um": 0,
+   "total_um": 0,
+   "flipped": 65,
+   "resized": {},
+   "added": {}
+  },
+  {
+   "step": "35-openroad-cts",
+   "moved": 49,
+   "max_um": 18.48,
+   "total_um": 384.72,
+   "flipped": 61,
+   "resized": {},
+   "added": {
+    "clkbuf_8": 3,
+    "clkbuf_4": 20,
+    "inv_4": 2
+   }
+  }
+ ],
+ "final_vs_handoff": {
+  "moved": 49,
+  "max_um": 18.48,
+  "total_um": 384.72,
+  "flipped": 88,
+  "resized": {}
+ },
+ "final_overlaps": [],
+ "final_overlap_count": 0,
+ "final_offgrid": [],
+ "PASS": true
+}

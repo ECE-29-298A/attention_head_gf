@@ -1,0 +1,99 @@
+{
+ "synth_identical": true,
+ "ref_by_origin": {
+  "clock tree": [
+   25,
+   825.3952
+  ],
+  "endcap": [
+   78,
+   342.4512
+  ],
+  "fill/decap (not stdcell area)": [
+   1153,
+   8671.04
+  ],
+  "repair:fanout": [
+   22,
+   482.944
+  ],
+  "repair:load_slew": [
+   14,
+   342.4512
+  ],
+  "repair:max_length": [
+   1,
+   30.7328
+  ],
+  "repair:wire": [
+   6,
+   149.2736
+  ],
+  "tap": [
+   348,
+   1527.8592
+  ],
+  "tie": [
+   18,
+   158.0544
+  ],
+  "yosys": [
+   1293,
+   39436.768
+  ]
+ },
+ "ref_stdcell_area_from_netlist": 43295.9296,
+ "ref_stdcell_area_metric": 43295.9,
+ "cand_by_origin": {
+  "clock tree": [
+   25,
+   825.3952
+  ],
+  "endcap": [
+   78,
+   342.4512
+  ],
+  "fill/decap (not stdcell area)": [
+   1153,
+   8671.04
+  ],
+  "repair:fanout": [
+   22,
+   482.944
+  ],
+  "repair:load_slew": [
+   14,
+   342.4512
+  ],
+  "repair:max_length": [
+   1,
+   30.7328
+  ],
+  "repair:wire": [
+   6,
+   149.2736
+  ],
+  "tap": [
+   348,
+   1527.8592
+  ],
+  "tie": [
+   18,
+   158.0544
+  ],
+  "yosys": [
+   1293,
+   39436.768
+  ]
+ },
+ "cand_stdcell_area_from_netlist": 43295.9296,
+ "cand_stdcell_area_metric": 43295.9,
+ "resized": [],
+ "removed": [],
+ "added": [],
+ "other_changes": [],
+ "area_delta_metric": 0.0,
+ "area_delta_netlist": 0.0,
+ "area_delta_listed": 0,
+ "reconciled": true
+}

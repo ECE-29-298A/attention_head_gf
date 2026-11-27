@@ -1,0 +1,19 @@
+D1 dict: 1354 entries, canonical sha256 1fa94fd3517e2a2dfa0eda786509e67e215460049d16111823cf5eee73c74983
+D1 step config: 1354 entries, identical
+D1 mirror src/config.json: 1354 entries, identical
+D2 every position is a whole number of dbu: int(x * 2000) is exact (Decimal input)
+S1 step configs holding a non-null MANUAL_GLOBAL_PLACEMENTS: ['33-odb-manualglobalplacement']
+P input DEF 32-openroad-repairdesignpostgpl: 1780 instances; output DEF 33-odb-manualglobalplacement: 1780
+P2 input: 1354 non-FIXED, 426 FIXED; dict 1354
+P3 all 1354 dict instances PLACED at exactly the listed dbu position and orientation
+P  the step moved or re-oriented 347 of 1354 instances (the rest were already there)
+L1 output DEF legal: every non-FIXED instance on a row, on its site grid, row-compatible orientation; no overlaps
+H1 34-openroad-detailedplacement moved 0 instances
+final DEF: 1288 of 1354 dict instances at their listed position (1250 also with the listed orientation); 0 no longer present; 6 with another master
+later steps that change instances:
+    34-openroad-detailedplacement: moved 0, flipped 44, resized 0, added 0, removed 0
+    35-openroad-cts: moved 52, flipped 32, resized 0, added 25, removed 0
+    41-openroad-repairdesignpostgrt: moved 17, flipped 3, resized 6, added 1, removed 0
+    53-openroad-fillinsertion: moved 0, flipped 0, resized 0, added 1101, removed 0
+FAIL D1 canonical sha256 1fa94fd3517e2a2dfa0eda786509e67e215460049d16111823cf5eee73c74983 differs from the pinned e24f3269f5bf1ff45719c73217a6f64610e19d2d9a466120f603246feec88aee
+FAIL

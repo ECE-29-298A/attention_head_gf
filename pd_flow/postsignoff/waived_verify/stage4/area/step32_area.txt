@@ -1,0 +1,7 @@
+step-32 standard-cell area (LEF sizes, without fill/endcap) against REF's step 32
+  p_r3a (spec a, 33 nets)     +243.67
+  p_r3b (spec b, 35 nets)     +263.42
+  p_r3c (34 nets)             +259.03
+  r3d rehearsal               +243.67
+  n03 rehearsal (37 nets)     +289.77
+dummy-load cell areas (um2): {'clkinv_1': 8.7808, 'clkinv_3': 17.5616, 'clkinv_4': 21.952, 'inv_4': 21.952, 'clkbuf_4': 30.7328, 'clkbuf_8': 57.0752}

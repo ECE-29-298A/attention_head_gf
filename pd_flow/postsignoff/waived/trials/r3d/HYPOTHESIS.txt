@@ -1,0 +1,15 @@
+r3d (round 3, harden 3 of 3, the last exploration harden; parent r3a). r3c (+267.8, passes) fixed r3a's one failing
+net (_0009_, _1152_ oai21_1 -> _2091_/D, 3.0833 ns max_ss on 165 um) by keeping its set_load (oai21_2, +15.37 um2).
+This is the other fix the coordinator named, one placement move for the single failing net (as n01 -> n03): r3a's
+spec (33 nets, step-32 netlist = p_r3a, sha16 of the probe DEF in trials/p_r3a/s32_sha16) and r3a's freeze.py
+arguments plus --move _2091_:26:307: the flop (dffq_1, a stronger driver than oai21_1: 2.62 ns at 0.0588 pF in r3a
+against oai21_1's 3.08 at 0.0318) goes to the free 28-site gap in row 26 between _1152_ and _1052_ (its only Q load,
+an oai21_2 at x 261, y 61); freeze.py legalized it at site 317 (x 180.88, y 105.84, N). fz_r3d differs from fz_r3a
+in 18 cells; cell-centre HPWL: _0009_ 168.8 -> 107.8 um, core.divider_unit.dq[18] 60.5 -> 121.5 um, 27 other nets
+within -10.1 / +8.4 um, none of them above 2.6 ns in r3a. The flop leaves clock leaf 10 (16 sinks, x 236-326) for the
+region of leaves 7/8 (16 and 15 sinks), so CTS re-clusters there; 314 sinks still make 20 leaves of at most 16.
+Hypothesis: _0009_ about 2.2-2.4 ns and dq[18] about 1.3-1.5 ns at max_ss; slew/cap/fanout 0 at all 9 corners;
+area about +252.5 (r3a's), within a few um2 if CTS adds or drops a buffer; hold stays positive. If it passes with less
+area than r3c by more than 1 um2, it is the final candidate; otherwise r3c is (n03 stays the fallback).
+Risk: the routes re-roll; net24/net32 (cap ratio 0.95-0.97, slew 2.84-2.86) or _0633_ (2.896 ns in r3a and r3c) may
+cross a limit.

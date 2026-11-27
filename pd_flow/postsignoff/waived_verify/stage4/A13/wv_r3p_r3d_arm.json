@@ -1,0 +1,26 @@
+{
+ "run": "/Users/samuelzhang/ttharden/wv_r3p_r3d_arm/runs/wokwi",
+ "info": [
+  "D1 dict: 1351 entries, canonical sha256 769e6b8a32bb979e9df0472e5d9e3c0c76c0c55284c2ddf77bb5bcc3cae3560b",
+  "D1 step config: 1351 entries, identical",
+  "D1 mirror src/config.json: 1351 entries, identical",
+  "D1 source 1 (manual_global_placements.json): 1351 entries, identical",
+  "D1 source 2 (config.json): 1351 entries, identical",
+  "D2 every position is a whole number of dbu: int(x * 2000) is exact (Decimal input)",
+  "S1 step configs holding a non-null MANUAL_GLOBAL_PLACEMENTS: ['33-odb-manualglobalplacement']",
+  "P input DEF 32-openroad-repairdesignpostgpl: 1777 instances; output DEF 33-odb-manualglobalplacement: 1777",
+  "P2 input: 1351 non-FIXED, 426 FIXED; dict 1351",
+  "P3 all 1351 dict instances PLACED at exactly the listed dbu position and orientation",
+  "P  the step moved or re-oriented 408 of 1351 instances (the rest were already there)",
+  "L1 output DEF legal: every non-FIXED instance on a row, on its site grid, row-compatible orientation; no overlaps",
+  "H1 34-openroad-detailedplacement moved 0 instances",
+  "final DEF: 1270 of 1351 dict instances at their listed position (1212 also with the listed orientation); 0 no longer present; 0 with another master"
+ ],
+ "downstream": [
+  "34-openroad-detailedplacement: moved 0, flipped 63, resized 0, added 0, removed 0",
+  "35-openroad-cts: moved 81, flipped 29, resized 0, added 25, removed 0",
+  "52-openroad-fillinsertion: moved 0, flipped 0, resized 0, added 1123, removed 0"
+ ],
+ "fails": [],
+ "pass_": true
+}

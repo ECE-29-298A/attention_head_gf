@@ -1,0 +1,5 @@
+REF step 35 (positions)            9656070d257cdececf70289c28157acc37278d6c184936bd81bab4e30d0de02f  /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi/35-openroad-cts/tt_um_attention_head_gf.def
+REF step 32 (connectivity)         b627f4bf170f0203082347fa9cb2a18ef2dad2286ff7ea1f2fb2625644191201  /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def
+candidate step 32 (instance set)   dd4683e6f65f76d98ca33103e33d768ab8f573ae9b59e26b9b15ec25ce22692b  /Users/samuelzhang/ttharden/wv_p_r3a/runs/s32probe/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def
+trial r3d step 32 (must equal s32) dd4683e6f65f76d98ca33103e33d768ab8f573ae9b59e26b9b15ec25ce22692b  /Users/samuelzhang/ttharden/wv_r3d/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def
+trial r3a step 32 (same spec)      dd4683e6f65f76d98ca33103e33d768ab8f573ae9b59e26b9b15ec25ce22692b  /Users/samuelzhang/ttharden/wv_r3a/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def

@@ -1,0 +1,8 @@
+net24 (fanout24/Z buf_3, 16 loads) at max_ss: RCX wire cap (pF) and worst load slew (ns), from stage4/t21/summary.txt
+  r3a: 0.0922 2.8101
+  r3c: 0.0957 2.8599
+  r3d: 0.0970 2.8781
+  n03: 0.0988 2.9279
+least-squares slope 17.16 ns/pF (17.2 ps/fF)
+n03: slew margin 72 ps = about 4.2 fF = 4.3 % of its wire cap
+r3d: slew margin 122 ps = about 7.1 fF = 7.3 % of its wire cap

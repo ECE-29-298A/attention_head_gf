@@ -1,0 +1,8 @@
+cells CTS adds (step 34 -> 35) and the dummy-load area (cells other than clkbuf_8/clkbuf_4)
+  REF  {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'inv_4': 1}  dummies 39.51 um2 (against REF +0.00)
+  n01  {'clkbuf_8': 3, 'clkbuf_4': 20, 'inv_4': 2}  dummies 43.90 um2 (against REF +4.39)
+  n05  {'clkbuf_8': 3, 'clkbuf_4': 20, 'inv_4': 2}  dummies 43.90 um2 (against REF +4.39)
+  n03  {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'clkinv_4': 1, 'clkinv_1': 1}  dummies 48.29 um2 (against REF +8.78)
+  r3a  {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'clkinv_4': 1, 'clkinv_1': 1}  dummies 48.29 um2 (against REF +8.78)
+  r3c  {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'clkinv_4': 1, 'clkinv_1': 1}  dummies 48.29 um2 (against REF +8.78)
+  r3d  {'clkbuf_8': 3, 'clkbuf_4': 20, 'inv_4': 2}  dummies 43.90 um2 (against REF +4.39)

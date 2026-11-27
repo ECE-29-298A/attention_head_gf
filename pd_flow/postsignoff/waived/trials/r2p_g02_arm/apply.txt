@@ -1,0 +1,17 @@
+mirror HEAD b8492f46d7160582fc339c4a3397c7bddf50e5af
+before: ?? MIRROR_SYNC.txt
+/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/plan/proposed_r2/alt_g02/alt_g02.patch:1432: trailing whitespace.
+} 
+/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/plan/proposed_r2/alt_g02/alt_g02.patch:1550: trailing whitespace.
+} 
+/Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/waived/plan/proposed_r2/alt_g02/alt_g02.patch:1600: new blank line at EOF.
++
+warning: 3 lines add whitespace errors.
+git apply: OK
+after:  M src/config.json
+after: ?? MIRROR_SYNC.txt
+after: ?? src/w1_pnr.sdc
+after: ?? src/w1_signoff.sdc
+d0334d1646e95f8133b560def471f691865955418dfa5d63ed59b435a22a5b7d  src/config.json
+28b854646f83d6d95e4ef3a06b0254d1cf9df96b03aad70ebae95e6494ef9db2  src/w1_pnr.sdc
+34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78  src/w1_signoff.sdc

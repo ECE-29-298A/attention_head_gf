@@ -1,0 +1,4 @@
+p_r3b (round 3, experiment b, the verifier's fallback; parent p_n01). Step-32 probe of n03's spec minus _0865_
+and _0009_ only: 35 nets. Hypothesis: drivers _1479_ and _1152_ stay at aoi21_1 / oai21_1 and nothing else changes:
+step-32 delta about +289.77 - 26.3 = +263.5 um2. Run now so that (b) can follow (a) without waiting; it is used only
+if (a) fails on a net it did not touch.

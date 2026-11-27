@@ -1,0 +1,24 @@
+Only in vtools_r3: CHANGES.diff
+diff -r -x __pycache__ ../../waived_verify/stage3/tools/gate_physical.sh vtools_r3/gate_physical.sh
+15,16c15,16
+< TAG="wvv_$(echo "$RUN" | sed -E 's#^/Users/samuelzhang/ttharden/##; s#[^A-Za-z0-9]+#_#g')"
+< S=$(mktemp -d /Users/samuelzhang/ttharden/wvv_gate.XXXXXX); cp "$G" "$S/$TAG.gds"
+---
+> TAG="wv_vt3_$(echo "$RUN" | sed -E 's#^/Users/samuelzhang/ttharden/##; s#[^A-Za-z0-9]+#_#g')"
+> S=$(mktemp -d /Users/samuelzhang/ttharden/wv_vt3_gate.XXXXXX); cp "$G" "$S/$TAG.gds"
+diff -r -x __pycache__ ../../waived_verify/stage3/tools/gl_test.sh vtools_r3/gl_test.sh
+21c21
+< W=$(mktemp -d /Users/samuelzhang/ttharden/wvv_glt.XXXXXX)
+---
+> W=$(mktemp -d /Users/samuelzhang/ttharden/wv_vt3_glt.XXXXXX)
+diff -r -x __pycache__ ../../waived_verify/stage3/tools/run_sta_spef.sh vtools_r3/run_sta_spef.sh
+23c23
+< W=$(mktemp -d /Users/samuelzhang/ttharden/wvv_sta.XXXXXX)
+---
+> W=$(mktemp -d /Users/samuelzhang/ttharden/wv_vt3_sta.XXXXXX)
+54,55c54,55
+< while [ "$(docker ps --format '{{.Names}}' | grep -c '^wvv_')" -ge 1 ]; do sleep 10; done
+< docker run --rm --name "wvv_sta_$$" -v "$PDKV:$PDKV:ro" -v "$RUN:$RUN:ro" -v "$W:$W" $IMG bash -lc "bash $W/go.sh" | tee "$W/SUMMARY"
+---
+> while [ "$(docker ps --format '{{.Names}}' | grep -c '^wv_vt3_')" -ge 1 ]; do sleep 10; done
+> docker run --rm --name "wv_vt3_sta_$$" -v "$PDKV:$PDKV:ro" -v "$RUN:$RUN:ro" -v "$W:$W" $IMG bash -lc "bash $W/go.sh" | tee "$W/SUMMARY"

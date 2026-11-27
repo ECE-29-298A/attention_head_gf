@@ -1,0 +1,9 @@
+nom_tt_025C_3v30 rc=0 corner nom_tt_025C_3v30 slew 0 cap 0 fanout 0 
+nom_ss_125C_3v00 rc=0 corner nom_ss_125C_3v00 slew 111 cap 0 fanout 0 
+nom_ff_n40C_3v60 rc=0 corner nom_ff_n40C_3v60 slew 0 cap 0 fanout 0 
+min_tt_025C_3v30 rc=0 corner min_tt_025C_3v30 slew 0 cap 0 fanout 0 
+min_ss_125C_3v00 rc=0 corner min_ss_125C_3v00 slew 87 cap 0 fanout 0 
+min_ff_n40C_3v60 rc=0 corner min_ff_n40C_3v60 slew 0 cap 0 fanout 0 
+max_tt_025C_3v30 rc=0 corner max_tt_025C_3v30 slew 0 cap 0 fanout 0 
+max_ss_125C_3v00 rc=0 corner max_ss_125C_3v00 slew 124 cap 0 fanout 0 
+max_ff_n40C_3v60 rc=0 corner max_ff_n40C_3v60 slew 0 cap 0 fanout 0 

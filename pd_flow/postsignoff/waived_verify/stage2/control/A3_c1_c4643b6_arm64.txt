@@ -1,0 +1,6 @@
+reference /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi
+candidate /Users/samuelzhang/ttharden/orch_c4643b6_arm64/runs/wokwi
+0 differences, 0 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+NOTE test/ judged against /Users/samuelzhang/ttharden/wvv_head/test (21 files); the reference mirror's own test/ differs from it (printed only)
+src/config.json text diff: none
+PASS

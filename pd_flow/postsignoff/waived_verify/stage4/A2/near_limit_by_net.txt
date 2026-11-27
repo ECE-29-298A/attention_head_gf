@@ -1,0 +1,10 @@
+wv_r2p_n03_arm: pins > 2.5 ns 171, > 2.8 31, > 2.85 29, > 2.9 23, > 2.95 0; nets > 2.85: 3
+    net24                        worst 2.9279  pins>2.85 17  driver ('fanout24', 'buf_3')
+    _0670_                       worst 2.9264  pins>2.85  6  driver ('_1266_', 'aoi22_2')
+    _0699_                       worst 2.8611  pins>2.85  6  driver ('_1297_', 'aoi221_4')
+wv_r3p_r3d_arm: pins > 2.5 ns 167, > 2.8 46, > 2.85 34, > 2.9 2, > 2.95 0; nets > 2.85: 5
+    _0633_                       worst 2.9148  pins>2.85  2  driver ('_1228_', 'nor4_1')
+    _0670_                       worst 2.8839  pins>2.85  6  driver ('_1266_', 'aoi22_2')
+    _0699_                       worst 2.8827  pins>2.85  6  driver ('_1297_', 'aoi221_4')
+    net24                        worst 2.8781  pins>2.85 17  driver ('fanout24', 'buf_3')
+    _0292_                       worst 2.8533  pins>2.85  3  driver ('_1780_', 'nand4_1')

@@ -1,0 +1,9 @@
+candidate alt_g02 (trial g02_mgpit1, mirror /Users/samuelzhang/ttharden/wv_g02_mgpit1)
+HEAD b8492f46d7160582fc339c4a3397c7bddf50e5af
+git apply --check at the repo root: OK
+patch c7fdb0e8e27045e7e6196f30007da4dd5caffa5d7410dd25fc6f7acaaf1097f7  alt_g02.patch
+src/config.json d0334d1646e95f8133b560def471f691865955418dfa5d63ed59b435a22a5b7d  (1523 lines; HEAD 222dbedefc1cf92271c9845ec3df0ca62562b6c56125caea81b91d2a812e6ac8)
+src/w1_pnr.sdc 28b854646f83d6d95e4ef3a06b0254d1cf9df96b03aad70ebae95e6494ef9db2  (27 set_load lines)
+src/w1_signoff.sdc 34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78  (= base.sdc)
+MANUAL_GLOBAL_PLACEMENTS 1354 instances, sha256(json sort_keys) 715e7f4086f4426647fbcdfe12f4dad5fe4726103794481cf1cb92e37403a0a8; placement file placements/fz_it1/manual_global_placements.json ee9ef836c786e46a473e6d557aabc833907ef6bac605cb65f14c0ab6f7bfaac5
+config keys equal to the built trial mirror (comments excluded), plus MAX_SLEW_VIOLATION_CORNERS ["*"] (not in the trial)

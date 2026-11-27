@@ -1,0 +1,6 @@
+h05 (parent: h04, +296.4, slew 2/0/0: only _0009_ 3.019 ns). One change: _0009_ restored to the t34 value
+(0.036675; _1152_ oai21_1 -> _2, +15.37). The spec is then t34's minus _0633_ and dq[9], with _0563_ raised and
+core.mac.sel[1], _0659_ added. Measured so far: the 5 nets the g03 what-if called unneeded came back near or over
+the limit once routes moved (_0009_ 2.83-3.37, _0811_ 2.99-3.13, _0771_ 2.87-3.04 ns over h01-h04), so the what-if
+margin (7-10 %) is smaller than the route noise of this family. Hypothesis: about +311.8, slew 0 unless dq[9]
+(2.932 in h04) or _0735_ (2.85-3.00) flips. EST-0026 is recorded (h01-h04 had 1001, g03/g04 had 0).

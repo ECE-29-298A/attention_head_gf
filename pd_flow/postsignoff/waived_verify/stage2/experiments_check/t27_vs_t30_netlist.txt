@@ -1,0 +1,10 @@
+ref: stdcell area from the netlist 43693.2608 um2, metrics 43693.3  (reconciled)
+cand: stdcell area from the netlist 43693.2608 um2, metrics 43693.3  (reconciled)
+synthesized netlists identical: True
+yosys instances: 1293 ref, 1293 cand; resized 0 (net +0.0000 um2), removed 0 (+0.0000), added 0 (+0.0000)
+non-yosys instances that changed (origin, master, ref count, cand count, area delta):
+   fill/decap (not stdcell area)  fill_1          395 ->  393  -4.3904
+   fill/decap (not stdcell area)  fill_2          357 ->  360  +13.1712
+   fill/decap (not stdcell area)  fillcap_4       205 ->  204  -8.7808
+stdcell area delta: metrics +0.0000 um2; netlist +0.0000; sum of the listed changes +0.0000
+RECONCILED

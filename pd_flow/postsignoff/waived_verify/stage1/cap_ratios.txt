@@ -1,0 +1,12 @@
+RCX (final/spef/<rc>) wire cap vs the flow's PnR estimates (report_net on the ODB, or_estimate.tcl), reference run.
+Sources: est2/final/est.nets.rpt (placement estimate, final ODB), est2/grt39/est.nets.rpt (GRT estimate, step-39 ODB), est2/k311_final (LAYERS_RC k311). Type: measured.
+placement-est/final vs RCX max: nets 1363  RCX/est wire cap: p10 1.68 median 2.86 p90 3.92 sum ratio 3.11
+   per routed um (nets > 20 um): RCX median 0.200 fF/um, est median 0.061 fF/um
+placement-est/final vs RCX nom: nets 1363  RCX/est wire cap: p10 1.52 median 2.52 p90 3.43 sum ratio 2.74
+   per routed um (nets > 20 um): RCX median 0.176 fF/um, est median 0.061 fF/um
+placement-est/final vs RCX min: nets 1363  RCX/est wire cap: p10 1.38 median 2.25 p90 3.02 sum ratio 2.43
+   per routed um (nets > 20 um): RCX median 0.156 fF/um, est median 0.061 fF/um
+GRT-est/step39 vs RCX max: nets 1363  RCX/est wire cap: p10 0.66 median 1.41 p90 2.14 sum ratio 1.66
+   per routed um (nets > 20 um): RCX median 0.200 fF/um, est median 0.110 fF/um
+k311 placement-est/final vs RCX max: nets 1339  RCX/est wire cap: p10 0.58 median 0.99 p90 1.43 sum ratio 1.09
+   per routed um (nets > 20 um): RCX median 0.200 fF/um, est median 0.176 fF/um

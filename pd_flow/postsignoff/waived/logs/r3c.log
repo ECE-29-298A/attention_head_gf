@@ -1,0 +1,2 @@
+r3c rc=0
+check_mgp: s32 match True, unresolved 0, unplaced 0, landed True (0 off), after handoff: 34-openroad-detailedplacement mv 0 (max 0) fl 62 rs 0 add {}; 35-openroad-cts mv 7 (max 8.96) fl 28 rs 0 add {'clkbuf_8': 3, 'clkbuf_4': 20, 'clkinv_3': 1, 'clkinv_4': 1, 'clkinv_1': 1} | final vs handoff moved 7 max 8.96 flipped 56 resized 0, overlaps 0 -> PASS

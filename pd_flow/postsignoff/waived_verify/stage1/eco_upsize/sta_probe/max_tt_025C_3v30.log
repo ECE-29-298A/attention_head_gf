@@ -1,0 +1,30 @@
+[INFO] Using clock clk…
+[INFO] Setting output delay to: 20.0
+[INFO] Setting input delay to: 20.0
+[INFO] Setting load to: 0.07291
+[INFO] Setting clock uncertainty to: 0.25
+[INFO] Setting clock transition to: 0.1499999999999999944488848768742172978818416595458984375
+[INFO] Setting timing derate to: 5.0%
+ECO replace_cell _1029_ gf180mcu_fd_sc_mcu7t5v0__nor3_2
+ECO replace_cell _1134_ gf180mcu_fd_sc_mcu7t5v0__oai31_2
+ECO replace_cell _1153_ gf180mcu_fd_sc_mcu7t5v0__nor2_2
+ECO replace_cell _1207_ gf180mcu_fd_sc_mcu7t5v0__nor2_2
+ECO replace_cell _1214_ gf180mcu_fd_sc_mcu7t5v0__oai21_2
+ECO replace_cell _1234_ gf180mcu_fd_sc_mcu7t5v0__nand2_2
+ECO replace_cell _1237_ gf180mcu_fd_sc_mcu7t5v0__aoi22_2
+ECO replace_cell _1251_ gf180mcu_fd_sc_mcu7t5v0__and2_2
+ECO replace_cell _1282_ gf180mcu_fd_sc_mcu7t5v0__aoi21_2
+ECO replace_cell _1373_ gf180mcu_fd_sc_mcu7t5v0__oai21_2
+ECO replace_cell _1382_ gf180mcu_fd_sc_mcu7t5v0__xor2_2
+ECO replace_cell _1383_ gf180mcu_fd_sc_mcu7t5v0__xor2_2
+ECO replace_cell _1399_ gf180mcu_fd_sc_mcu7t5v0__oai21_2
+ECO replace_cell _1417_ gf180mcu_fd_sc_mcu7t5v0__oai21_2
+ECO replace_cell _1490_ gf180mcu_fd_sc_mcu7t5v0__nor3_2
+ECO replace_cell _1542_ gf180mcu_fd_sc_mcu7t5v0__nor2_2
+ECO replace_cell _1567_ gf180mcu_fd_sc_mcu7t5v0__oai31_4
+ECO replace_cell _1703_ gf180mcu_fd_sc_mcu7t5v0__nor3_2
+ECO replace_cell _1709_ gf180mcu_fd_sc_mcu7t5v0__nor2_2
+ECO replace_cell _1947_ gf180mcu_fd_sc_mcu7t5v0__dffq_2
+ECO replace_cell _1949_ gf180mcu_fd_sc_mcu7t5v0__dffq_2
+ECO replace_cell _2062_ gf180mcu_fd_sc_mcu7t5v0__dffq_2
+ECO replace_cell _2063_ gf180mcu_fd_sc_mcu7t5v0__dffq_2

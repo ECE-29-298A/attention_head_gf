@@ -1,0 +1,286 @@
+{
+ "ref_17808ff": [
+  "none (HEAD 70bf335 = 17808ff config; reference run ~/ttharden/orch_head_17808ff, read only)",
+  "reference"
+ ],
+ "t01_grt": [
+  "RUN_POST_GRT_DESIGN_REPAIR true (GRT_DESIGN_REPAIR_MAX_SLEW_PCT default 10; tech-LEF wire RC)",
+  "flow repair after global route"
+ ],
+ "t02_s10": [
+  "DESIGN_REPAIR_MAX_SLEW_PCT 0 -> 10",
+  "post-GPL slew margin"
+ ],
+ "t03_rc50": [
+  "LAYERS_RC on max/nom/min_ss = median RCX/estimate ratio x average layer RC (all layers, both estimates)",
+  "calibrated post-GPL and post-GRT estimates"
+ ],
+ "t04_rc90": [
+  "LAYERS_RC on max/nom/min_ss = p90 RCX/estimate ratio x average layer RC (all layers)",
+  "calibrated estimates, p90"
+ ],
+ "t05_grtcal": [
+  "SIGNAL/CLOCK_WIRE_RC_LAYERS [Metal5] + LAYERS_RC (Metal5 = average RC; Metal1-4 at ss = RCX per-layer fit) + RUN_POST_GRT_DESIGN_REPAIR (slew pct 10)",
+  "calibrated post-GRT repair (placement estimate approximately kept)"
+ ],
+ "t06_grtcal_s0": [
+  "as t05 + GRT_DESIGN_REPAIR_MAX_SLEW_PCT 0",
+  "calibrated post-GRT repair, no margin"
+ ],
+ "t07_hv_only": [
+  "SIGNAL/CLOCK_WIRE_RC_LAYERS [Metal4, Metal5] + LAYERS_RC (Metal4 = today's V average, Metal5 = today's H average at every corner; Metal1-3 at ss = RCX per-layer fit); no post-GRT repair",
+  "control: exact replica of today's placement estimate"
+ ],
+ "t08_grt30": [
+  "RUN_POST_GRT_DESIGN_REPAIR true + GRT_DESIGN_REPAIR_MAX_SLEW_PCT 30 (tech-LEF RC)",
+  "post-GRT repair, large margin"
+ ],
+ "t09_grt50": [
+  "RUN_POST_GRT_DESIGN_REPAIR true + GRT_DESIGN_REPAIR_MAX_SLEW_PCT 50 (tech-LEF RC)",
+  "post-GRT repair, larger margin"
+ ],
+ "t10_cal10": [
+  "t07 + RUN_POST_GRT_DESIGN_REPAIR true (slew pct 10)",
+  "calibrated post-GRT repair on the exact placement-estimate replica"
+ ],
+ "t11_cal0": [
+  "t07 + RUN_POST_GRT_DESIGN_REPAIR true + GRT_DESIGN_REPAIR_MAX_SLEW_PCT 0",
+  "calibrated post-GRT repair, no margin"
+ ],
+ "t20_sl23": [
+  "PNR_SDC_FILE = base.sdc + set_load on the 23 nets violating at max_ss in the reference (load = their RCX wire cap); SIGNOFF_SDC_FILE = base.sdc",
+  "targeted: the post-GPL repair sees the real load of the violating nets"
+ ],
+ "t21_sdcctl": [
+  "PNR_SDC_FILE = SIGNOFF_SDC_FILE = byte copy of base.sdc",
+  "control: vendored SDC is a no-op"
+ ],
+ "t22_it2": [
+  "t20 + set_load on the 5 nets violating in t20 (28 nets)",
+  "targeted, iteration 2"
+ ],
+ "t23_it2b": [
+  "t20 + set_load on the 17 nets above 2.8 ns at any ss corner in t20 (40 nets)",
+  "targeted, iteration 2 with a 0.2 ns band"
+ ],
+ "t24_cl": [
+  "PNR_SDC_FILE = base.sdc + set_load on 30 nets (t22's 28 + core.out_valid + _0629_), SIGNOFF_SDC_FILE = base.sdc copy; LAYERS_RC exact H/V replica on Metal4/Metal5 + ss Metal1-3 = 1.0 x RCX fit; RUN_POST_GRT_DESIGN_REPAIR true, GRT_DESIGN_REPAIR_MAX_SLEW_PCT 0",
+  "targeted set_load + calibrated post-GRT cleanup (first zero-slew result)"
+ ],
+ "t25_it3": [
+  "PNR_SDC_FILE = base.sdc + set_load on the same 30 nets as t24; SIGNOFF_SDC_FILE = base.sdc copy; no post-GRT repair",
+  "spec alone (what the post-GPL repair does with the 30-net spec)"
+ ],
+ "t26_cl90": [
+  "t24 with the ss calibration scaled 0.9",
+  "cleanup scale 0.9"
+ ],
+ "t27_cl80": [
+  "t24 with the ss calibration scaled 0.8",
+  "cleanup scale 0.8"
+ ],
+ "t28_w3": [
+  "t24 without DESIGN_REPAIR_MAX_WIRE_LENGTH (unset)",
+  "W3: is cap 0 without the 300 um repair wire length (on t24)"
+ ],
+ "t29_cl80p5": [
+  "t24 with the ss calibration scaled 0.8 and GRT_DESIGN_REPAIR_MAX_SLEW_PCT 5",
+  "cleanup scale 0.8 with a 5 % slew margin"
+ ],
+ "t30_cl85": [
+  "t24 with the ss calibration scaled 0.85",
+  "cleanup scale 0.85: least-area zero-slew result (basis of the plan)"
+ ],
+ "t31_it4cl80": [
+  "t27 + set_load on _0009_ (31 nets), ss calibration 0.8",
+  "spec iteration on t27's residual"
+ ],
+ "t32_cal85": [
+  "LAYERS_RC replica + ss calibration 0.85, RUN_POST_GRT_DESIGN_REPAIR true, GRT_DESIGN_REPAIR_MAX_SLEW_PCT 0; no PNR_SDC_FILE (no set_load)",
+  "calibrated cleanup alone, without the set_load spec"
+ ],
+ "t33_w3b": [
+  "t30 without DESIGN_REPAIR_MAX_WIRE_LENGTH (unset)",
+  "W3 on the best configuration"
+ ],
+ "t34_w3it": [
+  "t33 + set_load on the 3 nets violating in t33 (_0009_, _0865_, core.divider_unit.dq[9]): 33 nets, ss calibration 0.85, no DESIGN_REPAIR_MAX_WIRE_LENGTH",
+  "W1 + W3 together: zero slew without the 300 um repair wire length"
+ ],
+ "t35_w3it80": [
+  "t34 with the ss calibration scaled 0.8",
+  "W1 + W3 variant, cleanup scale 0.8"
+ ],
+ "t36_w3head": [
+  "HEAD without DESIGN_REPAIR_MAX_WIRE_LENGTH (unset); nothing else",
+  "W3 alone at HEAD: is cap 0 without F3"
+ ],
+ "t37_rehearsal": [
+  "t30 written as the plan's exact config.json text (comments, MAX_SLEW_VIOLATION_CORNERS [\"*\"]) + w1_pnr.sdc + w1_signoff.sdc (scripts/sdc/t37_rehearsal/)",
+  "rehearsal: the proposed text reproduces t30, and the strict slew checker passes"
+ ],
+ "t38_amd64": [
+  "t37's exact inputs, built with CI's amd64 image (cip-librelane-amd64:3.0.14, emulated, 4 threads, ci_parity/scripts/cip_harden.sh + shim_ci4) from commit c4643b6",
+  "CI parity of the proposed fix: same layout as the arm64 rehearsal"
+ ],
+ "f01_fz20": [
+  "t20 config (PnR SDC 23 nets, no LAYERS_RC, no post-GRT repair) + the reference placement frozen with t20's step-32 masters (placements/fz20), handed off after step 32 by r32 (MACRO_PLACEMENT_CFG + meta.substituting_steps)",
+  "frozen placement on top of the fix (round 2, 1a)"
+ ],
+ "f02_fz30": [
+  "t30 config (30 nets, LAYERS_RC 0.85, post-GRT repair margin 0, F3) + r32 frozen placement placements/fz30",
+  "frozen placement on the W1 proposal; showed that the post-GRT repair resizes FIRM cells in place and DPL then fails"
+ ],
+ "f03_it1": [
+  "f01 + the 4 nets violating in f01 (27-net spec it1) + r32 frozen placement placements/fz_it1 (flops held)",
+  "iterate the net list on the frozen placement"
+ ],
+ "f04_w3fz34": [
+  "t34 spec (33 nets), no F3, no LAYERS_RC, no post-GRT repair + r32 frozen placement placements/fz34",
+  "W3 on the frozen placement"
+ ],
+ "g01_mgp30": [
+  "t30 config + the frozen placement fzw30 handed off by MANUAL_GLOBAL_PLACEMENTS (stock step Odb.ManualGlobalPlacement, PLACED, no step substituted)",
+  "mgp33 handoff on the W1 proposal (post-GRT repair allowed)"
+ ],
+ "g02_mgpit1": [
+  "t30 config (F3 kept, LAYERS_RC 0.85, post-GRT repair margin 0) + it1 spec (27 nets) + MANUAL_GLOBAL_PLACEMENTS placements/fz_it1",
+  "least-area zero-slew result with the 300 um limit kept: the alternative proposal (alt_g02)"
+ ],
+ "g03_mgp34": [
+  "t34 config (33 nets, no F3, LAYERS_RC 0.85, post-GRT margin 0) + MANUAL_GLOBAL_PLACEMENTS placements/fz34",
+  "W1 + W3 with the mgp33 handoff; zero slew, no EST-0026"
+ ],
+ "g04_mgp34c0": [
+  "g03 + GRT_DESIGN_REPAIR_MAX_CAP_PCT 0",
+  "remove g03's post-GRT clkbuf_8 on net24 (cap margin)"
+ ],
+ "h01_prune_fix": [
+  "g04 with the spec changed: 5 nets pruned by the downsize what-if (analysis/down_g03), + _0735_, core.mac.sel[1], _0659_ (31 nets); placement re-frozen (fz_h01_prune_fix)",
+  "prune set_loads the what-if calls unneeded"
+ ],
+ "h02_prune": [
+  "h01 without _0735_ (30 nets); placement fz_h02_prune",
+  "sibling of h01: leave _0735_ to the routes and the post-GRT repair"
+ ],
+ "h03": [
+  "h02 + _0771_ restored + _0563_ raised to 0.022 pF (31 nets); placement fz_h03",
+  "restore pruned nets that came back over 3.0 ns"
+ ],
+ "h04": [
+  "h03 + _0811_ restored (32 nets); placement fz_h04",
+  "restore one more pruned net"
+ ],
+ "h05": [
+  "h04 + _0009_ restored (33 nets); placement fz_h05",
+  "restore one more pruned net; zero slew with post-GRT repair, EST-0026 x1001"
+ ],
+ "h06": [
+  "h05 + core.divider_unit.dq[9] restored (34 nets); placement fz_h06",
+  "sibling of h05 with one more net; zero slew, EST-0026 x1001"
+ ],
+ "n01": [
+  "no F3, no post-GRT repair, no LAYERS_RC: PnR SDC 37 nets (h06 spec - _0888_ + the 4 nets the post-GRT repair took in h05/h06: _0476_ _0497_ _0633_ _0080_) + MANUAL_GLOBAL_PLACEMENTS fz_n01 (_1583_ moved next to the other _0888_ loads)",
+  "W1 + W3 without the post-GRT step (no EST-0026 by construction)"
+ ],
+ "n02": [
+  "n01 spec + _0735_ 0.016 pF (38 nets): probe p_n02 only, not hardened",
+  "price of insuring _0735_ at step 32: +364.40 at step 32 (14 more buffers), no gain over g03"
+ ],
+ "n03": [
+  "n01 + _1336_ moved to row 27 next to its driver _1335_ + 42 drivers/loads of near-limit nets held in place by the legalizer (freeze.py --heavy scripts/tetris/heavy_n03.txt); placement fz_n03",
+  "primary proposal (primary_n03): zero slew, no post-GRT step, no EST-0026, no RSZ-0065"
+ ],
+ "n05": [
+  "n01 + _1336_ moved to row 27 (freeze.py --move only, no --heavy); placement fz_n05",
+  "one-variable sibling of n03 (failed on _0380_ after the legalizer shoved its driver)"
+ ],
+ "p00_t20ctl": [
+  "step-32 probe (s32_probe.sh) of t20's configuration",
+  "control: the probe reproduces the trial's own step-32 DEF"
+ ],
+ "p01_it1": [
+  "step-32 probe of the it1 spec (27 nets)",
+  "step-32 netlist for placements/fz_it1"
+ ],
+ "p_h01_prune_fix": [
+  "step-32 probe of the h01 spec",
+  "step-32 netlist for fz_h01_prune_fix"
+ ],
+ "p_h02_prune": [
+  "step-32 probe of the h02 spec",
+  "step-32 netlist for fz_h02_prune"
+ ],
+ "p_h03": [
+  "step-32 probe of the h03 spec",
+  "step-32 netlist for fz_h03"
+ ],
+ "p_h04": [
+  "step-32 probe of the h04 spec",
+  "step-32 netlist for fz_h04"
+ ],
+ "p_h05": [
+  "step-32 probe of the h05 spec",
+  "step-32 netlist for fz_h05"
+ ],
+ "p_h06": [
+  "step-32 probe of the h06 spec",
+  "step-32 netlist for fz_h06"
+ ],
+ "p_n01": [
+  "step-32 probe of the n01 spec (no post-GRT edits)",
+  "step-32 netlist for fz_n01, fz_n03, fz_n05"
+ ],
+ "p_n02": [
+  "step-32 probe of the n02 spec",
+  "price of the _0735_ set_load at step 32"
+ ],
+ "r2p_n03_arm": [
+  "plan/proposed_r2/primary_n03/primary_n03.patch applied with git apply to a clean mirror of HEAD b8492f4, arm64 image",
+  "rehearsal of the primary from its exact text"
+ ],
+ "r2p_n03_amd": [
+  "the same patch on a clean mirror of HEAD, CI's amd64 image (cip_harden.sh, shim_ci4)",
+  "amd64 parity of the primary"
+ ],
+ "r2p_g02_arm": [
+  "plan/proposed_r2/alt_g02/alt_g02.patch applied to a clean mirror of HEAD b8492f4, arm64 image",
+  "rehearsal of the alternative from its exact text"
+ ],
+ "r2p_g02_amd": [
+  "the same patch on a clean mirror of HEAD, CI's amd64 image",
+  "amd64 parity of the alternative"
+ ],
+ "p_r3a": [
+  "step-32 probe of the r3a spec: n03 spec minus the set_loads of _0865_, _0009_, _0659_, _0633_ (33 nets)",
+  "round 3 (a): does step 32 leave the four drivers at their REF masters (-46.1 um2)"
+ ],
+ "p_r3b": [
+  "step-32 probe of the r3b spec: n03 spec minus _0865_ and _0009_ (35 nets)",
+  "round 3 (b) prepared; its harden was not run ((a) failed on a net it touched)"
+ ],
+ "r3a": [
+  "n03 spec minus 4 set_loads (33 nets) + fz_r3a (freeze.py with n03 arguments on p_r3a step 32)",
+  "round 3 (a): the verifier's bounded area experiment"
+ ],
+ "p_r3c": [
+  "step-32 probe of the r3c spec: n03 spec minus _0865_, _0659_, _0633_ (34 nets; _0009_ kept)",
+  "step-32 netlist for fz_r3c"
+ ],
+ "r3c": [
+  "r3a with the set_load of its one failing net _0009_ restored (34 nets) + fz_r3c (n03 arguments on p_r3c)",
+  "round 3: fix r3a's failing net by keeping its driver at oai21_2"
+ ],
+ "r3d": [
+  "r3a (33 nets) + fz_r3d = n03 freeze.py arguments on p_r3a step 32 plus --move _2091_:26:307 (the flop _0009_ drives, 69 um toward its driver _1152_)",
+  "round 3 (c): one placement move for r3a's single failing net; final candidate final_r3d"
+ ],
+ "r3p_r3d_arm": [
+  "plan/proposed_r3/final_r3d/final_r3d.patch applied to a clean mirror of HEAD 7b53fea, arm64 image",
+  "rehearsal of the final candidate from its exact text"
+ ],
+ "r3p_r3d_amd": [
+  "the same patch on a clean mirror of HEAD, CI's amd64 image (shim_ci4, 4 threads)",
+  "amd64 parity of the final candidate"
+ ]
+}

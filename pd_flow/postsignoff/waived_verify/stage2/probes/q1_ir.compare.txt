@@ -1,0 +1,13 @@
+COMMANDS: not judged
+_env.tcl: not judged
+config.json: not judged
+irdrop.rpt: DIFF (6 lines; first at line 6: 'Total power      : 2.36e-03 W' -> 'Total power      : 2.37e-03 W')
+net-VGND.csv: DIFF (104 lines; first at line 140: 'FILLER_34_572,VSS,Metal1,327.5520,137.7480,0.000014' -> 'FILLER_34_572,VSS,Metal1,327.5520,137.7480,0.000015')
+net-VPWR.csv: DIFF (105 lines; first at line 29: 'FILLER_38_271,VDD,Metal1,155.4000,156.8000,3.299997' -> 'FILLER_38_271,VDD,Metal1,155.4000,156.8000,3.299996')
+openroad-irdropreport.log: DIFF (7 lines; first at line 4: "Reading design constraints file at '/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-p" -> "Reading design constraints file at '/Users/samuelzhang/ttharden/wv_t37_rehearsal/src/w1_pnr.sdc'…")
+openroad-irdropreport.process_stats.json: not judged
+or_metrics_out.json: DIFF (4 lines; first at line 4: '\t"design_powergrid__drop__worst__net:VPWR__corner:nom_tt_025C_3v30": 4.77794e-05,' -> '\t"design_powergrid__drop__worst__net:VPWR__corner:nom_tt_025C_3v30": 4.83356e-05,')
+runtime.txt: not judged
+state_in.json: not judged
+state_out.json: DIFF metrics: design_powergrid__drop__average__net:VGND__corner:nom_tt_025C_3v30: 1.77816e-05 -> 1.78211e-05; design_powergrid__drop__worst: 4.77794e-05 -> 4.83356e-05; design_powergrid__drop__worst__net:VGND: 4.5045e-05 -> 4.52905e-05; design_powergrid__drop__worst__net:VGND__corner:nom_tt_025C_3v30: 4.5045e-05 -> 4.52905e-05; design_powergrid__drop__worst__net:VPWR: 4.77794e-05 -> 4.83356e-05; design_powergrid__drop__worst__net:VPWR__corner:nom_tt_025C_3v30: 4.77794e-05 -> 4.83356e-05; design_powergrid__voltage__worst: 4.5045e-05 -> 4.52905e-05; design_powergrid__voltage__worst__net:VGND: 4.5045e-05 -> 4.52905e-05; design_powergrid__voltage__worst__net:VGND__corner:nom_tt_025C_3v30: 4.5045e-05 -> 4.52905e-05; ir__drop__avg: 1.78e-05 -> 1.79e-05; ir__drop__worst: 4.78e-05 -> 4.83e-05
+6 judged files, 6 differ

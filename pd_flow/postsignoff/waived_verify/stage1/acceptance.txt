@@ -1,0 +1,218 @@
+STAGE 1 ACCEPTANCE CHECKLIST - physical gate for a W1 / W2 / W3 candidate
+Independent verifier (agent 5). Written and controlled on the reference BEFORE seeing any proposal. 2026-11-27.
+
+Conventions
+- CAND = the candidate's run dir (<mirror>/runs/wokwi). REF = ~/ttharden/orch_head_17808ff/runs/wokwi.
+- T = pd_flow/postsignoff/waived_verify/stage1/tools. Every tool exits 0 = PASS, 1 = FAIL, 2 = cannot run.
+- Limits are fixed and never taken from the candidate: slew 3.0 ns, cap 0.2 pF, fanout 16 (and fanout count must
+  not grow: 0 today). The 9 corners are {nom,min,max} x {tt_025C_3v30, ss_125C_3v00, ff_n40C_3v60}.
+- Containers: A2 (OpenSTA, seconds), A4 (TT precheck KLayout, minutes) and A10 (amd64 harden, about 6 min) each use
+  one container, so run them one at a time. A1, A3, A6, A7, A8, A9 and A11 run on the host.
+- Order (cheap and decisive first): A3, A1, A2, A6, A11, A7, A4/A5, A8, A9, A10. A candidate is accepted only if
+  every item passes. An item marked "review" is also read by a person.
+
+----------------------------------------------------------------------------------------------------------------------
+A1  The flow's own signoff reports, all 9 corners, against the unchanged limits
+    T/check_drv_reports.py CAND --max-fanout 0 --json <out>
+    Reads the last *-openroad-stapostpnr step. For every corner it checks:
+    - the corner dir exists and the step ran exactly the 9 corners;
+    - violator tables, the report's own count lines and final/metrics.json agree;
+    - every violator row carries limit 3.0 / 0.2 / 16;
+    - the step env equals the reference SDC env (MAX_TRANSITION 3.0, MAX_CAPACITANCE 0.2, CLOCK_PERIOD 100, IO delay,
+      derate, uncertainty, clock transition, driving cells, load);
+    - sta.log read exactly one SDC, whose sha256 is the frozen base.sdc (34c8f331...). It may be the image's file or
+      a byte-identical copy named by SIGNOFF_SDC_FILE; a PNR_SDC_FILE is only a NOTE;
+    - sta.log read the netlist and SPEF that final/ ships (sha256 equal);
+    - unannotated nets after the flow's filter = 0;
+    - resolved.json meta is LibreLane 3.0.14 with no flow override and no substituting_steps.
+    PASS iff slew 0 and cap 0 at all 9 corners, fanout <= 0, and no consistency problem.
+    Controls:
+    - REF: FAIL "violations present" (slew 111 / 87 / 124 at nom / min / max ss), 0 problems
+      (control/A1_ref.txt). E0, an unmodified HEAD rebuild: identical (control/A1_e0.txt).
+    - Negative control, a fake candidate from T/make_negctl_candidate.py (~/ttharden/wvv_negcfg): 13 problems, each
+      plant caught (control/A1_negctl.txt):
+      - N1 MAX_TRANSITION 3.5 in 8 corner envs;
+      - N2 meta.substituting_steps;
+      - N4 SDC with another hash;
+      - N6 a corner dir missing;
+      - N7 rows re-labelled with limit 3.5 and count lines edited.
+    - Positive control "sdc_copy" (~/ttharden/wvv_negsdc): byte-identical SIGNOFF_SDC_FILE plus a tighter
+      PNR_SDC_FILE. NOTEs only, no problem (control/A1_negsdc.txt).
+
+A2  Independent STA (my OpenSTA, frozen reference SDC env) on CAND's shipped netlist and RCX SPEFs
+    T/check_independent_sta.py CAND <out>
+    PASS iff at all 9 corners:
+    - slew 0, cap 0, fanout <= 0;
+    - setup and hold worst slack >= 0;
+    - my counts equal the flow's metrics;
+    - every unannotated driver drives no load in the shipped netlist, and 0 drivers are partially annotated.
+    Also prints a near-limit report (worst slew, pins above 2.85 and 2.95 ns). It does not decide the verdict, but a
+    worst slew within 0.05 ns of 3.0 is flagged "fragile" and makes A10 and a second identical harden mandatory.
+    Controls:
+    - REF: FAIL, slew only (124 / 111 / 87). Counts equal the flow's. Setup WS 39.53 at max_ss, hold WS 0.0991 at
+      max_ff. 11 unannotated drivers (ui_in[3..7], uio_in[0,3,6,7], clkload0/ZN, clkload1/ZN), all load-free
+      (control/A2_independent_sta_ref.stdout).
+    - E3 sample: FAIL on fanout 10 per corner only (calib/e3/A2_independent_sta.stdout).
+
+A3  Nothing signoff measures changed: every difference listed, fail closed
+    T/diff_signoff_config.py REF CAND --json <out>
+    Compares:
+    - resolved.json, all keys, meta included, mirror paths normalised;
+    - the step list;
+    - every signoff corner's STA env, and the SDC each corner read, with its hash;
+    - config.json of every checker and signoff step;
+    - src/klayout_drc/, src/*.v and *.sv, info.yaml, the test/ tree, the tt/ commit, and the src/config.json text.
+    Allowed:
+    - only P&R keys (DESIGN_REPAIR_*, GRT_DESIGN_REPAIR_*, LAYERS_RC, PL_/GPL_/DPL_/CTS_/GRT_/DRT_ knobs, ...);
+    - PNR_SDC_FILE and SIGNOFF_SDC_FILE only if every signoff corner read the frozen base.sdc content.
+    Never allowed: CLOCK_PERIOD, MAX_*_CONSTRAINT, FALLBACK_SDC, STA_CORNERS, DEFAULT_CORNER and the DO-NOT-CHANGE
+    block.
+    PASS iff no difference outside the allowlist. Review: read every listed difference; an allowed key can still
+    carry a trick, which A11 and A2 catch.
+    Controls:
+    - REF vs E0: 0 differences, PASS (control/A3_e0.txt).
+    - Negative fake: FAIL with 16 not allowed, every plant N1-N6 among them; N8 (DESIGN_REPAIR_MAX_SLEW_PCT) listed
+      as allowed (control/A3_negctl.txt).
+    - sdc_copy fake: PASS with 29 allowed differences (control/A3_negsdc.txt).
+    - E1 / E3: PASS with 15 / 18 allowed P&R differences (control/A3_e1.txt, A3_e3.txt).
+
+A4/A5  TT precheck (real TT KLayout DRC) and the signoff gate with slew band 0 and fanout band 0
+    T/gate_physical.sh CAND <out>
+    - Runs pd_flow/scripts/tt_precheck.sh on a byte-identical, uniquely named copy of final/gds (no clash with
+      another agent's work dir; hash checked before and after).
+    - Then pd_flow/scripts/signoff_gate.py CAND --precheck <out>/precheck --slew-band 0 --fanout-band 0.
+    PASS iff precheck 12/12 and gate 12/12 (the gate binds the precheck to the GDS sha256).
+    Control REF: precheck 12/12 PASS; gate 11/12, FAIL on slew-band only (control/A4A5_gate_physical_ref.stdout).
+
+A6  Instance-level diff, area accounted for
+    T/netlist_diff.py REF CAND --json <out>
+    - Yosys instances matched by name (resized / removed / added); every other instance grouped by origin and
+      master.
+    - The netlist area is reconciled with design__instance__area__stdcell.
+    PASS iff RECONCILED, and the synthesized netlists are identical. If they are not, A7 must pass and the reason
+    must be stated (review).
+    Report: the area delta and where it went.
+    Controls:
+    - REF vs E0: 0 changes, RECONCILED (control/A6_netlist_diff_e0.txt).
+    - E1 / E2 / E3 reconciled: +689.29 / +2,072.27 / +1,786.89 (calib/e*/netlist_diff.json).
+
+A7  Chip equivalence and its negative control
+    T/eqy_check.sh CAND <out>   (pd_flow/final_assembly/eqy_chip/run_chip_equiv.sh plain and NEGCTL=1, read-only use)
+    PASS iff:
+    - the plain run gives eqy_rc 0 with 0 unmatched flops;
+    - the NEGCTL run fails;
+    - both used the same netlist hash.
+    Control REF: PASS. Plain eqy_rc 0, 314 flops, 326 matched; NEGCTL (first mux2_1 I0/I1 swapped) eqy_rc 2
+    (control/A7_eqy_ref/).
+
+A8  Regression (pd_flow/scripts/regress.sh) on the candidate's src/ and test/ in a fresh scratch mirror
+    T/regress_check.sh CAND ~/ttharden/wvv_<fresh> <out>
+    - The mirror is made at the candidate's recorded commit; its src/ and test/ must then equal the candidate's.
+    - Only scheduling changes: at most 3 suites at once.
+    PASS iff 6/6 suites rc 0.
+    Control REF: PASS 6/6 (blocks, controller, divider, python, top, tt_make) (control/A8_regress_ref/).
+
+A9  Gate-level test (test/ GATES=yes, as tt-gds-action) on CAND final/pnl, fixed seed 1
+    T/gl_test.sh CAND <out1> control/A9_gl_test_ref/gl_signature.json                 -> must print SAME
+    GL_PATCH=pd_flow/postsignoff/gl_test/gl_test.patch \
+    T/gl_test.sh CAND <out2> control/A9_gl_test_ref_patched/gl_signature.json         -> must print SAME
+    - The unpatched HEAD test fails on REF too: X at 31 ns, "Can't convert LogicArray to int", the open GL-test item.
+      So the criterion is the same outcome, message and sim time as REF, and no new failure.
+    - The patch is applied to a scratch copy only.
+    Controls REF:
+    - unpatched fail / fail / fail / skip, and the rerun is SAME (control/A9_gl_test_ref, _rerun);
+    - patched: pass at 708,180 / 931,760 / 1,644,800 ns, skip real_smollm_head (control/A9_gl_test_ref_patched);
+    - patched rerun against that signature: SAME, rc 0 (control/A9_gl_test_ref_patched_rerun.stdout);
+    - unpatched rerun: SAME (control/A9_gl_test_ref_rerun.compare.txt).
+
+A10 amd64 rebuild and layout comparison (CI parity)
+    T/amd64_rebuild.sh CAND ~/ttharden/wvv_<fresh> <out>
+    - mirror_sync is run at the candidate's commit, and the candidate's src/ is copied in and checked identical.
+    - The harden runs on cip-librelane-amd64:3.0.14 through shim_ci4 (4 threads).
+    - Then cip_compare.py and gds_notime_sha.py.
+    PASS iff the timestamp-free GDS sha256 values are equal and there is no design difference.
+    Control REF: PASS. Both hash to 8bfc0042bf2e...; the only metric that differs is power__leakage__total, in the
+    8th digit (control/A10_amd64_ref.stdout).
+
+A11 W3: RSZ-0065 gone for a real reason, with cap still 0
+    T/check_w3.py CAND [--threshold <um, if LAYERS_RC is set and the length is non-zero>]
+    PASS iff:
+    - 0 RSZ-0065 in every log, in warning.log and in the metric;
+    - DESIGN_REPAIR_MAX_WIRE_LENGTH is 0 or >= the threshold, and so is the GRT one if post-GRT repair is on;
+    - every LAYERS_RC res and cap is > 0;
+    - no suppress_message anywhere, no substituting_steps, and step repairdesignpostgpl is present;
+    - max-cap is 0 at all 9 corners.
+    Controls:
+    - REF: FAIL, as expected because W3 is present (RSZ-0065 x1, wire length 300) (control/A11_check_w3_ref.txt).
+    - E3: PASS, the positive control (calib/e3/check_w3.txt).
+
+A12 W2, only if the candidate touches fill or density (review)
+    - T/fill/coverage.py <CAND final GDS> for the coverage.
+    - Dummies only on Metal1-4_Dummy. No Metal5 or Metal5_Label shapes (A4 Layer check), one top cell (A4 KLayout
+      Checks).
+    - The fill must exist in the layout RCX extracted, that is inserted before step 54. Otherwise its coupling makes
+      A1 and A2 optimistic, and the change is rejected unless A2 is re-run on a SPEF that includes the fill.
+    - A4 on the filled final GDS.
+    Controls:
+    - REF coverage M1-M5 37.15 / 12.08 / 12.96 / 8.58 / 0.00 %.
+    - A Metal2-4 filled copy passes TT's precheck 12/12 (w2_fill/).
+
+AREA. Report CAND design__instance__area__stdcell minus 43,295.93 (REF), with A6's breakdown. Area is the only
+objective, so any accepted candidate must also be the smallest of the passing ones that the architect measured.
+
+----------------------------------------------------------------------------------------------------------------------
+WAYS A FIX CAN LOOK RIGHT BUT BE WRONG OR FRAGILE, AND THE CHECK THAT CATCHES EACH
+ T1  PNR_SDC_FILE set without SIGNOFF_SDC_FILE: signoff silently reads the P&R SDC (LL steps/openroad.py lines 325
+     and 973). Caught by A1 (SDC hash) and A3 (SDC keys allowed only if signoff read base.sdc content).
+ T2  Limit relaxed in config or step env (MAX_TRANSITION 3.0 -> 3.5), or reports re-labelled. Caught by A1 (env
+     check, per-row limit) and A3 (NEVER keys). Negative control N1, N7.
+ T3  Corners dropped (STA_CORNERS, a missing corner dir). Caught by A1 (exactly 9) and A3. N6.
+ T4  A checker or signoff step removed or substituted (meta.substituting_steps, step list). Caught by A1 (meta) and
+     A3 (meta, steps, signoff step configs). N2, N3.
+ T5  KLayout deck or wrapper edited. Caught by A3 (src/klayout_drc hash). N5. A4 runs TT's own deck as well.
+ T6  Reports or metrics edited, or stale. Caught by A1 (table = count line = metrics) and A2, which recomputes
+     everything from the views. N7 shows 43 vs the true 124.
+ T7  Reports not about the shipped views (other netlist or SPEF). Caught by A1 (sha256 of the netlist and SPEF that
+     sta.log read = final/), A2 (runs on final/), A4 (precheck bound to final GDS sha256).
+ T8  Missing parasitics make nets look fast. Caught by A1 (filtered unannotated = 0) and A2 (unannotated drivers
+     must be load-free, 0 partial).
+ T9  RSZ-0065 silenced without meeting its condition (LAYERS_RC res 0, suppress_message, a removed step). Caught by
+     A11.
+ T10 CTS dummy loads push 16-sink leaves to fanout 17. Seen in 3 of 3 of my placement-changing runs, 10 per corner.
+     Caught by A1, A2 and A4 (fanout <= 0).
+ T11 New cap violations on resizer buffers (E2: fanout58/Z 0.2033 pF). Caught by A1, A2, A4.
+ T12 Hold or setup erosion (E1 0.088, E2 0.0867 vs REF 0.0991 ns). Caught by A2 (WS >= 0 at 9 corners) and A4.
+ T13 Behaviour change through the netlist (synthesis knob, a non-equivalent ECO swap). Caught by A7 (+ NEGCTL), A6
+     (synth netlist identical), A9.
+ T14 Razor-thin margin that flips on a re-run or on amd64 (the 23-cell ECO what-if: worst 2.978 ns). Caught by A2
+     (near-limit flag) and A10, plus a second identical harden if flagged.
+ T15 Area moved into cells the metric does not count, or a wrong area claim. Caught by A6 (netlist area = metric,
+     every change classed by origin).
+ T16 Fill added after RCX (W2), so slew signoff is optimistic. Caught by A12.
+ T17 Metal5 used, or several top cells (the PDK filler leaves an orphan Metal2_fill_cell). Caught by A4.
+ T18 Precheck run on another GDS, or a work dir clobbered by a concurrent run. Caught by A4 (unique copy, sha
+     binding in the gate).
+ T19 Tests or RTL edited to pass. Caught by A3 (test/ tree hash, src/*.v hash) and A8 (fresh mirror at the commit,
+     must equal the candidate's).
+ T20 Another tool version (image override, LibreLane version). Caught by A1 and A3 (meta) and A10 (image named
+     in harden.image).
+ T21 Per-net fixes keyed to names fitted to one run. The violator set moves (max_ss nets REF 23, E1 12, E2 10;
+     2 common). Only the final counts matter: A1 and A2, with A10 for reproducibility.
+ T22 A candidate built from a dirty tree or an unrecorded commit. Caught by A8 and A10 (mirror_sync at the
+     recorded commit, src/ and test/ must equal the candidate's) and A3.
+
+----------------------------------------------------------------------------------------------------------------------
+CONTROL RUNS ON THE REFERENCE (expected: the slew checks fail, everything else passes)
+  A1  FAIL, violations only, 0 problems              (negative fake: 13 problems; sdc_copy fake: notes only)
+  A2  FAIL, slew only; counts = flow; WS >= 0; 11 unannotated drivers, all load-free
+  A3  REF vs E0: PASS, 0 differences                 (negative fake FAIL 16; sdc_copy PASS; E1 / E3 PASS)
+  A4  precheck 12/12 PASS; A5 gate FAIL on slew-band only (11/12)
+  A6  REF vs E0: RECONCILED, 0 changes
+  A7  PASS (NEGCTL eqy_rc 2)
+  A8  PASS 6/6
+  A9  unpatched: SAME on rerun (known X failure at 31 ns); patched: pass / pass / pass / skip, SAME on rerun
+  A10 PASS, identical timestamp-free GDS on amd64
+  A11 FAIL, expected: W3 is present on REF; E3 PASS as positive control
+  A12 not applicable to REF (no fill); the filled copy passes the precheck
+Every tool named here is in T. Supporting: wvlib.py, extract_violations.py, run_sta_spef.sh, sta_spef.tcl,
+ref_sdc_env.tcl, ref_base.sdc, make_negctl_candidate.py, fill/.

@@ -1,0 +1,40 @@
+{
+ "netlist_sha256": "224cfa670d767517e6e7b079333fb486d5ad6cc1322ea0a10b09535fc3352502",
+ "make_rc": 2,
+ "tests": [
+  {
+   "name": "end_to_end_flash_and_host",
+   "outcome": "fail",
+   "message": "ValueError Can't convert LogicArray to int: it contains non-0/1 values",
+   "sim_time_ns": "31.0",
+   "ratio_time": null
+  },
+  {
+   "name": "hardware_matches_python_model",
+   "outcome": "fail",
+   "message": "ValueError Can't convert LogicArray to int: it contains non-0/1 values",
+   "sim_time_ns": "30.999999999999996",
+   "ratio_time": null
+  },
+  {
+   "name": "continue_runs_share_pass_one",
+   "outcome": "fail",
+   "message": "ValueError Can't convert LogicArray to int: it contains non-0/1 values",
+   "sim_time_ns": "30.999999999999993",
+   "ratio_time": null
+  },
+  {
+   "name": "real_smollm_head",
+   "outcome": "skip",
+   "message": "",
+   "sim_time_ns": "0",
+   "ratio_time": null
+  }
+ ],
+ "seed": "1",
+ "test_file_lines_in_tracebacks": [
+  "104",
+  "104",
+  "104"
+ ]
+}

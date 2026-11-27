@@ -1,0 +1,37 @@
+candidate r3d (trial r3d, mirror /Users/samuelzhang/ttharden/wv_r3d)
+HEAD 7b53fead75b013dfccb0be8b9273aaf54d339b02
+git apply --check at the repo root: OK (apply with plain `git apply`, never --whitespace=fix)
+
+[input pins: check 0]
+patch                    c0be4effa9d7e1755ff146649d0cf7a1b5a61df457d14c9a6ca82e0c2753f405  final_r3d.patch
+src/config.json          98d7c357d0276a80dead1a2b89e1facc7f41f20724b4fa63f53841ff614228f3  (1524 lines; HEAD 222dbedefc1cf92271c9845ec3df0ca62562b6c56125caea81b91d2a812e6ac8)
+src/w1_pnr.sdc           9c6ef1228ebed4938b2fe88fc2bc3217483188247422cf80fb080bb7c287b8bd  (33 set_load lines)
+src/w1_signoff.sdc       34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78  (= base.sdc)
+
+[placement dictionary: A3 v3 --allow-mgp-handoff and A13 --pin]
+MANUAL_GLOBAL_PLACEMENTS 1351 instances
+  dbu-canonical sha256   769e6b8a32bb979e9df0472e5d9e3c0c76c0c55284c2ddf77bb5bcc3cae3560b  (check_mgp_handoff.py canon)
+  json sort_keys sha256  ec3a9781a313c4398e94033dcd1fad052a64e118dbf99f2617f0ab3cb67fc063
+  placement file         f639d2b3bed8a7e766de75d24012db30de2949b5f2a1e66619ce84427eb31d7e placements/fz_r3d/manual_global_placements.json
+
+[step-32 DEF of the trial: A13 / generator input]
+step32_def sha256        dd4683e6f65f76d98ca33103e33d768ab8f573ae9b59e26b9b15ec25ce22692b  /Users/samuelzhang/ttharden/wv_r3d/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def
+
+[generator provenance: freeze.py inputs (outside the repo; keep these run directories)]
+REF step 35 (positions)  9656070d257cdececf70289c28157acc37278d6c184936bd81bab4e30d0de02f  /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi/35-openroad-cts/tt_um_attention_head_gf.def
+REF step 32 (connectivity) b627f4bf170f0203082347fa9cb2a18ef2dad2286ff7ea1f2fb2625644191201  /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def
+candidate step 32 (instance set) dd4683e6f65f76d98ca33103e33d768ab8f573ae9b59e26b9b15ec25ce22692b  /Users/samuelzhang/ttharden/wv_p_r3a/runs/s32probe/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.def
+freeze_args.json         11f850020dd0d5a41366dee7c3707b2a3a8cba913f718432e159cffe14ffd143  placements/fz_r3d/freeze_args.json
+
+[layout pins of the trial (scripts/identity.py views; the rehearsals must reproduce them)]
+nl                       faee98438c14315d803dff2ecba02a2334196062012615b4800b8f57366a7fb5
+pnl                      39e40bccf5b20b9f4609c9cbda1d972e252d9cf8ddcc6cd9fed0b817256e7639
+def                      ca68f66f6c46ab6652ee58d06c10af49efefd04f61e8a2828448ef971c1ace8e
+odb                      a04a0edb51591ed01eb15c73018783606cea98208bff3f98a4cc0cd35262b1cf
+gds_notime               2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf
+spef_nodate_max          b74f76b937893b97020bc2134307a58a3c1d36ff1929d8f8a948a2874a6c7e8f
+spef_nodate_nom          792333d3330a2e7dd83fe7d48b200f00de6cd6c943c2c90d753feaef59be042e
+spef_nodate_min          b3bc973b8dd5642385696d2044d00c04f50a4ec52aadf3f4185c82f779b00300
+
+comment numbers: RCX wire cap / set_load 0.63 to 1.31 (analysis/r3d max_ss net report); cap margin fanout24/Z 0.195515 / 0.2000 pF at max_ss (analysis/r3_trials/r3d/cap_margin.txt); t36 fanout24/Z 0.204261 pF (analysis/r3_trials/t36/cap_margin.txt)
+cited paths (all exist): pd_flow/postsignoff/waived/placements/fz_r3d/freeze_args.json, pd_flow/postsignoff/waived/plan/PLAN_round2.txt, pd_flow/postsignoff/waived/plan/PLAN_round3.txt, pd_flow/postsignoff/waived/scripts/tetris/freeze.py, pd_flow/postsignoff/waived/scripts/vtools_r3/check_mgp_handoff.py

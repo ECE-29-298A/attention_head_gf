@@ -1,0 +1,11 @@
+r3c (round 3, harden 2 of 3; parent r3a). r3a (+252.5) failed only on _0009_, a net it touched (3.0833 ns max_ss:
+its RCX wire cap is 0.029486 pF on r3a's routes against 0.023873 on n03's, where the verifier's what-if said
+2.618 ns). So (b), which also removes _0009_'s set_load, is not run; instead r3a's one failing net gets its set_load
+back (one variable against r3a): spec = n03's minus _0865_, _0659_, _0633_ (34 nets). Probe p_r3c (sha16
+1672528d88f1e529): only _1479_, _1254_, _1228_ change against p_n01 (aoi21_1, and2_1, nor4_1), step-32 delta
++259.03, names and connectivity unchanged, so the --heavy list is unchanged. fz_r3c (n03's freeze.py arguments)
+differs from fz_n03 in 36 cells and from fz_r3a in 11; _1152_ (oai21_2 again) is hopped to row 26, so _0009_'s
+HPWL is 178.6 um (n03 166.9), still driven by oai21_2 (1.755 ns in n03). r3a's other three nets passed at 2.616
+(_0865_), 2.821 (_0659_) and 2.896 ns (_0633_).
+Hypothesis: about +267.8 um2 (+259.03 at step 32 plus CTS +8.78), slew/cap/fanout 0 at all 9 corners. Risk: the
+routes re-roll again; _0633_ (nor4_1, 104 ps margin in r3a) and the n03 near-limit nets may cross 3.0 ns.

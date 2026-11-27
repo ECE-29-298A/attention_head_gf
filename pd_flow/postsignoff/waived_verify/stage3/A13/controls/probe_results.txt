@@ -1,0 +1,19 @@
+== C0_reproduce (step rc rc=0)
+P3 all 1351 dict instances PLACED at exactly the listed dbu position and orientation
+L1 output DEF legal: every non-FIXED instance on a row, on its site grid, row-compatible orientation; no overlaps
+PASS
+== C2_missing_entry (step rc rc=0)
+P3 all 1350 dict instances PLACED at exactly the listed dbu position and orientation
+FAIL P2 1 non-FIXED instances of the input are not in the dict (left where the previous step put them): ['_0971_']
+FAIL L1 1 overlapping pairs: [('_1159_', '_0971_')]
+FAIL
+== C4_sub_dbu (step rc rc=0)
+P3 all 1351 dict instances PLACED at exactly the listed dbu position and orientation
+FAIL D2 1 positions finer than 1 dbu (truncated by int(x * dbu)): ['_0973_']
+FAIL L1 1 instances off-row, off-site or wrongly oriented: [('_0973_', 'gf180mcu_fd_sc_mcu7t5v0__clkinv_1', (293441, 117600), 'N')]
+FAIL L1 1 overlapping pairs: [('_0973_', '_1857_')]
+FAIL
+== C5_wrong_row_orientation (step rc rc=0)
+P3 all 1351 dict instances PLACED at exactly the listed dbu position and orientation
+FAIL L1 1 instances off-row, off-site or wrongly oriented: [('_0975_', 'gf180mcu_fd_sc_mcu7t5v0__clkinv_1', (169120, 180320), 'S')]
+FAIL

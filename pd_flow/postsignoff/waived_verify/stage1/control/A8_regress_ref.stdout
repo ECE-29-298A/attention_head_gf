@@ -1,0 +1,15 @@
+src/ and test/ identical to the candidate's (build products excluded)
+blocks rc=0 20s
+controller rc=0 22s
+divider rc=0 13s
+python rc=0 1s
+top rc=0 27s
+tt_make rc=0 27s
+blocks rc=0 20s
+controller rc=0 22s
+divider rc=0 13s
+python rc=0 1s
+top rc=0 27s
+tt_make rc=0 27s
+PASS: every suite rc=0
+rc=0

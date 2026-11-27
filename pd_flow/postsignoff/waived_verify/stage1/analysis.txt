@@ -1,0 +1,369 @@
+STAGE 1 ANALYSIS - waived items W1 (max slew), W2 (density), W3 (RSZ-0065)
+Independent verifier (agent 5), written before seeing any proposal. 2026-11-27.
+
+Labels. Type: [M] measured (read from a report, log or metric, or counted exactly from one); [D] derived (arithmetic
+or statistics over measured data); [E] estimated (judgement or extrapolation). Scope: proven (exact for the named
+object), bounded (a bound, not a value), sampled (from the few runs or the one layout named; may not generalise).
+Paths. REF = ~/ttharden/orch_head_17808ff/runs/wokwi (commit 17808ff, the signed-off build, read only).
+S1 = pd_flow/postsignoff/waived_verify/stage1. E0..E3 = ~/ttharden/wvv_e0..wvv_e3/runs/wokwi, my scratch hardens of
+HEAD 70bf335 (src/, info.yaml, test/ identical to 17808ff) with exactly the change listed in section 3.
+LL = LibreLane 3.0.14 package, host copy ~/ttharden/fx_src/librelane (base.sdc sha256 34c8f331... equal to the
+image's, checked by S1/tools/run_sta_spef.sh). ORS = OpenROAD sources kept in S1/tool_src/ (see section 8 on their
+provenance).
+
+======================================================================================================================
+0. CONCLUSIONS
+======================================================================================================================
+W1  The violations are wire-induced and invisible to the only slew repair the flow runs. Step 32 repair_design
+    targets exactly 3.0 ns (DESIGN_REPAIR_MAX_SLEW_PCT 0) at the right corners and libraries, but on placement
+    estimates whose wire cap is about 3x lower than RCX, and before legalization, which then lengthens wires by 34 %.
+    Nothing repairs slew after that. All 23 nets that violate at signoff sat at 1.874-2.968 ns by the flow's own
+    estimate.
+    - Smallest change for today's layout: upsize the 23 drivers. That costs +270.0 um2 [M, STA what-if with
+      parasitics held fixed] and leaves a worst slew of 2.978 ns, so it is fragile.
+    - Lower bound: 0 um2 [bounded].
+    - Best config-only result I measured: E3, +1,786.9 um2, slew 0 and cap 0. It is NOT acceptable: CTS dummy loads
+      put 10 clock leaves at fanout 17.
+    - Every placement-changing run I made (3 of 3) produced those 10 fanout violations. That is the main hidden risk
+      for any fix.
+W2  Inside the tile, only M4.4 can be met.
+    - A Metal4_Dummy fill reaches 33.35 %, and TT's real precheck passes it 12/12 [M].
+    - M2.4 and M3.4 cannot reach 30 % with any fill that respects DM.3; the upper bounds are 25.72 % and 29.62 %
+      [bounded].
+    - M5.4 and MT.3 need Metal5, which TT forbids.
+    - TT excludes density on purpose: "user projects rely on the metal fill that is added after precheck".
+    - Fill added after RCX would make the slew signoff optimistic.
+W3  RSZ-0065 disappears only if the wire-length limit given to repair_design is 0 (or at least the threshold of
+    14352 um, which in a 346 x 161 um tile amounts to the same thing). Cap must then reach 0 another way.
+    - E3 shows it can: calibrated LAYERS_RC with wire length 0 gives cap 0 at all 9 corners and no RSZ-0065 [M].
+    - With the default RC and no wire-length limit, cap stayed at 1-2 [M, another agent's runs].
+
+======================================================================================================================
+1. W1 - WHAT IS THERE
+======================================================================================================================
+- Slew violations: 124 / 111 / 87 pins at max_ss / nom_ss / min_ss; 0 at the six tt and ff corners. Cap 0, fanout 0.
+  [M, proven for REF] Sources: REF/55-openroad-stapostpnr/<corner>/checks.rpt (S1/control/A1_ref.txt). My own OpenSTA
+  on the shipped netlist and RCX SPEF gives the same counts (S1/control/A2_independent_sta_ref.stdout).
+- Nets: 23 / 20 / 15 at max / nom / min ss. The nom and min sets are subsets of the max set, so the union is 23. [M]
+  (S1/violations_<corner>.csv)
+- 22 drivers are x1 cells, 1 is x2 (`_1567_` oai31_2); 4 are flops (dffq_1); there are no clock nets. [M]
+- Classes: 10 nets where wire cap exceeds pin cap, 13 where pin cap dominates. Fanout 1-10, routed length
+  14.6-208.3 um. [M] (S1/violations_max_ss_125C_3v00.csv, .summary.json)
+- Worst: core.spi_mosi_oe, nor3_1 `_1029_`, fanout 1, 128.2 um, 26.9 fF wire, 4.626 ns. [M]
+- Near the limit at max_ss: 129 / 162 / 220 / 291 pins above 2.95 / 2.85 / 2.7 / 2.5 ns. Worst at max_tt is
+  2.328 ns. [M] (S1/near_limit_margins.txt, from S1/sta_full/)
+- With zero wire parasitics, no net violates; the worst of the 23 is 2.730 ns (`_0543_`). [M, proven for this
+  netlist] (S1/sta_nowire/, S1/slew_models_nowire.csv) Every violation is therefore caused by wire RC.
+
+======================================================================================================================
+2. W1 - WHY THE FLOW LEAVES THEM (what repairs, where, against which limit)
+======================================================================================================================
+2.1 Only one step repairs max slew: step 32, OpenROAD.RepairDesignPostGPL.
+  - The step runs, in order:
+    - `estimate_parasitics -placement` (LL scripts/openroad/repair_design.tcl line 28);
+    - `repair_design -verbose -max_wire_length 300.0 -slew_margin 0.0 -cap_margin 10.0`
+      (REF/32-openroad-repairdesignpostgpl/openroad-repairdesignpostgpl.log line 34);
+    - detailed placement in the same step (repair_design.tcl, dpl.tcl after repair).
+  - Log result: 54 slew and 16 fanout violations found; 40 instances resized; 43 buffers inserted in 46 nets (log
+    lines 174-177). [M]
+  - Step 37, ResizerTimingPostCTS, runs `repair_timing` only, for setup and hold (LL
+    scripts/openroad/rsz_timing_postcts.tcl lines 53-57).
+  - The post-GRT design repair exists but is off: RUN_POST_GRT_DESIGN_REPAIR false in REF/resolved.json. LL
+    flows/classic.py lines 138-143 calls it "experimental and may result in hangs and/or extended run times".
+  - No step after 32 repairs slew. [M]
+2.2 Limit. Repair and signoff use the same SDC: PNR_SDC_FILE is null, so `_SDC_IN = FALLBACK_SDC = base.sdc`
+  (LL steps/openroad.py line 325), and signoff reads the same file (line 973).
+  - base.sdc sets `set_max_transition $::env(MAX_TRANSITION_CONSTRAINT)` = 3.0 ns.
+  - repair_design compares against limit x (1 - slew_margin/100) (ORS RepairDesign.cc lines 1227-1245, 1651). With
+    margin 0 the target is exactly 3.0 ns. [M]
+2.3 Corners. repair_design loops over every loaded STA corner (RepairDesign.cc lines 345 and 431).
+  - The PnR steps load all 9 corners. LibreLane passes one _LIB_CORNER_<i> per corner of PNR_CORNERS (RSZ_CORNERS
+    for resizer steps), or of STA_CORNERS when those are null, as they are in REF/resolved.json (LL steps/openroad.py
+    lines 343-446 and 2397). S1/tools/run_or_estimate.sh recreates the same 9 from resolved.json.
+  - So the ss libraries, the binding ones, were checked. [M] The corner is not the gap.
+2.4 Parasitics are the gap.
+  - Repair estimate: one wire RC, identical at all 9 corners: 0.275 ohm/um and 0.0643 fF/um (set_wire_rc from the
+    nominal tech LEF). [M] (S1/rc_probe/or_estimate.log lines 39-47)
+  - Signoff RCX, median per routed um on nets over 20 um: 0.200 / 0.176 / 0.156 fF/um at max / nom / min. The
+    estimate is 0.061 fF/um per routed um. [M] (S1/cap_ratios.txt)
+  - Per-net RCX/estimate wire cap: median 2.86, sum ratio 3.11 at max; 2.52 / 2.74 at nom; 2.25 / 2.43 at min.
+    [M] (S1/cap_ratios.txt)
+  - Signoff is OpenSTA (`sta`, LL steps/openroad.py line 578). LL scripts/openroad/sta/corner.tcl lines 36-49 run
+    the estimate only if ::ord exists, otherwise read_timing_info then read_spefs. So signoff always uses RCX and
+    never the estimate. [M]
+2.5 Legalization after repair.
+  - Repair works on unlegalized global-placement positions. Detailed placement then gives HPWL 29,829.2 -> 40,073.1
+    um (+34 %), and mirroring brings it to 38,578.2 (-3.7 %). [M] (step-32 log lines 186-196)
+  - More repair means more displacement: HPWL growth is +34 % in REF, +37 % in E1, +45 % in E3 and +50 % in E2
+    (their step-32 logs). [M, sampled 4] The fix fights its own side effect.
+2.6 Net effect, measured on REF's own ODBs with the flow's estimator replayed (S1/tools/run_or_estimate.sh):
+  - Step-32 ODB, after repair and legalization, placement estimate: 0 signal-net violations at every corner. The
+    only violator is the not-yet-built clock net (315 pins, 1 cap, 1 fanout). [M] (S1/est2/s32)
+  - The 23 signoff violators sit at 1.874-2.968 ns there, all under 3.0. [M] (S1/slew_models_max_ss.csv)
+  - Final ODB, placement estimate: 0 violations. GRT estimate on the step-39 ODB: 44 pins per ss corner. [M]
+    (S1/est2/final, S1/est2/grt39)
+  - RCX / step-32 estimated slew: min 1.089, median 1.421, max 2.217 over the 23; median 1.153 and p90 1.376 over
+    all nets. RCX / GRT estimate over the 23: min 0.987, median 1.262, max 1.728. [D]
+  - Corner spread at RCX, per net, median: max/nom 1.025, max/min 1.046. [D]
+  Chain: repair saw the 23 as legal -> margin 0 -> about 3x more wire cap at signoff, plus +34 % wire from
+  legalization -> above 3.0 ns at the three ss corners only, because ss is the slowest library (max_tt worst
+  2.328 ns).
+
+======================================================================================================================
+3. W1 - CLASSES OF FIX, COST AND RISK
+======================================================================================================================
+My experiments are on HEAD's config with one change each; E0 is HEAD unchanged.
+- E0 reproduces REF exactly: timestamp-free GDS sha256 8bfc0042... equal and 0 differing metrics [M]
+  (S1/control/A3_e0.txt, A6_netlist_diff_e0.txt).
+- So the deltas below come from the change, not from noise.
+
+| Run (change) | Slew max / nom / min ss | Cap | Fanout per corner | Area um2 (delta) | Setup WS | Hold WS |
+|---|---|---|---|---|---|---|
+| REF | 124 / 111 / 87 | 0 | 0 | 43,295.9 | 39.532 | 0.0991 |
+| E1 (LAYERS_RC k311 only) | 55 / 44 / 39 | 0 | 10 | 43,985.2 (+689.3) | 42.179 | 0.088 |
+| E2 (DESIGN_REPAIR_MAX_SLEW_PCT 30) | 45 / 29 / 19 | 1 at each max_* corner | 10 | 45,368.2 (+2,072.3) | 41.926 | 0.0867 |
+| E3 (k311 + slew pct 15 + max wire length 0 + CTS_SINK_CLUSTERING_SIZE 16) | 0 / 0 / 0 | 0 | 10 | 45,082.8 (+1,786.9) | 41.285 | 0.1217 |
+
+- All values [M] (each run's final/metrics.json and 55-openroad-stapostpnr/*/checks.rpt, via S1/tools/check_drv_reports.py
+  and netlist_diff.py; S1/calib/e*/).
+- k311 = per-layer cap x3.11 / x2.74 / x2.43 for max / nom / min, resistance unchanged (S1/calib/layers_rc_k311.json).
+  It makes the estimate 0.1866 / 0.1644 / 0.1458 fF/um (S1/calib/rcprobe/or_estimate.log).
+- E2's cap violation is fanout58/Z at 0.203313 pF. E2's harden failed with "Max Cap violations found ..." (deferred
+  error, ~/ttharden/wvv_e2/wvv_harden.log).
+- E3 also passed DRC, LVS and antenna (all 0), and its worst slew is 2.874 ns with 4 pins above 2.85 at max_ss [M]
+  (S1/near_limit_margins.txt).
+- CTS_SINK_CLUSTERING_SIZE 16 changed nothing: REF's CTS log already says "clustered in groups of up to 16" with the
+  config at 20 (REF/35-openroad-cts log line 39 and the CTS-0029 line) [M].
+
+Fanout violations appear in every run that moves cells (E1, E2, E3: 3 of 3) [M, sampled 3]:
+- CTS inserts dummy loads to balance leaves (CTS-0207): 2 in REF, 12 in E1, E2 and E3 (step-35 logs).
+- 10 of the 12 land on leaves that already have 16 sinks, giving fanout 17 against MAX_FANOUT_CONSTRAINT 16 at all
+  9 corners. Leaf histogram: REF 19x16 + 1x11; E3 9x16 + 10x17 + 1x11 (S1/calib/cts_leaf_fanout.txt; E1 and E2 identical to E3).
+- Dummy loads are on by default in TritonCTS (ORS CtsOptions.h line 411 `dummyLoad_ = true`, prefix "clkload";
+  TritonCTS.cpp lines 720-775).
+- LibreLane 3.0.14's cts.tcl exposes no option for them (grep "dummy" in LL scripts/openroad/cts.tcl: none).
+- The image's OpenROAD (dcf36133) does have `clock_tree_synthesis ... [-dont_use_dummy_load]` (S1/tool_src/image_probe.txt),
+  but LibreLane never passes it, so using it would mean changing the flow.
+- The only config-level lever I see is CTS_SINK_CLUSTERING_SIZE <= 15, which would allow 15 sinks + 1 dummy = 16.
+  Not measured [E].
+- REF's fanout 0 is partly luck: another agent notes a deficit of 20x16 - 314 = 6 slots at fanout 16
+  (pd_flow/chip_tetris/PLAN.md near line 421).
+
+Where the area goes (S1/calib/e3/netlist_diff.json) [M]:
+- 63 synthesized cells resized: +992.2.
+- Repair buffers: +702.4.
+  - load_slew: buf_3 +5, buf_4 +11, clkbuf_8 +2, clkbuf_4 -2;
+  - wire: buf_3 +4, clkbuf_3 +4;
+  - max_length: clkbuf_3 -1.
+- Clock tree: +92.2 (10 clkinv_1 dummies, 1 more inv_4, 1 fewer clkinv_3).
+
+F-A Global slew margin in the placement-stage repair (DESIGN_REPAIR_MAX_SLEW_PCT).
+  - To catch all 23 on REF's layout with the default estimate, the margin must be 37.5 % (target 1.874 ns), which
+    flags 80 nets [D, sampled 1 layout] (S1/margin_needed.txt).
+  - E2 (30 %) left 93 violations, created a cap violation, cost +2,072 and grew legalization HPWL by +50 % [M].
+  - Risks:
+    - cap on buffers the resizer inserts (measured);
+    - fanout through CTS dummies (measured);
+    - hold erosion (0.0867 vs 0.0991, measured);
+    - large area;
+    - the violator set moves from run to run.
+  - Verdict: area-inefficient, and not monotone in effect.
+F-B Calibrate the estimator (LAYERS_RC, pdk-level variable that the design config overrides), with margin and
+    wire length.
+  - Calibrated, the estimate tracks RCX: wire cap median ratio 0.99, slew ratio median 0.997, p90 1.081, max 1.393
+    on REF's final ODB [M] (S1/calib/slew_k311.csv, S1/cap_ratios.txt).
+  - Margin needed on REF's layout: 13.2 % (target 2.605 ns), flagging 41 nets [D].
+  - E1 (k311, margin 0) still left 138, because legalization moves nets after repair: E1's own step-32 estimate
+    already had core.mac.sel[2] at 3.222 and `_0227_` at 3.217 [M].
+  - E3 (k311, 15 %, wire length 0) gives slew 0 and cap 0 at +1,786.9 [M].
+  - Risks:
+    - CTS dummies give fanout 10 per corner (measured);
+    - the k311 GRT estimate turns pessimistic (289 / 262 / 217 pins at ss, S1/est2/k311_grt39) if post-GRT repair
+      is also used;
+    - more unannotated drivers (E1 21 vs 11; all were load-free in REF);
+    - one LAYERS_RC cannot calibrate the placement estimate (x3.11 needed) and the GRT estimate (x1.66 needed,
+      S1/cap_ratios.txt) at once.
+F-C Post-GRT design repair (RUN_POST_GRT_DESIGN_REPAIR, GRT_DESIGN_REPAIR_MAX_SLEW_PCT; default 10 %).
+  - It works on routed estimates, so it is targeted, and it runs after placement is fixed.
+  - The default-RC GRT estimate still underestimates: a 29.6 % margin (target 2.113 ns) is needed to catch all 23,
+    flagging 64 nets [D] (S1/margin_needed.txt).
+  - Another agent's run on the pre-F3 netlist (wc_cap_a, pd_flow/chip_flow_area/cap_zero/RESULTS.md line 9):
+    slew 148 -> 80, cap 2 -> 1, +158.1 um2, hold 0.088 at the default 10 % [M].
+  - Risks:
+    - "experimental" (classic.py);
+    - incremental re-legalization and re-route change neighbours;
+    - antenna and DRC on new routes;
+    - cap (that run kept 1);
+    - not measured on F3 by me.
+F-D Per-net or per-pin limits for P&R only: PNR_SDC_FILE with a tighter set_max_transition on named pins, plus
+    SIGNOFF_SDC_FILE pointing to a byte-identical copy of base.sdc.
+  - This is the most targeted config-only option.
+  - Trap 1: PNR_SDC_FILE without SIGNOFF_SDC_FILE makes signoff read the P&R SDC (openroad.py lines 325 and 973).
+  - Trap 2: the violator set is not stable. Max_ss nets: REF 23, E1 12, E2 10; REF and E1 share 7, REF and E2 4,
+    E1 and E2 3; only 2 are in all three (`_0780_` xor2_1, `_0795_` oai21_1) [M, sampled 3]
+    (S1/calib/e1|e2/violations_max_ss_125C_3v00.csv).
+  - So a name list fitted to one run chases a moving target. Not measured.
+F-E In-place sizing ECO at fixed placement and routing.
+  - Upsizing the 23 drivers one step clears all 9 corners: +270.0096 um2 [M, STA with REF's RCX held fixed]
+    (S1/eco_upsize/eco.txt, eco_summary.json).
+    - Upsizes: `_1029_` nor3_2, `_1134_` oai31_2, `_1153_` `_1207_` `_1542_` `_1709_` nor2_2, `_1214_` `_1373_`
+      `_1399_` `_1417_` oai21_2, `_1234_` nand2_2, `_1237_` aoi22_2, `_1251_` and2_2, `_1282_` aoi21_2, `_1382_`
+      `_1383_` xor2_2, `_1490_` `_1703_` nor3_2, `_1567_` oai31_4, `_1947_` `_1949_` `_2062_` `_2063_` dffq_2.
+    - After it, setup WS >= 41.003 at max_ss and hold is unchanged (worst 0.099103 at max_ff) [M].
+    - The margin is thin: worst slew 2.978 ns at max_ss, with 12 / 27 / 64 pins above 2.95 / 2.9 / 2.85 [M]
+      (S1/near_limit_margins.txt).
+  - Re-legalizing the wider cells and re-routing would move parasitics. Not measured.
+  - The Classic flow has no in-place resize step after routing; Odb.InsertECOBuffers inserts buffers and is not in
+    the Classic flow (LL steps/odb.py lines 1039-1100). So this needs a flow change (substituting_steps or a custom
+    step), which TT's CI would have to run too.
+  - Risks:
+    - legality and DRC;
+    - antenna on re-routes;
+    - parasitic shift on near-limit nets;
+    - flow and CI parity.
+F-F Placement only (density, padding, routability; area-neutral in principle).
+  - Lower bound 0 um2 [bounded, from the no-wire STA].
+  - 12 anneals at equal area, by another agent, reached slew 77-115 (pd_flow/chip_tetris/PLAN.md near line 424)
+    [M, other agent, sampled 12].
+  - Uncontrolled.
+Risk summary across classes (each with the check that catches it, see acceptance.txt):
+- cap: E2, measured;
+- hold: E1 / E2 erosion, measured;
+- setup: comfortable everywhere (WS >= 39 ns);
+- fanout through CTS dummies: 3 of 3, measured;
+- routing, DRC, antenna: E1 and E3 0 / 0 / 0, measured;
+- density: unaffected unless fill is added (W2);
+- determinism:
+  - arm64 rebuild of identical inputs is bit-exact (E0) [M];
+  - REF rebuilt on the amd64 CI image is bit-exact too: timestamp-free GDS 8bfc0042...; only power__leakage__total
+    differs, in the 8th digit (S1/control/A10_amd64_ref.stdout) [M];
+  - amd64 is unverified for any candidate;
+- thin margins (ECO 2.978 ns) are the cross-architecture and re-run risk.
+
+======================================================================================================================
+4. W1 - MY LEAST-AREA ESTIMATE AND THE SMALLEST SET OF NETS
+======================================================================================================================
+Smallest set, for REF's placement and routing [M]:
+- The 23 nets listed in S1/violations_max_ss_125C_3v00.csv, their union over the 3 ss corners. Each one violates
+  with its present driver, wire and loads, so each must change.
+- With sizing only, all 23 drivers must change. The set is 1-minimal:
+  - tested for the 2 chained nets: dropping `_1237_` or `_1703_` from the ECO leaves 4 violating pins at 3.2915 /
+    3.3704 ns (S1/eco_upsize, drop tests in my STA runs);
+  - argued for the other 21: same driver, same or larger load, same input slew, so the same or a larger slew [D].
+- There is no stable smallest set across a re-placement (section 3, F-D): it is a property of one layout.
+Least area:
+- Lower bound: 0 um2 [bounded, not shown achievable] (no-wire STA).
+- On today's layout: +270.0 um2 (+0.62 %) [M, STA what-if].
+  - The same with a buf_3 instead of oai31_4 on `_1567_`: about +256.8 [E, not run].
+  - Making it robust (worst slew <= 2.95) would cost more: about +300 to +400 um2 [E].
+- Config-only, flow-native fix: best measured is E3 at +1,786.9 (+4.1 %), but it fails fanout [M].
+  - My estimate of the least area for a config-only fix that also keeps fanout 0 and margins >= 0.1 ns: +500 to
+    +1,800 um2 [E].
+  - Basis: on REF's layout a calibrated or GRT-based repair must touch 41-64 nets [D]. At the ECO's 11.7 um2 per net
+    that is 480-750 um2 [D]. Measured runs cost 2-3x more per net, because repair before legalization buys
+    buffers and displacement [M, sampled 3].
+- I have not found, and do not claim, a config-only fix under about +700 um2.
+
+======================================================================================================================
+5. W2 - DENSITY
+======================================================================================================================
+Whole-tile coverage of REF's GDS, metal drawing plus dummy, merged, over the 346.64 x 160.72 um = 55,712.0 um2
+extent: M1 37.15 %, M2 12.08 %, M3 12.96 %, M4 8.58 %, M5 0.00 % [M] (S1/tools/fill/coverage.py; it reproduces the
+deck's 12.08 / 12.96 / 8.58 / 0 exactly). In 5LM, MT.3 measures Metal5 (81/0 + 81/4), as M5.4 does (PDK density.drc).
+
+Upper bound for any dummy fill that obeys DM.3 of TT's deck (dummy at least 2 um from same-layer circuit metal; TT's
+dummy_metal.rb runs DM.2b, DM.3 and DM.8, with DM.4-DM.7 commented out at lines 44-53). Bound = drawing OR (tile -
+drawing grown by 2 um), on REF's layout [M, bounded] (S1/tools/fill/fill_bound.py):
+  M2 25.72 %   M3 29.62 %   M4 79.48 %   (with a 26 um edge ring: 13.96 / 16.48 / 50.85 %)
+  So M2.4 and M3.4 (> 30 %) cannot be met by any legal fill of this layout. M4.4 can.
+PDK filler (filler_generation/fill_all.rb plus fill_metal.rb, Metal2-Metal4 only; copies in S1/tools/fill/; 2 um
+squares) [M] (outputs in ~/ttharden/wvv_fill/, sha256 in S1/w2_fill/gds.sha256):
+
+| Filler settings | M2 % | M3 % | M4 % |
+|---|---|---|---|
+| PDK defaults (26 um scribe ring, DM.4-DM.7 kept) | 12.08 | 13.04 | 8.99 |
+| scribe ring 0 | 12.08 | 14.65 | 11.44 |
+| ignore DM.4-DM.7 | 12.22 | 13.39 | 23.55 |
+| both | 14.45 | 16.32 | 33.35 |
+
+  - The default mode also left an orphan top cell `Metal2_fill_cell` [M]. TT's top-cell check would reject that
+    [E, not run].
+TT acceptance:
+  - TT's real precheck (pd_flow/scripts/tt_precheck.sh, TT deck at e8daeda7) on the "both" copy: 12/12 PASS, including
+    KLayout GF180MCU DRC, Layer check and KLayout Checks [M] (S1/w2_fill/precheck_fill_m4relaxed/results.md).
+  - TT excludes density on purpose (tt/precheck/precheck.py lines 165-167): "Density is excluded because user
+    projects rely on the metal fill that is added after precheck to meet it".
+  - Metal5 and Metal5_Label are forbidden (tt/precheck/tech_data.py lines 224-227). Metal5_Dummy is on the
+    valid-layer list (lines 97-110), but Metal5 fill under TT's top-level Metal5 would break DM.3 at chip level
+    [E, inferred, not tested]. So M5.4 and MT.3 cannot be met inside the tile.
+  Answer: only M4.4 is reachable and TT's precheck accepts it.
+  Side effects:
+  - Fill in the GDS after RCX is not seen by signoff STA. Coupling cap is added to M3 and M4 neighbours, which
+    worsens W1.
+  - So any fill must be in the layout that RCX extracts, or its effect must be measured.
+  - Recommendation as verifier: keep W2 waived, because TT owns chip density.
+
+======================================================================================================================
+6. W3 - RSZ-0065
+======================================================================================================================
+Source (ORS Resizer.tcl lines 936-952, rsz::check_max_wire_length; the body embedded in the image's OpenROAD
+dcf36133 is identical, S1/tool_src/image_probe.txt): if est::wire_signal_resistance > 0, and
+max_wire_length > 0, and max_wire_length < rsz::find_max_wire_length, then warn RSZ 65. repair_design calls it with
+use_default false. With 0 it repairs no wire length; with use_default true it would log RSZ-0058 instead.
+- REF: step-32 log line 35, warning.log, flow.log; metric flow__warnings__count:RSZ-0065 = 1 [M]
+  (S1/control/A11_check_w3_ref.txt).
+- Threshold: 14352 um with the default RC (REF log); 9484 um with k311 (E1 log; E3's CTS prints RSZ-0058 9484 um). [M]
+Conditions under which it goes away with cap still 0:
+  (i) DESIGN_REPAIR_MAX_WIRE_LENGTH = 0, or at least the threshold (14352 um default RC, 9484 um k311). The tile
+      diagonal is 381 um, so any length over that does no repair, and only values >= threshold silence the warning.
+  (ii) If RUN_POST_GRT_DESIGN_REPAIR is on, GRT_DESIGN_REPAIR_MAX_WIRE_LENGTH likewise (0 in REF/resolved.json).
+  (iii) Cap 0 achieved by something other than wire length.
+    - Measured: E3 (calibrated LAYERS_RC, cap margin 10 %, wire length 0) gives cap 0 at 9 corners and 0 RSZ-0065
+      [M, 1 sample] (S1/calib/e3/check_w3.txt).
+    - Not sufficient alone: default RC without the wire-length limit left 1-2 cap violations (wc_ref4, wc_cap_b,
+      wc_fo16; pd_flow/chip_flow_area/cap_zero/RESULTS.md lines 8-11) [M, other agent, pre-F3 netlist].
+  (iv) Not by tricks: LAYERS_RC resistance 0 (makes est::wire_signal_resistance 0), suppress_message, or a removed
+       or substituted step. S1/tools/check_w3.py catches each.
+- The cap mechanism F3 fixed was a broadcast mux-select net behind a fanout-split buf_3 (RESULTS.md "Mechanism"). Any
+  W3 fix must re-check exactly that class: cap 0 at the max_* corners.
+
+======================================================================================================================
+7. WHAT I COULD NOT DETERMINE
+======================================================================================================================
+- Whether any config-only fix reaches slew 0, cap 0, fanout 0 and WS >= 0 for less than E3's +1,786.9 um2. I ran
+  3 variants, not a search.
+- Whether CTS_SINK_CLUSTERING_SIZE 15 (or anything else in config) stops the dummy-load fanout violations, and at
+  what cost.
+- Physical feasibility of the +270 um2 ECO (legal placement of the wider cells, re-route, DRC, antenna, final
+  slews). Only the STA what-if was done.
+- Whether TT's post-precheck fill or chip DRC would accept or replace tile-level Metal4 dummies, and the slew cost
+  of their coupling. No RCX with fill was run.
+- amd64 behaviour of any candidate. Only the REF control is defined (A10).
+- P&R noise: E1-E3 are single runs. E0 shows identical inputs give identical output on arm64, but nothing about
+  how smooth the response to a knob is.
+
+======================================================================================================================
+8. FILES (all under S1 unless a path is given)
+======================================================================================================================
+Violations: violations_{max,nom,min}_ss_125C_3v00.csv and .summary.json (tools/extract_violations.py).
+STA, mine:
+- sta_ref/: 9 corners, REF;
+- sta_full/: full distributions, ss corners and max_tt;
+- sta_nowire/;
+- eco_upsize/ (sta/, sta_probe/);
+- calib/e3/sta_probe/;
+- near_limit_margins.txt.
+Estimator replay:
+- est2/{s32,final,grt39,k311_final,k311_grt39}/ (valid);
+- rc_probe/, calib/rcprobe/;
+- cap_ratios.txt, margin_needed.txt, slew_models_max_ss.csv, slew_models_nowire.csv, calib/slew_k311.csv.
+- STALE, do not use: est_s32/, est_final/, est_grt/, calib/est_k311/. Their per-corner .counts are wrong; they came
+  from a multi-corner OpenROAD reporting bug of mine, replaced by est2/.
+Experiments: calib/e1, calib/e2, calib/e3 (violations, netlist_diff.json, check_w3); mirrors ~/ttharden/wvv_e0..e3.
+W2: tools/fill/ (scripts), w2_fill/ (precheck of the filled copy, hashes).
+OpenROAD source copies: tool_src/ (see tool_src/README.txt). The fetch commit was not recorded, so the image itself
+is the authority:
+- tool_src/image_probe.txt: OpenROAD dcf36133; rsz::check_max_wire_length body; clock_tree_synthesis and
+  repair_design usage;
+- logs: RSZ-0065 present with length 300 and absent with 0; CTS-0207 dummy-load counts.
+Controls: control/ (see acceptance.txt).

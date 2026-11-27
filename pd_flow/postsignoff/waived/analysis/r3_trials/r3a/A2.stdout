@@ -1,0 +1,20 @@
+nom_tt_025C_3v30   slew    0 cap   0 fanout   0  setup ws   71.4493  hold ws   0.4077  unannotated drivers 12
+                   near limit: worst slew None ns, pins > 2.85: 0, > 2.95: 0
+nom_ss_125C_3v00   slew    0 cap   0 fanout   0  setup ws   42.4561  hold ws   1.1224  unannotated drivers 12
+                   near limit: worst slew 2.806859 ns, pins > 2.85: 0, > 2.95: 0
+nom_ff_n40C_3v60   slew    0 cap   0 fanout   0  setup ws   75.9807  hold ws   0.1077  unannotated drivers 12
+                   near limit: worst slew None ns, pins > 2.85: 0, > 2.95: 0
+min_tt_025C_3v30   slew    0 cap   0 fanout   0  setup ws   71.9049  hold ws   0.4190  unannotated drivers 12
+                   near limit: worst slew None ns, pins > 2.85: 0, > 2.95: 0
+min_ss_125C_3v00   slew    0 cap   0 fanout   0  setup ws   43.3360  hold ws   1.1450  unannotated drivers 12
+                   near limit: worst slew 2.73816 ns, pins > 2.85: 0, > 2.95: 0
+min_ff_n40C_3v60   slew    0 cap   0 fanout   0  setup ws   76.0787  hold ws   0.1142  unannotated drivers 12
+                   near limit: worst slew None ns, pins > 2.85: 0, > 2.95: 0
+max_tt_025C_3v30   slew    0 cap   0 fanout   0  setup ws   70.9029  hold ws   0.3943  unannotated drivers 12
+                   near limit: worst slew None ns, pins > 2.85: 0, > 2.95: 0
+max_ss_125C_3v00   slew    2 cap   0 fanout   0  setup ws   41.3773  hold ws   1.0966  unannotated drivers 12
+                   near limit: worst slew 3.083346 ns, pins > 2.85: 10, > 2.95: 2
+max_ff_n40C_3v60   slew    0 cap   0 fanout   0  setup ws   75.8660  hold ws   0.1001  unannotated drivers 12
+                   near limit: worst slew None ns, pins > 2.85: 0, > 2.95: 0
+unannotated drivers (union over corners): 12; with loads: 0
+FAIL: violations present

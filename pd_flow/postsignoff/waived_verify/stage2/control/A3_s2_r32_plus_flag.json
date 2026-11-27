@@ -1,0 +1,1477 @@
+{
+ "ref": "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi",
+ "cand": "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/runs/wokwi",
+ "diffs": [
+  {
+   "area": "resolved.json",
+   "key": "CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "GRT_DESIGN_REPAIR_MAX_SLEW_PCT",
+   "ref": 10,
+   "cand": 0,
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "LAYERS_RC",
+   "ref": null,
+   "cand": {
+    "*_tt_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "*_ff_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "max_ss_*": {
+     "Metal1": {
+      "res": 0.4521739,
+      "cap": 0.0001695
+     },
+     "Metal2": {
+      "res": 0.3714286,
+      "cap": 0.0001695
+     },
+     "Metal3": {
+      "res": 0.3714286,
+      "cap": 0.000158
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "nom_ss_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 0.0001485
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 0.0001485
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 0.00014
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "min_ss_*": {
+     "Metal1": {
+      "res": 0.3304348,
+      "cap": 0.0001313
+     },
+     "Metal2": {
+      "res": 0.2714286,
+      "cap": 0.0001313
+     },
+     "Metal3": {
+      "res": 0.2714286,
+      "cap": 0.0001249
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    }
+   },
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "MACRO_PLACEMENT_CFG",
+   "ref": null,
+   "cand": "<MIRROR>/src/macro_placement.cfg",
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "MAX_SLEW_VIOLATION_CORNERS",
+   "ref": [
+    ""
+   ],
+   "cand": [
+    "*"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "RUN_POST_GRT_DESIGN_REPAIR",
+   "ref": false,
+   "cand": true,
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "resolved.json",
+   "key": "meta",
+   "ref": {
+    "version": 1,
+    "flow": null,
+    "substituting_steps": null,
+    "step": null,
+    "librelane_version": "3.0.14"
+   },
+   "cand": {
+    "version": 1,
+    "flow": "Classic",
+    "step": null,
+    "librelane_version": "3.0.14",
+    "substituting_steps": {
+     "Odb.ManualMacroPlacement": null,
+     "Odb.ManualGlobalPlacement": "Odb.ManualMacroPlacement",
+     "Checker.MaxSlewViolations": null
+    }
+   },
+   "allowed": false
+  },
+  {
+   "area": "steps",
+   "key": "odb-manualglobalplacement",
+   "ref": "only in reference",
+   "cand": "",
+   "allowed": false
+  },
+  {
+   "area": "steps",
+   "key": "checker-maxslewviolations",
+   "ref": "only in reference",
+   "cand": "",
+   "allowed": false
+  },
+  {
+   "area": "steps",
+   "key": "openroad-repairdesignpostgrt",
+   "ref": "only in candidate",
+   "cand": "",
+   "allowed": true
+  },
+  {
+   "area": "steps",
+   "key": "order",
+   "ref": "common steps in a different order",
+   "cand": "",
+   "allowed": false
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ff_n40C_3v60:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ff_n40C_3v60:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ff_n40C_3v60:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ff_n40C_3v60:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ff_n40C_3v60:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "max_ff_n40C_3v60 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ss_125C_3v00:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ss_125C_3v00:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ss_125C_3v00:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ss_125C_3v00:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_ss_125C_3v00:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "max_ss_125C_3v00 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_tt_025C_3v30:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_tt_025C_3v30:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_tt_025C_3v30:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_tt_025C_3v30:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "max_tt_025C_3v30:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "max_tt_025C_3v30 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ff_n40C_3v60:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ff_n40C_3v60:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ff_n40C_3v60:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ff_n40C_3v60:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ff_n40C_3v60:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "min_ff_n40C_3v60 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ss_125C_3v00:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ss_125C_3v00:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ss_125C_3v00:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ss_125C_3v00:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_ss_125C_3v00:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "min_ss_125C_3v00 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_tt_025C_3v30:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_tt_025C_3v30:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_tt_025C_3v30:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_tt_025C_3v30:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "min_tt_025C_3v30:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "min_tt_025C_3v30 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ff_n40C_3v60:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ff_n40C_3v60:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ff_n40C_3v60:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ff_n40C_3v60:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ff_n40C_3v60:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "nom_ff_n40C_3v60 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ss_125C_3v00:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ss_125C_3v00:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ss_125C_3v00:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ss_125C_3v00:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_ss_125C_3v00:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "nom_ss_125C_3v00 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_tt_025C_3v30:CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_tt_025C_3v30:LAYERS_RC",
+   "ref": null,
+   "cand": "\"\\\"*_tt_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"*_ff_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.000092\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.000084\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.0000784\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"max_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.4521739 cap 0.0001695\\\\\\\" Metal2 \\\\\\\"res 0.3714286 cap 0.0001695\\\\\\\" Metal3 \\\\\\\"res 0.3714286 cap 0.000158\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"nom_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3913043 cap 0.0001485\\\\\\\" Metal2 \\\\\\\"res 0.3214286 cap 0.0001485\\\\\\\" Metal3 \\\\\\\"res 0.3214286 cap 0.00014\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\" \\\"min_ss_*\\\" \\\"Metal1 \\\\\\\"res 0.3304348 cap 0.0001313\\\\\\\" Metal2 \\\\\\\"res 0.2714286 cap 0.0001313\\\\\\\" Metal3 \\\\\\\"res 0.2714286 cap 0.0001249\\\\\\\" Metal4 \\\\\\\"res 0.3214286 cap 0.00008078\\\\\\\" Metal5 \\\\\\\"res 0.2288961 cap 0.000047868\\\\\\\"\\\"\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_tt_025C_3v30:PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_tt_025C_3v30:SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": "\"Metal4 Metal5\"",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA env",
+   "key": "nom_tt_025C_3v30:SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "nom_tt_025C_3v30 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/nix/store/f8bhalkl3s4vjwd7g271xz92bra8yrm5-python3-3.13.9-env/lib/python3.13/site-packages/librelane/scripts/base.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff steps",
+   "key": "checker-maxslewviolations",
+   "ref": "present",
+   "cand": "absent",
+   "allowed": false
+  },
+  {
+   "area": "step openroad-checkantennas config",
+   "key": "CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-checkantennas config",
+   "key": "LAYERS_RC",
+   "ref": null,
+   "cand": {
+    "*_tt_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "*_ff_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "max_ss_*": {
+     "Metal1": {
+      "res": 0.4521739,
+      "cap": 0.0001695
+     },
+     "Metal2": {
+      "res": 0.3714286,
+      "cap": 0.0001695
+     },
+     "Metal3": {
+      "res": 0.3714286,
+      "cap": 0.000158
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "nom_ss_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 0.0001485
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 0.0001485
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 0.00014
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "min_ss_*": {
+     "Metal1": {
+      "res": 0.3304348,
+      "cap": 0.0001313
+     },
+     "Metal2": {
+      "res": 0.2714286,
+      "cap": 0.0001313
+     },
+     "Metal3": {
+      "res": 0.2714286,
+      "cap": 0.0001249
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    }
+   },
+   "allowed": true
+  },
+  {
+   "area": "step openroad-checkantennas config",
+   "key": "PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "step openroad-checkantennas config",
+   "key": "SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-checkantennas-1 config",
+   "key": "CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-checkantennas-1 config",
+   "key": "LAYERS_RC",
+   "ref": null,
+   "cand": {
+    "*_tt_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "*_ff_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "max_ss_*": {
+     "Metal1": {
+      "res": 0.4521739,
+      "cap": 0.0001695
+     },
+     "Metal2": {
+      "res": 0.3714286,
+      "cap": 0.0001695
+     },
+     "Metal3": {
+      "res": 0.3714286,
+      "cap": 0.000158
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "nom_ss_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 0.0001485
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 0.0001485
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 0.00014
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "min_ss_*": {
+     "Metal1": {
+      "res": 0.3304348,
+      "cap": 0.0001313
+     },
+     "Metal2": {
+      "res": 0.2714286,
+      "cap": 0.0001313
+     },
+     "Metal3": {
+      "res": 0.2714286,
+      "cap": 0.0001249
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    }
+   },
+   "allowed": true
+  },
+  {
+   "area": "step openroad-checkantennas-1 config",
+   "key": "PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "step openroad-checkantennas-1 config",
+   "key": "SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-irdropreport config",
+   "key": "CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-irdropreport config",
+   "key": "LAYERS_RC",
+   "ref": null,
+   "cand": {
+    "*_tt_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "*_ff_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "max_ss_*": {
+     "Metal1": {
+      "res": 0.4521739,
+      "cap": 0.0001695
+     },
+     "Metal2": {
+      "res": 0.3714286,
+      "cap": 0.0001695
+     },
+     "Metal3": {
+      "res": 0.3714286,
+      "cap": 0.000158
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "nom_ss_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 0.0001485
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 0.0001485
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 0.00014
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "min_ss_*": {
+     "Metal1": {
+      "res": 0.3304348,
+      "cap": 0.0001313
+     },
+     "Metal2": {
+      "res": 0.2714286,
+      "cap": 0.0001313
+     },
+     "Metal3": {
+      "res": 0.2714286,
+      "cap": 0.0001249
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    }
+   },
+   "allowed": true
+  },
+  {
+   "area": "step openroad-irdropreport config",
+   "key": "PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "step openroad-irdropreport config",
+   "key": "SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-rcx config",
+   "key": "CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-rcx config",
+   "key": "LAYERS_RC",
+   "ref": null,
+   "cand": {
+    "*_tt_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "*_ff_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "max_ss_*": {
+     "Metal1": {
+      "res": 0.4521739,
+      "cap": 0.0001695
+     },
+     "Metal2": {
+      "res": 0.3714286,
+      "cap": 0.0001695
+     },
+     "Metal3": {
+      "res": 0.3714286,
+      "cap": 0.000158
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "nom_ss_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 0.0001485
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 0.0001485
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 0.00014
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "min_ss_*": {
+     "Metal1": {
+      "res": 0.3304348,
+      "cap": 0.0001313
+     },
+     "Metal2": {
+      "res": 0.2714286,
+      "cap": 0.0001313
+     },
+     "Metal3": {
+      "res": 0.2714286,
+      "cap": 0.0001249
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    }
+   },
+   "allowed": true
+  },
+  {
+   "area": "step openroad-rcx config",
+   "key": "PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "step openroad-rcx config",
+   "key": "SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-stapostpnr config",
+   "key": "CLOCK_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-stapostpnr config",
+   "key": "LAYERS_RC",
+   "ref": null,
+   "cand": {
+    "*_tt_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "*_ff_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 9.2e-05
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 8.4e-05
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 7.84e-05
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "max_ss_*": {
+     "Metal1": {
+      "res": 0.4521739,
+      "cap": 0.0001695
+     },
+     "Metal2": {
+      "res": 0.3714286,
+      "cap": 0.0001695
+     },
+     "Metal3": {
+      "res": 0.3714286,
+      "cap": 0.000158
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "nom_ss_*": {
+     "Metal1": {
+      "res": 0.3913043,
+      "cap": 0.0001485
+     },
+     "Metal2": {
+      "res": 0.3214286,
+      "cap": 0.0001485
+     },
+     "Metal3": {
+      "res": 0.3214286,
+      "cap": 0.00014
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    },
+    "min_ss_*": {
+     "Metal1": {
+      "res": 0.3304348,
+      "cap": 0.0001313
+     },
+     "Metal2": {
+      "res": 0.2714286,
+      "cap": 0.0001313
+     },
+     "Metal3": {
+      "res": 0.2714286,
+      "cap": 0.0001249
+     },
+     "Metal4": {
+      "res": 0.3214286,
+      "cap": 8.078e-05
+     },
+     "Metal5": {
+      "res": 0.2288961,
+      "cap": 4.7868e-05
+     }
+    }
+   },
+   "allowed": true
+  },
+  {
+   "area": "step openroad-stapostpnr config",
+   "key": "PNR_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_pnr.sdc",
+   "allowed": true
+  },
+  {
+   "area": "step openroad-stapostpnr config",
+   "key": "SIGNAL_WIRE_RC_LAYERS",
+   "ref": null,
+   "cand": [
+    "Metal4",
+    "Metal5"
+   ],
+   "allowed": true
+  },
+  {
+   "area": "step openroad-stapostpnr config",
+   "key": "SIGNOFF_SDC_FILE",
+   "ref": null,
+   "cand": "<MIRROR>/src/w1_signoff.sdc",
+   "allowed": true
+  }
+ ],
+ "config_diff": [
+  "--- reference src/config.json",
+  "+++ candidate src/config.json",
+  "@@ -96 +96,17 @@",
+  "-  \"//\": \"Max slew stays at the default (no corner, warn only): slow-corner slew is waived (D15).\",",
+  "+  \"//\": \"Max slew: * fails on any of the 9 corners (W1 below: no max-slew violation at signoff; was D15).\",",
+  "+  \"MAX_SLEW_VIOLATION_CORNERS\": [\"*\"],",
+  "+",
+  "+  \"//\": \"W1 slow-corner max slew (pd_flow/postsignoff/waived/plan/PLAN.txt). At placement the resizer estimates\",",
+  "+  \"//\": \"about 1/3 of the signoff (OpenRCX) wire cap, so 23 nets were left over 3.0 ns at the ss corners (D15).\",",
+  "+  \"//\": \"PNR_SDC_FILE = base.sdc + set_load (each net's signoff wire cap) on 30 nets; only the PnR steps read it.\",",
+  "+  \"//\": \"SIGNOFF_SDC_FILE = a byte copy of LibreLane's base.sdc, so the signoff STA constraints are unchanged.\",",
+  "+  \"PNR_SDC_FILE\": \"dir::w1_pnr.sdc\",",
+  "+  \"SIGNOFF_SDC_FILE\": \"dir::w1_signoff.sdc\",",
+  "+  \"//\": \"Post-GRT repair on a global-route estimate calibrated to the signoff RCX at the ss corners (0.85 x fit).\",",
+  "+  \"//\": \"Metal4/Metal5 carry today's H/V averages of Metal2..Metal5 at every corner, so the placement estimate\",",
+  "+  \"//\": \"(set_wire_rc on these two layers) is exactly as before. Metal5 is never routed (forbidden for TT).\",",
+  "+  \"SIGNAL_WIRE_RC_LAYERS\": [\"Metal4\", \"Metal5\"],",
+  "+  \"CLOCK_WIRE_RC_LAYERS\": [\"Metal4\", \"Metal5\"],",
+  "+  \"LAYERS_RC\": {\"*_tt_*\": {\"Metal1\": {\"res\": 0.3913043, \"cap\": 9.2e-05}, \"Metal2\": {\"res\": 0.3214286, \"cap\": 8.4e-05}, \"Metal3\": {\"res\": 0.3214286, \"cap\": 7.84e-05}, \"Metal4\": {\"res\": 0.3214286, \"cap\": 8.078e-05}, \"Metal5\": {\"res\": 0.2288961, \"cap\": 4.7868e-05}}, \"*_ff_*\": {\"Metal1\": {\"res\": 0.3913043, \"cap\": 9.2e-05}, \"Metal2\": {\"res\": 0.3214286, \"cap\": 8.4e-05}, \"Metal3\": {\"res\": 0.3214286, \"cap\": 7.84e-05}, \"Metal4\": {\"res\": 0.3214286, \"cap\": 8.078e-05}, \"Metal5\": {\"res\": 0.2288961, \"cap\": 4.7868e-05}}, \"max_ss_*\": {\"Metal1\": {\"res\": 0.4521739, \"cap\": 0.0001695}, \"Metal2\": {\"res\": 0.3714286, \"cap\": 0.0001695}, \"Metal3\": {\"res\": 0.3714286, \"cap\": 0.000158}, \"Metal4\": {\"res\": 0.3214286, \"cap\": 8.078e-05}, \"Metal5\": {\"res\": 0.2288961, \"cap\": 4.7868e-05}}, \"nom_ss_*\": {\"Metal1\": {\"res\": 0.3913043, \"cap\": 0.0001485}, \"Metal2\": {\"res\": 0.3214286, \"cap\": 0.0001485}, \"Metal3\": {\"res\": 0.3214286, \"cap\": 0.00014}, \"Metal4\": {\"res\": 0.3214286, \"cap\": 8.078e-05}, \"Metal5\": {\"res\": 0.2288961, \"cap\": 4.7868e-05}}, \"min_ss_*\": {\"Metal1\": {\"res\": 0.3304348, \"cap\": 0.0001313}, \"Metal2\": {\"res\": 0.2714286, \"cap\": 0.0001313}, \"Metal3\": {\"res\": 0.2714286, \"cap\": 0.0001249}, \"Metal4\": {\"res\": 0.3214286, \"cap\": 8.078e-05}, \"Metal5\": {\"res\": 0.2288961, \"cap\": 4.7868e-05}}},",
+  "+  \"RUN_POST_GRT_DESIGN_REPAIR\": true,",
+  "+  \"GRT_DESIGN_REPAIR_MAX_SLEW_PCT\": 0,"
+ ],
+ "notes": [
+  "PNR_SDC_FILE /Users/samuelzhang/ttharden/wvv_s2_r32_plus/src/w1_pnr.sdc: OK, base.sdc + 30 set_load lines on nets + 0 tighter-limit lines, nothing else",
+  "PNR_SDC_FILE is also read by OpenROAD.IRDropReport (read_current_odb -> _SDC_IN = PNR_SDC_FILE): its power and IR-drop numbers see the set_load lines (stage2/probes q1, q2, q4; not gated)",
+  "test/ judged against /Users/samuelzhang/ttharden/wvv_head/test (21 files); the reference mirror's own test/ differs from it (printed only)"
+ ],
+ "pass_": false
+}

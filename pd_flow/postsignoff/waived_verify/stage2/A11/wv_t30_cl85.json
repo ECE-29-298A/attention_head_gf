@@ -1,0 +1,31 @@
+{
+ "run": "/Users/samuelzhang/ttharden/wv_t30_cl85/runs/wokwi",
+ "rsz0065_logs": {
+  "flow.log": 1,
+  "warning.log": 1,
+  "32-openroad-repairdesignpostgpl/openroad-repairdesignpostgpl.log": 1
+ },
+ "rsz0065_metric": 1,
+ "wire_length": 300,
+ "caps": {
+  "nom_tt_025C_3v30": 0,
+  "nom_ss_125C_3v00": 0,
+  "nom_ff_n40C_3v60": 0,
+  "min_tt_025C_3v30": 0,
+  "min_ss_125C_3v00": 0,
+  "min_ff_n40C_3v60": 0,
+  "max_tt_025C_3v30": 0,
+  "max_ss_125C_3v00": 0,
+  "max_ff_n40C_3v60": 0
+ },
+ "notes": [
+  "LAYERS_RC set for ['*_ff_*', '*_tt_*', 'max_ss_*', 'min_ss_*', 'nom_ss_*']; all res/cap > 0",
+  "SIGNAL_WIRE_RC_LAYERS = ['Metal4', 'Metal5'] (reference null): review the RC of those layers",
+  "CLOCK_WIRE_RC_LAYERS = ['Metal4', 'Metal5'] (reference null): review the RC of those layers"
+ ],
+ "problems": [
+  "RSZ-0065 still reported",
+  "DESIGN_REPAIR_MAX_WIRE_LENGTH 300 is neither 0 nor >= 14352: the warning condition still holds"
+ ],
+ "pass_": false
+}

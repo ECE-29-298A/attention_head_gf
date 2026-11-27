@@ -1,0 +1,52 @@
+{
+ "title": "Slew Fix Round 3",
+ "module": "whole chip: all 1,351 standard cells of the RepairDesignPostGPL netlist (W1 slow-corner max slew, W3 RSZ-0065)",
+ "date": "2026-11-27",
+ "commit": "7b53fea (base; the proposal is an uncommitted patch file)",
+ "summary": "Round 3 ran the verifier's bounded area experiment on round 2's n03 (+298.6). Removing the four set_loads the verifier named (37 -> 33 nets) keeps four drivers at their reference masters (-46.1 um2 at step 32), but on the new routes one of them failed: _0009_ (oai21_1 over 165 um) reached 3.083 ns at max_ss (trial r3a). Keeping that one set_load passes at +267.8 (r3c). Moving the flop that _0009_ drives 69 um toward its driver instead (one placement move, r3d) passes at +248.1: slew, cap and fanout 0 at all 9 corners, worst slew 2.9148 ns (85 ps margin), worst cap ratio 0.9776 (net24, 4.5 fF; n03 had 1.0 fF), no warning added, RSZ-0065 removed.",
+ "decision": {
+  "label": "Proposed: r3d +248.1 um2 (n03 -50.5), slew/cap/fanout 0 at 9 corners, RSZ-0065 gone",
+  "kind": "proposed",
+  "text": "Final candidate r3d signs off at 43,544.0 um2 (+248.1 against HEAD's 43,295.9; round 2's n03 was +298.6). Slew, cap and fanout are 0 at all 9 corners; worst slew 2.914827 ns at max_ss (_1228_/ZN, 34 pins above 2.85 ns, none above 2.95); worst cap ratio 0.9776 (fanout24/Z 0.195515 of 0.2 pF); setup WS 41.290 ns, hold WS 0.1164 ns; DRC/LVS/antenna 0; TT precheck 12/12; signoff gate 12/12 with zero bands. Warnings: exactly the deltas the verifier accepted for n03 (RSZ-0065 and the SDC-fallback and slew-corner lines removed, one ORD-0039 log line added). Not committed: this is the final planning round; n03 stays the fallback."
+ },
+ "baseline": {
+  "label": "HEAD harden (orch_head_17808ff, tool placement)",
+  "run": "/Users/samuelzhang/ttharden/orch_head_17808ff"
+ },
+ "runs": [
+  {
+   "label": "final r3d: 33-net P&R set_load + frozen reference placement (mgp33) + flop _2091_ moved, F3 off",
+   "run": "/Users/samuelzhang/ttharden/wv_r3p_r3d_arm",
+   "note": "Rehearsal from the exact patch final_r3d.patch (sha256 c0be4eff...) on a clean HEAD mirror; identical to trial r3d and to the amd64 build in all 8 views and 312 metrics (nl faee9843..., gds_notime 2b6f65fe...)."
+  },
+  {
+   "label": "fallback n03 (round 2): 37-net P&R set_load + frozen reference placement, F3 off",
+   "run": "/Users/samuelzhang/ttharden/wv_r2p_n03_arm",
+   "note": "Round 2's primary rehearsal (primary_n03.patch, sha256 2fbdb262...), for comparison."
+  }
+ ],
+ "verification": [
+  "Identity (scripts/identity.py): trial r3d = arm64 rehearsal = amd64 rehearsal (CI's image) in nl, pnl, DEF, ODB, timestamp-free GDS and the SPEFs without *DATE; 312/312 metrics equal, no exemption; cip_compare 0 differences.",
+  "Check 0 input pins and the step-32 DEF pin (dd4683e6...) PASS on both rehearsals.",
+  "A1 PASS; A2 (independent OpenSTA) PASS with 0 violations at 9 corners; cap margin 0.9776 at max_ss (not fragile, < 0.98).",
+  "A3 v3 with --allow-mgp-handoff 769e6b8a... PASS (39 differences, 0 outside the allowlist); A3 v2 fails on exactly MANUAL_GLOBAL_PLACEMENTS; the wrong-pin control fails.",
+  "A13 (check_mgp_handoff.py --pin) PASS: the dict identical in resolved.json, step 33, the mirror and the proposal; complete both ways (1,351 = non-FIXED set); all PLACED at the listed dbu; legal; DPL moves 0. Step parity PASS (74 = 74 steps).",
+  "A6 netlist_diff RECONCILED (+248.0576 against +248.1); A7 chip EQY equivalent and NEGCTL fails; A9 GL test SAME as the reference; A11 W3 PASS.",
+  "TT precheck 12/12 and signoff gate 12/12 with --slew-band 0 --fanout-band 0 on both rehearsals; warning census exactly the accepted deltas.",
+  "Generator provenance: freeze.py re-run from freeze_args.json reproduces the four placement files byte for byte; input DEF hashes recorded."
+ ],
+ "evidence": [
+  "pd_flow/postsignoff/waived/plan/PLAN_round3.txt",
+  "pd_flow/postsignoff/waived/plan/r3_tables.txt",
+  "pd_flow/postsignoff/waived/plan/experiments.csv",
+  "pd_flow/postsignoff/waived/plan/proposed_r3/final_r3d/final_r3d.patch",
+  "pd_flow/postsignoff/waived/plan/proposed_r3/final_r3d/MANIFEST.txt",
+  "pd_flow/postsignoff/waived/placements/fz_r3d/",
+  "pd_flow/postsignoff/waived/analysis/r3_checks/",
+  "pd_flow/postsignoff/waived/analysis/r3_trials/",
+  "/Users/samuelzhang/ttharden/wv_r3p_r3d_arm/runs/wokwi",
+  "/Users/samuelzhang/ttharden/wv_r3p_r3d_amd/runs/wokwi",
+  "/Users/samuelzhang/ttharden/wv_r3d/runs/wokwi",
+  "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi"
+ ]
+}

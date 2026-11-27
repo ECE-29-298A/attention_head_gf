@@ -1,0 +1,128 @@
+{
+ "run": "/Users/samuelzhang/ttharden/wv_t36_w3head/runs/wokwi",
+ "corners": [
+  {
+   "corner": "nom_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0,
+   "setup_ws": 70.677658,
+   "hold_ws": 0.406474,
+   "unannotated": 11,
+   "worst_slew": null,
+   "pins_gt_2p85": 0,
+   "pins_gt_2p95": 0
+  },
+  {
+   "corner": "nom_ss_125C_3v00",
+   "slew": 113,
+   "cap": 0,
+   "fanout": 0,
+   "setup_ws": 40.828499,
+   "hold_ws": 1.122073,
+   "unannotated": 11,
+   "worst_slew": 3.857594,
+   "pins_gt_2p85": 138,
+   "pins_gt_2p95": 120
+  },
+  {
+   "corner": "nom_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0,
+   "setup_ws": 75.997986,
+   "hold_ws": 0.105517,
+   "unannotated": 11,
+   "worst_slew": null,
+   "pins_gt_2p85": 0,
+   "pins_gt_2p95": 0
+  },
+  {
+   "corner": "min_tt_025C_3v30",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0,
+   "setup_ws": 71.178169,
+   "hold_ws": 0.411644,
+   "unannotated": 11,
+   "worst_slew": null,
+   "pins_gt_2p85": 0,
+   "pins_gt_2p95": 0
+  },
+  {
+   "corner": "min_ss_125C_3v00",
+   "slew": 87,
+   "cap": 0,
+   "fanout": 0,
+   "setup_ws": 41.816917,
+   "hold_ws": 1.131769,
+   "unannotated": 11,
+   "worst_slew": 3.698544,
+   "pins_gt_2p85": 125,
+   "pins_gt_2p95": 102
+  },
+  {
+   "corner": "min_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 0,
+   "fanout": 0,
+   "setup_ws": 76.111168,
+   "hold_ws": 0.108475,
+   "unannotated": 11,
+   "worst_slew": null,
+   "pins_gt_2p85": 0,
+   "pins_gt_2p95": 0
+  },
+  {
+   "corner": "max_tt_025C_3v30",
+   "slew": 0,
+   "cap": 1,
+   "fanout": 0,
+   "setup_ws": 70.07209,
+   "hold_ws": 0.400102,
+   "unannotated": 11,
+   "worst_slew": null,
+   "pins_gt_2p85": 0,
+   "pins_gt_2p95": 0
+  },
+  {
+   "corner": "max_ss_125C_3v00",
+   "slew": 152,
+   "cap": 1,
+   "fanout": 0,
+   "setup_ws": 39.631012,
+   "hold_ws": 1.110098,
+   "unannotated": 11,
+   "worst_slew": 4.049119,
+   "pins_gt_2p85": 189,
+   "pins_gt_2p95": 156
+  },
+  {
+   "corner": "max_ff_n40C_3v60",
+   "slew": 0,
+   "cap": 1,
+   "fanout": 0,
+   "setup_ws": 75.86348,
+   "hold_ws": 0.10187,
+   "unannotated": 11,
+   "worst_slew": null,
+   "pins_gt_2p85": 0,
+   "pins_gt_2p95": 0
+  }
+ ],
+ "unannotated": [
+  "clkload0/ZN",
+  "clkload1/ZN",
+  "ui_in[3]",
+  "ui_in[4]",
+  "ui_in[5]",
+  "ui_in[6]",
+  "ui_in[7]",
+  "uio_in[0]",
+  "uio_in[3]",
+  "uio_in[6]",
+  "uio_in[7]"
+ ],
+ "problems": [],
+ "pass_": false
+}

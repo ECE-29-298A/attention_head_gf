@@ -1,0 +1,14 @@
+run /Users/samuelzhang/ttharden/wv_r3c/runs/wokwi
+corner              pins worst ratio  pin                      cell          cap pF   limit  >0.95 >0.90 >0.80
+nom_tt_025C_3v30    1356      0.9071  fanout24/Z               buf_3       0.181422  0.2000      0     1     4
+nom_ss_125C_3v00    1356      0.9126  fanout24/Z               buf_3       0.182522  0.2000      0     1     4
+nom_ff_n40C_3v60    1356      0.9075  fanout24/Z               buf_3       0.181506  0.2000      0     1     4
+min_tt_025C_3v30    1356      0.8582  fanout24/Z               buf_3       0.171632  0.2000      0     0     2
+min_ss_125C_3v00    1356      0.8637  fanout24/Z               buf_3       0.172732  0.2000      0     0     2
+min_ff_n40C_3v60    1356      0.8586  fanout24/Z               buf_3       0.171716  0.2000      0     0     2
+max_tt_025C_3v30    1356      0.9656  fanout24/Z               buf_3       0.193124  0.2000      2     2     4
+max_ss_125C_3v00    1356      0.9711  fanout24/Z               buf_3       0.194224  0.2000      2     2     4
+max_ff_n40C_3v60    1356      0.9660  fanout24/Z               buf_3       0.193208  0.2000      2     2     4
+top 3 at max_ss_125C_3v00: fanout24/Z buf_3 0.194224/0.2000=0.9711; fanout32/Z buf_3 0.192628/0.2000=0.9631; fanout33/Z buf_3 0.175915/0.2000=0.8796
+top 3 at max_tt_025C_3v30: fanout24/Z buf_3 0.193124/0.2000=0.9656; fanout32/Z buf_3 0.191507/0.2000=0.9575; fanout33/Z buf_3 0.174696/0.2000=0.8735
+top 3 at max_ff_n40C_3v60: fanout24/Z buf_3 0.193208/0.2000=0.9660; fanout32/Z buf_3 0.191755/0.2000=0.9588; fanout33/Z buf_3 0.174896/0.2000=0.8745

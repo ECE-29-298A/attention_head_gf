@@ -1,0 +1,49 @@
+{
+ "title": "Slew Fix Round 2",
+ "module": "whole chip: all 1,351 standard cells of the RepairDesignPostGPL netlist (W1 slow-corner max slew, W3 RSZ-0065)",
+ "date": "2026-11-27",
+ "commit": "b8492f4 (base; proposals are uncommitted patch files)",
+ "summary": "W1: the P&R estimate sees about 1/3 of the signoff wire cap, so the reference leaves 124/111/87 pins over 3.0 ns at max/nom/min ss. The fix gives the P&R steps a lumped set_load on 37 nets (signoff reads a byte copy of base.sdc), so RepairDesignPostGPL upsizes their drivers, and then hands the reference's own post-CTS placement back to the flow with the stock step Odb.ManualGlobalPlacement (PLACED, no step substituted): every cell at its reference site, the step-32 resized and added cells re-legalized at minimum displacement, two loads moved next to their drivers. The routes stay close to those the loads were fitted on, so no post-GRT repair, no RC calibration and no 300 um wire-length limit (W3) are needed. Primary n03: +298.6 um2, slew 0 at all 9 corners, worst 2.928 ns. Alternative g02 (keeps the 300 um limit and the post-GRT repair): +379.8, worst 2.988 ns.",
+ "decision": {
+  "label": "Proposed: n03 +298.6 um2, slew/cap/fanout 0 at 9 corners, RSZ-0065 gone",
+  "kind": "proposed",
+  "text": "Primary n03 signs off at 43,594.5 um2 (+298.6 against HEAD's 43,295.9; round 1's t30 was +397.4). Slew, cap and fanout are 0 at all 9 corners, worst slew 2.9279 ns at max_ss (72 ps margin, 29 pins above 2.85 ns), setup WS min 41.374 ns, hold WS min 0.1109 ns, DRC/LVS/antenna 0, TT precheck 12/12. Warnings: none added, RSZ-0065 removed, no EST-0026. The area is decided at step 32 (+289.77: 37 drivers upsized, +406.13) plus one more CTS dummy (+8.78). The alternative g02 keeps F3: +379.8, worst 2.9877 ns (12 ps), adds EST-0026 x1001, keeps RSZ-0065. Not committed: this is a planning-round proposal, and the config-diff gate (A3 v2) needs a conditional allowance for MANUAL_GLOBAL_PLACEMENTS."
+ },
+ "baseline": {
+  "label": "HEAD harden (orch_head_17808ff, tool placement)",
+  "run": "/Users/samuelzhang/ttharden/orch_head_17808ff"
+ },
+ "runs": [
+  {
+   "label": "primary n03: 37-net P&R set_load + frozen reference placement (mgp33), F3 off",
+   "run": "/Users/samuelzhang/ttharden/wv_r2p_n03_arm",
+   "note": "Rehearsal from the exact patch primary_n03.patch (sha256 2fbdb262...) on a clean HEAD mirror; identical to trial n03 and to the amd64 build (nl eaa25ce3..., gds_notime 49b2c275...)."
+  },
+  {
+   "label": "alternative g02: 27-net P&R set_load + calibrated post-GRT repair + frozen placement, F3 kept",
+   "run": "/Users/samuelzhang/ttharden/wv_r2p_g02_arm",
+   "note": "Rehearsal from alt_g02.patch (sha256 c7fdb0e8...); identical to trial g02 and to the amd64 build except the exempt leakage digit (gds_notime 125775cc...)."
+  }
+ ],
+ "verification": [
+  "Identity (scripts/identity.py): trial = arm64 rehearsal = amd64 rehearsal in nl, pnl, DEF, ODB, timestamp-free GDS and the SPEFs without *DATE; primary metrics 312/312 equal, alternative 314/314 except power__leakage__total on amd64.",
+  "A1 (signoff SDC and env at 9 corners, SDC sha256 34c8f331...), A2 (independent OpenSTA, slew/cap/fanout 0 at 9 corners), A7 (chip EQY equivalent, NEGCTL fails), A9 (GL test SAME as the reference: pass at 708,180 / 931,760 / 1,644,800 ns, one skip): PASS for both.",
+  "TT precheck 12/12 and signoff gate 12/12 with --slew-band 0 --fanout-band 0 for both; A11 (W3) PASS for the primary.",
+  "A3 v2 (nothing signoff measures changed): fails on exactly one key, MANUAL_GLOBAL_PLACEMENTS, which its allowlist does not know; the allowance with conditions is proposed in PLAN_round2.txt section 6 check 9.",
+  "check_mgp: step-32 DEF hash equals the one the placement was generated from, 0 unresolved, 0 unplaced, every instance landed PLACED at its position; after the handoff DPL moves nothing (67 flips), CTS moves 7 cells (max 8.96 um); final DEF without overlaps.",
+  "Area reconciliation (area_recon.py): primary +298.56 by class against the metric +298.6; alternative +379.77 against +379.8."
+ ],
+ "evidence": [
+  "pd_flow/postsignoff/waived/plan/PLAN_round2.txt",
+  "pd_flow/postsignoff/waived/plan/r2_tables.txt",
+  "pd_flow/postsignoff/waived/plan/experiments.csv",
+  "pd_flow/postsignoff/waived/plan/proposed_r2/primary_n03/primary_n03.patch",
+  "pd_flow/postsignoff/waived/plan/proposed_r2/alt_g02/alt_g02.patch",
+  "pd_flow/postsignoff/waived/placements/fz_n03/",
+  "pd_flow/postsignoff/waived/analysis/r2_checks/",
+  "/Users/samuelzhang/ttharden/wv_r2p_n03_arm/runs/wokwi",
+  "/Users/samuelzhang/ttharden/wv_r2p_n03_amd/runs/wokwi",
+  "/Users/samuelzhang/ttharden/wv_r2p_g02_arm/runs/wokwi",
+  "/Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi"
+ ]
+}

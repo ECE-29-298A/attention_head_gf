@@ -1,0 +1,2 @@
+mirror_sync: /Users/samuelzhang/ttharden/wv_p_h02_prune at 2416bc5a59d5f8ecd1e9d35de8dc194c9e9f21e5 (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+next: cd /Users/samuelzhang/ttharden/wv_p_h02_prune && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden

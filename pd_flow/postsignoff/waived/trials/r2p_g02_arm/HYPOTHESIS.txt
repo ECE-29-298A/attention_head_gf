@@ -1,0 +1,4 @@
+Rehearsal of the alternative proposal (F3 kept; plan/proposed_r2/alt_g02/alt_g02.patch) from its exact text on a
+clean mirror of HEAD (arm64). It differs from trial g02_mgpit1 by MAX_SLEW_VIOLATION_CORNERS ["*"] (a checker
+setting; t30 = t37 showed it is layout-neutral) and by comment text. Expected: identical to g02 in nl, pnl, DEF, ODB,
+timestamp-free GDS and SPEFs without *DATE; metrics equal.
