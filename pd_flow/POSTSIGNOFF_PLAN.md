@@ -221,3 +221,25 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
   the best candidate that keeps the limit stays as the measured alternative); prefer a candidate without the new
   warning when the area difference is small; every candidate is rebuilt from HEAD. Passed to the creator, whose
   round 2 (placement on top of the fix, W3 to full evidence) is running.
+
+### Phase 2, planning round 2: creator's result (07:31)
+`postsignoff/waived/plan/PLAN_round2.txt`, tables in `plan/r2_tables.txt`. 21 hardens and 10 step-32 probes.
+- **Primary candidate (trial n03), fixes W1 and W3 together:** 43,594.5 µm², **+298.6 (+0.69 %)**. Slew, cap and
+  fanout 0 at all 9 corners; worst slew 2.9279 ns (72 ps under the limit); setup 41.374 ns, hold 0.1109 ns.
+  `RSZ-0065` gone, no `EST-0026`, no new warning class.
+- **What it changes:** `src/config.json` and two new SDC files. P&R-only `set_load` on 37 nets; signoff SDC
+  = LibreLane's `base.sdc` byte for byte; `DESIGN_REPAIR_MAX_WIRE_LENGTH` 300 → 0;
+  `MAX_SLEW_VIOLATION_CORNERS ["*"]`; `MANUAL_GLOBAL_PLACEMENTS` for all 1,351 cells, applied by the stock
+  step `Odb.ManualGlobalPlacement` (no `meta`, step list unchanged, no post-global-route repair).
+- **Placement:** the signed-off layout's own placement, with the cells the repair step resized or added
+  re-legalized at minimum displacement and two loads moved next to their drivers.
+- **Alternative that keeps the 300 µm limit (g02):** +379.8, 12 ps margin, adds `EST-0026`. Dominated by the
+  primary on area, margin and warnings.
+- **Orchestrator checks:** both patches apply at HEAD; the rehearsal mirrors are HEAD plus the exact patch; my
+  own hashes agree across the trial and the arm64 and amd64 rehearsals (GDS without timestamps `49b2c275…`);
+  gate 12/12 with zero slew and fanout bands; signoff SDC hash equals the image's `base.sdc`; the placement
+  step is stock and fails the harden on an unknown instance name.
+- **Open:** the verifier's configuration check rejects `MANUAL_GLOBAL_PLACEMENTS` (not on its allowlist). Sent
+  to the verifier at 07:31 for a delta review: its own checklist on the rehearsals, whether the handoff is
+  acceptable and under which fail-closed checks, cap margin without the limit, and whether stopping at +298.6
+  is justified against the +257 to +270 in-place bound.
