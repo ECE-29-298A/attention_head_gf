@@ -174,3 +174,50 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
 | Chip equivalence against `src/` | PASS, 314 of 314 flops matched; negative control fails as it should |
 | TT gate-level test on the built netlist | 3 pass, 1 skip |
 | Clean build on CI's amd64 image (emulated) | rc 0; gate 11/11; netlist, DEF and ODB identical to arm64; timestamp-free GDS hash `8bfc0042...` on both |
+
+### Phase 2, planning round 1 (results in by 05:23)
+- **Verifier, stage 1** (`postsignoff/waived_verify/stage1/analysis.txt`, `acceptance.txt`, tools and controls):
+  - Cause of the slew violations: the only slew repair (step 32) works on a placement estimate with about a third
+    of the signoff wire capacitance, before legalization lengthens wires by 34 %. With no wire, no net violates.
+  - Costs it measured: upsizing the 23 drivers clears all corners for +270.0 µm² in an STA what-if at fixed
+    parasitics (not built); its best config-only build has slew 0 and cap 0 at +1,786.9 µm² but 10 fanout
+    violations per corner (clock-tree dummy loads), so it is not acceptable.
+  - W2: only M4.4 is reachable inside the tile (33.35 % with relaxed fill; TT precheck still 12/12); it recommends
+    leaving density waived. W3: the warning goes only if the 300 µm limit goes, and cap must then reach 0 another way.
+  - 12-item acceptance checklist with scripts, each controlled on the reference (slew checks fail, the rest pass).
+- **Creator, plan** (`postsignoff/waived/plan/PLAN.txt`, `experiments.csv`, 38 trials `~/ttharden/wv_t*`):
+  - W1 proposal (trial t30; rehearsal t37 from the exact file text; t38 on CI's amd64 image): a P&R-only SDC with
+    `set_load` on 30 nets (signoff reads a byte copy of the default SDC), post-global-route repair on an estimate
+    calibrated to signoff extraction, `MAX_SLEW_VIOLATION_CORNERS ["*"]`. Measured: 43,693.3 µm² (+397.4, +0.92 %),
+    slew, cap and fanout 0 at 9 corners, worst slew 2.9569 ns, setup +40.990 ns, hold +0.1002 ns, DRC/LVS/antenna 0.
+  - W2: change nothing. W3: keep the 300 µm limit; alternative t34 removes the warning at +414.9 µm² (worst slew
+    2.9888 ns), not yet rehearsed.
+- **Orchestrator's own checks on the plan:** gate on t37 with zero bands and its precheck: PASS 12/12; all 9 signoff
+  corners read `w1_signoff.sdc`, whose hash is the image's `base.sdc`; LibreLane's `rcx.tcl` does not read the layer
+  RC settings; controls t07 and t21 differ from the reference in 0 of 313 metrics.
+- **Planning gate not closed.** Sent 05:23: the plan to the verifier for review (verdict per item); to the creator,
+  two open measurements: placement on top of the fix through the existing r32 handoff (`pd_flow/REPORT.md` section 7
+  says the D15 fix "requires re-running the placement replay"; the frozen-layout bound is +257 to +270 µm²), and the
+  W3 candidate brought to full evidence.
+
+### Phase 2, planning gate: verifier's review of round 1 (06:21)
+`postsignoff/waived_verify/stage2/review.txt`. It ran its checklist on the creator's builds (t37, t38, t30, t34).
+- **W1: APPROVE WITH CHANGES.** Every check it could run passes (slew, cap, fanout 0 at 9 corners from the reports
+  and from its own STA; signoff read the default SDC content at every corner; EQY with negative control; precheck
+  and gate 12/12). Required: build on HEAD and reproduce the rehearsal exactly on both architectures; correct the
+  claim that only P&R steps read the P&R SDC (the IR-drop report reads it too: its power figure moves by 1.1 to
+  1.7 %; extraction and the antenna check are proven unaffected); a fail-closed configuration diff as a gate
+  item; the gate-level test unconditional; the first real CI build must give the same GDS hash.
+- **New warning class.** The post-global-route repair step prints 1,001 `EST-0026` lines when its final global
+  route needs a third overflow-removal iteration. It does not reach the shipped layout, but it is a warning the
+  fix adds.
+- **W2: APPROVE** leaving the tile unchanged (a Metal4 fill is feasible and passes the precheck, but density is
+  TT's at chip level and fill added after extraction is not signed off).
+- **W3: keeping the 300 µm limit REJECTED**, because the owner asked to attempt every waived item and t34 removes
+  the warning for a real reason at +17.5 µm² (worst slew 2.9888 ns against 2.9569 ns). t34 approved with changes.
+- **Placement handoff (r32):** its checks accept exactly the documented substitution, with the step list pinned.
+  It found that the two substitution entries are order-sensitive: reversed, the replay vanishes silently.
+- **Orchestrator decisions:** W3 is in scope (primary target: slew 0, cap 0, fanout 0, no RSZ-0065, least area;
+  the best candidate that keeps the limit stays as the measured alternative); prefer a candidate without the new
+  warning when the area difference is small; every candidate is rebuilt from HEAD. Passed to the creator, whose
+  round 2 (placement on top of the fix, W3 to full evidence) is running.
