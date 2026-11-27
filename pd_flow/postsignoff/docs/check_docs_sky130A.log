@@ -1,0 +1,3 @@
+$ cd /Users/samuelzhang/ttharden/doc_check && ~/ttsetup/venv/bin/python tt/tt_tool.py --check-docs --pdk sky130A
+Documentation check passed successfully.
+exit=0

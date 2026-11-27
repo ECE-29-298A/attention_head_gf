@@ -1,0 +1,754 @@
+docs	UNKNOWN STEP	﻿2026-11-27T02:47:55.5006200Z Current runner version: '2.338.2'
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5040583Z ##[group]Runner Image Provisioner
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5041841Z Hosted Compute Agent
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5042657Z Version: 20261111.635
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5043475Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5044544Z Build Date: 2026-11-11T01:49:01Z
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5045475Z Worker ID: {a0f2f91b-a63a-450a-9b8e-3cfe2ec551c6}
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5046432Z Region: eastus3
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5047152Z Cloud: Azure
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5047809Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5050549Z ##[group]Operating System
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5051417Z Ubuntu
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5052080Z 24.04.5
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5052903Z LTS
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5053583Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5054515Z ##[group]Runner Image
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5055370Z Image: ubuntu-24.04
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5056155Z Version: 20261122.23.1
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5057855Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261122.23/images/ubuntu/Ubuntu2404-Readme.md
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5060268Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261122.23
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5061627Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5063385Z ##[group]GITHUB_TOKEN Permissions
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5066396Z Contents: read
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5067218Z Metadata: read
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5068055Z Packages: read
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5068873Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5072372Z Secret source: Actions
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5073658Z Cache mode: write
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5074923Z Prepare workflow directory
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5453525Z Prepare all required actions
+docs	UNKNOWN STEP	2026-11-27T02:47:55.5523209Z Getting action download info
+docs	UNKNOWN STEP	2026-11-27T02:47:55.7847791Z Download action repository 'actions/checkout@v6' (SHA:d23441a48e516b6c34aea4fa41551a30e30af803)
+docs	UNKNOWN STEP	2026-11-27T02:47:55.9577863Z Download action repository 'TinyTapeout/tt-gds-action@ttgf26c' (SHA:df73a1e7b52e940423ff55f9354b2b8140d38cb7)
+docs	UNKNOWN STEP	2026-11-27T02:47:56.1893398Z Getting action download info
+docs	UNKNOWN STEP	2026-11-27T02:47:56.3160292Z Download action repository 'actions/setup-python@v6' (SHA:ece7cb06caefa5fff74198d8649806c4678c61a1)
+docs	UNKNOWN STEP	2026-11-27T02:47:56.4222708Z Download action repository 'typst-community/setup-typst@v5' (SHA:00ad6338f0b34724ea002136bfb701a6c18585b0)
+docs	UNKNOWN STEP	2026-11-27T02:47:56.6759357Z Download action repository 'actions/upload-artifact@v7' (SHA:cf430e030ddbb5b0abf93d22962f4752f3646cd9)
+docs	UNKNOWN STEP	2026-11-27T02:47:56.8322563Z Complete job name: docs
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9213575Z ##[group]Run actions/checkout@v6
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9215126Z with:
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9216068Z   submodules: recursive
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9217205Z   repository: ECE-29-298A/attention_head_gf
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9225979Z   token: ***
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9226960Z   ssh-strict: true
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9227914Z   ssh-user: git
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9228889Z   persist-credentials: true
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9230088Z   clean: true
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9231067Z   sparse-checkout-cone-mode: true
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9232191Z   fetch-depth: 1
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9233178Z   fetch-tags: false
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9234149Z   show-progress: true
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9235135Z   lfs: false
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9236052Z   set-safe-directory: true
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9237144Z   allow-unsafe-pr-checkout: false
+docs	UNKNOWN STEP	2026-11-27T02:47:56.9238535Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1731714Z Syncing repository: ECE-29-298A/attention_head_gf
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1736213Z ##[group]Getting Git version info
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1738458Z Working directory is '/home/runner/work/attention_head_gf/attention_head_gf'
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1741432Z [command]/usr/bin/git version
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1810544Z git version 2.56.1
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1833631Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1854121Z Temporarily overriding HOME='/home/runner/work/_temp/b9fa3ea3-34b2-4d4a-b08a-d7b7cc7d7648' before making global git config changes
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1858505Z Adding repository directory to the temporary git global config as a safe directory
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1862258Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/attention_head_gf/attention_head_gf
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1909028Z Deleting the contents of '/home/runner/work/attention_head_gf/attention_head_gf'
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1915327Z ##[group]Determining repository object format
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1917855Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1920371Z ##[group]Initializing the repository
+docs	UNKNOWN STEP	2026-11-27T02:47:57.1922688Z [command]/usr/bin/git init /home/runner/work/attention_head_gf/attention_head_gf
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2038458Z hint: Using 'master' as the name for the initial branch. This default branch name
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2042025Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2045145Z hint: to use in all of your new repositories, which will suppress this warning,
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2047459Z hint: call:
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2048854Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2050554Z hint: 	git config --global init.defaultBranch <name>
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2052631Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2054729Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2057957Z hint: 'development'. The just-created branch can be renamed via this command:
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2070164Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2071689Z hint: 	git branch -m <name>
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2073453Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2075568Z hint: Disable this message with "git config set advice.defaultBranchName false"
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2079704Z Initialized empty Git repository in /home/runner/work/attention_head_gf/attention_head_gf/.git/
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2085450Z [command]/usr/bin/git remote add origin https://github.com/ECE-29-298A/attention_head_gf
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2143735Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2146555Z ##[group]Disabling automatic garbage collection
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2148745Z [command]/usr/bin/git config --local gc.auto 0
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2185072Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2188467Z ##[group]Setting up auth
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2190450Z Removing SSH command configuration
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2194067Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2227827Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2611436Z Removing HTTP extra header
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2619878Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2670215Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2929703Z Removing includeIf entries pointing to credentials config files
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2932161Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:47:57.2975145Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3217186Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3263329Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3298276Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3337029Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3374155Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3407008Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3409702Z ##[group]Fetching the repository
+docs	UNKNOWN STEP	2026-11-27T02:47:57.3417578Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d:refs/remotes/origin/physical-design
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3198170Z From https://github.com/ECE-29-298A/attention_head_gf
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3200462Z  * [new ref]         4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d -> origin/physical-design
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3208854Z [command]/usr/bin/git branch --list --remote origin/physical-design
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3243232Z   origin/physical-design
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3250721Z [command]/usr/bin/git rev-parse refs/remotes/origin/physical-design
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3275833Z 4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3279818Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3280776Z ##[group]Determining the checkout info
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3281764Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3285942Z [command]/usr/bin/git sparse-checkout disable
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3343641Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3373847Z ##[group]Checking out the ref
+docs	UNKNOWN STEP	2026-11-27T02:47:58.3377622Z [command]/usr/bin/git checkout --progress --force -B physical-design refs/remotes/origin/physical-design
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7055247Z Switched to a new branch 'physical-design'
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7059537Z branch 'physical-design' set up to track 'origin/physical-design'.
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7081037Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7081729Z ##[group]Setting up auth for fetching submodules
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7088972Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7141400Z [command]/usr/bin/git config --global include.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7179261Z [command]/usr/bin/git config --global --unset-all url.https://github.com/.insteadOf
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7212715Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf git@github.com:
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7252157Z [command]/usr/bin/git config --global --add url.https://github.com/.insteadOf org-331680219@github.com:
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7286473Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7287804Z ##[group]Fetching submodules
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7290686Z [command]/usr/bin/git submodule sync --recursive
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7519905Z [command]/usr/bin/git -c protocol.version=2 submodule update --init --force --depth=1 --recursive
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7732395Z Submodule 'pdk/gf180mcu-pdk' (https://github.com/fossi-foundation/gf180mcu-pdk.git) registered for path 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:47:58.7755525Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk'...
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0233695Z Submodule path 'pdk/gf180mcu-pdk': checked out '25ed9c64b64b8e1b93cc4d2d5cade4cd82383a9a'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0261838Z Submodule 'libraries/gf180mcu_fd_bd_sram/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_bd_sram.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0272090Z Submodule 'libraries/gf180mcu_fd_io/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_io.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0280313Z Submodule 'libraries/gf180mcu_fd_pr/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_pr.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0290191Z Submodule 'libraries/gf180mcu_fd_sc_mcu7t5v0/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu7t5v0.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0300602Z Submodule 'libraries/gf180mcu_fd_sc_mcu9t5v0/latest' (https://github.com/google/globalfoundries-pdk-libs-gf180mcu_fd_sc_mcu9t5v0.git) registered for path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0308112Z Submodule 'macros/gf180mcu_fd_ip_sram/latest' (https://github.com/google/globalfoundries-pdk-ip-gf180mcu_fd_ip_sram.git) registered for path 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0381188Z Submodule 'third_party/open-source-pdks' (https://github.com/google/open-source-pdks.git) registered for path 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:48:00.0410283Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'...
+docs	UNKNOWN STEP	2026-11-27T02:48:00.3342280Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'...
+docs	UNKNOWN STEP	2026-11-27T02:48:01.0352029Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'...
+docs	UNKNOWN STEP	2026-11-27T02:48:19.6194596Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'...
+docs	UNKNOWN STEP	2026-11-27T02:48:32.1737681Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'...
+docs	UNKNOWN STEP	2026-11-27T02:48:44.6136266Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'...
+docs	UNKNOWN STEP	2026-11-27T02:48:45.1358404Z Cloning into '/home/runner/work/attention_head_gf/attention_head_gf/pdk/gf180mcu-pdk/third_party/open-source-pdks'...
+docs	UNKNOWN STEP	2026-11-27T02:48:45.4507871Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest': checked out '6a03b4584ffd90905f8a3bdc0327da173d3c8f69'
+docs	UNKNOWN STEP	2026-11-27T02:48:45.6077529Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest': checked out '2aeec51ea2824b6cc0b396acfc39f4535f40b23a'
+docs	UNKNOWN STEP	2026-11-27T02:48:50.5962389Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest': checked out '9f992d5a9186d1f7820c58f039c484ad35b2edea'
+docs	UNKNOWN STEP	2026-11-27T02:48:56.2234043Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest': checked out '43beb45e4d323a76239de436db2df6732e9a689b'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.0929758Z Submodule path 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest': checked out '3781fd2951da6e3dc4600e52d997398a9463caeb'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.3483404Z Submodule path 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest': checked out '9c411928870ce15226228fa52ddb6ecc0ea4ffbe'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.4581768Z Submodule path 'pdk/gf180mcu-pdk/third_party/open-source-pdks': checked out '6658edd208f5b566be504f016477a7cb04a78cb8'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.4625178Z [command]/usr/bin/git submodule foreach --recursive git config --local gc.auto 0
+docs	UNKNOWN STEP	2026-11-27T02:49:04.4822326Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.5289004Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.5477529Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.5588123Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.5792232Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.6013875Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.6094817Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.6403428Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.6809651Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:04.6811279Z ##[group]Persisting credentials for submodules
+docs	UNKNOWN STEP	2026-11-27T02:49:04.6817771Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'url\.https\:\/\/github\.com\/\.insteadOf' && git config --local --unset-all 'url.https://github.com/.insteadOf' || :"
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7035257Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7082733Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7122506Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7162636Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7201851Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7251833Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7310993Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7347433Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7401498Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7611721Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7632917Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7646564Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7669686Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7683955Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7703338Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7719089Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7738038Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7756203Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7775314Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7801940Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7820066Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7848705Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7867473Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7886865Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7905338Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:04.7938864Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.8082253Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.8370123Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.8479613Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.8683079Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.8983848Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.9069085Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.9377815Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:04.9919514Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.0169925Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.0492338Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.0867544Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.0981722Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.1683291Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.1875592Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.2180534Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config includeIf.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:05.2378743Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'git@github.com:'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.2588820Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.3990939Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.4196217Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.4689628Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.5495366Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.6396207Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.7197629Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.7491323Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.7996668Z [command]/usr/bin/git submodule foreach --recursive git config --local --add 'url.https://github.com/.insteadOf' 'org-331680219@github.com:'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.8206962Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.8796795Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:05.9881960Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:06.0594102Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:06.0985260Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:06.1601883Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2093966Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2285012Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2492144Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2574153Z [command]/usr/bin/git log -1 --format=%H
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2601929Z 4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2974492Z ##[group]Run TinyTapeout/tt-gds-action/docs@ttgf26c
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2974888Z with:
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2975233Z   tools-repo: TinyTapeout/tt-support-tools
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2975612Z   tools-ref: main
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2975937Z   pdk: sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:06.2976228Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3046071Z ##[start-action display=Set up environment variables;id=__TinyTapeout_tt-gds-action.__run]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3398901Z ##[group]Run PDK="sky130A"
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3399602Z ^[[36;1mPDK="sky130A"^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3399939Z ^[[36;1mcat << __EOF >> $GITHUB_ENV^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3400282Z ^[[36;1mPDK=$PDK^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3400591Z ^[[36;1mTT_ARGS=--pdk $PDK^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3400893Z ^[[36;1m__EOF^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3434234Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3434757Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3817784Z ##[end-action id=__TinyTapeout_tt-gds-action.__run;outcome=success;conclusion=success;duration_ms=77]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3821910Z ##[start-action display=Checkout tt-support-tools repo;id=__TinyTapeout_tt-gds-action.__actions_checkout]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3995937Z ##[group]Run actions/checkout@v6
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3996284Z with:
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3996628Z   repository: TinyTapeout/tt-support-tools
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3996981Z   path: tt
+docs	UNKNOWN STEP	2026-11-27T02:49:06.3997269Z   ref: main
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4000145Z   token: ***
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4000437Z   ssh-strict: true
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4000759Z   ssh-user: git
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4001060Z   persist-credentials: true
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4001386Z   clean: true
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4001681Z   sparse-checkout-cone-mode: true
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4002044Z   fetch-depth: 1
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4002360Z   fetch-tags: false
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4002645Z   show-progress: true
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4002948Z   lfs: false
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4003218Z   submodules: false
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4003493Z   set-safe-directory: true
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4003893Z   allow-unsafe-pr-checkout: false
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4004203Z env:
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4004465Z   PDK: sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4004778Z   TT_ARGS: --pdk sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4005097Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.4991633Z Syncing repository: TinyTapeout/tt-support-tools
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5016322Z ##[group]Getting Git version info
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5017456Z Working directory is '/home/runner/work/attention_head_gf/attention_head_gf/tt'
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5069911Z [command]/usr/bin/git version
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5127505Z git version 2.56.1
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5149934Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5172994Z Temporarily overriding HOME='/home/runner/work/_temp/bd780e60-f7e6-47f8-ae67-9a7ae279bc66' before making global git config changes
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5174292Z Adding repository directory to the temporary git global config as a safe directory
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5181108Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/attention_head_gf/attention_head_gf/tt
+docs	UNKNOWN STEP	2026-11-27T02:49:06.5376764Z ##[group]Determining repository object format
+docs	UNKNOWN STEP	2026-11-27T02:49:06.9365580Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:06.9366939Z ##[group]Initializing the repository
+docs	UNKNOWN STEP	2026-11-27T02:49:06.9371550Z [command]/usr/bin/git init /home/runner/work/attention_head_gf/attention_head_gf/tt
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0465771Z hint: Using 'master' as the name for the initial branch. This default branch name
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0467112Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0468243Z hint: to use in all of your new repositories, which will suppress this warning,
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0469288Z hint: call:
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0469870Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0470565Z hint: 	git config --global init.defaultBranch <name>
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0471403Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0472070Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0472936Z hint: 'development'. The just-created branch can be renamed via this command:
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0474094Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0474537Z hint: 	git branch -m <name>
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0475104Z hint:
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0475866Z hint: Disable this message with "git config set advice.defaultBranchName false"
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0476982Z Initialized empty Git repository in /home/runner/work/attention_head_gf/attention_head_gf/tt/.git/
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0485244Z [command]/usr/bin/git remote add origin https://github.com/TinyTapeout/tt-support-tools
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0968086Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0969024Z ##[group]Disabling automatic garbage collection
+docs	UNKNOWN STEP	2026-11-27T02:49:07.0975187Z [command]/usr/bin/git config --local gc.auto 0
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1372278Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1373117Z ##[group]Setting up auth
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1374025Z Removing SSH command configuration
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1383547Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1429625Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1650484Z Removing HTTP extra header
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1660038Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1705792Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1918210Z Removing includeIf entries pointing to credentials config files
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1927562Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:07.1971676Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2196939Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2363700Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git.path /home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2477847Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2583664Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tt/.git.path /github/runner_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2679649Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/tt/.git/worktrees/*.path /github/runner_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2967977Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2968927Z ##[group]Fetching the repository
+docs	UNKNOWN STEP	2026-11-27T02:49:07.2978231Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1890997Z From https://github.com/TinyTapeout/tt-support-tools
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1891678Z  * [new branch]      main       -> origin/main
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1897031Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1897729Z ##[group]Determining the checkout info
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1903506Z [command]/usr/bin/git branch --list --remote origin/main
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1932966Z   origin/main
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1936199Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:08.1942488Z [command]/usr/bin/git sparse-checkout disable
+docs	UNKNOWN STEP	2026-11-27T02:49:08.2874855Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+docs	UNKNOWN STEP	2026-11-27T02:49:08.3765020Z ##[group]Checking out the ref
+docs	UNKNOWN STEP	2026-11-27T02:49:08.3772872Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+docs	UNKNOWN STEP	2026-11-27T02:49:08.5178590Z Switched to a new branch 'main'
+docs	UNKNOWN STEP	2026-11-27T02:49:08.5179450Z branch 'main' set up to track 'origin/main'.
+docs	UNKNOWN STEP	2026-11-27T02:49:08.5185080Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:08.5231978Z [command]/usr/bin/git log -1 --format=%H
+docs	UNKNOWN STEP	2026-11-27T02:49:08.5263886Z 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6453382Z ##[end-action id=__TinyTapeout_tt-gds-action.__actions_checkout;outcome=success;conclusion=success;duration_ms=2263]
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6456451Z ##[start-action display=Check for VHDL project, and install GHDL if needed;id=__TinyTapeout_tt-gds-action.__run_2]
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6982570Z ##[group]Run if yq -r '.project.source_files[]' info.yaml | grep -E '\.vhdl$|\.vhd$'; then
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6983292Z ^[[36;1mif yq -r '.project.source_files[]' info.yaml | grep -E '\.vhdl$|\.vhd$'; then^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6983776Z ^[[36;1m  echo "VHDL files found, installing GHDL."^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6984413Z ^[[36;1m  sudo apt-get update -y^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6984811Z ^[[36;1m  sudo apt-get install -y ghdl-llvm^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:08.6985149Z ^[[36;1mfi^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:08.7012498Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+docs	UNKNOWN STEP	2026-11-27T02:49:08.7012978Z env:
+docs	UNKNOWN STEP	2026-11-27T02:49:08.7013255Z   PDK: sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:08.7013557Z   TT_ARGS: --pdk sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:08.7013867Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:08.9933040Z ##[end-action id=__TinyTapeout_tt-gds-action.__run_2;outcome=success;conclusion=success;duration_ms=347]
+docs	UNKNOWN STEP	2026-11-27T02:49:08.9938367Z ##[start-action display=Setup python;id=__TinyTapeout_tt-gds-action.__actions_setup-python]
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0302276Z ##[group]Run actions/setup-python@v6
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0302704Z with:
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0302986Z   python-version: 3.11
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0303352Z   cache: pip
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0303627Z   check-latest: false
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0306231Z   token: ***
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0306578Z   update-environment: true
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0306933Z   allow-prereleases: false
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0307297Z   freethreaded: false
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0307580Z env:
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0307824Z   PDK: sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0308166Z   TT_ARGS: --pdk sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:09.0308463Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:09.1591518Z ##[group]Installed versions
+docs	UNKNOWN STEP	2026-11-27T02:49:09.1687614Z Successfully set up CPython (3.11.18)
+docs	UNKNOWN STEP	2026-11-27T02:49:09.1688385Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:12.7966038Z [command]/opt/hostedtoolcache/Python/3.11.18/x64/bin/pip cache dir
+docs	UNKNOWN STEP	2026-11-27T02:49:14.4423792Z /home/runner/.cache/pip
+docs	UNKNOWN STEP	2026-11-27T02:49:14.5887555Z Cache hit for: setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip-fc5104fc20cdd6e34e3bed26a18a094bb4546e23627bd6ac67691f5dae3c58f7
+docs	UNKNOWN STEP	2026-11-27T02:49:15.4265075Z Received 116834599 of 116834599 (100.0%), 156.1 MBs/sec
+docs	UNKNOWN STEP	2026-11-27T02:49:15.4265789Z Cache Size: ~111 MB (116834599 B)
+docs	UNKNOWN STEP	2026-11-27T02:49:15.4390270Z [command]/usr/bin/tar -xf /home/runner/work/_temp/6d552ff4-ceb5-46cc-87bc-a263fa68ef24/cache.tzst -P -C /home/runner/work/attention_head_gf/attention_head_gf --use-compress-program unzstd
+docs	UNKNOWN STEP	2026-11-27T02:49:15.5780587Z Cache restored successfully
+docs	UNKNOWN STEP	2026-11-27T02:49:15.5824079Z Cache restored from key: setup-python-Linux-x64-24.04-Ubuntu-python-3.11.18-pip-fc5104fc20cdd6e34e3bed26a18a094bb4546e23627bd6ac67691f5dae3c58f7
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6012261Z ##[end-action id=__TinyTapeout_tt-gds-action.__actions_setup-python;outcome=success;conclusion=success;duration_ms=6607]
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6015527Z ##[start-action display=Run pip install -r tt/requirements.txt;id=__TinyTapeout_tt-gds-action.__run_3]
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6186834Z ##[group]Run pip install -r tt/requirements.txt
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6187328Z ^[[36;1mpip install -r tt/requirements.txt^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6218858Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6219599Z env:
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6219950Z   PDK: sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6220272Z   TT_ARGS: --pdk sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6220875Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6221400Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6221891Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6222417Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6222845Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6223327Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs	UNKNOWN STEP	2026-11-27T02:49:15.6223753Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:16.8031282Z Collecting cairocffi==1.7.1 (from -r tt/requirements.txt (line 7))
+docs	UNKNOWN STEP	2026-11-27T02:49:16.8046824Z   Using cached cairocffi-1.7.1-py3-none-any.whl.metadata (3.3 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:16.8160260Z Collecting cairosvg==2.8.2 (from -r tt/requirements.txt (line 9))
+docs	UNKNOWN STEP	2026-11-27T02:49:16.8174198Z   Using cached cairosvg-2.8.2-py3-none-any.whl.metadata (2.7 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:16.8293872Z Collecting certifi==2025.8.3 (from -r tt/requirements.txt (line 11))
+docs	UNKNOWN STEP	2026-11-27T02:49:16.8309004Z   Using cached certifi-2025.8.3-py3-none-any.whl.metadata (2.4 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:16.9180713Z Collecting cffi==1.17.1 (from -r tt/requirements.txt (line 13))
+docs	UNKNOWN STEP	2026-11-27T02:49:16.9195324Z   Using cached cffi-1.17.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (1.5 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:16.9308557Z Collecting cfgv==3.4.0 (from -r tt/requirements.txt (line 15))
+docs	UNKNOWN STEP	2026-11-27T02:49:16.9322634Z   Using cached cfgv-3.4.0-py2.py3-none-any.whl.metadata (8.5 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0254244Z Collecting charset-normalizer==3.4.2 (from -r tt/requirements.txt (line 17))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0268395Z   Using cached charset_normalizer-3.4.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (35 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0477793Z Collecting chevron==0.14.0 (from -r tt/requirements.txt (line 19))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0491459Z   Using cached chevron-0.14.0-py3-none-any.whl.metadata (4.9 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0604038Z Collecting click==8.2.1 (from -r tt/requirements.txt (line 21))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0617294Z   Using cached click-8.2.1-py3-none-any.whl.metadata (2.5 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0734981Z Collecting configupdater==3.2 (from -r tt/requirements.txt (line 23))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.0748019Z   Using cached ConfigUpdater-3.2-py2.py3-none-any.whl.metadata (10 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1212479Z Collecting contourpy==1.3.3 (from -r tt/requirements.txt (line 25))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1226374Z   Using cached contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (5.5 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1315686Z Collecting cssselect2==0.8.0 (from -r tt/requirements.txt (line 27))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1328587Z   Using cached cssselect2-0.8.0-py3-none-any.whl.metadata (2.9 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1453961Z Collecting cycler==0.12.1 (from -r tt/requirements.txt (line 29))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1466614Z   Using cached cycler-0.12.1-py3-none-any.whl.metadata (3.8 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1545582Z Collecting defusedxml==0.7.1 (from -r tt/requirements.txt (line 31))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1558715Z   Using cached defusedxml-0.7.1-py2.py3-none-any.whl.metadata (32 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1653237Z Collecting distlib==0.4.0 (from -r tt/requirements.txt (line 33))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1665915Z   Using cached distlib-0.4.0-py2.py3-none-any.whl.metadata (5.2 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1813299Z Collecting filelock==3.18.0 (from -r tt/requirements.txt (line 35))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.1827625Z   Using cached filelock-3.18.0-py3-none-any.whl.metadata (2.9 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3015575Z Collecting fonttools==4.60.1 (from -r tt/requirements.txt (line 37))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3031789Z   Using cached fonttools-4.60.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (112 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3535848Z Collecting gdstk==0.9.60 (from -r tt/requirements.txt (line 39))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3550484Z   Using cached gdstk-0.9.60-cp311-cp311-manylinux_2_28_x86_64.whl.metadata (8.8 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3641873Z Collecting gitdb==4.0.12 (from -r tt/requirements.txt (line 41))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3655472Z   Using cached gitdb-4.0.12-py3-none-any.whl.metadata (1.2 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3796033Z Collecting gitpython==3.1.45 (from -r tt/requirements.txt (line 43))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.3809017Z   Using cached gitpython-3.1.45-py3-none-any.whl.metadata (13 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4003777Z Collecting identify==2.6.12 (from -r tt/requirements.txt (line 45))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4018179Z   Using cached identify-2.6.12-py2.py3-none-any.whl.metadata (4.4 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4116715Z Collecting idna==3.10 (from -r tt/requirements.txt (line 47))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4129746Z   Using cached idna-3.10-py3-none-any.whl.metadata (10 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4256812Z Collecting importlib-resources==6.5.2 (from -r tt/requirements.txt (line 49))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4270346Z   Using cached importlib_resources-6.5.2-py3-none-any.whl.metadata (3.9 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4347659Z Collecting iniconfig==2.1.0 (from -r tt/requirements.txt (line 51))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4360964Z   Using cached iniconfig-2.1.0-py3-none-any.whl.metadata (2.7 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4876312Z Collecting kiwisolver==1.4.9 (from -r tt/requirements.txt (line 53))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.4889073Z   Using cached kiwisolver-1.4.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.3 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.5233294Z Collecting klayout==0.29.12 (from -r tt/requirements.txt (line 55))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.5246876Z   Using cached klayout-0.29.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (915 bytes)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6230840Z Collecting matplotlib==3.10.6 (from -r tt/requirements.txt (line 57))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6244728Z   Using cached matplotlib-3.10.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (11 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6376423Z Collecting mistune==3.1.3 (from -r tt/requirements.txt (line 59))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6391362Z   Using cached mistune-3.1.3-py3-none-any.whl.metadata (1.8 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6493916Z Collecting mpremote==1.27.0 (from -r tt/requirements.txt (line 61))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6506493Z   Using cached mpremote-1.27.0-py3-none-any.whl.metadata (4.3 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6602823Z Collecting nodeenv==1.9.1 (from -r tt/requirements.txt (line 63))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.6616893Z   Using cached nodeenv-1.9.1-py2.py3-none-any.whl.metadata (21 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.8287972Z Collecting numpy==1.26.4 (from -r tt/requirements.txt (line 65))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.8302793Z   Using cached numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (61 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.8489030Z Collecting packaging==25.0 (from -r tt/requirements.txt (line 71))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.8502384Z   Using cached packaging-25.0-py3-none-any.whl.metadata (3.3 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.9774010Z Collecting pillow==11.3.0 (from -r tt/requirements.txt (line 75))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.9788737Z   Using cached pillow-11.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.0 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:17.9938252Z Collecting platformdirs==4.3.8 (from -r tt/requirements.txt (line 79))
+docs	UNKNOWN STEP	2026-11-27T02:49:17.9951821Z   Using cached platformdirs-4.3.8-py3-none-any.whl.metadata (12 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0043305Z Collecting pluggy==1.6.0 (from -r tt/requirements.txt (line 84))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0057424Z   Using cached pluggy-1.6.0-py3-none-any.whl.metadata (4.8 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0234460Z Collecting pre-commit==4.2.0 (from -r tt/requirements.txt (line 86))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0248097Z   Using cached pre_commit-4.2.0-py2.py3-none-any.whl.metadata (1.3 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0396010Z Collecting pycparser==2.22 (from -r tt/requirements.txt (line 88))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0409372Z   Using cached pycparser-2.22-py3-none-any.whl.metadata (943 bytes)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0530561Z Collecting pygments==2.19.2 (from -r tt/requirements.txt (line 90))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0544682Z   Using cached pygments-2.19.2-py3-none-any.whl.metadata (2.5 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0692972Z Collecting pyparsing==3.2.5 (from -r tt/requirements.txt (line 92))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0707340Z   Using cached pyparsing-3.2.5-py3-none-any.whl.metadata (5.0 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0789679Z Collecting pyserial==3.5 (from -r tt/requirements.txt (line 94))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0802425Z   Using cached pyserial-3.5-py2.py3-none-any.whl.metadata (1.6 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0981859Z Collecting pytest==8.4.2 (from -r tt/requirements.txt (line 96))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.0996589Z   Using cached pytest-8.4.2-py3-none-any.whl.metadata (7.7 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1097628Z Collecting python-dateutil==2.9.0.post0 (from -r tt/requirements.txt (line 98))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1111431Z   Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl.metadata (8.4 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1206730Z Collecting python-frontmatter==1.1.0 (from -r tt/requirements.txt (line 100))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1220773Z   Using cached python_frontmatter-1.1.0-py3-none-any.whl.metadata (4.1 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1498836Z Collecting pyyaml==6.0.2 (from -r tt/requirements.txt (line 102))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1512406Z   Using cached PyYAML-6.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl.metadata (2.1 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1886122Z Collecting requests==2.32.4 (from -r tt/requirements.txt (line 107))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1899608Z   Using cached requests-2.32.4-py3-none-any.whl.metadata (4.9 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.1998335Z Collecting six==1.17.0 (from -r tt/requirements.txt (line 109))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2011129Z   Using cached six-1.17.0-py2.py3-none-any.whl.metadata (1.7 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2084692Z Collecting smmap==5.0.2 (from -r tt/requirements.txt (line 111))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2097081Z   Using cached smmap-5.0.2-py3-none-any.whl.metadata (4.3 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2188124Z Collecting tinycss2==1.4.0 (from -r tt/requirements.txt (line 113))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2200834Z   Using cached tinycss2-1.4.0-py3-none-any.whl.metadata (3.0 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2328132Z Collecting urllib3==2.5.0 (from -r tt/requirements.txt (line 117))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2341849Z   Using cached urllib3-2.5.0-py3-none-any.whl.metadata (6.5 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2600677Z Collecting virtualenv==20.33.1 (from -r tt/requirements.txt (line 119))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2612241Z   Using cached virtualenv-20.33.1-py3-none-any.whl.metadata (4.5 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2907715Z Collecting wasmtime==35.0.0 (from -r tt/requirements.txt (line 121))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2921584Z   Using cached wasmtime-35.0.0-py3-none-manylinux1_x86_64.whl.metadata (7.6 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.2997682Z Collecting webencodings==0.5.1 (from -r tt/requirements.txt (line 123))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3010781Z   Using cached webencodings-0.5.1-py2.py3-none-any.whl.metadata (2.1 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3115461Z Collecting yowasp-runtime==1.78 (from -r tt/requirements.txt (line 127))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3128251Z   Using cached yowasp_runtime-1.78-py3-none-any.whl.metadata (2.4 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3264930Z Collecting yowasp-yosys==0.55.0.0.post944 (from -r tt/requirements.txt (line 129))
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3278109Z   Using cached yowasp_yosys-0.55.0.0.post944-py3-none-any.whl.metadata (2.6 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3684383Z Using cached cairocffi-1.7.1-py3-none-any.whl (75 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3695551Z Using cached cairosvg-2.8.2-py3-none-any.whl (45 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3707982Z Using cached certifi-2025.8.3-py3-none-any.whl (161 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3721158Z Using cached cffi-1.17.1-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (467 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3736022Z Using cached cfgv-3.4.0-py2.py3-none-any.whl (7.2 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3748311Z Using cached charset_normalizer-3.4.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (147 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3761120Z Using cached chevron-0.14.0-py3-none-any.whl (11 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3773132Z Using cached click-8.2.1-py3-none-any.whl (102 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3785561Z Using cached ConfigUpdater-3.2-py2.py3-none-any.whl (34 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3797517Z Using cached contourpy-1.3.3-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (355 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3811732Z Using cached cssselect2-0.8.0-py3-none-any.whl (15 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3823171Z Using cached cycler-0.12.1-py3-none-any.whl (8.3 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3834964Z Using cached defusedxml-0.7.1-py2.py3-none-any.whl (25 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3847925Z Using cached distlib-0.4.0-py2.py3-none-any.whl (469 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3862322Z Using cached filelock-3.18.0-py3-none-any.whl (16 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3874364Z Using cached fonttools-4.60.1-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (5.0 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3904388Z Using cached gdstk-0.9.60-cp311-cp311-manylinux_2_28_x86_64.whl (534 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3918745Z Using cached gitdb-4.0.12-py3-none-any.whl (62 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3930891Z Using cached smmap-5.0.2-py3-none-any.whl (24 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3943446Z Using cached gitpython-3.1.45-py3-none-any.whl (208 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3956316Z Using cached identify-2.6.12-py2.py3-none-any.whl (99 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3968604Z Using cached idna-3.10-py3-none-any.whl (70 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3980960Z Using cached importlib_resources-6.5.2-py3-none-any.whl (37 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.3992965Z Using cached iniconfig-2.1.0-py3-none-any.whl (6.0 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4004887Z Using cached kiwisolver-1.4.9-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (1.4 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4022813Z Using cached klayout-0.29.12-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (23.8 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4120408Z Using cached matplotlib-3.10.6-cp311-cp311-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (8.7 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4163480Z Using cached mistune-3.1.3-py3-none-any.whl (53 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4176430Z Using cached mpremote-1.27.0-py3-none-any.whl (36 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4189355Z Using cached nodeenv-1.9.1-py2.py3-none-any.whl (22 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4202324Z Using cached numpy-1.26.4-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.3 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4277894Z Using cached packaging-25.0-py3-none-any.whl (66 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4291477Z Using cached pillow-11.3.0-cp311-cp311-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (6.6 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4327736Z Using cached platformdirs-4.3.8-py3-none-any.whl (18 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4340045Z Using cached pluggy-1.6.0-py3-none-any.whl (20 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4353093Z Using cached pre_commit-4.2.0-py2.py3-none-any.whl (220 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4366842Z Using cached pycparser-2.22-py3-none-any.whl (117 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4380303Z Using cached pygments-2.19.2-py3-none-any.whl (1.2 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4398095Z Using cached pyparsing-3.2.5-py3-none-any.whl (113 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4411398Z Using cached pyserial-3.5-py2.py3-none-any.whl (90 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4424491Z Using cached pytest-8.4.2-py3-none-any.whl (365 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4438967Z Using cached python_dateutil-2.9.0.post0-py2.py3-none-any.whl (229 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4452614Z Using cached python_frontmatter-1.1.0-py3-none-any.whl (9.8 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4465471Z Using cached PyYAML-6.0.2-cp311-cp311-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (762 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4481688Z Using cached requests-2.32.4-py3-none-any.whl (64 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4494455Z Using cached urllib3-2.5.0-py3-none-any.whl (129 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4507387Z Using cached six-1.17.0-py2.py3-none-any.whl (11 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4519613Z Using cached tinycss2-1.4.0-py3-none-any.whl (26 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4532420Z Using cached virtualenv-20.33.1-py3-none-any.whl (6.1 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4569633Z Using cached wasmtime-35.0.0-py3-none-manylinux1_x86_64.whl (9.2 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4614639Z Using cached webencodings-0.5.1-py2.py3-none-any.whl (11 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4627240Z Using cached yowasp_runtime-1.78-py3-none-any.whl (5.2 kB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.4639899Z Using cached yowasp_yosys-0.55.0.0.post944-py3-none-any.whl (9.5 MB)
+docs	UNKNOWN STEP	2026-11-27T02:49:18.9828632Z Installing collected packages: webencodings, pyserial, klayout, distlib, chevron, urllib3, tinycss2, smmap, six, pyyaml, pyparsing, pygments, pycparser, pluggy, platformdirs, pillow, packaging, numpy, nodeenv, mistune, kiwisolver, iniconfig, importlib-resources, idna, identify, fonttools, filelock, defusedxml, cycler, configupdater, click, charset-normalizer, cfgv, certifi, wasmtime, virtualenv, requests, python-frontmatter, python-dateutil, pytest, mpremote, gitdb, gdstk, cssselect2, contourpy, cffi, yowasp-runtime, pre-commit, matplotlib, gitpython, cairocffi, yowasp-yosys, cairosvg
+docs	UNKNOWN STEP	2026-11-27T02:49:28.9616820Z 
+docs	UNKNOWN STEP	2026-11-27T02:49:28.9644189Z Successfully installed cairocffi-1.7.1 cairosvg-2.8.2 certifi-2025.8.3 cffi-1.17.1 cfgv-3.4.0 charset-normalizer-3.4.2 chevron-0.14.0 click-8.2.1 configupdater-3.2 contourpy-1.3.3 cssselect2-0.8.0 cycler-0.12.1 defusedxml-0.7.1 distlib-0.4.0 filelock-3.18.0 fonttools-4.60.1 gdstk-0.9.60 gitdb-4.0.12 gitpython-3.1.45 identify-2.6.12 idna-3.10 importlib-resources-6.5.2 iniconfig-2.1.0 kiwisolver-1.4.9 klayout-0.29.12 matplotlib-3.10.6 mistune-3.1.3 mpremote-1.27.0 nodeenv-1.9.1 numpy-1.26.4 packaging-25.0 pillow-11.3.0 platformdirs-4.3.8 pluggy-1.6.0 pre-commit-4.2.0 pycparser-2.22 pygments-2.19.2 pyparsing-3.2.5 pyserial-3.5 pytest-8.4.2 python-dateutil-2.9.0.post0 python-frontmatter-1.1.0 pyyaml-6.0.2 requests-2.32.4 six-1.17.0 smmap-5.0.2 tinycss2-1.4.0 urllib3-2.5.0 virtualenv-20.33.1 wasmtime-35.0.0 webencodings-0.5.1 yowasp-runtime-1.78 yowasp-yosys-0.55.0.0.post944
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1231215Z ##[end-action id=__TinyTapeout_tt-gds-action.__run_3;outcome=success;conclusion=success;duration_ms=13521]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1234558Z ##[start-action display=Check info.yaml and docs/info.md;id=__TinyTapeout_tt-gds-action.__run_4]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1257930Z ##[group]Run ./tt/tt_tool.py --check-docs $TT_ARGS | tee -a ${GITHUB_STEP_SUMMARY}
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1258545Z ^[[36;1m./tt/tt_tool.py --check-docs $TT_ARGS | tee -a ${GITHUB_STEP_SUMMARY}^[[0m
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1286860Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1287375Z env:
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1287764Z   PDK: sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1288156Z   TT_ARGS: --pdk sky130A
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1288573Z   pythonLocation: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1289062Z   PKG_CONFIG_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib/pkgconfig
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1289844Z   Python_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1290403Z   Python2_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1290878Z   Python3_ROOT_DIR: /opt/hostedtoolcache/Python/3.11.18/x64
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1291389Z   LD_LIBRARY_PATH: /opt/hostedtoolcache/Python/3.11.18/x64/lib
+docs	UNKNOWN STEP	2026-11-27T02:49:29.1291816Z ##[endgroup]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.7548035Z ## Errors in docs/info.md
+docs	UNKNOWN STEP	2026-11-27T02:49:29.7548652Z - Missing 'How it works' section in docs/info.md
+docs	UNKNOWN STEP	2026-11-27T02:49:29.7549344Z - Missing 'How to test' section in docs/info.md
+docs	UNKNOWN STEP	2026-11-27T02:49:29.7549791Z 
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8052650Z ##[error]Process completed with exit code 1.
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8070984Z ##[end-action id=__TinyTapeout_tt-gds-action.__run_4;outcome=failure;conclusion=failure;duration_ms=683]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8075825Z ##[start-action display=Install Pandoc;id=__TinyTapeout_tt-gds-action.__run_5]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8079975Z ##[end-action id=__TinyTapeout_tt-gds-action.__run_5;outcome=skipped;conclusion=skipped;duration_ms=0]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8082460Z ##[start-action display=Install Typst;id=__TinyTapeout_tt-gds-action.__typst-community_setup-typst]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8084901Z ##[end-action id=__TinyTapeout_tt-gds-action.__typst-community_setup-typst;outcome=skipped;conclusion=skipped;duration_ms=0]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8087029Z ##[start-action display=Create PDF;id=__TinyTapeout_tt-gds-action.__run_6]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8089584Z ##[end-action id=__TinyTapeout_tt-gds-action.__run_6;outcome=skipped;conclusion=skipped;duration_ms=0]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8091791Z ##[start-action display=Archive PDF;id=__TinyTapeout_tt-gds-action.__actions_upload-artifact]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8094181Z ##[end-action id=__TinyTapeout_tt-gds-action.__actions_upload-artifact;outcome=skipped;conclusion=skipped;duration_ms=0]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8224381Z Post job cleanup.
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8229335Z ##[start-action display=Setup python;id=__e670fe94-0ed4-4dcc-8db0-fbaf6062d9c8.__actions_setup-python]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8232006Z ##[end-action id=__e670fe94-0ed4-4dcc-8db0-fbaf6062d9c8.__actions_setup-python;outcome=skipped;conclusion=skipped;duration_ms=0]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8234722Z ##[start-action display=Checkout tt-support-tools repo;id=__e670fe94-0ed4-4dcc-8db0-fbaf6062d9c8.__actions_checkout]
+docs	UNKNOWN STEP	2026-11-27T02:49:29.8294038Z Post job cleanup.
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9193245Z [command]/usr/bin/git version
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9232403Z git version 2.56.1
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9271502Z Temporarily overriding HOME='/home/runner/work/_temp/407a195c-aef9-4594-9b5c-0043ba0bf079' before making global git config changes
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9272966Z Adding repository directory to the temporary git global config as a safe directory
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9274343Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/attention_head_gf/attention_head_gf/tt
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9308265Z Removing SSH command configuration
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9315609Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9353171Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9616474Z Removing HTTP extra header
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9622913Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9661814Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9895823Z Removing includeIf entries pointing to credentials config files
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9906488Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9944495Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9945796Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9946868Z includeif.gitdir:/github/workspace/tt/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9947664Z includeif.gitdir:/github/workspace/tt/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9955049Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:29.9987693Z /home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0002087Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git.path /home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0029722Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0054302Z /home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0066597Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/tt/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0103842Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tt/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0129090Z /github/runner_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0181111Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tt/.git.path /github/runner_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0213538Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/tt/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0234300Z /github/runner_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0244145Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/tt/.git/worktrees/*.path /github/runner_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0294578Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0484323Z Removing credentials config '/home/runner/work/_temp/git-credentials-e76d7312-4fa9-4eed-8d7c-9845732abb5c.config'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0566866Z ##[end-action id=__e670fe94-0ed4-4dcc-8db0-fbaf6062d9c8.__actions_checkout;outcome=success;conclusion=success;duration_ms=233]
+docs	UNKNOWN STEP	2026-11-27T02:49:30.0640439Z Post job cleanup.
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1466841Z [command]/usr/bin/git version
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1506182Z git version 2.56.1
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1544747Z Temporarily overriding HOME='/home/runner/work/_temp/f9fb099d-f8bc-4e80-a747-bc3bcf9ad244' before making global git config changes
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1546216Z Adding repository directory to the temporary git global config as a safe directory
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1549962Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/attention_head_gf/attention_head_gf
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1583608Z Removing SSH command configuration
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1589750Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1624447Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1862430Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1917179Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.1968518Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2006299Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2048787Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2108802Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2155684Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2195506Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2246411Z Removing HTTP extra header
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2254450Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2294155Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2522384Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2561581Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2600630Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2638826Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2678868Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2728437Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2776624Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2815210Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2862165Z Removing includeIf entries pointing to credentials config files
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2870323Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2897214Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2898010Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2898812Z includeif.gitdir:/github/workspace/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2899800Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2906913Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2931907Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2942548Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.2983483Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3006788Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3016235Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3052655Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3080398Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3082335Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3457425Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3492205Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3502042Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3564353Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3778472Z Entering 'pdk/gf180mcu-pdk'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3797682Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3814398Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_bd_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3832947Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3848543Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_io/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3866751Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3883097Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_pr/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3902413Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3919493Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu7t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3938066Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3965531Z Entering 'pdk/gf180mcu-pdk/libraries/gf180mcu_fd_sc_mcu9t5v0/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.3983909Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4012984Z Entering 'pdk/gf180mcu-pdk/macros/gf180mcu_fd_ip_sram/latest'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4031236Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4047507Z Entering 'pdk/gf180mcu-pdk/third_party/open-source-pdks'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4066983Z file:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config	remote.origin.url
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4103344Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4140757Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4148955Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4162030Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4180968Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4185623Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4229423Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4258402Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4261673Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4301548Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4323075Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4324790Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4332238Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4354009Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4370941Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4406007Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4427118Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4448609Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_bd_sram/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4498129Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4514531Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4521839Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4524654Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4557425Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4570853Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4598731Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4623431Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4633348Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_io/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4681159Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4694447Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4696397Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4704369Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4731495Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4750688Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4782994Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4805963Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4812630Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_pr/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.4997196Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5023577Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5024983Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5030761Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5055515Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5064012Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5119416Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5136240Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5144170Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu7t5v0/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5182147Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5206175Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5207557Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5351427Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5352848Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5354784Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5357519Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5358696Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5360792Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/libraries/gf180mcu_fd_sc_mcu9t5v0/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.5996582Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6024639Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6026205Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6034360Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6059462Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6067484Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6137652Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6163412Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6171722Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/macros/gf180mcu_fd_ip_sram/latest.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6207940Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --name-only --get-regexp ^includeIf\.gitdir:
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6231358Z includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6232196Z includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6245166Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --get-all includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6266291Z /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6276373Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --unset includeif.gitdir:/home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6314916Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --get-all includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6337566Z /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6344992Z [command]/usr/bin/git config --file /home/runner/work/attention_head_gf/attention_head_gf/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks/config --unset includeif.gitdir:/github/workspace/.git/modules/pdk/gf180mcu-pdk/modules/third_party/open-source-pdks.path /github/runner_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6378358Z Removing credentials config '/home/runner/work/_temp/git-credentials-e06f13ac-87a6-4095-a857-ea88c8a5dd66.config'
+docs	UNKNOWN STEP	2026-11-27T02:49:30.6530352Z Cleaning up orphan processes
