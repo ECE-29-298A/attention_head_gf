@@ -243,3 +243,28 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
   to the verifier at 07:31 for a delta review: its own checklist on the rehearsals, whether the handoff is
   acceptable and under which fail-closed checks, cap margin without the limit, and whether stopping at +298.6
   is justified against the +257 to +270 in-place bound.
+
+### Phase 2, planning gate: verifier's review of round 2 (08:04)
+`postsignoff/waived_verify/stage3/review.txt`. Its own tools on both rehearsals of n03.
+- **n03: APPROVE WITH CHANGES.** Its whole checklist passes on the arm64 and amd64 rehearsals; the trial and
+  both rehearsals are identical in every view and in all 312 metrics; behaviour unchanged (EQY, negative
+  control, gate-level test); "no warning added" confirmed over metrics, `warning.log` and every step log.
+- **Placement handoff: accepted under the verifier's own checks.** Measured on single-step re-runs: an unknown
+  name or a fixed cell in the dictionary fails the harden; an instance missing from the dictionary, a position
+  finer than the grid and a wrong row orientation are applied **silently**. Its new check (A13) catches the
+  three silent cases and requires that detailed placement moves nothing after the handoff. It regenerated the
+  dictionary byte for byte with the creator's generator.
+- **Max cap (D13): 0 at all 9 corners, but with 1.0 fF of margin.** `fanout24/Z` (net24, 16 loads, 457.5 µm)
+  is at 0.19899 of 0.2 pF at max_ss (ratio 0.9949; the signed-off layout's worst is 0.8751). The same buffer
+  violated (0.2043 pF) in the trial that only removed the 300 µm limit. So the acceptance basis must be exact
+  identity of the build, which three builds on two architectures show.
+- **Area: one bounded experiment still worth running.** On n03's own routes, four of the 37 loads buy driver
+  upsizes the nets do not need (46.1 µm²). Reverting them in its STA keeps slew, cap and fanout at 0.
+- **Gate list:** 12 required changes (its A3 v3 with a pinned dictionary hash, A13, step parity against the
+  reference, generator provenance, cap margin, input pins, a hard real-CI check with a fallback, comment and
+  plan corrections).
+- **The 300 µm alternative (g02):** confirmed dominated; not developed further.
+- **Orchestrator decisions:** run the experiment (3 arm64 hardens at most; n03 is the fallback). No area is
+  spent on cap margin: D13 is zero violations, met at every corner, and phase 1 showed the emulated CI image
+  reproduces real CI artifacts bit for bit. The thin cap margin is reported to the owner. Sent to the creator
+  at 08:04 as the final planning round, with the required corrections.
