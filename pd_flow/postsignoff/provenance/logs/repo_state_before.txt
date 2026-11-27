@@ -1,0 +1,33 @@
+== refs
+refs/heads/deslop-area 84749cf1b669c53b87fcf7b5b0305cebc5c5fd27
+refs/heads/fast-tape 4348176d0a74a3b2adee784ce9672bf6118dd9bb
+refs/heads/main b070152eeba85241ca96caa76eac3a4bfd3c9e8c
+refs/heads/physical-design 4f612203c12a16029f904ef6a5833282e92ff5d4
+refs/heads/physical_design 84749cf1b669c53b87fcf7b5b0305cebc5c5fd27
+refs/heads/shifting_alter e3c531f9f42fe45fcb5854b464f2677a02d9eb4c
+refs/heads/spi-target-io 03de4acaf39de107acab709e477afde0492f1a9a
+refs/remotes/origin/HEAD b070152eeba85241ca96caa76eac3a4bfd3c9e8c
+refs/remotes/origin/deslop-area 84749cf1b669c53b87fcf7b5b0305cebc5c5fd27
+refs/remotes/origin/fast-tape 4348176d0a74a3b2adee784ce9672bf6118dd9bb
+refs/remotes/origin/main b070152eeba85241ca96caa76eac3a4bfd3c9e8c
+refs/remotes/origin/physical-design 4d749b012c7dd5e0ff8211fd5c215fb5d04a5a1d
+refs/remotes/origin/physical_design 84749cf1b669c53b87fcf7b5b0305cebc5c5fd27
+refs/remotes/origin/shifting_alter e3c531f9f42fe45fcb5854b464f2677a02d9eb4c
+refs/remotes/origin/spi-target-io 4348176d0a74a3b2adee784ce9672bf6118dd9bb
+refs/stash 57f70376233267ff315da971e38b273c06297a97
+== worktrees
+worktree /Users/samuelzhang/Desktop/2B ECE/attention_head_gf
+HEAD 4f612203c12a16029f904ef6a5833282e92ff5d4
+branch refs/heads/physical-design
+
+== config
+4ccb03f8cf37e96d6bba2d42d6c3cf58d728f2df02cac17b96a473fbc111d8f2  .git/config
+== stash
+stash@{0}: On main: !!GitHub_Desktop<main>
+== HEAD
+ref: refs/heads/physical-design
+== packed-refs
+551c44a2f0df3de8de2e1c5bb37c2e4e75db271b226e39b601dade738b3b3397  .git/packed-refs
+== tt
+21568ef7dc774bfadfd3ff6793f36f8437d088b2
+fcc6deb93623ade60a72d998110d15579d144adbcc06f40c144350e60eb23ca4  tt/.git/config

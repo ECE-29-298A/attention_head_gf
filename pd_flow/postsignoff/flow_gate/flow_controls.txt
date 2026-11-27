@@ -1,0 +1,279 @@
+# Flow-gate controls, 2026-11-27. LibreLane 3.0.14 (Docker image ghcr.io/librelane/librelane:3.0.14, arm64), tt_tool 21568ef.
+# Command in each mirror (scripts/run_harden.sh): source ~/ttsetup/env.sh; python tt/tt_tool.py --pdk gf180mcuD --harden
+
+======================================================================
+## gate_pos   (/Users/samuelzhang/ttharden/gate_pos)
+start 2026-11-27T06:03:21Z  end 2026-11-27T06:04:28Z  tt_tool.py --harden exit status: 0
+-- src/config.json vs HEAD:
+<   "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in 17 clusters of <= 20 sinks, clkbuf_8 root,",
+>   "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in clusters of <= 16 sinks, clkbuf_8 root,",
+>   "//": "CTS caps the sink cluster size at the SDC max fanout, so CTS_SINK_CLUSTERING_SIZE 20 acts as 16",
+>   "//": "(MAX_FANOUT_CONSTRAINT): 314 sinks in 20 clusters, 23 clock buffers. h2 had fanout 20: 17 clusters of <= 20.",
+>   "//": "Signoff checkers (pd_flow/postsignoff/flow_gate). A violation fails the harden only at the corners",
+>   "//": "listed in the checker's *_VIOLATION_CORNERS; at any other corner LibreLane only warns.",
+>   "//": "Max cap: the LibreLane default lists no corner (warn only). * fails on any corner (D13: max cap 0).",
+>   "MAX_CAP_VIOLATION_CORNERS": ["*"],
+>   "//": "Setup: the default falls back to TIMING_VIOLATION_CORNERS, *tt* (typical corners only). * fails on",
+>   "//": "any of the 9 corners (D6: setup WNS >= 0 everywhere). Hold already defaults to * (all corners, D6).",
+>   "SETUP_VIOLATION_CORNERS": ["*"],
+>   "//": "Max slew stays at the default (no corner, warn only): slow-corner slew is waived (D15).",
+> 
+-- resolved.json:
+   {'SETUP_VIOLATION_CORNERS': ['*'], 'HOLD_VIOLATION_CORNERS': ['*'], 'MAX_CAP_VIOLATION_CORNERS': ['*'], 'MAX_SLEW_VIOLATION_CORNERS': [''], 'TIMING_VIOLATION_CORNERS': ['*tt*'], 'CLOCK_PERIOD': 100, 'MAX_FANOUT_CONSTRAINT': 16, 'DESIGN_REPAIR_MAX_WIRE_LENGTH': 300}
+-- flow.log from Checker.SetupViolations (step 68) to the end:
+   Running 'Checker.SetupViolations' at 'runs/wokwi/68-checker-setupviolations'…
+   No setup violations found
+   Running 'Checker.HoldViolations' at 'runs/wokwi/69-checker-holdviolations'…
+   No hold violations found
+   Running 'Checker.MaxSlewViolations' at 'runs/wokwi/70-checker-maxslewviolations'…
+   Max Slew violations found in the following corners:
+   * max_ss_125C_3v00
+   * min_ss_125C_3v00
+   * nom_ss_125C_3v00
+   No max slew violations found
+   Running 'Checker.MaxCapViolations' at 'runs/wokwi/71-checker-maxcapviolations'…
+   No max cap violations found
+   Running 'Misc.ReportManufacturability' at 'runs/wokwi/72-misc-reportmanufacturability'…
+   klayout__drc_error__count not reported. KLayout.DRC may have been skipped.
+   Saving views to '/Users/samuelzhang/ttharden/gate_pos/runs/wokwi/final'…
+   Flow complete.
+-- harden console (gate_harden.log):
+   9823:[06:04:28] INFO     Flow complete.                             sequential.py:413
+   (no ERROR block)
+-- outputs: final/gds written (888fc1ecf48e61d2); final/metrics.json written; final/commit_id.json written; pdk.json written
+-- python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/gate_pos/runs/wokwi
+   == signoff gate: /Users/samuelzhang/ttharden/gate_pos/runs/wokwi
+   INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+   PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+   PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 39.5322 ns at max_ss_125C_3v00)
+   PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.0991 ns at max_ff_n40C_3v60)
+   PASS  route-drc        route__drc_errors=0
+   PASS  magic-drc        magic__drc_error__count=0
+   PASS  illegal-overlap  magic__illegal_overlap__count=0
+   PASS  lvs              design__lvs_error__count=0
+   PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+   PASS  slew-band        max-slew violations <= 381 at all 9 corners and overall (worst 124)
+   PASS  fanout-band      max-fanout violations <= 11 at all 9 corners and overall (worst 0)
+   SIGNOFF GATE: PASS (10/10 checks passed)
+   exit 0
+
+======================================================================
+## gate_negcap   (/Users/samuelzhang/ttharden/gate_negcap)
+start 2026-11-27T06:04:28Z  end 2026-11-27T06:05:34Z  tt_tool.py --harden exit status: 1
+-- src/config.json vs HEAD:
+<   "MAX_FANOUT_CONSTRAINT": 16,
+>   "MAX_FANOUT_CONSTRAINT": 20,
+<   "DESIGN_REPAIR_MAX_WIRE_LENGTH": 300,
+<   "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in 17 clusters of <= 20 sinks, clkbuf_8 root,",
+>   "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in clusters of <= 16 sinks, clkbuf_8 root,",
+>   "//": "CTS caps the sink cluster size at the SDC max fanout, so CTS_SINK_CLUSTERING_SIZE 20 acts as 16",
+>   "//": "(MAX_FANOUT_CONSTRAINT): 314 sinks in 20 clusters, 23 clock buffers. h2 had fanout 20: 17 clusters of <= 20.",
+>   "//": "Signoff checkers (pd_flow/postsignoff/flow_gate). A violation fails the harden only at the corners",
+>   "//": "listed in the checker's *_VIOLATION_CORNERS; at any other corner LibreLane only warns.",
+>   "//": "Max cap: the LibreLane default lists no corner (warn only). * fails on any corner (D13: max cap 0).",
+>   "MAX_CAP_VIOLATION_CORNERS": ["*"],
+>   "//": "Setup: the default falls back to TIMING_VIOLATION_CORNERS, *tt* (typical corners only). * fails on",
+>   "//": "any of the 9 corners (D6: setup WNS >= 0 everywhere). Hold already defaults to * (all corners, D6).",
+>   "SETUP_VIOLATION_CORNERS": ["*"],
+>   "//": "Max slew stays at the default (no corner, warn only): slow-corner slew is waived (D15).",
+> 
+-- resolved.json:
+   {'SETUP_VIOLATION_CORNERS': ['*'], 'HOLD_VIOLATION_CORNERS': ['*'], 'MAX_CAP_VIOLATION_CORNERS': ['*'], 'MAX_SLEW_VIOLATION_CORNERS': [''], 'TIMING_VIOLATION_CORNERS': ['*tt*'], 'CLOCK_PERIOD': 100, 'MAX_FANOUT_CONSTRAINT': 20, 'DESIGN_REPAIR_MAX_WIRE_LENGTH': 0}
+-- flow.log from Checker.SetupViolations (step 68) to the end:
+   Running 'Checker.SetupViolations' at 'runs/wokwi/68-checker-setupviolations'…
+   No setup violations found
+   Running 'Checker.HoldViolations' at 'runs/wokwi/69-checker-holdviolations'…
+   No hold violations found
+   Running 'Checker.MaxSlewViolations' at 'runs/wokwi/70-checker-maxslewviolations'…
+   Max Slew violations found in the following corners:
+   * max_ss_125C_3v00
+   * min_ss_125C_3v00
+   * nom_ss_125C_3v00
+   No max slew violations found
+   Running 'Checker.MaxCapViolations' at 'runs/wokwi/71-checker-maxcapviolations'…
+   Running 'Misc.ReportManufacturability' at 'runs/wokwi/72-misc-reportmanufacturability'…
+   klayout__drc_error__count not reported. KLayout.DRC may have been skipped.
+   Saving views to '/Users/samuelzhang/ttharden/gate_negcap/runs/wokwi/final'…
+-- harden console (gate_harden.log):
+   9912:[06:05:34] ERROR    The following error was encountered while    __main__.py:189
+   9913-                    running the flow:
+   9914-                    One or more deferred errors were
+   9915-                    encountered:
+   9916-                    Max Cap violations found in the following
+   9917-                    corners:
+   9918-                    * max_ff_n40C_3v60
+   9919-                    * max_ss_125C_3v00
+   9920-                    * max_tt_025C_3v30
+   9921-                    * min_ff_n40C_3v60
+   9922-                    * min_ss_125C_3v00
+   9923-                    * min_tt_025C_3v30
+   9924-                    * nom_ff_n40C_3v60
+   9925-                    * nom_ss_125C_3v00
+   9926-                    * nom_tt_025C_3v30
+   9927-[06:05:34] ERROR    LibreLane will now quit.                     __main__.py:190
+   9928-2026-11-27 01:05:34,904 - project    - ERROR    - harden failed
+   9928:2026-11-27 01:05:34,904 - project    - ERROR    - harden failed
+-- outputs: final/gds written (0e004d2b3672da70); final/metrics.json written; final/commit_id.json not written; pdk.json not written
+-- python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/gate_negcap/runs/wokwi
+   == signoff gate: /Users/samuelzhang/ttharden/gate_negcap/runs/wokwi
+   INFO  flow.log: no 'Flow complete.' line: the flow stopped or a checker failed (see the harden console) (informational; the checks below read final/metrics.json)
+   FAIL  max-cap          max-cap violations > 0 at nom_tt_025C_3v30=1, nom_ss_125C_3v00=1, nom_ff_n40C_3v60=1, min_tt_025C_3v30=1, min_ss_125C_3v00=1, min_ff_n40C_3v60=1, max_tt_025C_3v30=2, max_ss_125C_3v00=2, max_ff_n40C_3v60=2, overall=2
+   PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 39.3599 ns at max_ss_125C_3v00)
+   PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.0941 ns at max_ff_n40C_3v60)
+   PASS  route-drc        route__drc_errors=0
+   PASS  magic-drc        magic__drc_error__count=0
+   PASS  illegal-overlap  magic__illegal_overlap__count=0
+   PASS  lvs              design__lvs_error__count=0
+   PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+   PASS  slew-band        max-slew violations <= 381 at all 9 corners and overall (worst 148)
+   PASS  fanout-band      max-fanout violations <= 11 at all 9 corners and overall (worst 0)
+   SIGNOFF GATE: FAIL (9/10 checks passed; failed: max-cap)
+   exit 1
+
+======================================================================
+## gate_negsetup_p   (/Users/samuelzhang/ttharden/gate_negsetup_p)
+start 2026-11-27T06:05:34Z  end 2026-11-27T06:07:03Z  tt_tool.py --harden exit status: 1
+-- src/config.json vs HEAD:
+<   "CLOCK_PERIOD": 100,
+>   "CLOCK_PERIOD": 45,
+<   "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in 17 clusters of <= 20 sinks, clkbuf_8 root,",
+>   "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in clusters of <= 16 sinks, clkbuf_8 root,",
+>   "//": "CTS caps the sink cluster size at the SDC max fanout, so CTS_SINK_CLUSTERING_SIZE 20 acts as 16",
+>   "//": "(MAX_FANOUT_CONSTRAINT): 314 sinks in 20 clusters, 23 clock buffers. h2 had fanout 20: 17 clusters of <= 20.",
+>   "//": "Signoff checkers (pd_flow/postsignoff/flow_gate). A violation fails the harden only at the corners",
+>   "//": "listed in the checker's *_VIOLATION_CORNERS; at any other corner LibreLane only warns.",
+>   "//": "Max cap: the LibreLane default lists no corner (warn only). * fails on any corner (D13: max cap 0).",
+>   "MAX_CAP_VIOLATION_CORNERS": ["*"],
+>   "//": "Setup: the default falls back to TIMING_VIOLATION_CORNERS, *tt* (typical corners only). * fails on",
+>   "//": "any of the 9 corners (D6: setup WNS >= 0 everywhere). Hold already defaults to * (all corners, D6).",
+>   "SETUP_VIOLATION_CORNERS": ["*"],
+>   "//": "Max slew stays at the default (no corner, warn only): slow-corner slew is waived (D15).",
+> 
+-- resolved.json:
+   {'SETUP_VIOLATION_CORNERS': ['*'], 'HOLD_VIOLATION_CORNERS': ['*'], 'MAX_CAP_VIOLATION_CORNERS': ['*'], 'MAX_SLEW_VIOLATION_CORNERS': [''], 'TIMING_VIOLATION_CORNERS': ['*tt*'], 'CLOCK_PERIOD': 45, 'MAX_FANOUT_CONSTRAINT': 16, 'DESIGN_REPAIR_MAX_WIRE_LENGTH': 300}
+-- flow.log from Checker.SetupViolations (step 68) to the end:
+   Running 'Checker.SetupViolations' at 'runs/wokwi/68-checker-setupviolations'…
+   Running 'Checker.HoldViolations' at 'runs/wokwi/69-checker-holdviolations'…
+   No hold violations found
+   Running 'Checker.MaxSlewViolations' at 'runs/wokwi/70-checker-maxslewviolations'…
+   Max Slew violations found in the following corners:
+   * max_ss_125C_3v00
+   * min_ss_125C_3v00
+   * nom_ss_125C_3v00
+   No max slew violations found
+   Running 'Checker.MaxCapViolations' at 'runs/wokwi/71-checker-maxcapviolations'…
+   No max cap violations found
+   Running 'Misc.ReportManufacturability' at 'runs/wokwi/72-misc-reportmanufacturability'…
+   klayout__drc_error__count not reported. KLayout.DRC may have been skipped.
+   Saving views to '/Users/samuelzhang/ttharden/gate_negsetup_p/runs/wokwi/final'…
+-- harden console (gate_harden.log):
+   10355:[06:07:01] ERROR    The following error was encountered while    __main__.py:189
+   10356-                    running the flow:
+   10357-                    One or more deferred errors were
+   10358-                    encountered:
+   10359-                    Setup violations found in the following
+   10360-                    corners:
+   10361-                    * max_ss_125C_3v00
+   10362-                    * min_ss_125C_3v00
+   10363-                    * nom_ss_125C_3v00
+   10364-[06:07:01] ERROR    LibreLane will now quit.                     __main__.py:190
+   10365-2026-11-27 01:07:03,785 - project    - ERROR    - harden failed
+   10365:2026-11-27 01:07:03,785 - project    - ERROR    - harden failed
+-- outputs: final/gds written (4301e736ded1cbf4); final/metrics.json written; final/commit_id.json not written; pdk.json not written
+-- python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/gate_negsetup_p/runs/wokwi
+   == signoff gate: /Users/samuelzhang/ttharden/gate_negsetup_p/runs/wokwi
+   INFO  flow.log: no 'Flow complete.' line: the flow stopped or a checker failed (see the harden console) (informational; the checks below read final/metrics.json)
+   PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+   FAIL  setup            worst slack < 0 at nom_ss_125C_3v00=-4.8916, min_ss_125C_3v00=-3.964, max_ss_125C_3v00=-6.0347, overall=-6.0347; violating endpoints at nom_ss_125C_3v00=10, min_ss_125C_3v00=10, max_ss_125C_3v00=10, overall=30
+   PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1006 ns at max_ff_n40C_3v60)
+   PASS  route-drc        route__drc_errors=0
+   PASS  magic-drc        magic__drc_error__count=0
+   PASS  illegal-overlap  magic__illegal_overlap__count=0
+   PASS  lvs              design__lvs_error__count=0
+   PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+   PASS  slew-band        max-slew violations <= 381 at all 9 corners and overall (worst 109)
+   PASS  fanout-band      max-fanout violations <= 11 at all 9 corners and overall (worst 0)
+   SIGNOFF GATE: FAIL (9/10 checks passed; failed: setup)
+   exit 1
+
+======================================================================
+## gate_negsetup_u   (/Users/samuelzhang/ttharden/gate_negsetup_u)
+start 2026-11-27T06:07:03Z  end 2026-11-27T06:08:31Z  tt_tool.py --harden exit status: 0
+-- src/config.json vs HEAD:
+<   "CLOCK_PERIOD": 100,
+>   "CLOCK_PERIOD": 45,
+-- resolved.json:
+   {'SETUP_VIOLATION_CORNERS': None, 'HOLD_VIOLATION_CORNERS': ['*'], 'MAX_CAP_VIOLATION_CORNERS': [''], 'MAX_SLEW_VIOLATION_CORNERS': [''], 'TIMING_VIOLATION_CORNERS': ['*tt*'], 'CLOCK_PERIOD': 45, 'MAX_FANOUT_CONSTRAINT': 16, 'DESIGN_REPAIR_MAX_WIRE_LENGTH': 300}
+-- flow.log from Checker.SetupViolations (step 68) to the end:
+   Running 'Checker.SetupViolations' at 'runs/wokwi/68-checker-setupviolations'…
+   Setup violations found in the following corners:
+   * max_ss_125C_3v00
+   * min_ss_125C_3v00
+   * nom_ss_125C_3v00
+   No setup violations found
+   Running 'Checker.HoldViolations' at 'runs/wokwi/69-checker-holdviolations'…
+   No hold violations found
+   Running 'Checker.MaxSlewViolations' at 'runs/wokwi/70-checker-maxslewviolations'…
+   Max Slew violations found in the following corners:
+   * max_ss_125C_3v00
+   * min_ss_125C_3v00
+   * nom_ss_125C_3v00
+   No max slew violations found
+   Running 'Checker.MaxCapViolations' at 'runs/wokwi/71-checker-maxcapviolations'…
+   No max cap violations found
+   Running 'Misc.ReportManufacturability' at 'runs/wokwi/72-misc-reportmanufacturability'…
+   klayout__drc_error__count not reported. KLayout.DRC may have been skipped.
+   Saving views to '/Users/samuelzhang/ttharden/gate_negsetup_u/runs/wokwi/final'…
+   Flow complete.
+-- harden console (gate_harden.log):
+   10313:[06:08:31] INFO     Flow complete.                             sequential.py:413
+   (no ERROR block)
+-- outputs: final/gds written (adb86cc5d212b134); final/metrics.json written; final/commit_id.json written; pdk.json written
+-- python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/gate_negsetup_u/runs/wokwi
+   == signoff gate: /Users/samuelzhang/ttharden/gate_negsetup_u/runs/wokwi
+   INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+   PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+   FAIL  setup            worst slack < 0 at nom_ss_125C_3v00=-4.8916, min_ss_125C_3v00=-3.964, max_ss_125C_3v00=-6.0347, overall=-6.0347; violating endpoints at nom_ss_125C_3v00=10, min_ss_125C_3v00=10, max_ss_125C_3v00=10, overall=30
+   PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1006 ns at max_ff_n40C_3v60)
+   PASS  route-drc        route__drc_errors=0
+   PASS  magic-drc        magic__drc_error__count=0
+   PASS  illegal-overlap  magic__illegal_overlap__count=0
+   PASS  lvs              design__lvs_error__count=0
+   PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+   PASS  slew-band        max-slew violations <= 381 at all 9 corners and overall (worst 109)
+   PASS  fanout-band      max-fanout violations <= 11 at all 9 corners and overall (worst 0)
+   SIGNOFF GATE: FAIL (9/10 checks passed; failed: setup)
+   exit 1
+
+======================================================================
+## Unpatched reference for the cap control: wc_ref4 (same sources; MAX_FANOUT_CONSTRAINT 20, no wire-length cap)
+-- /Users/samuelzhang/ttharden/wc_ref4/runs/wokwi/flow.log:
+   Running 'Checker.MaxCapViolations' at 'runs/wokwi/71-checker-maxcapviolations'…
+   Max Cap violations found in the following corners:
+   * max_ff_n40C_3v60
+   * max_ss_125C_3v00
+   * max_tt_025C_3v30
+   * min_ff_n40C_3v60
+   * min_ss_125C_3v00
+   * min_tt_025C_3v30
+   * nom_ff_n40C_3v60
+   * nom_ss_125C_3v00
+   * nom_tt_025C_3v30
+   No max cap violations found
+   Running 'Misc.ReportManufacturability' at 'runs/wokwi/72-misc-reportmanufacturability'…
+   klayout__drc_error__count not reported. KLayout.DRC may have been skipped.
+   Saving views to '/Users/samuelzhang/ttharden/wc_ref4/runs/wokwi/final'…
+   Flow complete.
+   gate_negcap nl/tt_um_attention_head_gf.nl.v identical to wc_ref4
+   gate_negcap pnl/tt_um_attention_head_gf.pnl.v identical to wc_ref4
+   gate_negcap def/tt_um_attention_head_gf.def identical to wc_ref4
+
+## Patched vs unpatched setup control (gate_negsetup_p vs gate_negsetup_u)
+   nl/tt_um_attention_head_gf.nl.v identical
+   pnl/tt_um_attention_head_gf.pnl.v identical
+   def/tt_um_attention_head_gf.def identical
+   odb/tt_um_attention_head_gf.odb identical
+   metrics.json identical
+   GDS, timestamps zeroed (sha256, records, timestamp records):
+   4adaac37218ba8aa4498b60b1f381ff53653008796a5f70846d1aad0676c2289  169097  81  /Users/samuelzhang/ttharden/gate_negsetup_p/runs/wokwi/final/gds/tt_um_attention_head_gf.gds
+   4adaac37218ba8aa4498b60b1f381ff53653008796a5f70846d1aad0676c2289  169097  81  /Users/samuelzhang/ttharden/gate_negsetup_u/runs/wokwi/final/gds/tt_um_attention_head_gf.gds

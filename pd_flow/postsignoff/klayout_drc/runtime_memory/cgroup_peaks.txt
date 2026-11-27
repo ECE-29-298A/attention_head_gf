@@ -1,0 +1,6 @@
+# cgroup memory.peak (bytes) at the end of each restricted-container run
+xor_arm64: memory.peak 339456000
+arm64_negctl: memory.peak 598806528
+amd64_clean: memory.peak 1478492160
+amd64_negctl: memory.peak 1482764288
+full harden run2 (arm64): memory.peak 1093169152

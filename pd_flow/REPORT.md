@@ -59,7 +59,7 @@ Utilization: 90.09% → 83.31%.
 - LVS: all counts 0.
 - Antenna: 0 nets and 0 pins.
 - Power-grid violations 0. Disconnected pins 9, none critical; the baseline also has 9.
-- **KLayout DRC (D14) on the final GDS**, TT e8daeda deck, orchestrator rerun: main 0, antenna 0, 906 rules executed.
+- **KLayout DRC (D14) on the final GDS**, TT e8daeda deck, orchestrator rerun: main 0, antenna 0; the main run executed 743 rules (734 distinct names) in 163 decks.
   The full audit is in `drc_klayout/REPORT.md`; it covers the TT and PDK decks and the negative control on the
   geometry-identical wc_cap_f GDS.
 - **TT precheck:** 12/12 pass (`final_assembly/signoff/tt_precheck/`).
@@ -173,3 +173,29 @@ all six report all_ok (`final_assembly/contracts/SUMMARY`):
 ## 8. Review page
 `review_artifacts/final_chip.html`, from spec `review_artifacts/specs/final_chip.json`. Baseline
 `~/ttharden/baseline_h0`; run: the final signoff.
+
+## 9. Post-signoff addendum (2026-11-27)
+A two-agent review of every log of the final run found no layout defect. It found the items below, outside the
+layout. Each has its own report under `postsignoff/`. Sections 1 to 8 are left as written on 2026-11-26; where
+this section differs, this section is current. The layout is the one signed off above: every build named here
+has the same netlist, DEF and GDS geometry (timestamp-free GDS hash `8bfc0042...`).
+
+- **Checkers that could not fail** (`postsignoff/flow_gate/`): the flow warned, but did not fail, on max-cap
+  violations and on setup violations at the slow corners. `src/config.json` now sets
+  `MAX_CAP_VIOLATION_CORNERS` and `SETUP_VIOLATION_CORNERS` to every corner. `scripts/signoff_gate.py` is the
+  acceptance gate for a run; it also binds a TT precheck result to the run's GDS.
+- **KLayout DRC in the flow** (`postsignoff/klayout_drc/`, user request): the harden now runs TT's precheck
+  DRC (TT's deck, vendored in `src/klayout_drc/`, and TT's two commands) and fails on any violation. Its
+  result on this layout is the precheck's: 0 violations in 739 + 24 rule categories.
+- **CI build of this design** (`postsignoff/ci_parity/`): CI's amd64 image, run under emulation, reproduces
+  CI's baseline build bit for bit and builds this design to the signed-off layout. A real CI run needs a push.
+- **Recorded commit** (`postsignoff/provenance/`): section 7's "mirror provenance" item is fixed by
+  `scripts/mirror_sync.sh`; a build made with it records the commit it was built from.
+- **CI `test` workflow** (`postsignoff/ci_test/`): the divider step failed in CI on a Verilator version
+  difference in `$fscanf`, after every vector had passed. The test now checks the exact vector count and a
+  hash of every field.
+- **Datasheet** (`postsignoff/docs/`): `docs/info.md` is written from the RTL; `--check-docs` passes, so the
+  failure listed in section 1 is gone.
+- **Gate-level test** (`postsignoff/gl_test/`): root cause found and a test fix proposed; it is under
+  independent verification and is not applied yet. Until then the bullets in section 3 stand as written.
+- **Still open:** slew at the slow corners (D15), now being worked as phase 2 of `POSTSIGNOFF_PLAN.md`.

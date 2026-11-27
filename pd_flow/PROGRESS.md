@@ -2,6 +2,7 @@
 
 - Current module: 2 max_reg (module 1 ripple_add COMPLETE, `modules/ripple_add/REPORT.md`)
 - Phase: FINAL ASSEMBLY DONE (3dbdad1). Signoff 43,295.9 um2 (-7.53%), cap 0, KLayout DRC clean on final GDS, TT precheck 12/12, chip EQY PASS. Review page: https://claude.ai/artifact/9RzCmkTox6NV165Q66Xpje. Open: D15 zero slew (deferred by user).
+- Post-signoff work (2026-11-27): plan and live status in `POSTSIGNOFF_PLAN.md`; evidence in `postsignoff/`. Phase 1 (fix what the log review found) is applied except the gate-level test fix, which is under independent verification. Phase 2 (waived items, D15 slew first) and phase 3 (repo audit, clean submission branch) follow.
 - Golden RTL: `pd_flow/baseline/original_rtl` (hashes in `pd_flow/baseline/SHA256SUMS`, HEAD 03de4ac)
 - Baseline: `PHASE0_AUDIT.md` (synthesis, harden, regression all recorded)
 
@@ -183,6 +184,32 @@
   **DEFERRED** (user: "dont worry about the slew placement right now. We will handle that later"). The final
   assembly ships with slew under the D2 band; the slew fix is a later task.
 
+- P1 (user, 2026-11-26, after the two-agent log review of the final run): "I need you to create subagents, with
+  models of opus 5.5, efforts varying from high to max, to address each of these problems. Use as many agents as
+  you deem necessary per problem. Do not address anything that has been waivered." On 2026-11-27: "also
+  please fix the klayout DRC to be enabled and match tiny tapeout", and the queue for phases 2 and 3 (exact words
+  in `POSTSIGNOFF_PLAN.md`), ending "In all cases do not change the behaviour".
+- F4 (D13, D6; 2026-11-27): the harden itself now fails on a max-cap violation or a setup violation at any of the
+  9 corners: `MAX_CAP_VIOLATION_CORNERS` and `SETUP_VIOLATION_CORNERS` are `["*"]` in `src/config.json`. Hold
+  already failed at every corner. Max slew stays warn-only (D15 waiver). Acceptance gate for every run:
+  `pd_flow/scripts/signoff_gate.py <run> --precheck <tt_precheck out_dir>` (exit 0 required). Layout unchanged
+  (`postsignoff/flow_gate/`).
+- F5 (D14 and the user's request above; 2026-11-27): KLayout DRC runs inside the flow and matches TT's precheck.
+  `RUN_KLAYOUT_DRC` is 1 (below the template's do-not-change line, changed at the user's request), and
+  `KLAYOUT_DRC_RUNSET` points at `src/klayout_drc/tt_precheck_drc.rb`, which runs TT's two precheck commands on
+  TT's deck (open_pdks e8daeda, vendored unmodified in `src/klayout_drc/deck`, checked against `deck.sha256` on
+  every run). Density stays excluded, as in TT's precheck. Any violation fails the harden. Drift check:
+  `postsignoff/klayout_drc/verify_deck.sh --online`. `RUN_KLAYOUT_XOR` stays 0. Layout unchanged.
+- F6 (2026-11-27): harden mirrors are prepared with `pd_flow/scripts/mirror_sync.sh` (exact commit, real commit
+  id in `commit_id.json`), followed by `tt_tool.py --create-user-config` and `--harden`, as CI does.
+- CI (2026-11-27, `postsignoff/ci_parity/`): CI's amd64 image under emulation reproduces CI's baseline build bit
+  for bit and builds this design to the shipped layout (timestamp-free GDS hash `8bfc0042...`), also with F4 and
+  F5 applied. No real CI run exists for any commit after 4d749b0: pushing is the user's call.
+- CI `test` workflow (2026-11-27, `postsignoff/ci_test/`): the divider step failed because `$fscanf` returns 0 at
+  end of file in Verilator 5.020 and -1 in 5.046. `test/divider/` now checks the exact vector count and a hash of
+  every field instead. The divider RTL was never at fault.
+- Datasheet (2026-11-27, `postsignoff/docs/`): `docs/info.md` is written from the RTL and passes TT's docs check.
+
 ## Blockers as raised at Phase 0 (resolved by D1 to D3)
 1. No SPICE simulator (ngspice/Xyce) on host or in the LibreLane container. Phase 4 requires
    post-layout SPICE verification and characterization. Proposed fix: `brew install ngspice`.
@@ -195,13 +222,18 @@
    reduces area, and otherwise keep the flat flow and report the macro as evidence.
 
 ## Exact next action
-Wait for the chip partition report (`pd_flow/chip_partition/`) and the chip-flow area experiment (`pd_flow/chip_flow_area/`). Then run Phase 1+2 for the remaining modules (exp_lut, divider, mac_unit, attention_controller, top), and do physical design per cluster in the partition order.
+See `POSTSIGNOFF_PLAN.md` (status line and the phase tables). In short: land the gate-level test fix once its
+independent verifier approves; run phase 2 (two Opus agents on the waived items, slew first, architect plus
+independent verifier); re-sign off the final layout from a clean commit (`mirror_sync.sh`, harden,
+`signoff_gate.py`, `tt_precheck.sh`, chip EQY, gate-level test); then phase 3 (two-agent repo audit, clean
+submission branch). Never push.
 
 ## Completed modules
 - ripple_add: golden retained; standalone tetris block signed off (DRC/LVS clean, SPICE characterized); not integrated (D3).
 
 ## Environment workarounds in place
 - sby/eqy: run with `/usr/local/bin/python3 ~/.local/bin/{sby,eqy}`
-- Harden: space-free mirror `/Users/samuelzhang/ttharden/attention_head_gf` (rsync, then
-  `tt/tt_tool.py --pdk gf180mcuD --harden`); `tt/` copied into the project (untracked)
+- Harden: space-free mirror under `/Users/samuelzhang/ttharden/` made by `pd_flow/scripts/mirror_sync.sh <dir>`
+  (F6; it refuses to overwrite the evidence mirrors), then `tt/tt_tool.py --pdk gf180mcuD --create-user-config`
+  and `--harden`; `tt/` copied into the project (untracked)
 - Regression: `pd_flow/scripts/regress.sh <logdir>`; area: `pd_flow/scripts/synth_area.py`

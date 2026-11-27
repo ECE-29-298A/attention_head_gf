@@ -1,0 +1,267 @@
+{
+ "run": "/Users/samuelzhang/ttharden/cip_ci/45930433662/GDS_logs/runs/wokwi",
+ "label": "ci_baseline",
+ "area_stdcell_um2": 46819.2,
+ "all_pass": false,
+ "checks": [
+  {
+   "decision": "D13",
+   "check": "max-cap violations nom_tt_025C_3v30",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations nom_ss_125C_3v00",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations nom_ff_n40C_3v60",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations min_tt_025C_3v30",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations min_ss_125C_3v00",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations min_ff_n40C_3v60",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations max_tt_025C_3v30",
+   "value": 1,
+   "rule": "== 0",
+   "pass": false
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations max_ss_125C_3v00",
+   "value": 1,
+   "rule": "== 0",
+   "pass": false
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations max_ff_n40C_3v60",
+   "value": 1,
+   "rule": "== 0",
+   "pass": false
+  },
+  {
+   "decision": "D13",
+   "check": "max-cap violations (design)",
+   "value": 1,
+   "rule": "== 0",
+   "pass": false
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS nom_tt_025C_3v30 (ns)",
+   "value": 71.54852912653534,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS nom_tt_025C_3v30 (ns)",
+   "value": 0.42008175904629175,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS nom_ss_125C_3v00 (ns)",
+   "value": 43.3066963436691,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS nom_ss_125C_3v00 (ns)",
+   "value": 1.1471859342732407,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS nom_ff_n40C_3v60 (ns)",
+   "value": 76.1282542996996,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS nom_ff_n40C_3v60 (ns)",
+   "value": 0.11199763655715833,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS min_tt_025C_3v30 (ns)",
+   "value": 72.22586111398228,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS min_tt_025C_3v30 (ns)",
+   "value": 0.4248133076664566,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS min_ss_125C_3v00 (ns)",
+   "value": 44.42838755977302,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS min_ss_125C_3v00 (ns)",
+   "value": 1.1563550444483353,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS min_ff_n40C_3v60 (ns)",
+   "value": 76.18101209932189,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS min_ff_n40C_3v60 (ns)",
+   "value": 0.11504952871586384,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS max_tt_025C_3v30 (ns)",
+   "value": 70.72196894950362,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS max_tt_025C_3v30 (ns)",
+   "value": 0.4145532923165126,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS max_ss_125C_3v00 (ns)",
+   "value": 41.794153321137905,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS max_ss_125C_3v00 (ns)",
+   "value": 1.1362586748666261,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "setup WS max_ff_n40C_3v60 (ns)",
+   "value": 76.06432676795528,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "hold WS max_ff_n40C_3v60 (ns)",
+   "value": 0.1085760401207967,
+   "rule": ">= 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "route__drc_errors",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "magic__drc_error__count",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "magic__illegal_overlap__count",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "design__lvs_error__count",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "antenna__violating__nets",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "antenna__violating__pins",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D6",
+   "check": "route__antenna_violation__count",
+   "value": 0,
+   "rule": "== 0",
+   "pass": true
+  },
+  {
+   "decision": "D2",
+   "check": "max-slew violations (design)",
+   "value": 381,
+   "rule": "<= 381",
+   "pass": true
+  },
+  {
+   "decision": "D2",
+   "check": "max-fanout violations (design)",
+   "value": 11,
+   "rule": "<= 11",
+   "pass": true
+  }
+ ]
+}

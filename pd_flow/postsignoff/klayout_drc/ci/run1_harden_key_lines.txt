@@ -1,0 +1,223 @@
+[06:33:42] WARNING The configuration variable 'FP_PDN_MULTILAYER' config.py:744
+[06:33:42] WARNING The configuration variable 'FP_PDN_VPITCH' is config.py:744
+[06:33:42] WARNING The configuration variable 'FP_IO_VLENGTH' is config.py:744
+[06:33:42] WARNING The configuration variable 'FP_IO_HLENGTH' is config.py:744
+[06:33:42] WARNING An unknown key 'LIB_FASTEST' was provided. config.py:744
+[06:33:42] WARNING An unknown key 'LIB_SLOWEST' was provided. config.py:744
+[06:33:42] WARNING An unknown key 'LIB_SYNTH' was provided. config.py:744
+[06:33:42] WARNING 'VDD_PIN_VOLTAGE' has been removed: config.py:744
+[06:33:43] WARNING 2 Lint warnings found. checker.py:122
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+[06:33:46] WARNING 'PNR_SDC_FILE' is not defined. Using generic openroad.py:184
+[06:33:46] WARNING 'SIGNOFF_SDC_FILE' is not defined. Using openroad.py:188
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+[06:33:51] WARNING Bterm VPWR is declared as a 'POWER' pin. It will odb.py:71
+[06:33:51] WARNING Bterm VGND is declared as a 'GROUND' pin. It will odb.py:71
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+[06:33:57] WARNING [RSZ-0065] max wire length less than 14352u openroad.py:314
+[06:33:58] WARNING [RSZ-0020] found 2 floating nets. openroad.py:314
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+ /pdkroot/ciel/gf180mcu/versions/54435919abff 
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+[06:34:17] WARNING [DRT-0349] LEF58_ENCLOSURE with no CUTCLASS openroad.py:314
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+[06:34:29] WARNING Threshold for Threshold-surpassing long wires checker.py:108
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+[06:34:34] WARNING 'VSRC_LOC_FILES' was not given a value, openroad.py:2249
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime 
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+$PDKPATH/libs.ref/gf180mcu_fd_sc_mcu7t5v0/gds/gf180mcu_fd_sc_mcu7t5v0.gds 
+────────────────────────── GDSII Stream Out (KLayout) ──────────────────────────
+[06:34:36] VERBOSE Running 'KLayout.StreamOut' at step.py:1138
+────────────────────────── Render Image (w/ KLayout) ───────────────────────────
+[06:34:37] VERBOSE Running 'KLayout.Render' at step.py:1138
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime 
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+[06:34:39] WARNING Cell 'tt_um_attention_head_gf' has (9) input odb.py:71
+[06:34:39] INFO Gating variable for step 'KLayout.XOR' set sequential.py:362
+[06:34:39] INFO Skipping step 'KLayout vs. Magic XOR'… sequential.py:370
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime 
+───────────────────────── Design Rule Check (KLayout) ──────────────────────────
+[06:34:42] VERBOSE Running 'KLayout.DRC' at step.py:1138
+[06:34:42] INFO Running KLayout DRC with 1 threads… klayout.py:668
+tt_precheck_drc: KLayout GF180MCU DRC: klayout -b -r 
+tt_precheck_drc: KLayout GF180MCU DRC: pass; 739 rule categories; 30.6 s; 
+───────────────────────── KLayout Design Rule Checker ──────────────────────────
+[06:35:18] VERBOSE Running 'Checker.KLayoutDRC' at step.py:1138
+[06:35:18] INFO Check for KLayout DRC errors clear. checker.py:131
+WARNING: RLIMIT_NOFILE is above 1024 and Tcl_Version<9 this may cause runtime 
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180mc
+'/pdkroot/ciel/gf180mcu/versions/54435919abffb937387ec956209f9cf5fd2dfbee/gf180m
+[06:35:20] WARNING Max Slew violations found in the following checker.py:626
+[06:35:20] INFO Flow complete. sequential.py:413
+[06:35:20] WARNING The following warnings were generated by the flow.py:699
+[06:35:20] WARNING [Checker.LintWarnings] 2 Lint warnings found. flow.py:701
+[06:35:20] WARNING [OpenROAD.CheckSDCFiles] 'PNR_SDC_FILE' is not flow.py:701
+[06:35:20] WARNING [OpenROAD.CheckSDCFiles] 'SIGNOFF_SDC_FILE' is flow.py:701
+[06:35:20] WARNING [Odb.ApplyDEFTemplate] Bterm VPWR is declared as flow.py:701
+ /pdkroot/ciel/gf180mcu/versions/54435919abffb937 
+[06:35:20] WARNING [OpenROAD.RepairDesignPostGPL] [RSZ-0065] max flow.py:701
+[06:35:20] WARNING [OpenROAD.RepairDesignPostGPL] [RSZ-0020] found flow.py:701
+[06:35:20] WARNING [OpenROAD.DetailedRouting] [DRT-0349] flow.py:701
+[06:35:20] WARNING [Checker.WireLength] Threshold for flow.py:701
+[06:35:20] WARNING [OpenROAD.IRDropReport] 'VSRC_LOC_FILES' was not flow.py:701
+[06:35:20] WARNING [Checker.MaxSlewViolations] Max Slew violations flow.py:701

@@ -1,0 +1,16 @@
+$ pd_flow/scripts/mirror_sync.sh /Users/samuelzhang/ttharden/prov_head   # re-sync over the first attempt
+mirror_sync: /Users/samuelzhang/ttharden/prov_head at 4f612203c12a16029f904ef6a5833282e92ff5d4 (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+next: cd /Users/samuelzhang/ttharden/prov_head && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden
+exit=0
+$ git -C prov_head rev-parse HEAD
+4f612203c12a16029f904ef6a5833282e92ff5d4
+$ git -C prov_head status --porcelain
+?? MIRROR_SYNC.txt
+repo:        /Users/samuelzhang/Desktop/2B ECE/attention_head_gf
+origin:      https://github.com/ECE-29-298A/attention_head_gf.git
+requested:   HEAD
+commit:      4f612203c12a16029f904ef6a5833282e92ff5d4
+clean:       yes
+tt_tools:    21568ef7dc774bfadfd3ff6793f36f8437d088b2
+synced_at:   2026-11-27T06:02:04Z
+protected_override: no

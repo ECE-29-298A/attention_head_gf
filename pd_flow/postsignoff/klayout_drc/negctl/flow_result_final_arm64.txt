@@ -1,0 +1,7 @@
+uname -m: aarch64
+[06:45:59] ERROR 5 KLayout DRC errors found. - deferred checker.py:124
+ One or more deferred errors were 
+ 5 KLayout DRC errors found. 
+[06:45:59] ERROR LibreLane will now quit. __main__.py:190
+cgroup memory.peak 598806528
+librelane exit: rc=2

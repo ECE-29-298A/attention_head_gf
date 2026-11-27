@@ -1,0 +1,3 @@
+ERROR: RuntimeError: KLAYOUT_DRC_DEFINES decks: the precheck's settings are fixed in /Users/samuelzhang/ttharden/kdrc_patch/repo/src/klayout_drc/tt_precheck_drc.rb
+  /Users/samuelzhang/ttharden/kdrc_patch/repo/src/klayout_drc/tt_precheck_drc.rb:111:in `run'
+  /Users/samuelzhang/ttharden/kdrc_patch/repo/src/klayout_drc/tt_precheck_drc.rb:151:in `<main>'

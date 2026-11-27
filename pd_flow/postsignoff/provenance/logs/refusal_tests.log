@@ -1,0 +1,171 @@
+== protected targets (real repo)
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/attention_head_gf
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/attention_head_gf is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/attention_head_gf/
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/attention_head_gf is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/./prov_x/../attention_head_gf
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/attention_head_gf is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh --commit HEAD /Users/samuelzhang/ttharden/attention_head_gf/src
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/attention_head_gf/src is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/wc_cap_f
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/wc_cap_f is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/baseline_h0
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/baseline_h0 is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/md_drc
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/md_drc is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/fa_ref
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/fa_ref is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/prov_link_to_shipped
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/attention_head_gf is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+shipped mirror state unchanged: PASS
+03de4acaf39de107acab709e477afde0492f1a9a
+1795746608 .
+1795758987 .git
+1795677015 .git/HEAD
+1795747791 .git/index
+1795746356 runs
+1795746418 runs/wokwi
+1795746418 runs/wokwi/final/commit_id.json
+1795746608 tt_submission/commit_id.json
+1795744798 src
+1795677191 tt
+9af891d94d250709b74026cdf4e9e0ffe7c9918d  -
+f921ec5809a87478f1569e8a4812c365990d415e65d2da6f0c0a270311dced9a  runs/wokwi/final/commit_id.json
+f921ec5809a87478f1569e8a4812c365990d415e65d2da6f0c0a270311dced9a  tt_submission/commit_id.json
+== bad targets / bad commit
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/prov has space
+mirror_sync: ERROR: MIRROR_DIR must not contain whitespace (tt_tool.py does not quote paths): /Users/samuelzhang/ttharden/prov has space
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh prov_rel
+mirror_sync: ERROR: MIRROR_DIR must be absolute: prov_rel
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/build_mirror
+mirror_sync: ERROR: MIRROR_DIR must not contain whitespace (tt_tool.py does not quote paths): /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/build_mirror
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh /Users/samuelzhang/ttharden/prov_link_to_repo/build_mirror
+mirror_sync: ERROR: MIRROR_DIR is inside the source repo: /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/build_mirror
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh --commit deadbeefdeadbeef /Users/samuelzhang/ttharden/prov_t_badrev
+mirror_sync: ERROR: not a commit in /Users/samuelzhang/Desktop/2B ECE/attention_head_gf: deadbeefdeadbeef
+### exit=2
+### RESULT PASS
+
+== dirty source tree (scratch clone with a space in its path)
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo /Users/samuelzhang/ttharden/prov_t_nonempty
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/prov_t_nonempty is not empty and not a git repo; give an empty or new directory
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: the repo working tree has uncommitted changes to build inputs:
+  src/project.v
+mirror_sync: ERROR: commit them, or pass --allow-dirty to build the working tree (the mirror is then marked NOT_A_CLEAN_COMMIT).
+### exit=2
+### RESULT PASS
+
+no mirror created on refusal: PASS
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: the repo working tree has uncommitted changes to build inputs:
+  src/project.v
+mirror_sync: ERROR: commit them, or pass --allow-dirty to build the working tree (the mirror is then marked NOT_A_CLEAN_COMMIT).
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: the repo working tree has uncommitted changes to build inputs:
+  src/stray.v
+mirror_sync: ERROR: commit them, or pass --allow-dirty to build the working tree (the mirror is then marked NOT_A_CLEAN_COMMIT).
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: the repo working tree has uncommitted changes to build inputs:
+  info.yaml
+mirror_sync: ERROR: commit them, or pass --allow-dirty to build the working tree (the mirror is then marked NOT_A_CLEAN_COMMIT).
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo --allow-dirty --commit HEAD~1 /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: ERROR: --allow-dirty overlays working-tree changes onto HEAD; it cannot be combined with --commit HEAD~1 (3dbdad1c526af2cc5412e4bc986e8eef70fcba98 != HEAD)
+### exit=2
+### RESULT PASS
+
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo --allow-dirty /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: WARNING: dirty build; see /Users/samuelzhang/ttharden/prov_t_dirty/NOT_A_CLEAN_COMMIT.txt
+mirror_sync: /Users/samuelzhang/ttharden/prov_t_dirty at 4f612203c12a16029f904ef6a5833282e92ff5d4 (DIRTY); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+next: cd /Users/samuelzhang/ttharden/prov_t_dirty && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden
+### exit=0
+### RESULT PASS
+
+dirty marker + overlay of src/info.yaml only: PASS
+NOT A CLEAN COMMIT BUILD
+This mirror is commit 4f612203c12a16029f904ef6a5833282e92ff5d4 PLUS uncommitted working-tree changes to build inputs,
+overlaid by pd_flow/scripts/mirror_sync.sh --allow-dirty at 2026-11-27T06:04:26Z from /Users/samuelzhang/ttharden/prov_src repo.
+runs/wokwi/final/commit_id.json will name 4f612203c12a16029f904ef6a5833282e92ff5d4, but the build does not match that commit.
+Overlaid paths (sha256 of the working-tree file, or DELETED):
+  85f06b1b415ea9e580d02fa581147bf05f1a4aeb7b9520aa4b57dee0884728cf  info.yaml
+  c754e48c54add43fe7fcea3b94050d19abe0b57142712ad16e208378183cacd3  src/project.v
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: /Users/samuelzhang/ttharden/prov_t_dirty at 4f612203c12a16029f904ef6a5833282e92ff5d4 (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+next: cd /Users/samuelzhang/ttharden/prov_t_dirty && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden
+### exit=0
+### RESULT PASS
+
+clean re-sync removes marker, tracked files == commit: PASS
+### $ mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo --commit HEAD~1 /Users/samuelzhang/ttharden/prov_t_dirty
+mirror_sync: /Users/samuelzhang/ttharden/prov_t_dirty at 3dbdad1c526af2cc5412e4bc986e8eef70fcba98 (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+next: cd /Users/samuelzhang/ttharden/prov_t_dirty && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden
+### exit=0
+### RESULT PASS
+
+--commit HEAD~1: PASS
+== --allow-protected override (fake HOME, so the real evidence is never a target)
+### $ mirror_sync.sh HOME=/Users/samuelzhang/ttharden/prov_fakehome /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/scripts/mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo /Users/samuelzhang/ttharden/prov_fakehome/ttharden/attention_head_gf
+mirror_sync: ERROR: /Users/samuelzhang/ttharden/prov_fakehome/ttharden/attention_head_gf is protected signoff evidence (shipped run or reference mirror). Pass --allow-protected to overwrite it on purpose.
+### exit=2
+### RESULT PASS
+
+nothing written without override: PASS
+### $ mirror_sync.sh HOME=/Users/samuelzhang/ttharden/prov_fakehome /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/scripts/mirror_sync.sh --repo /Users/samuelzhang/ttharden/prov_src repo --allow-protected /Users/samuelzhang/ttharden/prov_fakehome/ttharden/attention_head_gf
+mirror_sync: /Users/samuelzhang/ttharden/prov_fakehome/ttharden/attention_head_gf at 4f612203c12a16029f904ef6a5833282e92ff5d4 (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+next: cd /Users/samuelzhang/ttharden/prov_fakehome/ttharden/attention_head_gf && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden
+### exit=0
+### RESULT PASS
+
+override recorded in MIRROR_SYNC.txt: PASS
+TOTAL: 32 pass, 0 fail

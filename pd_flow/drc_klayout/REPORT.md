@@ -56,8 +56,8 @@ placement replay.
 
 ## Evidence that the runs checked real geometry (candidate)
 - **Rules executed:**
-  - A main: 906 rules/decks executed, 739 rule categories, 33.6 s.
-  - A antenna: 37 rules (poly2, contact, metal1 to metaltop, via1 to via5).
+  - A main: 743 rules executed (734 distinct names) in 163 decks, 739 rule categories in the report, 33.6 s.
+  - A antenna: 24 rules in 13 decks (poly2, contact, metal1 to metaltop, via1 to via5).
   - B main: 558 rules, 651 categories, 23.3 s.
   - B antenna: ANT.1, ANT.8 and ANT.16_ii (ANT.2 to ANT.12).
 - **Polygons logged:** comp 6358, poly2 10628, nwell/nplus/dualgate/v5_xtor 2958, pplus 3384, contact 36297,

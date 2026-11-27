@@ -1,0 +1,64 @@
+== draft1_arm64_clean_harden  (/Users/samuelzhang/ttharden/kdrc_local/runs/wokwi/63-klayout-drc, step runtime 00:00:34.288)
+tt_precheck_drc: deck/: 47 files match deck.sha256
+tt_precheck_drc: pmap not found: using the VmHWM stand-in for the deck log
+tt_precheck_drc: KLayout GF180MCU DRC: pass; 739 rule categories; 27.9 s; deck-logged peak memory 461 MiB
+tt_precheck_drc: Antenna check: pass; 24 rule categories; 5.0 s; deck-logged peak memory 425 MiB
+tt_precheck_drc: 763 rule categories, 0 violation(s) -> /Users/samuelzhang/ttharden/kdrc_local/runs/wokwi/63-klayout-drc/reports/drc.klayout.lyrdb
+%OL_METRIC_I klayout__drc_error__count 0
+== draft1_arm64_negctl  (/Users/samuelzhang/ttharden/kdrc_local/runs/negctl/01-klayout-drc, step runtime 00:00:34.154)
+tt_precheck_drc: deck/: 47 files match deck.sha256
+tt_precheck_drc: pmap not found: using the VmHWM stand-in for the deck log
+tt_precheck_drc: KLayout GF180MCU DRC: FAIL, 4 DRC violations; 739 rule categories; 28.0 s; deck-logged peak memory 460 MiB
+tt_precheck_drc:   DF.14_LV: 1
+tt_precheck_drc:   M1.2a: 1
+tt_precheck_drc:   M2.1: 1
+tt_precheck_drc:   PL.1_LV: 1
+tt_precheck_drc: Antenna check: FAIL, 1 DRC violations; 24 rule categories; 4.7 s; deck-logged peak memory 425 MiB
+tt_precheck_drc:   ANT.1: 1
+tt_precheck_drc: 763 rule categories, 5 violation(s) -> /Users/samuelzhang/ttharden/kdrc_local/runs/negctl/01-klayout-drc/reports/drc.klayout.lyrdb
+%OL_METRIC_I klayout__drc_error__count 5
+== final_arm64_clean_harden_run1  (/Users/samuelzhang/ttharden/kdrc_ci/runs/wokwi/63-klayout-drc, step runtime 00:00:36.943)
+tt_precheck_drc: deck/: 47 files match deck.sha256
+tt_precheck_drc: pmap not found: using the VmHWM stand-in for the deck log
+tt_precheck_drc: KLayout GF180MCU DRC: pass; 739 rule categories; 30.6 s; deck-logged peak memory 457 MiB
+tt_precheck_drc: Antenna check: pass; 24 rule categories; 4.9 s; deck-logged peak memory 425 MiB
+tt_precheck_drc: 763 rule categories, 0 violation(s) -> /Users/samuelzhang/ttharden/kdrc_ci/runs/wokwi/63-klayout-drc/reports/drc.klayout.lyrdb
+%OL_METRIC_I klayout__drc_error__count 0
+== final_arm64_clean_harden_run2  (/Users/samuelzhang/ttharden/kdrc_ci2/runs/wokwi/63-klayout-drc, step runtime 00:00:34.735)
+tt_precheck_drc: deck/: 47 files match deck.sha256
+tt_precheck_drc: pmap not found: using the VmHWM stand-in for the deck log
+tt_precheck_drc: KLayout GF180MCU DRC: pass; 739 rule categories; 28.5 s; deck-logged peak memory 464 MiB
+tt_precheck_drc: Antenna check: pass; 24 rule categories; 4.8 s; deck-logged peak memory 425 MiB
+tt_precheck_drc: 763 rule categories, 0 violation(s) -> /Users/samuelzhang/ttharden/kdrc_ci2/runs/wokwi/63-klayout-drc/reports/drc.klayout.lyrdb
+%OL_METRIC_I klayout__drc_error__count 0
+== final_arm64_negctl  (/Users/samuelzhang/ttharden/kdrc_ci2/runs/arm64_negctl/01-klayout-drc, step runtime 00:00:33.990)
+tt_precheck_drc: deck/: 47 files match deck.sha256
+tt_precheck_drc: pmap not found: using the VmHWM stand-in for the deck log
+tt_precheck_drc: KLayout GF180MCU DRC: FAIL, 4 DRC violations; 739 rule categories; 27.8 s; deck-logged peak memory 460 MiB
+tt_precheck_drc:   DF.14_LV: 1
+tt_precheck_drc:   M1.2a: 1
+tt_precheck_drc:   M2.1: 1
+tt_precheck_drc:   PL.1_LV: 1
+tt_precheck_drc: Antenna check: FAIL, 1 DRC violations; 24 rule categories; 4.7 s; deck-logged peak memory 425 MiB
+tt_precheck_drc:   ANT.1: 1
+tt_precheck_drc: 763 rule categories, 5 violation(s) -> /Users/samuelzhang/ttharden/kdrc_ci2/runs/arm64_negctl/01-klayout-drc/reports/drc.klayout.lyrdb
+%OL_METRIC_I klayout__drc_error__count 5
+== final_amd64_clean  (/Users/samuelzhang/ttharden/kdrc_ci2/runs/amd64_clean/01-klayout-drc, step runtime 00:02:29.608)
+tt_precheck_drc: deck/: 47 files match deck.sha256
+tt_precheck_drc: pmap not found: using the VmHWM stand-in for the deck log
+tt_precheck_drc: KLayout GF180MCU DRC: pass; 739 rule categories; 119.4 s; deck-logged peak memory 879 MiB
+tt_precheck_drc: Antenna check: pass; 24 rule categories; 22.7 s; deck-logged peak memory 835 MiB
+tt_precheck_drc: 763 rule categories, 0 violation(s) -> /Users/samuelzhang/ttharden/kdrc_ci2/runs/amd64_clean/01-klayout-drc/reports/drc.klayout.lyrdb
+%OL_METRIC_I klayout__drc_error__count 0
+== final_amd64_negctl  (/Users/samuelzhang/ttharden/kdrc_ci2/runs/amd64_negctl/01-klayout-drc, step runtime 00:02:32.978)
+tt_precheck_drc: deck/: 47 files match deck.sha256
+tt_precheck_drc: pmap not found: using the VmHWM stand-in for the deck log
+tt_precheck_drc: KLayout GF180MCU DRC: FAIL, 4 DRC violations; 739 rule categories; 122.7 s; deck-logged peak memory 883 MiB
+tt_precheck_drc:   DF.14_LV: 1
+tt_precheck_drc:   M1.2a: 1
+tt_precheck_drc:   M2.1: 1
+tt_precheck_drc:   PL.1_LV: 1
+tt_precheck_drc: Antenna check: FAIL, 1 DRC violations; 24 rule categories; 22.9 s; deck-logged peak memory 836 MiB
+tt_precheck_drc:   ANT.1: 1
+tt_precheck_drc: 763 rule categories, 5 violation(s) -> /Users/samuelzhang/ttharden/kdrc_ci2/runs/amd64_negctl/01-klayout-drc/reports/drc.klayout.lyrdb
+%OL_METRIC_I klayout__drc_error__count 5

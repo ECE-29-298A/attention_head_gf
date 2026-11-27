@@ -1,0 +1,11 @@
+sh: line 1: pmap: command not found
+ERROR: In /Users/samuelzhang/ttharden/kdrc_ci2/src/klayout_drc/deck/gf180mcu.drc: undefined method `strip' for nil
+ERROR: NoMethodError: undefined method `strip' for nil in Executable::execute
+  /Users/samuelzhang/ttharden/kdrc_ci2/src/klayout_drc/deck/gf180mcu.drc:53:in `block in execute'
+  /nix/store/i0xnm8x2i61kgdazgc2vha52mm6h5awq-ruby-3.3.10/lib/ruby/3.3.0/logger.rb:745:in `format_message'
+  /nix/store/i0xnm8x2i61kgdazgc2vha52mm6h5awq-ruby-3.3.10/lib/ruby/3.3.0/logger.rb:668:in `add'
+  /nix/store/i0xnm8x2i61kgdazgc2vha52mm6h5awq-ruby-3.3.10/lib/ruby/3.3.0/logger.rb:697:in `info'
+  /Users/samuelzhang/ttharden/kdrc_ci2/src/klayout_drc/deck/gf180mcu.drc:60:in `execute'
+  :/built-in-macros/drc_interpreters.lym:31:in `instance_eval'
+  :/built-in-macros/drc_interpreters.lym:31:in `execute'
+klayout exit status 1

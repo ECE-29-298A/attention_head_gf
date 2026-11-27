@@ -1,0 +1,30 @@
+--- a/src/config.json
++++ b/src/config.json
+@@ -54,8 +54,10 @@
+   "//": "This file keeps only oai33_2. -564 um2 (synthesis -312, repair buffers -184, CTS -92, sizing +24).",
+   "PNR_EXCLUDED_CELL_FILE": "dir::pnr_exclude_md.cells",
+ 
+-  "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in 17 clusters of <= 20 sinks, clkbuf_8 root,",
++  "//": "Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in clusters of <= 16 sinks, clkbuf_8 root,",
+   "//": "instead of clkbuf_8 sinks and clkbuf_16 root/trunk. -676 um2; ff hold WNS +0.109 -> +0.058 ns.",
++  "//": "CTS caps the sink cluster size at the SDC max fanout, so CTS_SINK_CLUSTERING_SIZE 20 acts as 16",
++  "//": "(MAX_FANOUT_CONSTRAINT): 314 sinks in 20 clusters, 23 clock buffers. h2 had fanout 20: 17 clusters of <= 20.",
+   "CTS_CLK_BUFFERS": ["gf180mcu_fd_sc_mcu7t5v0__clkbuf_4"],
+   "CTS_ROOT_BUFFER": "gf180mcu_fd_sc_mcu7t5v0__clkbuf_8",
+   "CTS_SINK_CLUSTERING_SIZE": 20,
+@@ -76,6 +78,15 @@
+   "//": "https://tinytapeout.com/faq/#how-can-i-map-an-additional-external-clock-to-one-of-the-gpios",
+   "CLOCK_PORT": "clk",
+ 
++  "//": "Signoff checkers (pd_flow/postsignoff/flow_gate). A violation fails the harden only at the corners",
++  "//": "listed in the checker's *_VIOLATION_CORNERS; at any other corner LibreLane only warns.",
++  "//": "Max cap: the LibreLane default lists no corner (warn only). * fails on any corner (D13: max cap 0).",
++  "MAX_CAP_VIOLATION_CORNERS": ["*"],
++  "//": "Setup: the default falls back to TIMING_VIOLATION_CORNERS, *tt* (typical corners only). * fails on",
++  "//": "any of the 9 corners (D6: setup WNS >= 0 everywhere). Hold already defaults to * (all corners, D6).",
++  "SETUP_VIOLATION_CORNERS": ["*"],
++  "//": "Max slew stays at the default (no corner, warn only): slow-corner slew is waived (D15).",
++
+   "//": "Configuration docs: https://librelane.readthedocs.io/en/latest/reference/configuration.html",
+ 
+   "//": "!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!",

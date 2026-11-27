@@ -1,0 +1,7 @@
+PASS  deck/: 47 files match deck.sha256
+PASS  deck/: no files outside deck.sha256
+PASS  tt_precheck_drc.rb names open_pdks e8daeda73ca8f5814dbc0b11d1d05802251a3750
+PASS  deck/ == /Users/samuelzhang/ttharden/md_pdk_tt/ciel/gf180mcu/versions/e8daeda73ca8f5814dbc0b11d1d05802251a3750/gf180mcuD/libs.tech/klayout/tech/drc (minus README.md, testing/)
+PASS  tt-gds-action/precheck@ttgf26c pins gf180mcuD open_pdks e8daeda73ca8f5814dbc0b11d1d05802251a3750
+PASS  tt-support-tools main (21568ef7dc774bfadfd3ff6793f36f8437d088b2): precheck.py runs gf180mcu.drc with the same switches
+verify_deck: OK
