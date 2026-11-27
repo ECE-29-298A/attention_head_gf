@@ -1,0 +1,16 @@
+candidate.gds: extent 346.64 x 160.72 um = 55712.0 um2
+  Poly2 30/0 (PL.8 >=14%)       29.02 %
+  Metal1 34/0 (M1.4 >30%)       37.15 %
+  Metal2 36/0 (M2.4)            12.08 %
+  Metal3 42/0 (M3.4)            12.96 %
+  Metal4 46/0 (M4.4)             8.58 %
+  Metal5 81/0 (M5.4)             0.00 %
+  MetalTop 53/0 (MT.3)           0.00 %
+baseline.gds: extent 346.64 x 160.72 um = 55712.0 um2
+  Poly2 30/0 (PL.8 >=14%)       28.86 %
+  Metal1 34/0 (M1.4 >30%)       37.42 %
+  Metal2 36/0 (M2.4)            13.46 %
+  Metal3 42/0 (M3.4)            14.19 %
+  Metal4 46/0 (M4.4)             9.32 %
+  Metal5 81/0 (M5.4)             0.00 %
+  MetalTop 53/0 (MT.3)           0.00 %
