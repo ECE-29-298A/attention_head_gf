@@ -292,6 +292,11 @@ the freeze.py re-run (analysis/r3_checks/generator/) is check 10c.
 14. Area (required change 12): netlist_diff.py <REF> <run>: RECONCILED, +248.0576 from the netlist against the
     metric +248.1 (synthesis identical; 36 resized; clock tree +4.3904; the max_length and wire repair
     buffers removed).
+>>> SUPERSEDED (physical gate; marked by the orchestrator): the fallback in check 15 below ("at least A1, A2 with the cap
+    margin, A4/A5, A13, step parity") is incomplete. Binding version (verifier, stage 4 required change 2, restated in
+    waived_verify/stage5/review.txt): if CI's timestamp-free GDS hash is not 2b6f65fe..., run checks 3-14 on CI's run directory, including the
+    step-32 pin of check 10; if CI's nl or pnl differs, also A7 (EQY with its negative control) and A9; accept only if
+    all pass; if CI's run directory is not available in full, revert.
 15. First real TT CI build of the implementation commit, a hard gate (required change 6): CI's harden must exit
     0, and its timestamp-free GDS hash must equal
     2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf (pd_flow/postsignoff/flow_gate/scripts/

@@ -1,0 +1,13 @@
+PASS  input REF step 35 DEF
+PASS  input REF step 32 DEF
+PASS  input candidate step-32 DEF (p_r3a probe)
+PASS  freeze_args.json
+PASS  freeze.py
+PASS  defnets.py
+PASS  pdlib.py (working tree, imported)
+freeze.py rc=0
+PASS  manual_global_placements.json byte-identical
+PASS  macro_placement.cfg byte-identical
+PASS  placement.json byte-identical
+PASS  freeze_report.json byte-identical
+GENERATOR: PASS

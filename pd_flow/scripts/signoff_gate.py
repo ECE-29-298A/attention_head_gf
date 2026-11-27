@@ -11,12 +11,14 @@ Reads <run_dir>/final/metrics.json (the metric names of pd_flow/final_assembly/s
   route-drc, magic-drc, illegal-overlap, lvs, antenna (nets, pins, route)   all 0       (D6)
   klayout-drc  klayout__drc_error__count = 0: the in-flow KLayout DRC with Tiny Tapeout's precheck deck
                (src/klayout_drc, KLAYOUT_DRC_RUNSET)                                     (D14)
-  slew-band    design__max_slew_violation__count   <= 381 at every corner and overall   (D2 band; D15 waiver)
-  fanout-band  design__max_fanout_violation__count <= 11  at every corner and overall   (D2 band)
+  slew-band    design__max_slew_violation__count   = 0 at every corner and overall      (D15)
+  fanout-band  design__max_fanout_violation__count = 0 at every corner and overall
   tt-precheck  only with --precheck DIR (a tt_precheck.sh out_dir): results.xml has N testcases (default 12),
                none failed, errored or skipped; results.md has no failure mark; gds.sha256 matches this run's
                final GDS, so the precheck belongs to this layout.
-A metric that is missing counts as a failure. The waived slew is still gated: it must not leave the D2 band.
+A metric that is missing counts as a failure. Slew and fanout default to zero since the slew fix (the shipped
+layout has none at any corner). --slew-band N and --fanout-band N allow up to N; they exist to judge runs made
+before the fix, which were accepted inside the D2 band (381 slew, 11 fanout).
 A run made before the in-flow KLayout DRC was enabled has no klayout__drc_error__count and fails klayout-drc.
 
 Exit status: 0 = every check passed, 1 = at least one check failed, 2 = usage error or unreadable run.
@@ -40,7 +42,7 @@ ZERO_METRICS = [  # (check name, [metric names that must all be 0])
     ('antenna', ['antenna__violating__nets', 'antenna__violating__pins', 'route__antenna_violation__count']),
     ('klayout-drc', ['klayout__drc_error__count']),
 ]
-SLEW_BAND, FANOUT_BAND, PRECHECK_TESTS = 381, 11, 12  # D2 baseline band (PROGRESS.md D2/D6); TT precheck gf180mcuD
+SLEW_BAND, FANOUT_BAND, PRECHECK_TESTS = 0, 0, 12  # zero slew and fanout (PROGRESS.md D15); TT precheck gf180mcuD
 
 
 def is_num(v):

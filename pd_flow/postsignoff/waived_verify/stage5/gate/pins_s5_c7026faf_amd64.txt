@@ -1,0 +1,75 @@
+run    /Users/samuelzhang/ttharden/orch_7026faf_amd64/runs/wokwi
+mirror /Users/samuelzhang/ttharden/orch_7026faf_amd64
+commit 7026faf
+PASS  check0 src/config.json  98d7c357d0276a80
+PASS  check0 src/w1_pnr.sdc  9c6ef1228ebed493
+PASS  check0 src/w1_signoff.sdc  34c8f331c366db51
+PASS  layout nl  faee98438c14315d
+PASS  layout pnl  39e40bccf5b20b9f
+PASS  layout def  ca68f66f6c46ab66
+PASS  layout odb  a04a0edb51591ed0
+PASS  layout gds_notime  2b6f65fe97a2d3d6
+PASS  layout spef_nodate_max  b74f76b937893b97
+PASS  layout spef_nodate_nom  792333d3330a2e7d
+PASS  layout spef_nodate_min  b3bc973b8dd56423
+PASS  reference metrics file  4af84cf871ef7adc
+PASS  metrics (312 keys, no exemption)  equal
+PASS  step-32 DEF  dd4683e6f65f76d9
+PASS  tool stage4/tools/check_mgp_handoff.py  ab60ccba99b6e00a
+PASS  tool stage4/tools/diff_signoff_config.py  af6567c4bfccb496
+PASS  tool stage4/tools/step_parity.py  9a1d1611f2b18352
+PASS  tool stage4/tools/cap_margin.py  8e2c25efd447abfd
+PASS  tool stage4/tools/warning_census.py  7222e2d94636379d
+PASS  tool stage4/tools/check_independent_sta.py  eca5413dd1976e2a
+PASS  tool stage4/tools/sta_spef.tcl  98eec4bb203718d8
+PASS  tool stage4/tools/run_sta_spef.sh  55b0ea5dc4350c92
+PASS  tool stage4/tools/gate_physical.sh  9f37b9b3ba940881
+PASS  tool stage4/tools/gl_test.sh  154a3414666d3de5
+PASS  tool stage4/tools/eqy_check.sh  ff386d68494d3923
+PASS  tool stage4/tools/netlist_diff.py  97dddb2eb6fdc169
+PASS  tool stage4/tools/check_w3.py  f5bfd5a9dbbbf7fe
+PASS  tool stage4/tools/check_drv_reports.py  875a56fee411cf57
+PASS  tool stage4/tools/wvlib.py  e5296f0e75a539d9
+PASS  tool stage4/tools/ref_base.sdc  34c8f331c366db51
+PASS  tool stage4/tools/ref_sdc_env.tcl  58ab35381848f26c
+PASS  copy vtools_r3/check_mgp_handoff.py = mine  ab60ccba99b6e00a
+PASS  copy vtools_r3/diff_signoff_config.py = mine  af6567c4bfccb496
+PASS  copy vtools_r3/step_parity.py = mine  9a1d1611f2b18352
+PASS  copy vtools_r3/cap_margin.py = mine  8e2c25efd447abfd
+PASS  copy vtools_r3/warning_census.py = mine  7222e2d94636379d
+PASS  copy vtools_r3/check_independent_sta.py = mine  eca5413dd1976e2a
+PASS  copy vtools_r3/sta_spef.tcl = mine  98eec4bb203718d8
+PASS  copy vtools_r3/run_sta_spef.sh = mine (after wv_vt3_ -> wvv_)  55b0ea5dc4350c92
+PASS  copy vtools_r3/gate_physical.sh = mine (after wv_vt3_ -> wvv_)  9f37b9b3ba940881
+PASS  copy vtools_r3/gl_test.sh = mine (after wv_vt3_ -> wvv_)  154a3414666d3de5
+PASS  copy vtools_r3/eqy_check.sh = mine  ff386d68494d3923
+PASS  copy vtools_r3/netlist_diff.py = mine  97dddb2eb6fdc169
+PASS  copy vtools_r3/check_w3.py = mine  f5bfd5a9dbbbf7fe
+PASS  copy vtools_r3/check_drv_reports.py = mine  875a56fee411cf57
+PASS  copy vtools_r3/wvlib.py = mine  e5296f0e75a539d9
+PASS  copy vtools_r3/ref_base.sdc = mine  34c8f331c366db51
+PASS  copy vtools_r3/ref_sdc_env.tcl = mine  58ab35381848f26c
+PASS  repo script pd_flow/postsignoff/flow_gate/scripts/gds_notime_sha.py  828751178e74ac10
+PASS  repo script pd_flow/scripts/signoff_gate.py  c72bff6ad6b6d8f0
+PASS  repo script pd_flow/scripts/tt_precheck.sh  ef529d53a6f4ddf8
+PASS  repo script pd_flow/final_assembly/eqy_chip/run_chip_equiv.sh  36c107dd4ae7d156
+PASS  committed src/config.json  98d7c357d0276a80
+PASS  committed src/w1_pnr.sdc  9c6ef1228ebed493
+PASS  committed src/w1_signoff.sdc  34c8f331c366db51
+PASS  committed pd_flow/postsignoff/waived/scripts/vtools_r3/check_mgp_handoff.py  ab60ccba99b6e00a
+PASS  committed pd_flow/postsignoff/waived/scripts/tetris/freeze.py  2973c52c251b1eb0
+PASS  committed pd_flow/postsignoff/waived/scripts/tetris/defnets.py  77bae7100e8a67f6
+PASS  committed pd_flow/chip_partition_b/tools/pdlib.py  39c52c316d296c3e
+PASS  committed pd_flow/postsignoff/waived/placements/fz_r3d/freeze_args.json  11f850020dd0d5a4
+PASS  committed pd_flow/postsignoff/waived/placements/fz_r3d/freeze_report.json  9684767138d9aa47
+PASS  committed pd_flow/postsignoff/waived/placements/fz_r3d/macro_placement.cfg  2a2fd518e88343d4
+PASS  committed pd_flow/postsignoff/waived/placements/fz_r3d/manual_global_placements.json  f639d2b3bed8a7e7
+PASS  committed pd_flow/postsignoff/waived/placements/fz_r3d/placement.json  eb95d98703a46c19
+PASS  committed pd_flow/postsignoff/flow_gate/scripts/gds_notime_sha.py  828751178e74ac10
+FAIL  committed pd_flow/scripts/signoff_gate.py  expected c72bff6ad6b6d8f0 got 60ae3dc31f079ff4b7020314c08a2e608285913dab0c07e6653eb2e8163d81ac
+PASS  committed pd_flow/scripts/tt_precheck.sh  ef529d53a6f4ddf8
+PASS  committed pd_flow/final_assembly/eqy_chip/run_chip_equiv.sh  36c107dd4ae7d156
+PASS  committed pd_flow/postsignoff/waived/plan/PLAN_round2.txt (present)
+PASS  committed pd_flow/postsignoff/waived/plan/PLAN_round3.txt (present)
+PASS  build inputs changed since 7b53fea  src/config.json 
+PINS: FAIL

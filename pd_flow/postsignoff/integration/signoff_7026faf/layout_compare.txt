@@ -1,0 +1,15 @@
+final/nl/tt_um_attention_head_gf.nl.v arm64=faee98438c14315d amd64=faee98438c14315d SAME
+final/pnl/tt_um_attention_head_gf.pnl.v arm64=39e40bccf5b20b9f amd64=39e40bccf5b20b9f SAME
+final/def/tt_um_attention_head_gf.def arm64=ca68f66f6c46ab66 amd64=ca68f66f6c46ab66 SAME
+final/odb/tt_um_attention_head_gf.odb arm64=a04a0edb51591ed0 amd64=a04a0edb51591ed0 SAME
+2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf  162573  68  /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi/final/gds/tt_um_attention_head_gf.gds
+2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf  162573  68  /Users/samuelzhang/ttharden/orch_7026faf_amd64/runs/wokwi/final/gds/tt_um_attention_head_gf.gds
+c12a48b6b36593e9d94cee10522fc7d1b9a2c5a8d09c1d805f1a0c0541326a68  /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi/final/gds/tt_um_attention_head_gf.gds
+metrics: 312 keys arm64, 312 keys amd64, 0 differ: []
+  design__instance__area__stdcell = 43544
+  design__max_slew_violation__count = 0
+  design__max_cap_violation__count = 0
+  design__max_fanout_violation__count = 0
+  timing__setup__ws = 41.29001613043078
+  timing__hold__ws = 0.11636936188486564
+  klayout__drc_error__count = 0

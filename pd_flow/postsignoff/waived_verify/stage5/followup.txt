@@ -1,0 +1,184 @@
+STAGE 5 FOLLOW-UP: THE UNCOMMITTED SCRIPT CHANGES AND THE DOCS THAT CITE ME
+==========================================================================
+Verifier: agent 5. Date 2026-11-27. Repo on physical-design at 7026faf; the files reviewed are the working
+tree's, uncommitted. I changed none of them. I wrote only under stage5/ (gate/, gate_bands/, fail_open/, this
+file) and in ~/ttharden/wvv_gatectl_1, wvv_expctl_1 and wvv_pinsctl_1. I did not use the coordinator's
+controls (integration/gate_zero_bands/).
+
+
+VERDICTS
+--------
+1. pd_flow/scripts/signoff_gate.py, default bands 381/11 -> 0/0: ACCEPT.
+   - sha256 c72bff6ad6b6d8f0484961598f096619e3082ff91ce4f9a53d099de14a5a8094 (was 60ae3dc3...).
+   - It only tightens. Apart from the module docstring, the two syntax trees differ in exactly one statement:
+     SLEW_BAND, FANOUT_BAND, PRECHECK_TESTS = 381, 11, 12 -> 0, 0, 12.
+   - --slew-band and --fanout-band behave exactly as before. With both flags given, old and new give
+     byte-identical output and exit status on 4 real runs and under 4 flag sets. Each flag alone still
+     overrides only its own band.
+   - Without flags, every run the new version passes, the old one passes too.
+   - My own controls: 64 of 64 as expected (gate_bands/controls.txt).
+   - New pin: stage5/gate/pins_check.sh (sha256 a57b14b1...). See required change 1.
+2. pd_flow/postsignoff/integration/final_signoff.sh (+8 lines) and expect_compare.sh: ACCEPT as the record of
+   what produced signoff_7026faf/. Do not reuse them unchanged (required change 2).
+   - Both are byte-identical to ~/ttharden/orch_tools/. Their mtime is 07:32, and the run started at 09:53.
+   - My E1 reproduces signoff_7026faf/expect_compare.txt byte for byte.
+   - expect_compare.sh's comparisons fail closed: a missing file on one side or on both, a truncated or
+     non-GDS file, a missing SPEF, or a missing GDS tool all give DIFFERENT.
+   - Its exit status is kept: 1 on any DIFFERENT, recorded as rc= before the counts (F2).
+   - The new lines drop no exit status.
+   - What fails open or is not shown (fail_open/controls.txt):
+       E8  expect_compare.sh with no run argument: exit 0, no line.
+       E9  EXPECT = the run under test: SAME by construction; there is no guard.
+       F1  (old lines 47-50 of final_signoff.sh, in the file being committed) the arm64/amd64 view comparison
+           prints SAME when a view is missing from both builds (empty = empty).
+       F5  (old) final_signoff.sh exits 0 whatever failed; the step statuses exist only in SUMMARY.
+       F3  NOT SHOWN: an unset EXPECT leaves no line in SUMMARY.
+       F4  NOT SHOWN: the bands used (slew_band, FANOUT_BAND) are not in SUMMARY; only the gate's last line is.
+   - None of these was taken in signoff_7026faf:
+       - two runs were passed, and EXPECT = ~/ttharden/wv_r3p_r3d_arm/runs/wokwi;
+       - all views exist in both builds (E1; my stage-5 pins_check);
+       - both gate files show "= 0" for slew-band and fanout-band;
+       - SUMMARY has the identity line.
+   - Not fail-open, for the record: the committed final_signoff.sh calls ~/ttharden/orch_tools/expect_compare.sh,
+     not the copy next to it.
+3. Docs: the statements that misstate what I found or decided are listed under required change 3.
+
+
+REQUIRED CHANGES (numbered)
+---------------------------
+ 1. At any commit that contains the new signoff_gate.py, use stage5/gate/pins_check.sh, not stage4's.
+    - Changes from stage 4:
+        - the gate pin is c72bff6a...;
+        - with <commit>, the four repo scripts must also be committed at their pins;
+        - new --fallback option for check 15's fallback. It reports check 2 (8 views + 312 metrics) as INFO
+          instead of pinning it, and keeps check 0, the step-32 DEF, the tools, the repo scripts and the
+          commit checks pinned.
+    - Expected results:
+        - at the follow-up commit: PINS: PASS, 71 pins;
+        - at 7026faf it FAILs on exactly "committed pd_flow/scripts/signoff_gate.py", which is correct;
+        - stage4's copy now FAILs on exactly the gate in the working tree (the known FAIL).
+    - Fallback use: pins_check.sh --fallback <CI run dir> <clean mirror of the pushed commit> <pushed commit>.
+ 2. Before final_signoff.sh or expect_compare.sh is used again:
+    - F1: print SAME only if the hash is non-empty: [ -n "$a" ] && [ "$a" = "$x" ].
+    - E8/E9: expect_compare.sh refuses zero runs and refuses a run equal to EXPECT.
+    - F3/F4: SUMMARY records "identity not checked" when EXPECT is unset, and the bands passed to the gate.
+    - F5: the script exits non-zero if any recorded step failed. Otherwise SUMMARY must stay the only verdict.
+ 3. Doc misstatements (file: the statement -> what is right).
+    a. pd_flow/REPORT.md §10 ("every output equals the rehearsal's apart from GDS timestamps"), POSTSIGNOFF_PLAN.md
+       last section ("outputs equal to the rehearsal's apart from GDS timestamps"), and waived_verify/REPORT.md
+       stage table row 5 (same words).
+       Right: apart from the raw GDS hash (timestamps) and, on amd64, the thread numbers in the file names of
+       STAPostPNR's per-corner env dumps. waived_verify/REPORT.md lines 79-80 already say this.
+    b. The check-15 fallback is restated incompletely in four places:
+         - pd_flow/REPORT.md §10 "Open condition": "the verifier's checklist is re-run on CI's run directory and
+           accepted only if all of it passes; otherwise the commit is reverted";
+         - POSTSIGNOFF_PLAN.md: "run the verifier's checks 3 to 14 on CI's run directory (with equivalence and the
+           gate-level test if the netlist differs) and accept only if all pass; otherwise revert";
+         - waived_verify/REPORT.md condition 2: "the whole checklist is re-run on CI's run directory (with
+           equivalence and the gate-level test if the netlist differs)";
+         - waived/REPORT.md §7: "Check 15 stays open: the first real TT CI build must give the timestamp-free GDS
+           hash 2b6f65fe…".
+       Right (stage 4 required change 2):
+         - CI's harden must exit 0. REPORT.md §10 and waived/REPORT.md §7 omit this.
+         - If CI's timestamp-free GDS hash is not 2b6f65fe..., run checks 3-14 on CI's run directory. Not the
+           whole checklist: check 2 fails by construction in that case.
+         - Include the step-32 DEF pin dd4683e6... in check 10.
+         - Also run A7 and A9 if nl or pnl differs (faee9843... / 39e40bcc...).
+         - Accept only if all pass.
+         - If CI's run directory is not available in full, revert.
+       The PLAN_round3 marker states this correctly; see 3h.
+    c. waived/REPORT.md §7: "the binding one is in the verifier's stage-5 review and in pd_flow/REPORT.md section 10".
+       AGENT_CONTEXT.md: "the fallback if it does not is in REPORT.md section 10".
+       Right: the binding text is stage4/review.txt required change 2. It is restated in stage5/review.txt
+       (OPEN 1) and in the marker above check 15 of PLAN_round3.txt. REPORT.md §10 does not hold it (3b).
+    d. AGENT_CONTEXT.md: "so a result counts only if the layout is identical, view by view, to the accepted one".
+       Right: a build of the accepted inputs is the signed-off layout only if it is identical view by view.
+       A build that differs can still be accepted, but only by passing the check-15 fallback itself (3b). The
+       next sub-bullet refers to that fallback.
+    e. AGENT_CONTEXT.md: "The pins and the commands are in postsignoff/waived_verify/stage4/review.txt, sections
+       G and H".
+       Right once the gate change is committed: G and H, with stage5/gate/pins_check.sh in place of
+       stage4/gate/pins_check.sh (required change 1). The stage-4 copy FAILs at the new HEAD.
+    f. AGENT_CONTEXT.md: "an instance missing from the dictionary is placed by the tool silently".
+       Right: three cases are silent (stage 3, C2/C4/C5):
+         - a missing instance;
+         - a position finer than the grid, which is truncated;
+         - a wrong row orientation, which is applied as given.
+       An unknown name or a FIXED cell fails loudly.
+    g. pd_flow/REPORT.md §10 Margins: "A build that came out different and over a limit fails the harden; it
+       cannot ship a violation".
+       Right: the setup, hold, max-slew and max-cap checkers cover every corner, so such a build fails on
+       those limits (stage 3 change 6, stage 4 change 3). No flow step checks fanout; only signoff_gate.py
+       does, and CI does not run it. A build that differs is not signed off until 3b passes.
+    h. PLAN_round3.txt marker: "if CI's GDS hash differs".
+       Right: "if CI's timestamp-free GDS hash is not 2b6f65fe...". The raw hash always differs.
+    i. waived_verify/REPORT.md lines 48-49: "Its check A13 catches all three; the creator's own check did not".
+       Right: I read check_mgp.py; I did not run it on those cases (stage 3). What I found is that it is weaker
+       than A13 on three points:
+         - it reads the dictionary from the placement directory, not the one the run used;
+         - it checks legality only on the final DEF, which DPL and CTS always make legal;
+         - it reports moves only after the handoff.
+    j. waived_verify/REPORT.md line 12: "no warning added".
+       Right: no warning class added. The census accepts one more ORD-0039 line, from the new step
+       odb-manualglobalplacement (an existing class, 16 -> 17). It also accepts the removal of RSZ-0065 and of
+       6 warning.log lines. REPORT.md §10's "Warning classes added: none" is right.
+    Everything else in the listed passages matches my reviews: the verdicts, numbers, attributions and stage
+    table, PROGRESS.md F7, and the rest of the PLAN_round3 marker.
+
+
+EVIDENCE
+--------
+E1. Gate bands (gate_bands/controls.sh -> controls.txt; scratch ~/ttharden/wvv_gatectl_1).
+    Inputs:
+      - old = git show 7026faf:pd_flow/scripts/signoff_gate.py (60ae3dc3...);
+      - new = the working tree (c72bff6a...);
+      - both copied first. The working tree was re-hashed at the end: unchanged.
+    Syntax: 22 and 22 statements, 1 differs (the band tuple). The docstring's first line, which argparse uses,
+    is equal.
+    Real runs: orch_7026faf_arm64, orch_7026faf_amd64, REF orch_head_17808ff, orch_c4643b6_arm64.
+      - Under --slew-band/--fanout-band 0/0, 381/11, 381/0 and 0/11, old = new in output and rc.
+      - new without flags = old with 0/0; old without flags = new with 381/11.
+      - 7026faf builds: PASS without flags, old and new.
+      - REF and c4643b6 (124/111/87 slew violations): new without flags FAILs on slew-band only; old PASSes.
+      - With --precheck, new without flags = stage5/A4A5/<build>/signoff_gate.txt byte for byte (12/12 on
+        both). So my stage-5 A4/A5 result does not depend on the default.
+    Synthetic runs (copies of arm64's metrics with one value changed) at 1, 11, 12, overall-only, deleted (fanout)
+    and 1, 381, 382, overall-only, deleted (slew):
+      - every rc is as expected under old / new / new 381-11 / new 0-0 / new band 1;
+      - every failure is on the changed check only.
+    Usage errors exit 2 in both versions.
+E2. Fail-open (fail_open/controls.sh -> controls.txt; scratch ~/ttharden/wvv_expctl_1): 12 OK, 4 FAILS-OPEN
+    (E8, E9, F1, F5), 2 NOT-SHOWN (F3, F4).
+    - F1 runs lines 47-50 of final_signoff.sh verbatim on two empty run dirs.
+    - F3 to F5 are judged by reading the lines named.
+E3. Pins (gate/pins_tests.sh -> pins_tests.txt and pins_<test>.txt; scratch ~/ttharden/wvv_pinsctl_1). All as
+    expected:
+      s5 working tree, arm64 and amd64           PASS 52/52
+      s5 with commit 7026faf, both               FAIL, 70 PASS + exactly the committed gate (60ae3dc3)
+      s4 working tree, both (control)            FAIL, 51 PASS + exactly the repo-script gate (c72bff6a)
+      s5 --fallback, both                        PASS, 43 pinned + 9 INFO SAME; "nl and pnl equal the pins"
+      s5 --fallback on REF, 7026faf arm mirror   FAIL on exactly the step-32 DEF (b627f4bf...); A7/A9 note
+      s5 on a tree with the old / new gate       FAIL on exactly the gate / PASS 52/52
+    Script hashes: gate/followup_scripts_sha256.txt.
+E4. Docs: read against stage2/stage3/stage4/stage5 review.txt and stage1/analysis.txt.
+    Sources of the checked claims:
+      - EST-0026 x1001 on the 3rd GRT overflow iteration (stage 2 point 6);
+      - keep-F3 rejected "The owner asked to attempt every waived item" (stage 2 W3);
+      - 46.1 um2 (stage 3 item 5);
+      - t36 fanout24/Z 0.204261 pF (stage 3 E3);
+      - 22 of 25 CTS cells (stage 4 E4);
+      - IR drop not re-measured (stage 4 could-not-determine);
+      - the census (stage5/warnings/orch_7026faf_arm64.txt);
+      - "about 3x lower" wire cap (stage 1 W1);
+      - the check_mgp.py wording (stage 3 lines 144-149, 343, 460).
+
+
+WHAT I COULD NOT DETERMINE
+--------------------------
+- The PASS of stage5/gate/pins_check.sh in commit mode at the follow-up commit, which does not exist yet. Its
+  two new kinds of line are exercised:
+    - the committed-script lines PASS 3 of 4 and FAIL on the gate at 7026faf;
+    - the working-tree gate line PASSes and FAILs on the two test trees.
+- Whether anything outside the repo calls signoff_gate.py without flags on a pre-fix run. In the repo, only
+  final_signoff.sh (bands optional), my gate_physical.sh (explicit 0/0), the coordinator's gate_zero_bands
+  controls and the phase-1 control scripts (old runs, recorded at c4643b6) do; .github does not call it.

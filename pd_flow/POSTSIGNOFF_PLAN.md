@@ -1,10 +1,14 @@
 # Post-signoff fixes: scoping and agent plan (2026-11-26)
 
-**Status (2026-11-27 05:00 EST): phase 1 complete; phase 2 running.** All seven phase-1 agents have reported
-and been checked (table "Phase 1 results"). The patches of D, F and G are applied and committed with the
-evidence. B's gate-level test fix landed in the version its independent verifier approved
-(`postsignoff/gl_verify/gl_test_v2.patch`). Phase 2 is at its planning round (section "Phase 2"); phase 3
-follows (see "Queued phases").
+**Status (2026-11-27 10:10 EST): phases 1 and 2 complete; phase 3 next.**
+- **Phase 1:** all seven agents reported and were checked (table "Phase 1 results"). The patches of D, F and G
+  are applied and committed with the evidence. B's gate-level test fix landed in the version its independent
+  verifier approved (`postsignoff/gl_verify/gl_test_v2.patch`).
+- **Phase 2:** slew and the `RSZ-0065` warning are fixed in commit 7026faf (43,544.0 µm², +248.1; zero slew,
+  cap and fanout violations at all 9 corners). The verifier passed the physical gate on both architectures.
+  Density stays waived. Open condition: the first real TT CI build (section "Phase 2, implementation and
+  physical gate").
+- **Phase 3:** repo audit by two Fable agents, then the clean submission branch (see "Queued phases").
 
 ## Queued phases (user, 2026-11-27, while phase 1 was running)
 > "when this task is done, spawn 2 agents at opus 5.5 max to attempt to fix every waviered issue. For the slew
@@ -248,7 +252,8 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
 `postsignoff/waived_verify/stage3/review.txt`. Its own tools on both rehearsals of n03.
 - **n03: APPROVE WITH CHANGES.** Its whole checklist passes on the arm64 and amd64 rehearsals; the trial and
   both rehearsals are identical in every view and in all 312 metrics; behaviour unchanged (EQY, negative
-  control, gate-level test); "no warning added" confirmed over metrics, `warning.log` and every step log.
+  control, gate-level test); "no warning class added" confirmed over metrics, `warning.log` and every step
+  log (one more `ORD-0039` line, from the placement step that now runs).
 - **Placement handoff: accepted under the verifier's own checks.** Measured on single-step re-runs: an unknown
   name or a fixed cell in the dictionary fails the harden; an instance missing from the dictionary, a position
   finer than the grid and a wrong row orientation are applied **silently**. Its new check (A13) catches the
@@ -275,7 +280,7 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
   toward its driver instead passes at **+248.1 (r3d)**, the final candidate.
 - **r3d:** 43,544.0 µm² (+0.57 %). Slew, cap and fanout 0 at all 9 corners. Worst slew 2.9148 ns (85 ps
   margin); worst cap ratio 0.9776 (`fanout24/Z`, 0.1955 of 0.2 pF, 4.5 fF margin); setup 41.290 ns, hold
-  0.1164 ns. 33 P&R-only loads, 1,351 placed cells. No warning added; `RSZ-0065` removed.
+  0.1164 ns. 33 P&R-only loads, 1,351 placed cells. No warning class added; `RSZ-0065` removed.
   `postsignoff/waived/plan/PLAN_round3.txt`, patch `plan/proposed_r3/final_r3d/final_r3d.patch`.
 - **Verifier, stage 4** (`postsignoff/waived_verify/stage4/review.txt`): **close the planning gate, approve
   with changes.** Its full checklist passes on both rehearsals with r3d's pins, its controls fail as they
@@ -289,3 +294,51 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
   identical build.
 - **Implementation:** the exact patch applied on a temporary local branch `w1-impl` with the two agents'
   workspaces; `physical-design` moves to it only if the physical gate passes.
+
+### Phase 2, implementation and physical gate (10:05)
+- **Commit 7026faf** (first on a temporary branch `w1-impl`): the exact patch, `git apply` without whitespace
+  fixing, plus the two agents' workspaces. Raw trial logs (`trials/*/harden.log`, `probe.log`) stay on disk,
+  ignored.
+- **Orchestrator's acceptance** (`postsignoff/integration/signoff_7026faf/`, script `final_signoff.sh` with
+  `FANOUT_BAND=0`, slew band 0 and `EXPECT=` the arm64 rehearsal):
+  - harden rc 0 on arm64 and on CI's amd64 image; netlist, powered netlist, DEF, ODB, timestamp-free GDS
+    (`2b6f65fe…`) and all 312 metrics equal between the two;
+  - 16 of 16 layout views equal to the rehearsal (`expect_compare.sh`);
+  - TT precheck rc 0; gate 12/12 with zero bands; chip EQY PASS, negative control FAIL; gate-level test 3
+    pass, 1 skip; regression suites 6 of 6.
+- **Verifier, stage 5** (`postsignoff/waived_verify/stage5/review.txt`): **physical gate PASS on both
+  builds.** Its section-H checklist with its own tools; pin check 67 of 67 on each; outputs equal to the
+  rehearsal's apart from the raw GDS hash (timestamps) and, on amd64, the thread numbers in the file names
+  of one step's per-corner environment dumps. It asked for the review page to be committed and pointed out
+  the incomplete CI fallback in the creator's round-3 plan (now marked there).
+- **Verifier, follow-up** (`postsignoff/waived_verify/stage5/followup.txt`), on the uncommitted follow-up:
+  - gate defaults 0/0: **accepted** (only the defaults change; its own 64 controls). From this commit on its
+    pin check is `stage5/gate/pins_check.sh`, which pins the new gate and has a `--fallback` mode;
+  - `final_signoff.sh` and `expect_compare.sh`: **accepted as the record of what ran; not to be reused
+    unchanged.** Four paths fail open (none was taken in this run): a view missing from both builds compares
+    as SAME, no run argument, `EXPECT` equal to the run under test, and an exit status of 0 whatever failed;
+  - ten statements in my write-ups corrected before the commit.
+- **Branch:** `physical-design` fast-forwarded to 7026faf, `w1-impl` deleted. Local only.
+- **Follow-up commit:**
+  - `scripts/signoff_gate.py` defaults to zero slew and zero fanout violations. Controls:
+    `postsignoff/integration/gate_zero_bands/` (the new run passes; the previous signed-off run fails by
+    default and passes with `--slew-band 381 --fanout-band 11`; six single-fault copies fail on the changed
+    metric only). The phase-1 control scripts in `postsignoff/flow_gate/scripts/` were recorded with the old
+    defaults; they reproduce at commit c4643b6.
+  - the two phase reports, the verifier's stage 5, the acceptance evidence, `final_signoff.sh` and
+    `expect_compare.sh` as run, the review page `review_artifacts/slew_fix_r3d.html` (private artifact
+    https://claude.ai/artifact/Rk7eWafJ4TnfLiz5T7PAkd), and the updates to `REPORT.md` (section 10),
+    `PROGRESS.md` (F7) and `AGENT_CONTEXT.md`.
+- **Open condition (verifier's check 15):** the first real TT CI build of the pushed commit must exit 0 and
+  give the timestamp-free GDS hash `2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf`. If the
+  hash is anything else, that GDS is not signed off (binding text: `stage4/review.txt`, required change 2):
+  - run the verifier's checks 3 to 14 on CI's run directory, including the step-32 DEF pin `dd4683e6…` in
+    check 10 (`stage5/gate/pins_check.sh --fallback`);
+  - if CI's netlist or powered netlist differs from `faee9843…` / `39e40bcc…`, also run A7 (equivalence
+    with its negative control) and A9 (gate-level test);
+  - accept only if all pass; if CI's run directory is not available in full, revert.
+  Pushing is the user's call.
+- **Kept outside the repo, needed to reproduce:** `~/ttharden/orch_head_17808ff` and `~/ttharden/wv_p_r3a`
+  (generator inputs), `~/ttharden/orch_7026faf_arm64` and `_amd64` (the accepted builds),
+  `~/ttharden/wv_r3p_r3d_arm` and `_amd` (rehearsals), `~/ttharden/orch_c4643b6_arm64` (previous layout).
+

@@ -2,7 +2,8 @@
 
 - Current module: 2 max_reg (module 1 ripple_add COMPLETE, `modules/ripple_add/REPORT.md`)
 - Phase: FINAL ASSEMBLY DONE (3dbdad1). Signoff 43,295.9 um2 (-7.53%), cap 0, KLayout DRC clean on final GDS, TT precheck 12/12, chip EQY PASS. Review page: https://claude.ai/artifact/9RzCmkTox6NV165Q66Xpje. Open: D15 zero slew (deferred by user).
-- Post-signoff work (2026-11-27): plan and live status in `POSTSIGNOFF_PLAN.md`; evidence in `postsignoff/`. Phase 1 (fix what the log review found) is applied in full: the gate-level test fix landed after its independent verification. Phase 2 (waived items, D15 slew first) is running; phase 3 (repo audit, clean submission branch) follows.
+- **Current layout (2026-11-27, commit 7026faf): 43,544.0 um2 (-7.00% against the baseline; +248.1 for the slew fix). Slew, cap and fanout violations 0 at all 9 corners (D15 met), setup +41.29 ns, hold +0.116 ns, DRC/LVS/antenna 0, TT precheck 12/12, chip EQY PASS.** Timestamp-free GDS hash `2b6f65fe...`. It replaces the layout of the line above. `REPORT.md` section 10; review page https://claude.ai/artifact/Rk7eWafJ4TnfLiz5T7PAkd.
+- Post-signoff work (2026-11-27): plan and live status in `POSTSIGNOFF_PLAN.md`; evidence in `postsignoff/`. Phase 1 (fix what the log review found) is applied in full: the gate-level test fix landed after its independent verification. Phase 2 (waived items) is complete: slew and the `RSZ-0065` warning are fixed (F7), density stays waived. Phase 3 (repo audit, clean submission branch) follows.
 - Golden RTL: `pd_flow/baseline/original_rtl` (hashes in `pd_flow/baseline/SHA256SUMS`, HEAD 03de4ac)
 - Baseline: `PHASE0_AUDIT.md` (synthesis, harden, regression all recorded)
 
@@ -183,6 +184,7 @@
   (replaces the D2 waiver for slew), at the least area. Cap = 0 (D13) and timing >= 0 still hold.
   **DEFERRED** (user: "dont worry about the slew placement right now. We will handle that later"). The final
   assembly ships with slew under the D2 band; the slew fix is a later task.
+  **MET on 2026-11-27 (F7):** 0 max-slew violations at all 9 corners, for +248.1 um2.
 
 - P1 (user, 2026-11-26, after the two-agent log review of the final run): "I need you to create subagents, with
   models of opus 5.5, efforts varying from high to max, to address each of these problems. Use as many agents as
@@ -191,7 +193,8 @@
   in `POSTSIGNOFF_PLAN.md`), ending "In all cases do not change the behaviour".
 - F4 (D13, D6; 2026-11-27): the harden itself now fails on a max-cap violation or a setup violation at any of the
   9 corners: `MAX_CAP_VIOLATION_CORNERS` and `SETUP_VIOLATION_CORNERS` are `["*"]` in `src/config.json`. Hold
-  already failed at every corner. Max slew stays warn-only (D15 waiver). Acceptance gate for every run:
+  already failed at every corner. Max slew stays warn-only (D15 waiver; a slew violation fails the harden since
+  F7). Acceptance gate for every run:
   `pd_flow/scripts/signoff_gate.py <run> --precheck <tt_precheck out_dir>` (exit 0 required). Layout unchanged
   (`postsignoff/flow_gate/`).
 - F5 (D14 and the user's request above; 2026-11-27): KLayout DRC runs inside the flow and matches TT's precheck.
@@ -217,6 +220,30 @@
   each X flop a random 0 or 1 once. An independent verifier approved with one change (an X at a later test start
   fails instead of being replaced), and that version landed. RTL and layout untouched.
 
+- P2 (user, 2026-11-27, queued while phase 1 ran): "when this task is done, spawn 2 agents at opus 5.5 max to
+  attempt to fix every waviered issue. For the slew issue, use the agentic flow specified in the PD workdlow.md
+  guide." The waived items: slew at the slow corners (D15), the density markers TT's precheck excludes, and the
+  `RSZ-0065` wire-length warning from F3.
+- F7 (D15 and P2; 2026-11-27, commit 7026faf; `postsignoff/waived/`, `postsignoff/waived_verify/`): **zero
+  max-slew violations at signoff for +248.1 um2 (43,544.0 um2), and `RSZ-0065` removed.** Cap and fanout
+  stay 0. Worst slew 2.915 ns of 3.0, worst cap 0.1955 of 0.2 pF, setup +41.29 ns, hold +0.116 ns.
+  - `src/w1_pnr.sdc` (LibreLane's `base.sdc` plus `set_load` on 33 nets) is read by the P&R steps only;
+    `src/w1_signoff.sdc` is a byte copy of `base.sdc`, so signoff constraints are unchanged.
+  - `MANUAL_GLOBAL_PLACEMENTS` hands the previous layout's placement back to the flow through the stock step
+    `Odb.ManualGlobalPlacement` (all 1,351 cells; three moved toward their drivers). No step is added,
+    removed or substituted.
+  - `MAX_SLEW_VIOLATION_CORNERS` is `["*"]`: a slew violation at any corner fails the harden.
+  - `DESIGN_REPAIR_MAX_WIRE_LENGTH` 300 -> 0. This reverses the wire-length half of F3; the fanout limit of
+    16 stays.
+  - `signoff_gate.py` defaults to zero slew and zero fanout violations (`postsignoff/integration/gate_zero_bands/`).
+  - Creator and independent verifier, three planning rounds, planning gate and physical gate. The margins
+    are thin (cap 4.5 fF, slew 85 ps), so acceptance rests on an identical build: arm64 and CI's amd64
+    image give the same layout. Both files belong to this netlist and must be regenerated after any change
+    that reaches synthesis (`AGENT_CONTEXT.md`, "Post-signoff rules").
+  - **Open condition:** the first real TT CI build must give the timestamp-free GDS hash `2b6f65fe...`
+    (`REPORT.md` section 10). It needs a push, which is the user's call.
+  - Density markers: still waived; nothing in the tile was changed for them.
+
 ## Blockers as raised at Phase 0 (resolved by D1 to D3)
 1. No SPICE simulator (ngspice/Xyce) on host or in the LibreLane container. Phase 4 requires
    post-layout SPICE verification and characterization. Proposed fix: `brew install ngspice`.
@@ -229,10 +256,10 @@
    reduces area, and otherwise keep the flat flow and report the macro as evidence.
 
 ## Exact next action
-See `POSTSIGNOFF_PLAN.md` (status line and the phase tables). In short: run phase 2 (two Opus agents on the waived items, slew first, architect plus
-independent verifier); re-sign off the final layout from a clean commit (`mirror_sync.sh`, harden,
-`signoff_gate.py`, `tt_precheck.sh`, chip EQY, gate-level test); then phase 3 (two-agent repo audit, clean
-submission branch). Never push.
+See `POSTSIGNOFF_PLAN.md` (status line and the phase tables). Phases 1 and 2 are done. Next: phase 3, a
+two-agent audit of the whole repo, then a cleaned-up local branch for submission (final code and GDS only),
+proven to build the identical layout. Never push: the first real CI build (F7's open condition) waits for the
+user.
 
 ## Completed modules
 - ripple_add: golden retained; standalone tetris block signed off (DRC/LVS clean, SPICE characterized); not integrated (D3).

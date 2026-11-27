@@ -94,6 +94,7 @@ files. Run at most 2 at once (Docker memory). Use `synth_area.py` for module-lev
 - **Violation-count noise (D2 applied):** cosmetic rewrites of the unchanged RTL move the harden
   slew/cap/fanout counts to 260–381 / 1–2 / 11–13 (two samples; widen the band as more noise
   runs come in). "No increase" means staying inside that band. Report exact counts every time.
+  Superseded on 2026-11-27: slew, cap and fanout violations must all be 0 (see "Post-signoff rules").
 - **Harden noise:** near-identical netlists vary by about 75 µm² std-cell area and a few ns of
   setup slack. The flow itself is deterministic (identical inputs give bit-identical runs).
   Before calling a difference "noise", diff the netlists. A pin swap is not noise.
@@ -242,24 +243,24 @@ Placement, tetrising and floorplan agents run at effort **high** (was max). The 
 Do not propose or use clock gating (icgtp/ICG cells, gated clocks). Power is never an objective or a tiebreak; it is reported as a diagnostic only. Area is the only objective.
 
 ## Zero cap violations (user decision D13, 2026-11-26)
-Max-capacitance violations must be **0** at signoff (`design__max_cap_violation__count` = 0); this replaces the D2 waiver for cap. Slew and fanout stay inside the D2 band.
+Max-capacitance violations must be **0** at signoff (`design__max_cap_violation__count` = 0); this replaces the D2 waiver for cap. Slew and fanout stayed inside the D2 band until 2026-11-27; they are 0 since the slew fix (next section).
 
 ## KLayout DRC clean, zero slew (user decisions D14, D15, 2026-11-26)
-Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew is DEFERRED by the user ("We will handle that later"); until then slew stays inside the D2 band, and cap = 0 still holds.
+Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew was deferred by the user at the 2026-11-26 signoff and is **met since commit 7026faf (2026-11-27)**: 0 max-slew violations at all 9 corners, and the harden fails on any. Cap = 0 still holds.
 
 ## Post-signoff rules (user requests of 2026-11-26 and 2026-11-27; `POSTSIGNOFF_PLAN.md`, PROGRESS.md P1, F4 to F6)
 - **No behaviour change, in every task** (user: "In all cases do not change the behaviour"). The RTL in `src/` is
   not edited. A layout change is accepted only with the chip equivalence check passing against `src/`.
-- **The harden fails by itself** on a max-cap violation or a setup violation at any of the 9 corners, on a hold
-  violation, and on any in-flow KLayout DRC violation. Max slew only warns in the flow; the gate below checks it.
+- **The harden fails by itself** on a max-cap, max-slew or setup violation at any of the 9 corners, on a hold
+  violation, and on any in-flow KLayout DRC violation.
 - **In-flow KLayout DRC** (`RUN_KLAYOUT_DRC` 1, `KLAYOUT_DRC_RUNSET` = `src/klayout_drc/tt_precheck_drc.rb`): TT's
   precheck deck (open_pdks e8daeda, vendored in `src/klayout_drc/deck`, verified against `deck.sha256` on every
   run) and TT's two commands. Never edit the deck. Density is excluded, as in TT's precheck.
 - **Acceptance gate for any run:** `python3 pd_flow/scripts/signoff_gate.py <run_dir> --precheck <evidence_dir>`
   must exit 0, where `<evidence_dir>` is the out_dir of `pd_flow/scripts/tt_precheck.sh <run_dir> <evidence_dir>`
-  on that same run. The gate checks cap 0, setup and hold >= 0 at 9 corners, route and Magic DRC, LVS, antenna,
-  in-flow KLayout DRC, the slew and fanout bands (`--slew-band`, `--fanout-band`), and that the precheck
-  belongs to the run's GDS.
+  on that same run. The gate checks cap, slew and fanout 0, setup and hold >= 0 at 9 corners, route and Magic
+  DRC, LVS, antenna, in-flow KLayout DRC, and that the precheck belongs to the run's GDS. `--slew-band` and
+  `--fanout-band` exist only to judge runs made before the slew fix.
 - **Building a commit:** `bash pd_flow/scripts/mirror_sync.sh <space-free dir under ~/ttharden>`, then in that
   directory `python tt/tt_tool.py --create-user-config --pdk gf180mcuD` and `python tt/tt_tool.py --pdk gf180mcuD
   --harden` (after `source ~/ttsetup/env.sh`). The script refuses the evidence mirrors
@@ -270,6 +271,28 @@ Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew i
   `ghcr.io/librelane/librelane:3.0.14` (arm64).
 - **Comparing layouts:** a GDS records its write time. Compare `nl`, `pnl`, DEF and ODB by sha256 and the GDS
   with timestamps zeroed (`postsignoff/flow_gate/scripts/gds_notime_sha.py`). The signed-off layout is
-  `8bfc0042...` (area 43,295.9 um2).
+  `2b6f65fe...` (area 43,544.0 um2, commit 7026faf); before the slew fix it was `8bfc0042...` (43,295.9 um2).
+- **The slew fix belongs to this netlist** (PROGRESS.md F7; `postsignoff/waived/REPORT.md`). `src/w1_pnr.sdc`
+  (P&R-only loads on 33 nets) and `MANUAL_GLOBAL_PLACEMENTS` in `src/config.json` (all 1,351 cells) name
+  synthesized nets and instances. After any change that reaches synthesis or the post-placement repair step
+  (RTL, synthesis or repair settings, LibreLane, PDK), both are invalid: re-fit the loads and regenerate the
+  placement (`postsignoff/waived/scripts/tetris/freeze.py`), then repeat the whole acceptance.
+  - `src/w1_signoff.sdc` must stay a byte copy of LibreLane's `base.sdc` (sha256 `34c8f331...`), and
+    `SIGNOFF_SDC_FILE` must stay set: without it signoff reads the P&R file. Never apply a patch to these files
+    with `--whitespace=fix`.
+  - The placement step fails the harden on an unknown name or a fixed cell. Three errors are applied
+    silently: an instance missing from the dictionary (the tool places it), a position finer than the grid
+    (truncated), and a wrong row orientation. Check every build with
+    `postsignoff/waived/scripts/vtools_r3/check_mgp_handoff.py <run> --pin <dictionary hash>`.
+  - The margins are thin (cap 4.5 fF on `fanout24/Z`, slew 85 ps). A build of the accepted inputs is the
+    signed-off layout only if it is identical to it, view by view. A build that differs can be accepted only
+    by passing the fallback below.
+  - The pins and the commands are in `postsignoff/waived_verify/stage4/review.txt`, sections G and H. Use
+    `postsignoff/waived_verify/stage5/gate/pins_check.sh` for the pins: stage 4's copy pins the gate script
+    as it was before its defaults became zero.
+  - The first real TT CI build must exit 0 and give the same timestamp-free GDS hash. If the hash differs,
+    the fallback applies: binding text in `postsignoff/waived_verify/stage4/review.txt`, required change 2;
+    restated in `REPORT.md` section 10; pins with `pins_check.sh --fallback`.
+  - No flow step checks fanout. Only `scripts/signoff_gate.py` does, and CI does not run it.
 - **Reports:** the harness may refuse to let a subagent write a report `.md` file. Then put the report in the
   final message and keep evidence in `.txt`, `.log` and `.json` files; the orchestrator saves the report.

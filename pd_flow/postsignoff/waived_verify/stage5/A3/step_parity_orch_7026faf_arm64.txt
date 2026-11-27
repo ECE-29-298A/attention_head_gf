@@ -1,0 +1,13 @@
+reference /Users/samuelzhang/ttharden/orch_head_17808ff/runs/wokwi
+candidate /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi
+steps: 74 vs 74, names and order identical: True
+config keys that differ, and the steps whose config.json holds the difference:
+   DESIGN_REPAIR_MAX_WIRE_LENGTH    expected: 1 steps: 32
+   MANUAL_GLOBAL_PLACEMENTS         expected: 1 steps: 33
+   MAX_SLEW_VIOLATION_CORNERS       expected: 1 steps: 72
+   PNR_SDC_FILE                     expected: 29 steps: 10, 11, 12, 13, 14, 18, 19, 21, 24, 25, 28, 31, 32, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 52, 54, 55, 56
+   SIGNOFF_SDC_FILE                 expected: 2 steps: 10, 55
+steps that ran in one run only: ['33-odb-manualglobalplacement: skipped in ref, ran in cand']
+steps with different file-name sets (both ran): 1
+    66-magic-spiceextraction: files only in ref ['extraction/gf180mcu_fd_sc_mcu7t5v0__aoi21_4.ext', 'extraction/gf180mcu_fd_sc_mcu7t5v0__clkinv_3.ext'], only in cand ['extraction/gf180mcu_fd_sc_mcu7t5v0__aoi21_2.ext', 'extraction/gf180mcu_fd_sc_mcu7t5v0__oai31_4.ext']
+PASS

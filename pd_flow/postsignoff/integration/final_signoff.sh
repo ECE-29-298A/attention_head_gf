@@ -1,5 +1,7 @@
 #!/bin/bash
 # final_signoff.sh <repo> <tag> <evidence_dir> [slew_band]
+# Environment: REV=<commit>; SKIP_DONE=1 (resume); FANOUT_BAND=<n> (gate's --fanout-band);
+#   EXPECT=<run dir> (a rehearsal run: the arm64 and amd64 layouts must equal it, view by view).
 # Orchestrator's full acceptance of the repo's HEAD commit (or REV=<commit>), from a clean checkout:
 #   1 mirror_sync + harden on arm64 (the image local builds use)     -> ~/ttharden/orch_<tag>_arm64
 #   2 TT precheck on that run, 3 signoff gate (bound to the precheck; optional slew band, default the gate's)
@@ -18,6 +20,7 @@ done_pre() { [ -n "${SKIP_DONE:-}" ] && [ -f "$EV/tt_precheck/results.xml" ]; }
 note() { echo "$*" | tee -a "$S"; }
 SYNC=(bash "$REPO/pd_flow/scripts/mirror_sync.sh"); [ -n "${REV:-}" ] && SYNC+=(--commit "$REV")
 GATE=(python3 -I "$REPO/pd_flow/scripts/signoff_gate.py"); BANDARG=(); [ -n "$BAND" ] && BANDARG=(--slew-band "$BAND")
+[ -n "${FANOUT_BAND:-}" ] && BANDARG+=(--fanout-band "$FANOUT_BAND")
 TOP=tt_um_attention_head_gf
 
 done_arm || "${SYNC[@]}" "$A" > "$EV/mirror_sync_arm64.log" 2>&1 || { note "mirror_sync arm64 FAILED"; exit 2; }
@@ -58,4 +61,9 @@ for k in keys: print(f'  {k} = {a.get(k)}')
 PY
 } > "$EV/layout_compare.txt" 2>&1
 cat "$EV/layout_compare.txt" >> "$S"
+if [ -n "${EXPECT:-}" ]; then
+  # the commit must be the rehearsed text: every layout view equal to the rehearsal run's, on both architectures
+  bash "$T/orch_tools/expect_compare.sh" "$REPO" "$EXPECT" "$R" "$RX" > "$EV/expect_compare.txt" 2>&1
+  note "identity with the rehearsal rc=$? ($(grep -c ' SAME$' "$EV/expect_compare.txt") views SAME, $(grep -c ' DIFFERENT$' "$EV/expect_compare.txt") DIFFERENT; expected run $EXPECT)"
+fi
 echo "FINAL_SIGNOFF done"; cat "$S"

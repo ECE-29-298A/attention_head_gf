@@ -1,0 +1,12 @@
+OK  s5_wt_arm64: rc 0, 52 PASS, 0 INFO, FAIL [-]; last: PINS: PASS
+OK  s5_c7026faf_arm64: rc 1, 70 PASS, 0 INFO, FAIL [FAIL committed pd_flow/scripts/signoff_gate.py expected c72bff6ad6b6d8f0 got 60ae3dc31f079ff4b7020314c08a2e608285913dab0c07e6653eb2e8163d81ac]; last: PINS: FAIL
+OK  s4_wt_arm64: rc 1, 51 PASS, 0 INFO, FAIL [FAIL repo script pd_flow/scripts/signoff_gate.py expected 60ae3dc31f079ff4 got c72bff6ad6b6d8f0484961598f096619e3082ff91ce4f9a53d099de14a5a8094]; last: PINS: FAIL
+OK  s5_fb_arm64: rc 0, 43 PASS, 9 INFO, FAIL [-]; last: PINS: PASS (--fallback: check 2 not pinned)
+OK  s5_wt_amd64: rc 0, 52 PASS, 0 INFO, FAIL [-]; last: PINS: PASS
+OK  s5_c7026faf_amd64: rc 1, 70 PASS, 0 INFO, FAIL [FAIL committed pd_flow/scripts/signoff_gate.py expected c72bff6ad6b6d8f0 got 60ae3dc31f079ff4b7020314c08a2e608285913dab0c07e6653eb2e8163d81ac]; last: PINS: FAIL
+OK  s4_wt_amd64: rc 1, 51 PASS, 0 INFO, FAIL [FAIL repo script pd_flow/scripts/signoff_gate.py expected 60ae3dc31f079ff4 got c72bff6ad6b6d8f0484961598f096619e3082ff91ce4f9a53d099de14a5a8094]; last: PINS: FAIL
+OK  s5_fb_amd64: rc 0, 43 PASS, 9 INFO, FAIL [-]; last: PINS: PASS (--fallback: check 2 not pinned)
+OK  s5_fb_ref: rc 1, 42 PASS, 9 INFO, FAIL [FAIL step-32 DEF expected dd4683e6f65f76d9 got b627f4bf170f0203082347fa9cb2a18ef2dad2286ff7ea1f2fb2625644191201]; last: PINS: FAIL (--fallback: check 2 not pinned)
+OK  s5_tree_old: rc 1, 51 PASS, 0 INFO, FAIL [FAIL repo script pd_flow/scripts/signoff_gate.py expected c72bff6ad6b6d8f0 got 60ae3dc31f079ff4b7020314c08a2e608285913dab0c07e6653eb2e8163d81ac]; last: PINS: FAIL
+OK  s5_tree_new: rc 0, 52 PASS, 0 INFO, FAIL [-]; last: PINS: PASS
+PINS TESTS: as expected

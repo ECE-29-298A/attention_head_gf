@@ -1,0 +1,203 @@
+### synthetic single-fault copies of the new run's metrics
+slew_1_one_corner {'design__max_slew_violation__count__corner:max_ss_125C_3v00': 1}
+slew_1_overall {'design__max_slew_violation__count': 1}
+slew_missing {'design__max_slew_violation__count__corner:nom_ss_125C_3v00': None}
+fanout_1_one_corner {'design__max_fanout_violation__count__corner:nom_tt_025C_3v30': 1}
+fanout_missing {'design__max_fanout_violation__count': None}
+cap_1_one_corner {'design__max_cap_violation__count__corner:max_ss_125C_3v00': 1}
+
+### new run, default bands, with its precheck
+$ python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi --precheck /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/integration/signoff_7026faf/tt_precheck
+== signoff gate: /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi
+INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations = 0 at all 9 corners and overall (worst 0)
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+PASS  tt-precheck      12/12 passed, GDS sha256 matches the run (c12a48b6b365)
+SIGNOFF GATE: PASS (12/12 checks passed)
+exit 0 (expected 0): AS-INTENDED
+
+### new run, default bands, no precheck
+$ python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi
+== signoff gate: /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi
+INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations = 0 at all 9 corners and overall (worst 0)
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+SIGNOFF GATE: PASS (11/11 checks passed)
+exit 0 (expected 0): AS-INTENDED
+
+### old signed-off run, default bands (124 slew pins)
+$ python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/orch_c4643b6_arm64/runs/wokwi
+== signoff gate: /Users/samuelzhang/ttharden/orch_c4643b6_arm64/runs/wokwi
+INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 39.5322 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.0991 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+FAIL  slew-band        max-slew violations > 0 at nom_ss_125C_3v00=111, min_ss_125C_3v00=87, max_ss_125C_3v00=124, overall=124
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+SIGNOFF GATE: FAIL (10/11 checks passed; failed: slew-band)
+exit 1 (expected 1): AS-INTENDED
+
+### old signed-off run, --slew-band 381 --fanout-band 11
+$ python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/orch_c4643b6_arm64/runs/wokwi --slew-band 381 --fanout-band 11
+== signoff gate: /Users/samuelzhang/ttharden/orch_c4643b6_arm64/runs/wokwi
+INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 39.5322 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.0991 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations <= 381 at all 9 corners and overall (worst 124)
+PASS  fanout-band      max-fanout violations <= 11 at all 9 corners and overall (worst 0)
+SIGNOFF GATE: PASS (11/11 checks passed)
+exit 0 (expected 0): AS-INTENDED
+
+### old signed-off run + the new run's precheck (other GDS)
+$ python3 pd_flow/scripts/signoff_gate.py /Users/samuelzhang/ttharden/orch_c4643b6_arm64/runs/wokwi --slew-band 381 --fanout-band 11 --precheck /Users/samuelzhang/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/integration/signoff_7026faf/tt_precheck
+== signoff gate: /Users/samuelzhang/ttharden/orch_c4643b6_arm64/runs/wokwi
+INFO  flow.log: 'Flow complete.' (informational; the checks below read final/metrics.json)
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 39.5322 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.0991 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations <= 381 at all 9 corners and overall (worst 124)
+PASS  fanout-band      max-fanout violations <= 11 at all 9 corners and overall (worst 0)
+FAIL  tt-precheck      12/12 passed; precheck GDS c12a48b6b365 != run GDS 7781af22c2b4
+SIGNOFF GATE: FAIL (11/12 checks passed; failed: tt-precheck)
+exit 1 (expected 1): AS-INTENDED
+
+### synthetic cap_1_one_corner
+$ python3 pd_flow/scripts/signoff_gate.py /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/cap_1_one_corner/
+== signoff gate: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/cap_1_one_corner
+FAIL  max-cap          max-cap violations > 0 at max_ss_125C_3v00=1
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations = 0 at all 9 corners and overall (worst 0)
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+SIGNOFF GATE: FAIL (10/11 checks passed; failed: max-cap)
+exit 1 (expected 1): AS-INTENDED
+
+### synthetic fanout_1_one_corner
+$ python3 pd_flow/scripts/signoff_gate.py /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/fanout_1_one_corner/
+== signoff gate: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/fanout_1_one_corner
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations = 0 at all 9 corners and overall (worst 0)
+FAIL  fanout-band      max-fanout violations > 0 at nom_tt_025C_3v30=1
+SIGNOFF GATE: FAIL (10/11 checks passed; failed: fanout-band)
+exit 1 (expected 1): AS-INTENDED
+
+### synthetic fanout_missing
+$ python3 pd_flow/scripts/signoff_gate.py /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/fanout_missing/
+== signoff gate: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/fanout_missing
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+PASS  slew-band        max-slew violations = 0 at all 9 corners and overall (worst 0)
+FAIL  fanout-band      design__max_fanout_violation__count missing at: overall
+SIGNOFF GATE: FAIL (10/11 checks passed; failed: fanout-band)
+exit 1 (expected 1): AS-INTENDED
+
+### synthetic slew_1_one_corner
+$ python3 pd_flow/scripts/signoff_gate.py /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/slew_1_one_corner/
+== signoff gate: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/slew_1_one_corner
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+FAIL  slew-band        max-slew violations > 0 at max_ss_125C_3v00=1
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+SIGNOFF GATE: FAIL (10/11 checks passed; failed: slew-band)
+exit 1 (expected 1): AS-INTENDED
+
+### synthetic slew_1_overall
+$ python3 pd_flow/scripts/signoff_gate.py /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/slew_1_overall/
+== signoff gate: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/slew_1_overall
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+FAIL  slew-band        max-slew violations > 0 at overall=1
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+SIGNOFF GATE: FAIL (10/11 checks passed; failed: slew-band)
+exit 1 (expected 1): AS-INTENDED
+
+### synthetic slew_missing
+$ python3 pd_flow/scripts/signoff_gate.py /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/slew_missing/
+== signoff gate: /var/folders/03/d8zfmz3d3dgb8ll49vsb7_mh0000gn/T/tmp.Z29hmBoMuu/slew_missing
+PASS  max-cap          max-cap violations = 0 at all 9 corners and overall (worst 0)
+PASS  setup            worst slack >= 0 and 0 violations at all 9 corners (worst 41.2900 ns at max_ss_125C_3v00)
+PASS  hold             worst slack >= 0 and 0 violations at all 9 corners (worst 0.1164 ns at max_ff_n40C_3v60)
+PASS  route-drc        route__drc_errors=0
+PASS  magic-drc        magic__drc_error__count=0
+PASS  illegal-overlap  magic__illegal_overlap__count=0
+PASS  lvs              design__lvs_error__count=0
+PASS  antenna          antenna__violating__nets=0, antenna__violating__pins=0, route__antenna_violation__count=0
+PASS  klayout-drc      klayout__drc_error__count=0
+FAIL  slew-band        design__max_slew_violation__count missing at: nom_ss_125C_3v00
+PASS  fanout-band      max-fanout violations = 0 at all 9 corners and overall (worst 0)
+SIGNOFF GATE: FAIL (10/11 checks passed; failed: slew-band)
+exit 1 (expected 1): AS-INTENDED
+
+controls: ALL-AS-INTENDED

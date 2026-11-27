@@ -1,12 +1,18 @@
 # MASTER_WORKFLOW: consolidated report (`tt_um_attention_head_gf`, GF180)
 
-Date: 2026-11-26. Branch: `physical-design`.
+Date: 2026-11-26 (sections 1 to 8); sections 9 and 10 added 2026-11-27. Branch: `physical-design`.
 - **Objective:** area only.
 - **Constraints:**
   - cap = 0 (D13);
   - KLayout DRC clean (D14);
-  - slew and fanout inside the D2 band. D15 (zero slew) is deferred by the user.
+  - slew: zero violations (D15). At the 2026-11-26 signoff this was deferred and slew stayed inside the D2
+    band; it is met since 2026-11-27 (section 10). Fanout: 0.
   - setup and hold >= 0 at all 9 corners.
+
+**Current layout (2026-11-27, section 10): 43,544.0 µm², −3,275.2 (−7.00 %) against the baseline. Slew, cap and
+fanout violations 0 at all 9 corners; setup +41.29 ns, hold +0.116 ns; DRC, LVS and antenna 0.** Sections 1 to 8
+describe the layout signed off on 2026-11-26 (43,295.9 µm², 124 slew pins at the slowest corner), which it
+replaces.
 
 Run roots are under `/Users/samuelzhang/ttharden/`. The final assembly lead wrote this report. The orchestrator checked
 it against the raw run and saved it.
@@ -164,7 +170,8 @@ all six report all_ok (`final_assembly/contracts/SUMMARY`):
 - **Upsizing for cap:** ineffective, because the 0.2 pF limit is design-wide.
 
 ## 6. Waivers and assumptions
-- **Slew:** 124 violations at ss, inside the D2 band. D15 is deferred.
+- **Slew:** 124 violations at ss, inside the D2 band. D15 is deferred. Closed on 2026-11-27: 0 at every
+  corner, no waiver (section 10).
 - **Cap and fanout:** 0; no waiver.
 - **T1:** every run has some token with W >= 1. A2 and A4 for the divider depend on it.
 - **H1:** a continue run is legal only right after a completed run, with no reset in between.
@@ -173,8 +180,8 @@ all six report all_ok (`final_assembly/contracts/SUMMARY`):
 
 ## 7. Open risks and housekeeping
 - **Slew at ss:** worst 4.63 ns against the 3.0 ns limit. The D15 fix will cost area and requires re-running the
-  placement replay.
-- **Hold margin:** +0.099 ns at max_ff.
+  placement replay. Done since (section 10): +248.1 µm², with the placement handed back to the flow.
+- **Hold margin:** +0.099 ns at max_ff (+0.116 ns after the slew fix).
 - **Pre-existing failures:** the TT GL test and `--check-docs` failed at signoff, as they did before. Both are
   fixed since (section 9).
 - **Mirror provenance:** the mirror's `commit_id.json` is stale (03de4ac); its content is the repo's `src/`.
@@ -193,7 +200,8 @@ all six report all_ok (`final_assembly/contracts/SUMMARY`):
 A two-agent review of every log of the final run found no layout defect. It found the items below, outside the
 layout. Each has its own report under `postsignoff/`. Sections 1 to 8 are left as written on 2026-11-26; where
 this section differs, this section is current. The layout is the one signed off above: every build named here
-has the same netlist, DEF and GDS geometry (timestamp-free GDS hash `8bfc0042...`).
+has the same netlist, DEF and GDS geometry (timestamp-free GDS hash `8bfc0042...`). Section 10 replaces that
+layout.
 
 - **Checkers that could not fail** (`postsignoff/flow_gate/`): the flow warned, but did not fail, on max-cap
   violations and on setup violations at the slow corners. `src/config.json` now sets
@@ -215,4 +223,121 @@ has the same netlist, DEF and GDS geometry (timestamp-free GDS hash `8bfc0042...
   test (a 2-edge reset) plus X pessimism of the 4-state simulation, not a chip defect. The test is fixed and
   the fix independently verified; section 3's gate-level bullets are rewritten accordingly. The chip is
   unchanged.
-- **Still open:** slew at the slow corners (D15), now being worked as phase 2 of `POSTSIGNOFF_PLAN.md`.
+- **Slew at the slow corners (D15):** closed; see section 10.
+
+## 10. Slew fix and wire-length warning (2026-11-27, phase 2)
+The user asked to attempt every waived item, with the workflow's creator and independent-verifier flow for the
+slew. The slew waiver (D15) and the `RSZ-0065` warning are closed by a change to the flow configuration. The RTL
+is untouched. Density markers stay waived. Reports: `postsignoff/waived/REPORT.md` (creator) and
+`postsignoff/waived_verify/REPORT.md` (verifier).
+
+| | Signed off 2026-11-26 | Now (commit 7026faf) |
+|---|---|---|
+| Std-cell area | 43,295.9 µm² | **43,544.0 µm² (+248.1, +0.57 %)** |
+| Against the baseline (46,819.2) | −3,523.3 (−7.53 %) | −3,275.2 (−7.00 %) |
+| Max-slew violations, max / nom / min ss | 124 / 111 / 87 pins | **0 / 0 / 0** |
+| Max-cap / max-fanout violations | 0 / 0 | 0 / 0 |
+| Worst slew (limit 3.0 ns) | 4.63 ns | 2.915 ns |
+| Worst cap (limit 0.2 pF) | 0.1750 pF | 0.1955 pF |
+| Setup / hold worst slack | +39.53 / +0.099 ns | +41.29 / +0.116 ns |
+| DRC / LVS / antenna / KLayout DRC | 0 | 0 |
+| `RSZ-0065` warning | 1 per harden | gone |
+| Warning classes added | | none |
+
+**Per corner:**
+
+| Corner | Setup (ns) | Hold (ns) | Slew | Cap | Fanout |
+|---|---:|---:|---:|---:|---:|
+| nom_tt | 71.409 | 0.431 | 0 | 0 | 0 |
+| nom_ss | 42.342 | 1.167 | 0 | 0 | 0 |
+| nom_ff | 75.920 | 0.121 | 0 | 0 | 0 |
+| min_tt | 71.853 | 0.438 | 0 | 0 | 0 |
+| min_ss | 43.217 | 1.181 | 0 | 0 | 0 |
+| min_ff | 76.029 | 0.125 | 0 | 0 | 0 |
+| max_tt | 70.867 | 0.422 | 0 | 0 | 0 |
+| max_ss | 41.290 | 1.151 | 0 | 0 | 0 |
+| max_ff | 75.790 | 0.116 | 0 | 0 | 0 |
+
+**Area by class** (the flop and logic counts are unchanged; drivers were upsized):
+
+| Class | Before µm² (cells) | Now µm² (cells) | Δ µm² |
+|---|---:|---:|---:|
+| Flops | 20,002.7 (314) | 20,033.4 (314) | +30.7 |
+| Logic | 18,639.4 (898) | 18,940.2 (898) | +300.8 |
+| Inverters | 663.0 (75) | 667.3 (75) | +4.4 |
+| Synthesis buffers | 131.7 (6) | 131.7 (6) | 0 |
+| Repair buffers | 1,005.4 (43) | 913.2 (40) | −92.2 |
+| Clock buffers | 785.9 (23) | 785.9 (23) | 0 |
+| Clock inverters | 39.5 (2) | 43.9 (2) | +4.4 |
+| Taps / endcaps / ties | 1,527.9 / 342.5 / 158.1 | unchanged | 0 |
+
+Utilization 83.31 % → 83.79 %. Power (diagnostic) 2.918 → 2.956 mW; IR drop 47.8 → 52.5 µV.
+
+**Cause.** The only step that repairs slew works on a placement estimate that sees about one third of the wire
+capacitance signoff extracts, and nothing repairs slew afterwards.
+
+**What changed** (`src/config.json` and two new files):
+- `src/w1_pnr.sdc`: LibreLane's `base.sdc` plus `set_load` on 33 nets, read by the P&R steps only, so the repair
+  step sizes those drivers for a realistic load.
+- `src/w1_signoff.sdc`: a byte copy of `base.sdc`. Signoff constraints are unchanged.
+- `MANUAL_GLOBAL_PLACEMENTS`: all 1,351 cells, applied by the stock step `Odb.ManualGlobalPlacement`. It is the
+  previous layout's placement with the resized and added cells re-legalized and three cells moved toward their
+  drivers. No step is added, removed or substituted.
+- `MAX_SLEW_VIOLATION_CORNERS ["*"]`: a slew violation at any corner now fails the harden.
+- `DESIGN_REPAIR_MAX_WIRE_LENGTH` 300 → 0: removes `RSZ-0065`. This reverses the wire-length half of F3; the
+  fanout limit of 16 stays.
+
+**Verification:**
+- **Planning:** three rounds by the creator (56 hardens, 13 probes: +397.4, then +298.6, then +248.1), each
+  reviewed by the independent verifier with its own tools. The verifier rejected keeping the wire-length limit,
+  found a warning class the first proposal added, found that the placement step fails open in three directions
+  (and wrote the check that closes them), and found 46 µm² of unneeded upsizing.
+- **Physical gate, verifier: PASS on both builds** (`postsignoff/waived_verify/stage5/review.txt`). Its whole
+  checklist passes with its own tools, its pin check passes 67 of 67 on each build, and every output equals
+  the rehearsal's apart from the raw GDS hash (timestamps) and, on amd64, the thread numbers in the file names of one step's
+  per-corner environment dumps.
+- **Acceptance of commit 7026faf, orchestrator** (`postsignoff/integration/signoff_7026faf/SUMMARY`):
+  - clean builds on arm64 and on CI's amd64 image: the same netlist, DEF, ODB and GDS geometry, and all 312
+    metrics equal;
+  - both equal to the rehearsal the verifier reviewed, in all 8 layout views;
+  - TT precheck 12/12 and the signoff gate 12/12 with zero slew and fanout bands;
+  - chip equivalence of the shipped netlist to `src/` passes, and its negative control fails;
+  - gate-level test 3 pass, 1 skip; regression suites 6 of 6.
+- **Identity of the layout:** netlist `faee98438c14315d`, powered netlist `39e40bccf5b20b9f`, DEF
+  `ca68f66f6c46ab66`, ODB `a04a0edb51591ed0`, GDS without timestamps
+  `2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf`.
+
+**Margins, and what acceptance rests on:**
+- Cap: `fanout24/Z` carries 0.1955 of 0.2 pF at max_ss (4.5 fF of margin). The same buffer violates (0.2043 pF)
+  when only the 300 µm limit is removed, so cap 0 holds through this layout, not through a rule.
+- Slew: worst 2.915 ns (85 ps of margin); 34 pins above 2.85 ns, none above 2.95 ns.
+- Both margins are smaller than the variation between routes. Acceptance therefore rests on an identical
+  build, which five builds on two architectures show.
+- A build that came out different fails the harden if it violates setup, hold, slew or cap at any corner.
+  No flow step checks fanout: only `scripts/signoff_gate.py` does, and CI does not run it. A build that
+  differs is not signed off until the fallback below passes.
+- The loads and the placement belong to this netlist. After any change that reaches synthesis or the repair
+  step, both must be regenerated (`postsignoff/waived/scripts/tetris/freeze.py`).
+
+**Open condition: the first real Tiny Tapeout CI build.** It needs a push, which is the user's call.
+- CI's harden must exit 0, and its GDS without timestamps must hash to `2b6f65fe…`
+  (`postsignoff/flow_gate/scripts/gds_notime_sha.py`).
+- If the hash is anything else, that GDS is not signed off. The fallback (binding text: the verifier's
+  `postsignoff/waived_verify/stage4/review.txt`, required change 2):
+  - run its checks 3 to 14 on CI's run directory, including the step-32 DEF pin `dd4683e6…` in check 10.
+    Check 2 (identity) is left out, because it fails by construction in this case. Pins:
+    `postsignoff/waived_verify/stage5/gate/pins_check.sh --fallback <CI run> <clean mirror of the pushed
+    commit> <commit>`;
+  - if CI's netlist or powered netlist differs from `faee9843…` / `39e40bcc…`, also run A7 (chip
+    equivalence with its negative control) and A9 (gate-level test);
+  - accept only if all of these pass; if CI's run directory is not available in full, revert the commit.
+- Phase 1 showed that CI's image under emulation reproduces real CI artifacts bit for bit
+  (`postsignoff/ci_parity/`).
+
+**Density markers: still waived, nothing changed in the tile.** Only the Metal4 marker is reachable with legal
+fill (33.35 %, precheck 12/12). Metal2 and Metal3 cannot reach 30 %, and Metal5 is forbidden for TT projects. TT
+fills at chip level, and fill added after extraction would add coupling the slew margin was not measured
+against.
+
+**Review page:** `review_artifacts/slew_fix_r3d.html`, from spec `review_artifacts/specs/slew_fix_r3d.json`;
+published privately at https://claude.ai/artifact/Rk7eWafJ4TnfLiz5T7PAkd.

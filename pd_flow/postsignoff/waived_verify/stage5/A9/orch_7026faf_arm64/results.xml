@@ -1,0 +1,11 @@
+<testsuites name="results">
+  <testsuite name="all" package="all">
+    <property name="random_seed" value="1" />
+    <testcase name="end_to_end_flash_and_host" classname="top.test_top_qspi" file="/Users/samuelzhang/ttharden/wvv_glt.YNrE1e/test/top/test_top_qspi.py" lineno="299" time="8.619258880615234" sim_time_ns="708180.0" ratio_time="82162.51650042686" />
+    <testcase name="hardware_matches_python_model" classname="top.test_top_qspi" file="/Users/samuelzhang/ttharden/wvv_glt.YNrE1e/test/top/test_top_qspi.py" lineno="332" time="11.967701196670532" sim_time_ns="931759.9999999999" ratio_time="77856.22189992675" />
+    <testcase name="continue_runs_share_pass_one" classname="top.test_top_qspi" file="/Users/samuelzhang/ttharden/wvv_glt.YNrE1e/test/top/test_top_qspi.py" lineno="388" time="23.681936025619507" sim_time_ns="1644799.9999999998" ratio_time="69453.78106843242" />
+    <testcase name="real_smollm_head" classname="top.test_top_qspi" file="/Users/samuelzhang/ttharden/wvv_glt.YNrE1e/test/top/test_top_qspi.py" lineno="407" time="0" sim_time_ns="0" ratio_time="0">
+      <skipped />
+    </testcase>
+  </testsuite>
+</testsuites>
