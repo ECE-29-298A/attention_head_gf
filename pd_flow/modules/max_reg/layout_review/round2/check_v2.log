@@ -1,0 +1,6 @@
+netlist {'cells': 109, 'masters': {'sdffq_1': 22, 'inv_1': 21, 'nand2_1': 21, 'nor2_1': 21, 'oai21_1': 12, 'aoi21_1': 10, 'inv_2': 2}, 'area_um2': 2939.37, 'sites': 1339, 'multi_driver_nets': {}, 'max_fanout_nets': [(11, 'ld_lo', 'u_se_lo'), (11, 'ld_hi', 'u_se_hi'), (3, 'M[8]', 'b08_ff'), (3, 'M[6]', 'b06_ff'), (3, 'M[4]', 'b04_ff')], 'SE_nets': {'ld_lo': 11, 'ld_hi': 11}, 'undriven_internal': []}
+placement {'cfg_lines': 109, 'cells_in_netlist': 109, 'errors': [], 'rows': [6, 27, 22], 'sites': [157, 220, 63], 'cell_site_rows': 1339, 'tap_site_rows_inside': 44, 'box_site_rows': 1386, 'free_site_rows': 3, 'cell_area_box_fraction': 0.9661, 'row_fill_min_max': [60, 63]}
+anchors {'legal_count_any_parity': 128, 'even_row_17mod70': 64, 'residues': [(0, 17), (1, 52)], 'chosen': [6, 157], 'chosen_legal': True}
+welltie {'worst_um': 9.63, 'at': ('b00_ff', 17, 'N'), 'same_row_only_worst_um': 14.0, 'limit_um': 15}
+pin_access {'pins_without_access': [], 'min': 1}
+block_cfg {'lines': 109, 'errors': [], 'core_sites': 83, 'core_rows': 26}
