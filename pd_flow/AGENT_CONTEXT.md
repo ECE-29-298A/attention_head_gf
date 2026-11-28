@@ -302,11 +302,15 @@ Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew w
 
 ## Acceptance script, clean branch, audits (phase 3, 2026-11-27)
 - **Full acceptance of a commit:** `postsignoff/integration/final_signoff.sh <repo> <tag> <evidence dir>` with
-  `EXPECT=<reference run>` (required; the signed-off reference is `~/ttharden/orch_7026faf_arm64/runs/wokwi`) and
-  `REV=<commit>`. It builds on arm64 and on CI's amd64 image and ends `FINAL_SIGNOFF: PASS` or `FAIL (...)`; the
-  exit status is the verdict. It refuses to count a run made with tools that differ from the repo's HEAD, so
-  commit script changes first. Run it with `physical-design` checked out: the tools come from the working tree,
-  also when the commit under test is on another branch.
+  `EXPECT=<reference run>` (required; the signed-off reference is `~/ttharden/orch_7026faf_arm64/runs/wokwi`),
+  `EXPECT_GDS_NOTIME` and `EXPECT_NL_SHA256` (the reference's recorded hashes; the script's header has the
+  signed-off layout's) and `REV=<commit>`. It builds on arm64 and on CI's amd64 image and ends
+  `FINAL_SIGNOFF: PASS` or `FAIL (...)`; the exit status is the verdict.
+  - The tag must be new and the evidence directory empty, unless `SKIP_DONE=1` resumes that run.
+  - It refuses to count a run made with tools that differ from the repo's HEAD, so commit script changes first.
+  - Run it with `physical-design` checked out: the tools come from the working tree, also when the commit under
+    test is on another branch.
+  - About 7 minutes for both builds and all checks (22:22 to 22:29 on 2026-11-27).
 - **Two checks sit beside the pinned gate scripts** (`postsignoff/integration/`): `run_complete_check.py` (the flow
   finished; 20 checker metrics the gate does not read are 0) and `clk_cone_check.py` (every flop is a plain `dffq`
   clocked from `clk` through buffers; the chip equivalence does not check clock connectivity).
@@ -320,3 +324,11 @@ Full KLayout DRC (TT precheck decks) must be clean on the final GDS. Zero slew w
   branch from it with `postsignoff/submission/edits.py`, then run the acceptance script on its head.
 - **Audits:** `postsignoff/audit/` (two reports as handed back, `TRIAGE.md`, the whole-core proof in `compose/`,
   the GDS XOR in `xor/`).
+- **Verifier's stage 6** (`postsignoff/waived_verify/stage6/review.txt`): the clean branch is accepted. Its
+  required changes 1 to 6 on the acceptance tools are in commit cdf05165, with controls in
+  `postsignoff/integration/controls_v4/`; it has not reviewed those fixes. Change a tool only together with a
+  control that fails on what the change is for, and make sure a control whose mutation cannot be built counts as
+  wrong (one such case had passed for the wrong reason).
+- **First real CI build of the clean branch:** `postsignoff/submission/ci_accept_check.sh <CI run dir> <clean
+  clone>` applies the verifier's rule. `CI_ACCEPT: PASS` accepts; anything else means the fallback of `REPORT.md`
+  section 10.

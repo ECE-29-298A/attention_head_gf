@@ -1,0 +1,23 @@
+expected run pins: MATCH (gds_notime 2b6f65fe97a2d3d6, final/nl faee98438c14315d)
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi final/nl/tt_um_attention_head_gf.nl.v expect=faee98438c14315d got=faee98438c14315d SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi final/pnl/tt_um_attention_head_gf.pnl.v expect=39e40bccf5b20b9f got=39e40bccf5b20b9f SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi final/def/tt_um_attention_head_gf.def expect=ca68f66f6c46ab66 got=ca68f66f6c46ab66 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi final/odb/tt_um_attention_head_gf.odb expect=a04a0edb51591ed0 got=a04a0edb51591ed0 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi final/lef/tt_um_attention_head_gf.lef expect=e8b8f6e954e0d488 got=e8b8f6e954e0d488 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi gds_notime expect=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf got=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi spef_nodate_max expect=b74f76b937893b97 got=b74f76b937893b97 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi spef_nodate_nom expect=792333d3330a2e7d got=792333d3330a2e7d SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi spef_nodate_min expect=b3bc973b8dd56423 got=b3bc973b8dd56423 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi metrics expect=312_keys_equal got=312_keys_equal SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64/runs/wokwi config_merged expect=16f3a7aa0ac1f649 got=16f3a7aa0ac1f649 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi final/nl/tt_um_attention_head_gf.nl.v expect=faee98438c14315d got=faee98438c14315d SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi final/pnl/tt_um_attention_head_gf.pnl.v expect=39e40bccf5b20b9f got=39e40bccf5b20b9f SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi final/def/tt_um_attention_head_gf.def expect=ca68f66f6c46ab66 got=ca68f66f6c46ab66 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi final/odb/tt_um_attention_head_gf.odb expect=a04a0edb51591ed0 got=a04a0edb51591ed0 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi final/lef/tt_um_attention_head_gf.lef expect=e8b8f6e954e0d488 got=e8b8f6e954e0d488 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi gds_notime expect=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf got=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi spef_nodate_max expect=b74f76b937893b97 got=b74f76b937893b97 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi spef_nodate_nom expect=792333d3330a2e7d got=792333d3330a2e7d SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi spef_nodate_min expect=b3bc973b8dd56423 got=b3bc973b8dd56423 SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi metrics expect=312_keys_equal got=312_keys_equal SAME
+/Users/samuelzhang/ttharden/orch_sub_ca67175_v4_amd64/runs/wokwi config_merged expect=16f3a7aa0ac1f649 got=16f3a7aa0ac1f649 SAME

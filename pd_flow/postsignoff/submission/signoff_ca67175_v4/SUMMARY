@@ -1,0 +1,43 @@
+commit under test: ca67175f43da947a71d7129eb935e3280c1f3ee4; tools from /Users/samuelzhang/Desktop/2B ECE/attention_head_gf at cdf05165e6ac7c21f6400cf7b589018c4eda75ef
+gate bands: slew gate default, fanout gate default; reference run: /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi
+reference pins: gds_notime 2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf, final/nl sha256 faee98438c14315d803dff2ecba02a2334196062012615b4800b8f57366a7fb5
+tools are the repo's tracked, unmodified ones rc=0 (15 tools, hashes in tools.sha256; tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2)
+harden arm64 rc=0
+image arm64: image=ghcr.io/librelane/librelane:3.0.14 arch=linux/arm64 engine=docker; id sha256:0120940527b9aca0b8245918e323a906c93771a26bb656e187cc216b17d63a13
+mirror arm64 is the commit under test, tracked files unmodified rc=0
+commit_id arm64: {"app":"TinyTapeoutmain21568ef7","repo":"https://github.com/ECE-29-298A/attention_head_gf.git","commit":"ca67175f43da947a71d7129eb935e3280c1f3ee4","workflow_url":null}
+commit_id arm64 names the commit under test rc=0
+run arm64 finished, unread checkers report nothing rc=0 (RUN_COMPLETE: PASS)
+tt_precheck arm64 rc=0
+gate arm64 rc=0 (SIGNOFF GATE: PASS (12/12 checks passed))
+chip EQY rc=0 (eqy_rc=0 netlist_flops=314 unmatched_flops=0 matched_entities=326 negctl=0)
+chip EQY negative control ends as an equivalence FAIL rc=0 (its rc=1; eqy_rc=2 netlist_flops=314 unmatched_flops=0 matched_entities=326 negctl=1)
+clock connectivity (every flop on clk through buffers; count = the equivalence's 314 flops) rc=0 (CLK_CONE: PASS)
+gate-level test rc=0 ( ** TESTS=4 PASS=3 FAIL=0 SKIP=1 3284740.00 69.20 47469.85 *)
+harden amd64 rc=0
+image amd64: image=cip-librelane-amd64:3.0.14 arch= engine=/Users/samuelzhang/ttharden/orch_tools/shim_ci4/docker; id sha256:897f703b9de811e792eb22023fd0986418bbbd9ae5ff511eb74419008eac810f
+mirror amd64 is the commit under test, tracked files unmodified rc=0
+commit_id amd64 names the commit under test rc=0
+run amd64 finished, unread checkers report nothing rc=0 (RUN_COMPLETE: PASS)
+tt_precheck amd64 rc=0
+gate amd64 rc=0 (SIGNOFF GATE: PASS (12/12 checks passed))
+final/nl/tt_um_attention_head_gf.nl.v arm64=faee98438c14315d amd64=faee98438c14315d SAME
+final/pnl/tt_um_attention_head_gf.pnl.v arm64=39e40bccf5b20b9f amd64=39e40bccf5b20b9f SAME
+final/def/tt_um_attention_head_gf.def arm64=ca68f66f6c46ab66 amd64=ca68f66f6c46ab66 SAME
+final/odb/tt_um_attention_head_gf.odb arm64=a04a0edb51591ed0 amd64=a04a0edb51591ed0 SAME
+final/lef/tt_um_attention_head_gf.lef arm64=e8b8f6e954e0d488 amd64=e8b8f6e954e0d488 SAME
+gds_notime arm64=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf amd64=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf SAME
+raw GDS sha256 (with timestamps): arm64 cdb0776f85246559b74191a40cd1566445534f7de8e1989a8a32557b9e814ab6 amd64 9f1466f735a132fc0ccf535c1526dab02581368a60ac744d45072d1a69b4296e
+metrics: 312 keys arm64, 312 keys amd64, 0 differ: []
+  design__instance__area__stdcell = 43544
+  design__max_slew_violation__count = 0
+  design__max_cap_violation__count = 0
+  design__max_fanout_violation__count = 0
+  timing__setup__ws = 41.29001613043078
+  timing__hold__ws = 0.11636936188486564
+  klayout__drc_error__count = 0
+layout_compare_rc=0
+arm64 and amd64 layouts and metrics are equal rc=0
+identity with the reference run rc=0 (22 items SAME, 0 DIFFERENT; expected run pins: MATCH (gds_notime 2b6f65fe97a2d3d6, final; expected run /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi)
+regression suites, 6 of 6 rc=0 (blocks rc=0 20s;controller rc=0 20s;divider rc=0 13s;python rc=0 1s;top rc=0 26s;tt_make rc=0 27s;)
+FINAL_SIGNOFF: PASS

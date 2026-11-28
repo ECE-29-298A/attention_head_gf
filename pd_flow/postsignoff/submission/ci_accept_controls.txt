@@ -1,0 +1,76 @@
+# ci_accept_check.sh on local builds. Expected: CI_ACCEPT: PASS (exit status 0) on the four clean builds of ca67175f
+# (two acceptance runs, arm64 and CI's amd64 image); FALLBACK NEEDED (exit status 1) on the signed-off build of
+# 7026faf (another tree, and its own check-0 hashes) and on the previous layout.
+
+== ~/ttharden/orch_sub_ca67175_arm64
+PASS  the clone's tree is 04651def4b713318e37723a63d2e5d98acf1085e (HEAD ca67175f43da947a71d7129eb935e3280c1f3ee4)
+PASS  no tracked file of the clone is modified
+PASS  the run finished (RUN_COMPLETE: PASS)
+PASS  commit_id.json names the clone's HEAD
+PASS  built with tt-support-tools 21568ef7 (Tiny Tapeout main 21568ef7)
+PASS  pin check: 50 pins hold; the only 2 that do not are the two comment-edited files, with the expected hashes
+CI_ACCEPT: PASS
+exit status: 0
+
+== ~/ttharden/orch_sub_ca67175_amd64
+PASS  the clone's tree is 04651def4b713318e37723a63d2e5d98acf1085e (HEAD ca67175f43da947a71d7129eb935e3280c1f3ee4)
+PASS  no tracked file of the clone is modified
+PASS  the run finished (RUN_COMPLETE: PASS)
+PASS  commit_id.json names the clone's HEAD
+PASS  built with tt-support-tools 21568ef7 (Tiny Tapeout main 21568ef7)
+PASS  pin check: 50 pins hold; the only 2 that do not are the two comment-edited files, with the expected hashes
+CI_ACCEPT: PASS
+exit status: 0
+
+== ~/ttharden/orch_sub_ca67175_v4_arm64
+PASS  the clone's tree is 04651def4b713318e37723a63d2e5d98acf1085e (HEAD ca67175f43da947a71d7129eb935e3280c1f3ee4)
+PASS  no tracked file of the clone is modified
+PASS  the run finished (RUN_COMPLETE: PASS)
+PASS  commit_id.json names the clone's HEAD
+PASS  built with tt-support-tools 21568ef7 (Tiny Tapeout main 21568ef7)
+PASS  pin check: 50 pins hold; the only 2 that do not are the two comment-edited files, with the expected hashes
+CI_ACCEPT: PASS
+exit status: 0
+
+== ~/ttharden/orch_sub_ca67175_v4_amd64
+PASS  the clone's tree is 04651def4b713318e37723a63d2e5d98acf1085e (HEAD ca67175f43da947a71d7129eb935e3280c1f3ee4)
+PASS  no tracked file of the clone is modified
+PASS  the run finished (RUN_COMPLETE: PASS)
+PASS  commit_id.json names the clone's HEAD
+PASS  built with tt-support-tools 21568ef7 (Tiny Tapeout main 21568ef7)
+PASS  pin check: 50 pins hold; the only 2 that do not are the two comment-edited files, with the expected hashes
+CI_ACCEPT: PASS
+exit status: 0
+
+== ~/ttharden/orch_7026faf_arm64
+FAIL  the clone's tree is 11bfef54dafce9f550e5f3a231ef4418f9c36acf, not 04651def4b713318e37723a63d2e5d98acf1085e
+PASS  no tracked file of the clone is modified
+PASS  the run finished (RUN_COMPLETE: PASS)
+PASS  commit_id.json names the clone's HEAD
+PASS  built with tt-support-tools 21568ef7 (Tiny Tapeout main 21568ef7)
+FAIL  pin check: 52 pins hold, 0 do not (rc 0, 'PINS: PASS'); expected 50 and exactly the two check0 lines
+      
+CI_ACCEPT: FALLBACK NEEDED (another tree;pins)
+exit status: 1
+
+== ~/ttharden/orch_head_17808ff
+FAIL  the clone's tree is 433d3108dca77691f225a8d3b2f6dfd768bd58a1, not 04651def4b713318e37723a63d2e5d98acf1085e
+PASS  no tracked file of the clone is modified
+PASS  the run finished (RUN_COMPLETE: PASS)
+PASS  commit_id.json names the clone's HEAD
+PASS  built with tt-support-tools 21568ef7 (Tiny Tapeout main 21568ef7)
+FAIL  pin check: 39 pins hold, 13 do not (rc 1, 'PINS: FAIL'); expected 50 and exactly the two check0 lines
+      FAIL  check0 src/config.json  expected 98d7c357d0276a80 got 222dbedefc1cf92271c9845ec3df0ca62562b6c56125caea81b91d2a812e6ac8
+      FAIL  check0 src/w1_pnr.sdc  expected 9c6ef1228ebed493 got <missing>
+      FAIL  check0 src/w1_signoff.sdc  expected 34c8f331c366db51 got <missing>
+      FAIL  layout nl  expected faee98438c14315d got acc8c3b2c366edd7f21fdfb41ea8e201168ceba56d3867abe1091bc2476e087a
+      FAIL  layout pnl  expected 39e40bccf5b20b9f got 224cfa670d767517e6e7b079333fb486d5ad6cc1322ea0a10b09535fc3352502
+      FAIL  layout def  expected ca68f66f6c46ab66 got da5d4b7394180db7417834de153b01e193fb29a26efd74ff668952b4dd9a13b4
+      FAIL  layout odb  expected a04a0edb51591ed0 got 253bea0d2e5422d10aeea2646016318f8d56edca223ef46894070f004bffad64
+      FAIL  layout gds_notime  expected 2b6f65fe97a2d3d6 got 8bfc0042bf2e2d5746b602e13708d30300a990800795c56c74f3ed71e38934fc
+      FAIL  layout spef_nodate_max  expected b74f76b937893b97 got 91f1c09e4d9bfd9c912d11155929af51c42420c157bd880ca9ee182da37cdd7a
+      FAIL  layout spef_nodate_nom  expected 792333d3330a2e7d got 64f3552403a3e3bf91ab7df46919d55907d0e4f11675ae167bbfbd1e4fe77166
+      FAIL  layout spef_nodate_min  expected b3bc973b8dd56423 got 5b2503a47973823cc75caeb9e2b837f9f530af6b258d3575b1dca196d3adcd55
+      FAIL  metrics (312 keys, no exemption)  expected equal got 108 differ: ['clock__skew__worst_hold', 'clock__skew__worst_hold__corner:max_ff_n40C_3v60', 'clock__skew__worst_hold__corner:max_ss_125C_3v00', 'clock__skew__worst_h
+CI_ACCEPT: FALLBACK NEEDED (another tree;pins)
+exit status: 1

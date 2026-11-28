@@ -1,0 +1,12 @@
+commit ca67175f43da947a71d7129eb935e3280c1f3ee4; workflow .github/workflows/test.yaml of that commit; image cidiv-ci:2404 a807ebb680b0; container rc=0
+os: Ubuntu 24.04.5 LTS (aarch64)
+python: Python 3.11.18
+iverilog: Icarus Verilog version 12.0 (stable) ()
+verilator: Verilator 5.020 2024-01-01 rev (Debian 5.020-1)
+cocotb 2.1.0;numpy 2.4.6;pytest 8.4.2;
+requirements.txt equals the image's: yes
+step1 rc=0 26s :: Run tests
+step2 rc=0 16s :: Run block tests
+step3 rc=0 23s :: Run integrated RTL controller test
+step4 rc=0 13s :: Run divider block test
+CI_TEST_STEPS: PASS (4 steps)

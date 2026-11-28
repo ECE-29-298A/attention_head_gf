@@ -1,0 +1,4 @@
+PASS  flow-complete    flow.log has 'Flow complete.'
+PASS  error-log        error.log is empty
+PASS  metrics          20 metrics are 0 (312 keys in metrics.json)
+RUN_COMPLETE: PASS

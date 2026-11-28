@@ -351,7 +351,7 @@ published privately at https://claude.ai/artifact/Rk7eWafJ4TnfLiz5T7PAkd.
 ## 11. Audits and the clean submission branch (2026-11-27, phase 3)
 
 **Result: no blocker from two independent audits, and a clean local branch `submission` that rebuilds to the
-identical layout.** Nothing was pushed.
+identical layout. The independent verifier accepted the branch with no change required.** Nothing was pushed.
 
 **Audits** (`postsignoff/audit/`; what each finding led to is in `TRIAGE.md` there):
 - Every hash and metric this report quotes for the shipped layout was reproduced from the two clean builds.
@@ -375,8 +375,33 @@ identical layout.** Nothing was pushed.
   that are not in the design with their test, the 4.8 GB PDK submodule, older studies and tool leftovers.
 - Edited: comments only, in ten files, where they cited removed material.
 - Added: the signed-off GDS and LEF (`gds/`, `lef/`).
-- Acceptance of its head (`postsignoff/submission/signoff_ca67175/SUMMARY`): `FINAL_SIGNOFF: PASS`. Both clean
-  builds equal the signed-off build in all eight layout views and all 312 metrics; precheck 12/12, gate 12/12,
-  chip equivalence, clock check, gate-level test and the 6 regression suites pass.
+- Acceptance of its head: `FINAL_SIGNOFF: PASS`, twice, each time from fresh clean builds on both architectures
+  (`postsignoff/submission/signoff_ca67175/SUMMARY` with the tools at 8429e61c;
+  `postsignoff/submission/signoff_ca67175_v4/SUMMARY` with the tools at cdf05165). All four builds equal the
+  signed-off build in all eight layout views, the LEF and all 312 metrics; precheck 12/12, gate 12/12, chip
+  equivalence, clock check, gate-level test and the 6 regression suites pass.
 
-**Open:** the first real TT CI build, as in section 10. Pushing is the owner's decision.
+**Verifier, stage 6** (`postsignoff/waived_verify/stage6/review.txt`):
+- **The branch: ACCEPT, no change required.** Every file a build, test or CI step reads is unchanged or changed
+  in comments only, shown by two methods per file type. The tracked GDS and LEF are the signed-off ones. Both
+  builds equal its pins.
+- **The acceptance tools: seven required changes, none about the layout or the branch.**
+  - The clock checker passed six unusual but legal netlists wrongly. The shipped netlist has none of those
+    constructs, so its result stands.
+  - The acceptance script could show a stale verdict in a reused summary, wait forever for a killed build, and
+    accept any copy of a build as the reference. It did not compare the LEF.
+  - The regression script read only the last block's result file.
+  - Changes 1 to 6 are fixed in commit cdf05165 with 94 control cases and three end-to-end failure runs
+    (`postsignoff/integration/controls_v4/`). **The verifier has not reviewed the fixes.** Its own six cases, run
+    against the new clock checker, are caught.
+  - Change 7 is the rule for the first real CI build of the clean branch, below.
+
+**Open: the first real TT CI build.** Pushing is the owner's decision. For the clean branch the condition of
+section 10 is applied with the verifier's rule (stage 6, required change 7):
+- the harden step is green, and `postsignoff/submission/ci_accept_check.sh <CI's run directory> <clean clone of
+  the pushed commit>` prints `CI_ACCEPT: PASS`: tree `04651def…`, tt-support-tools 21568ef7, and every pin of the
+  verifier's check except the two files whose comments changed;
+- anything else: the fallback of section 10, with the equivalence against the clone's `src/` and the gate-level
+  test with its `test/`.
+- CI takes tt-support-tools at `main` at run time. If that has moved from 21568ef7, the rule alone sends the
+  run to the fallback.

@@ -1,0 +1,16 @@
+final/nl/tt_um_attention_head_gf.nl.v arm64=faee98438c14315d amd64=faee98438c14315d SAME
+final/pnl/tt_um_attention_head_gf.pnl.v arm64=39e40bccf5b20b9f amd64=39e40bccf5b20b9f SAME
+final/def/tt_um_attention_head_gf.def arm64=ca68f66f6c46ab66 amd64=ca68f66f6c46ab66 SAME
+final/odb/tt_um_attention_head_gf.odb arm64=a04a0edb51591ed0 amd64=a04a0edb51591ed0 SAME
+final/lef/tt_um_attention_head_gf.lef arm64=e8b8f6e954e0d488 amd64=e8b8f6e954e0d488 SAME
+gds_notime arm64=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf amd64=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf SAME
+raw GDS sha256 (with timestamps): arm64 cdb0776f85246559b74191a40cd1566445534f7de8e1989a8a32557b9e814ab6 amd64 9f1466f735a132fc0ccf535c1526dab02581368a60ac744d45072d1a69b4296e
+metrics: 312 keys arm64, 312 keys amd64, 0 differ: []
+  design__instance__area__stdcell = 43544
+  design__max_slew_violation__count = 0
+  design__max_cap_violation__count = 0
+  design__max_fanout_violation__count = 0
+  timing__setup__ws = 41.29001613043078
+  timing__hold__ws = 0.11636936188486564
+  klayout__drc_error__count = 0
+layout_compare_rc=0

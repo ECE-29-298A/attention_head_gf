@@ -1,0 +1,78 @@
+make MODULE_UNDER_TEST=mac_unit sim
+make[1]: Entering directory '/work/test/blocks'
+rm -f results.xml
+mkdir -p sim_build/mac_unit_8
+/usr/bin/iverilog -o sim_build/mac_unit_8/sim.vvp -s mac_unit -g2012 -Pmac_unit.OUTPUTS=8 -f sim_build/mac_unit_8/cmds.f  ../../src/mac_unit.v ../../src/ripple_add.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_mac_unit COCOTB_TESTCASE=  COCOTB_TOPLEVEL=mac_unit TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /opt/py311/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/mac_unit_8/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/root/.local/share/uv/python/cpython-3.11.18-linux-aarch64-gnu/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/py311/lib/python3.11/site-packages/cocotb/simulator.cpython-311-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.18 interpreter at /opt/py311/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795817778
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/py311/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_mac_unit.mac_unit_directed_and_random (1/1)
+1673491.00ns INFO     cocotb.regression                  test_mac_unit.mac_unit_directed_and_random passed
+1673491.00ns INFO     cocotb.regression                  ****************************************************************************************************
+                                                        ** TEST                                        STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        ****************************************************************************************************
+                                                        ** test_mac_unit.mac_unit_directed_and_random   PASS     1673491.00          14.05     119089.61  **
+                                                        ****************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                          1673491.00          14.05     119085.73  **
+                                                        ****************************************************************************************************
+make[1]: Leaving directory '/work/test/blocks'
+make MODULE_UNDER_TEST=max_reg sim
+make[1]: Entering directory '/work/test/blocks'
+rm -f results.xml
+mkdir -p sim_build/max_reg
+/usr/bin/iverilog -o sim_build/max_reg/sim.vvp -s max_reg -g2012 -f sim_build/max_reg/cmds.f  ../../src/max_reg.v ../../src/ripple_add.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_max_reg COCOTB_TESTCASE=  COCOTB_TOPLEVEL=max_reg TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /opt/py311/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/max_reg/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/root/.local/share/uv/python/cpython-3.11.18-linux-aarch64-gnu/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/py311/lib/python3.11/site-packages/cocotb/simulator.cpython-311-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.18 interpreter at /opt/py311/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795817793
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/py311/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_max_reg.max_reg_directed_and_random (1/1)
+ 86091.00ns INFO     cocotb.regression                  test_max_reg.max_reg_directed_and_random passed
+ 86091.00ns INFO     cocotb.regression                  **************************************************************************************************
+                                                        ** TEST                                      STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        **************************************************************************************************
+                                                        ** test_max_reg.max_reg_directed_and_random   PASS       86091.00           0.21     408421.59  **
+                                                        **************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                          86091.00           0.21     407676.82  **
+                                                        **************************************************************************************************
+make[1]: Leaving directory '/work/test/blocks'
+make MODULE_UNDER_TEST=exp_lut sim
+make[1]: Entering directory '/work/test/blocks'
+rm -f results.xml
+mkdir -p sim_build/exp_lut
+/usr/bin/iverilog -o sim_build/exp_lut/sim.vvp -s exp_lut -g2012 -f sim_build/exp_lut/cmds.f  ../../src/exp_lut.v ../../src/ripple_add.v
+rm -f results.xml
+COCOTB_TEST_MODULES=test_exp_lut COCOTB_TESTCASE=  COCOTB_TOPLEVEL=exp_lut TOPLEVEL_LANG=verilog       \
+	 /usr/bin/vvp -m /opt/py311/lib/python3.11/site-packages/cocotb/libs/libcocotbvpi_icarus.so   sim_build/exp_lut/sim.vvp   
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:242  in gpi_load_users                  Loaded entry library: '/root/.local/share/uv/python/cpython-3.11.18-linux-aarch64-gnu/lib/libpython3.11.so.1.0'
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:233  in gpi_load_users                  Running entry func 'initialize' from loaded library '/opt/py311/lib/python3.11/site-packages/cocotb/simulator.cpython-311-aarch64-linux-gnu.so'
+     -.--ns INFO     pygpi                              ..ib/pygpi/embed.cpp:114  in initialize                      Using Python 3.11.18 interpreter at /opt/py311/bin/python
+     -.--ns INFO     gpi                                ../gpi/GpiCommon.cpp:74   in gpi_print_registered_impl       GPI: VPI support registered
+     0.00ns INFO     cocotb.initialize                  Seeding Python random module with 1795817794
+     0.00ns INFO     cocotb.initialize                  Initialized cocotb v2.1.0 from /opt/py311/lib/python3.11/site-packages/cocotb
+     0.00ns INFO     cocotb.initialize                  Running on Icarus Verilog version 12.0 (stable)
+     0.00ns INFO     cocotb.regression                  Running tests
+     0.00ns INFO     cocotb.regression                  running test_exp_lut.exp_lut_exhaustive_and_handshake (1/1)
+130401.00ns INFO     cocotb.regression                  test_exp_lut.exp_lut_exhaustive_and_handshake passed
+130401.00ns INFO     cocotb.regression                  *******************************************************************************************************
+                                                        ** TEST                                           STATUS  SIM TIME (ns)  REAL TIME (s)  RATIO (ns/s) **
+                                                        *******************************************************************************************************
+                                                        ** test_exp_lut.exp_lut_exhaustive_and_handshake   PASS      130401.00           0.38     347419.85  **
+                                                        *******************************************************************************************************
+                                                        ** TESTS=1 PASS=1 FAIL=0 SKIP=0                              130401.00           0.38     347102.34  **
+                                                        *******************************************************************************************************
+make[1]: Leaving directory '/work/test/blocks'

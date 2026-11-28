@@ -1,0 +1,2 @@
+mirror_sync: /Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64 at ca67175f43da947a71d7129eb935e3280c1f3ee4 (clean); tt tools 21568ef7dc774bfadfd3ff6793f36f8437d088b2
+next: cd /Users/samuelzhang/ttharden/orch_sub_ca67175_v4_arm64 && python tt/tt_tool.py --create-user-config --pdk gf180mcuD && python tt/tt_tool.py --pdk gf180mcuD --harden

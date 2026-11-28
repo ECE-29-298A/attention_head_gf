@@ -121,8 +121,13 @@ against the 7 `src/` files.
   plain rising-edge `dffq` (no latch, clock gate, scan or falling-edge flop, no asynchronous set or reset), all
   314 are clocked from port `clk` through 3 levels of non-inverting clock buffers (23 buffers), and the clock
   network feeds nothing else except two dummy loads that the clock tree step adds (`clkload0`, `clkload1`,
-  outputs unconnected). Its controls: 3 correct inputs pass and 16 mutated or mis-specified ones fail
-  (`postsignoff/integration/controls_v3/`). It is a step of `postsignoff/integration/final_signoff.sh`.
+  outputs unconnected). It is a step of `postsignoff/integration/final_signoff.sh`.
+  - The first version read the netlist line by line. The verifier showed six legal netlists it passed wrongly
+    (`postsignoff/waived_verify/stage6/review.txt`, K1 to K6); the shipped netlist has none of those constructs.
+    The check now reads the file token by token and accepts only the subset OpenROAD writes; anything else is a
+    violation. The result on the shipped netlist is the same.
+  - Its controls: 6 correct inputs pass, 33 mutated ones fail, among them the verifier's six, and a missing file
+    is an error (`postsignoff/integration/controls_v4/`).
 
 **LVS** (Netgen, in the signoff harden) compares the layout against the shipped power-aware netlist
 (`final/pnl/*.pnl.v`): `design__lvs_error__count` 0 at the final signoff (all LVS difference counts 0,

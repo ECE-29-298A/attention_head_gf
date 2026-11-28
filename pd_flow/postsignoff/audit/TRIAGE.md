@@ -36,7 +36,7 @@ wrote its own edits; the audit's recipe was read, not run.
 | Finding | Result |
 |---|---|
 | B1 "Composed RTL equals golden" was an argument in prose | **Closed.** `compose/run_compose.sh` proves the whole core (all six module files) against the golden core in one run: `seq_eq_8/4/2` and `fv_top_8` proven, 15 of 15; seven mutants not proven (`compose/head/`). The same on the clean branch's sources (`compose/submission/`). `FINAL_EQUIVALENCE.md` section 3 cites it. |
-| B2 The chip equivalence does not check which net clocks a flop | **Closed.** New check `../integration/clk_cone_check.py` (19 controls): all 314 flops are plain `dffq` clocked from `clk` through 3 levels of buffers. It is a step of the acceptance script. `FINAL_EQUIVALENCE.md` section 4 states the assumption. |
+| B2 The chip equivalence does not check which net clocks a flop | **Closed.** New check `../integration/clk_cone_check.py`: all 314 flops are plain `dffq` clocked from `clk` through 3 levels of buffers. It is a step of the acceptance script. `FINAL_EQUIVALENCE.md` section 4 states the assumption. Its first version (19 controls) was reworked after the verifier's stage 6; see the last section. |
 | G1 `signoff_gate.py` passes an unfinished run and does not read 20 checker metrics | The gate script is pinned by the verifier and was left as it is. New check beside it: `../integration/run_complete_check.py` (12 controls), a step of the acceptance script on both builds. **The gate alone still has this gap.** |
 | G3 `tt_precheck.sh` can leave stale results in a reused output directory | The script is pinned and was left. The acceptance script now always gives it a fresh directory. **The script alone still has this gap.** |
 | G4 `final_signoff.sh`: seven fail-open paths | **Closed** in the version of commit 8429e61c (commit message lists each). The placement hand-off is covered by the now mandatory identity with a reference run; with `EXPECT=none` the verdict line says it was not checked. |
@@ -45,7 +45,7 @@ wrote its own edits; the audit's recipe was read, not run.
 | G5 `mirror_sync.sh` does not check `tt/` for local changes | The acceptance script checks that `tt/` is clean and that each mirror still is the commit after its harden. `mirror_sync.sh` unchanged. |
 | G2 Gate value handling (infinite slack, negative counts, extra corners, precheck test names) | Not changed (pinned script). None applies to a real LibreLane run of this flow; listed for the next edit of the gate. |
 | G8 Two notes on the verifier's `pins_check.sh` | Passed to the verifier (stage 6). |
-| X1 No flow step ties the final GDS to the DEF (XOR is off in the TT template) | See `xor/` here: the XOR of the Magic and KLayout streams of the shipped layout. |
+| X1 No flow step ties the final GDS to the DEF (XOR is off in the TT template) | **Checked by hand; the flow is unchanged.** `xor/run_xor.sh` runs LibreLane's own XOR script: the committed GDS (Magic's stream of the shipped build) against KLayout's stream of a clean rebuild of the same DEF differs on 0 of 22 layers; the control against the previous layout differs in 31,078 places (`xor/SUMMARY`). `FINAL_EQUIVALENCE.md` section 4 says so. `RUN_KLAYOUT_XOR` stays off: turning it on would change the flow configuration that was signed off. |
 | R1, R2, R4, R5, R7 Stale or imprecise text in `PROGRESS.md`, `FINAL_EQUIVALENCE.md`, `AGENT_CONTEXT.md`, `REPORT.md` | **Corrected.** The pin check at the current commit is stored in `pins_head/` (71 of 71 on both builds). |
 | R6 A status time earlier than its commit | The status line is rewritten with this phase. |
 | R3 Three cited paths are untracked (`TEST_PLAN.md`, `clusters/datapath/signoff/tt_precheck{,_negctl}/`, `modules/max_reg/layout_review/round2/`) | Left untracked: they were in the owner's working tree before this work began. `AGENT_CONTEXT.md` now says so. |
@@ -62,3 +62,21 @@ wrote its own edits; the audit's recipe was read, not run.
 - The gate findings G1, G3 and G4 by reading the scripts; the new checks have their own controls
   (`../integration/controls_v3/`).
 - The record findings by reading each cited passage.
+
+## Verifier, stage 6 (added 2026-11-27, after both audits)
+Review: `../waived_verify/stage6/review.txt`. **The clean branch is accepted with no change required.** Its
+required changes are all on the tools of `physical-design`:
+
+| Required change | Result |
+|---|---|
+| 1 `clk_cone_check.py` passes six legal netlists wrongly (K1 to K6) | **Fixed** in cdf05165: the file is read token by token, only the subset OpenROAD writes is accepted, names are compared as Verilog compares them. 40 control cases; the verifier's own script against the new version catches all six (`../integration/controls_v4/`). Same result on the shipped netlist. |
+| 2 A resumed run kept the earlier verdict in SUMMARY | **Fixed**: SUMMARY is written fresh, the earlier one kept as SUMMARY.prev. |
+| 3 `ALLOW_DIRTY_TOOLS` could end in a bare PASS | **Fixed**: the verdict line says the tools were not pinned. |
+| 4 The wait for a killed amd64 harden never ended | **Fixed**: bounded (`AMD64_WAIT_MIN`); control `killed_amd64` in `control_end_to_end.txt`. |
+| 5 Any copy of a build passed as the reference; the LEF was compared nowhere | **Fixed**: the reference must have the recorded GDS and netlist hashes; the LEF is among the compared views. |
+| 6 The tag was not validated; `regress.sh` read only the last block's results | **Fixed**: tag checked and must be new; every block's results are checked for failures and errors. |
+| 7 The rule for the first CI build of the clean branch | **Written down and made executable**: `../submission/ci_accept_check.sh`. The verifier's own pin check is unchanged. |
+
+Not done: the verifier has not reviewed these fixes. It listed the end-to-end failure cases of
+`final_signoff.sh` as not checked; three were run afterwards (`../integration/controls_v4/control_end_to_end.txt`),
+the others (a crash of each single step, a reused evidence directory of another commit) are not.

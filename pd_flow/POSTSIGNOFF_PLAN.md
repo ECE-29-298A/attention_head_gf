@@ -1,7 +1,7 @@
 # Post-signoff fixes: scoping and agent plan (2026-11-26)
 
-**Status (2026-11-27 17:15 EST): phases 1, 2 and 3 complete. Open: the first real TT CI build, which waits for
-the owner's push.**
+**Status (2026-11-27 22:45 EST): phases 1, 2 and 3 complete, the verifier's stage 6 included. Open: the first
+real TT CI build, which waits for the owner's push.**
 - **Phase 1:** all seven agents reported and were checked (table "Phase 1 results"). The patches of D, F and G
   are applied and committed with the evidence. B's gate-level test fix landed in the version its independent
   verifier approved (`postsignoff/gl_verify/gl_test_v2.patch`).
@@ -367,3 +367,15 @@ Re-signoff of the phase-1 commit c4643b6 (05:10; `postsignoff/integration/signof
 - **Not done, on purpose:** nothing was pushed; the pinned gate scripts were not edited; the untracked files that
   were in the working tree before this work (`TEST_PLAN.md`, two precheck directories, one layout review
   directory) were left alone.
+- **Verifier, stage 6** (17:01 to 22:05, with stalls; bounded by the orchestrator at 21:55;
+  `postsignoff/waived_verify/stage6/review.txt`): the branch `submission` is accepted, no change required. Seven
+  required changes on the acceptance tools:
+  - 1 to 6 fixed in commit cdf05165 (clock checker rewritten to read tokens; fresh SUMMARY; verdict note with
+    `ALLOW_DIRTY_TOOLS`; bounded amd64 wait; LEF compared and the reference pinned by its hashes; tag and evidence
+    directory checked; `regress.sh` checks every block). Controls in `postsignoff/integration/controls_v4/`.
+  - 7, the rule for the first CI build of the clean branch: `postsignoff/submission/ci_accept_check.sh`.
+  - The verifier did not review the fixes. It did not run `final_signoff.sh` end to end; three end-to-end
+    failure runs were added afterwards (`controls_v4/control_end_to_end.txt`).
+- **Second acceptance of the clean branch** with the tools at cdf05165, fresh builds on both architectures:
+  `FINAL_SIGNOFF: PASS`, 22 of 22 items identical to the pinned reference
+  (`postsignoff/submission/signoff_ca67175_v4/`). Builds: `~/ttharden/orch_sub_ca67175_v4_arm64` and `_amd64`.

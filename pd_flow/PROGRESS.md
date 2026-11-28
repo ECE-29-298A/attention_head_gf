@@ -257,6 +257,12 @@
   - Clean branch `submission` (local, ca67175f): 88 files; no `pd_flow/`, no documents except `docs/info.md`
     (Tiny Tapeout requires it), comment-only edits, the signed-off GDS and LEF in `gds/` and `lef/`.
     `FINAL_SIGNOFF: PASS` against the signed-off build: 20 of 20 items identical on arm64 and amd64.
+  - Verifier, stage 6 (`postsignoff/waived_verify/stage6/review.txt`): **the branch is accepted, no change
+    required.** Its seven required changes are all on the acceptance tools: 1 to 6 are in commit cdf05165 with
+    controls (`postsignoff/integration/controls_v4/`), not re-reviewed by it; 7 is the rule for the CI build
+    (`postsignoff/submission/ci_accept_check.sh`).
+  - Second acceptance with the hardened tools, fresh builds: `FINAL_SIGNOFF: PASS`, 22 of 22 items, LEF included
+    (`postsignoff/submission/signoff_ca67175_v4/`).
   - Not pushed. Open, as before: the first real TT CI build (F7).
 
 ## Blockers as raised at Phase 0 (resolved by D1 to D3)
@@ -277,6 +283,9 @@ What remains is the owner's:
   references (`postsignoff/audit/TRIAGE.md`, F2);
 - then the first real CI build: `gds`, `docs` and `test` green, and the artifact's timestamp-free GDS hash equal
   to `2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf`. If it is not, the fallback of F7 applies.
+  For the clean branch, the full check is `postsignoff/submission/ci_accept_check.sh <CI's run directory> <clean
+  clone of the pushed commit>`: `CI_ACCEPT: PASS` accepts, anything else means the fallback
+  (`postsignoff/submission/REPORT.md`, "Accepting the first real CI build").
 
 ## Completed modules
 - ripple_add: golden retained; standalone tetris block signed off (DRC/LVS clean, SPICE characterized); not integrated (D3).
