@@ -1,0 +1,16 @@
+== run_complete_check.py
+RC1_no_argument                              want rc=2   got rc=2  OK    :: run_complete_check.py <run_dir (.../runs/wokwi)>
+RC2_two_arguments                            want rc=2   got rc=2  OK    :: run_complete_check.py <run_dir (.../runs/wokwi)>
+RC3_nonexistent_dir                          want rc=nz  got rc=1  OK    :: RUN_COMPLETE: FAIL (flow-complete, error-log, metrics)
+RC4_metric_infinite                          want rc=nz  got rc=1  OK    :: RUN_COMPLETE: FAIL (metrics)
+RC5_metric_negative                          want rc=nz  got rc=1  OK    :: RUN_COMPLETE: FAIL (metrics)
+RC6_metric_false_instead_of_0                want rc=nz  got rc=1  OK    :: RUN_COMPLETE: FAIL (metrics)
+RC7_metric_nan                               want rc=nz  got rc=1  OK    :: RUN_COMPLETE: FAIL (metrics)
+RC8_flow_complete_not_at_line_start          want rc=nz  got rc=1  OK    :: RUN_COMPLETE: FAIL (flow-complete)
+== expect_compare.sh
+EC1_run_path_with_a_space                    want rc=0   got rc=0  OK    :: /Users/samuelzhang/ttharden/wvv_s6_rcec/with space/runs/wokwi config_merged expect=16f3a7aa0ac1f649 
+EC2_expected_is_a_symlink_to_the_run         want rc=2   got rc=2  OK    :: REFUSED: this run is the expected run itself: /Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/run
+EC3_expected_is_a_copy_of_the_run            want rc=0   got rc=0  OK    :: /Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/runs/wokwi config_merged expect=16f3a7aa0ac1f649 
+EC4_only_the_LEF_differs__not_compared       want rc=0   got rc=0  OK    :: /Users/samuelzhang/ttharden/wvv_s6_rcec/lef/runs/wokwi config_merged expect=16f3a7aa0ac1f649 got=16f
+EC5_gds_one_coordinate_moved                 want rc=1   got rc=1  OK    :: /Users/samuelzhang/ttharden/wvv_s6_rcec/gdsrot/runs/wokwi config_merged expect=16f3a7aa0ac1f649 got=
+exit=0

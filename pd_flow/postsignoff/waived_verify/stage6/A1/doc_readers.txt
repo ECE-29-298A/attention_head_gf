@@ -1,0 +1,6 @@
+# Verifier stage 6, A.1: readers of __doc__ on the branch (git grep -n __doc__ ca67175f), and whether the module each one reads
+# (its own: a module-level __doc__ is that module's docstring) changed between 25c9e22f and ca67175f.
+python/smollm_extract.py:31:parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])  -> own module unchanged
+test/controller/run.py:101:parser = argparse.ArgumentParser(description=__doc__)  -> own module unchanged
+test/top/run.py:21:parser = argparse.ArgumentParser(description=__doc__)  -> own module unchanged
+# the two files whose docstrings changed (test/top/test_top_qspi.py, python/src/attention_model.py): __doc__ readers of them: 0

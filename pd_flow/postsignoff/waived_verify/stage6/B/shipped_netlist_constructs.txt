@@ -1,0 +1,6 @@
+netlist /Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/runs/wokwi/final/nl/tt_um_attention_head_gf.nl.v (7603 lines)
+K1 comments after the module line: 0
+K2 net declaration assignments (wire ... =): 0
+K3 instance statements not at one-space indentation: 0
+K4/K6 assign statements: 18, of which plain "<identifier> = <identifier>;": 18; others: []
+K5 escaped identifiers that are also legal plain identifiers (an escaped spelling of a plain name): 0 []

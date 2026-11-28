@@ -1,0 +1,44 @@
+PASS  the pinned hash script in the repository is the one I pinned
+PASS  gds/gds_notime_sha.py on the branch = my pin
+PASS  gds/gds_notime_sha.py mode 100755
+PASS  tracked GDS raw sha256 = the 7026faf arm64 build's final GDS (my pin)
+PASS  tracked GDS without timestamps = 2b6f65fe (my pin)
+tracked LEF sha256 e8b8f6e954e0d488f4fa8681f5aa043ab5a1598eea6e489c588891c20a4e2936 (15254 bytes)
+-- orch_7026faf_arm64: raw GDS c12a48b6b36593e9...
+PASS  orch_7026faf_arm64 final GDS without timestamps = 2b6f65fe
+PASS  orch_7026faf_arm64 final LEF = tracked LEF
+-- orch_7026faf_amd64: raw GDS f3ebf3320a90e76e...
+PASS  orch_7026faf_amd64 final GDS without timestamps = 2b6f65fe
+PASS  orch_7026faf_amd64 final LEF = tracked LEF
+-- wv_r3d: raw GDS 246faf840553a9f0...
+PASS  wv_r3d final GDS without timestamps = 2b6f65fe
+PASS  wv_r3d final LEF = tracked LEF
+-- wv_r3p_r3d_arm: raw GDS c6cdcd8ae36bd939...
+PASS  wv_r3p_r3d_arm final GDS without timestamps = 2b6f65fe
+PASS  wv_r3p_r3d_arm final LEF = tracked LEF
+-- wv_r3p_r3d_amd: raw GDS 420bcd81cbafde04...
+PASS  wv_r3p_r3d_amd final GDS without timestamps = 2b6f65fe
+PASS  wv_r3p_r3d_amd final LEF = tracked LEF
+-- orch_sub_ca67175_arm64: raw GDS 9d55d4612c7d4080...
+PASS  orch_sub_ca67175_arm64 final GDS without timestamps = 2b6f65fe
+PASS  orch_sub_ca67175_arm64 final LEF = tracked LEF
+-- orch_sub_ca67175_amd64: raw GDS f64d896a3563f323...
+PASS  orch_sub_ca67175_amd64 final GDS without timestamps = 2b6f65fe
+PASS  orch_sub_ca67175_amd64 final LEF = tracked LEF
+-- second method: KLayout 0.30.14 LayoutDiff (geometry, cells, instances, texts, properties)
+      a: cells/layers/shapes/dbu = (67, 22, 27597, 0.001)  /Users/samuelzhang/ttharden/wvv_s6_a3/tracked.gds
+      b: cells/layers/shapes/dbu = (67, 22, 27597, 0.001)  /Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/runs/wokwi/final/gds/tt_um_attention_head_gf.gds
+PASS  KLayout: tracked GDS = orch_sub_ca67175_arm64 final GDS
+      a: cells/layers/shapes/dbu = (67, 22, 27597, 0.001)  /Users/samuelzhang/ttharden/wvv_s6_a3/tracked.gds
+      b: cells/layers/shapes/dbu = (67, 22, 27597, 0.001)  /Users/samuelzhang/ttharden/orch_sub_ca67175_amd64/runs/wokwi/final/gds/tt_um_attention_head_gf.gds
+PASS  KLayout: tracked GDS = orch_sub_ca67175_amd64 final GDS
+      a: cells/layers/shapes/dbu = (67, 22, 27597, 0.001)  /Users/samuelzhang/ttharden/wvv_s6_a3/tracked.gds
+      b: cells/layers/shapes/dbu = (67, 22, 27597, 0.001)  /Users/samuelzhang/ttharden/orch_7026faf_amd64/runs/wokwi/final/gds/tt_um_attention_head_gf.gds
+PASS  KLayout: tracked GDS = orch_7026faf_amd64 final GDS
+-- control: a different layout (c4643b6 build) must be DIFFERENT
+PASS  KLayout control: tracked GDS != c4643b6 final GDS
+-- control: one byte of geometry changed in a copy must change the timestamp-free hash
+PASS  hash control: mutated copy hashes to 5466ea1344a9ce61..., not the pin
+PASS  KLayout control: one coordinate moved by 1 dbu is DIFFERENT
+A3_GDS_LEF: PASS (0 failed)
+rc=0

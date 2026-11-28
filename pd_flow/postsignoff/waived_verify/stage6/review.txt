@@ -1,0 +1,352 @@
+STAGE 6 REVIEW: THE CLEAN BRANCH "submission" (ca67175f) AND THE REWORKED ACCEPTANCE SCRIPTS (8429e61c)
+==================================================================================================
+Verifier: agent 5. Written 2026-11-27 22:00 EST, under the orchestrator's 21:55 time bound.
+Before hand-back, every number and line reference below was rechecked against its evidence file.
+Acceptance criteria: criteria.txt (written 17:01, before I read any diff).
+Paths below are relative to pd_flow/postsignoff/waived_verify/stage6/ unless they start with ~ or pd_flow/.
+Tool hashes: tools_sha256.txt. Scratch: ~/ttharden/wvv_s6_*.
+Read-only throughout: nothing in the repository was changed outside stage6/; no container started; nothing
+committed, pushed or fetched.
+
+VERDICTS
+--------
+A. Branch "submission" at ca67175f: ACCEPT.
+   - Nothing that the harden, the tests or CI read changed in behaviour.
+   - The tracked GDS and LEF are the signed-off ones.
+   - Both builds equal my pins.
+   - Every non-zero status among my raw results is expected by construction on this branch; each is listed
+     under A4 with its reason.
+   - No change to the branch is required.
+B. Reworked scripts at 8429e61c: they meet my stage-5 required change 2. Not accepted as fail-closed for every
+   input.
+   - clk_cone_check.py gives a false PASS on six kinds of netlist (Verilog constructs it does not parse). The
+     shipped netlist contains none of them, so its PASS on the shipped layout stands.
+   - final_signoff.sh: I did not run it end to end. Its end-to-end B1 cases are NOT CHECKED; reading it found
+     six issues (FS1 to FS6).
+   - No finding affects the shipped layout or the branch.
+C. The two audit notes on my pins_check.sh: DECIDED.
+   - Neither can produce a false PASS.
+   - Both point to a real gap for check 15 on this branch: my stage-5 tool FAILs check 0 by construction here,
+     and the tt version is not checked. I state the rule to use until a new version exists (required change 7).
+   - The tool itself was not changed in stage 6 (time bound).
+
+A. THE BRANCH
+-------------
+A1. Every difference between 25c9e22f and ca67175f, classified: PASS.
+    - Overall, with rename detection off: 12 modified, 3 added, 15,255 deleted (15,152 of them under pd_flow/).
+      No mode change. With git's rename detection (-M -C), one deletion and one addition pair up:
+      gds/gds_notime_sha.py is pd_flow/postsignoff/flow_gate/scripts/gds_notime_sha.py, 100% similar.
+    - Tool: tools/a1_classify.py. Output: A1/a1_classify.txt.
+    - Controls: A1/a1_controls.txt, 22 of 22 as intended. Each control takes the real ca67175f files and makes
+      one edit: a Verilog token, a line shift, a directive comment, translate_off, a JSON value, a JSON type,
+      int vs bool, a nested value, a duplicate key, a "/ /" lookalike key, an SDC backslash, an SDC value, a
+      hidden SDC command, a new cell, Python code, a docstring turned into code, a YAML step, info.md body text.
+        - Positive cases pass: a new "//" key, "#; command" inside an SDC comment, an indented "#" cell line.
+        - The controls found two defects in my own first version, both fixed before the recorded run:
+            - JSON type comparison: Python treats 1, 1.0 and True as equal;
+            - the pragma rule: it matched the English word "keep".
+    - src/project.v, exp_lut.v, max_reg.v, ripple_add.v: comment-only.
+        - My lexer: token streams identical (447 / 608 / 66 / 150 tokens), every token on the same line.
+        - verilator -E -P: output identical.
+        - No tool-directive comment added, removed or moved. The only directive word is "keep" inside the
+          max_reg.v line-15 comment, in both versions, not in a directive position.
+        - No __LINE__ or __FILE__.
+        - Second tool on the whole design: yosys 0.71, read_verilog -sv + hierarchy + proc of the 7 info.yaml
+          sources. RTLIL identical, src attributes included (279,862 bytes).
+    - src/config.json: "//" entries only (87 -> 86).
+        - No duplicate real key; "//" keys appear at the top level only.
+        - The other 43 keys are identical in order, value and JSON type: LibreLane's rule, config.py skips "//"
+          keys.
+        - TT's reader (tt/config_utils.py read_json_config, then the dump create_merged_config writes):
+          identical, 147,048 bytes.
+        - The two builds' src/config_merged.json are byte-identical (148,494 bytes) and contain no "//" key.
+    - src/w1_pnr.sdc: lines 82-83 changed, 2 for 2.
+        - Both are whole-line comments at a command boundary: the prefix is a complete Tcl script, and there is
+          no backslash continuation.
+        - tclsh trace with every SDC command recorded and the 7026faf build's env: identical (98 commands,
+          34 set_load).
+    - src/pnr_exclude_md.cells: only "#" lines changed. LibreLane 3.0.14 process_list_file gives the same list
+      (oai33_2).
+    - Not comment-only by the reader's rules, and harmless:
+        - test/top/test_top_qspi.py: the docstring of the undecorated helper `async def power_up` (line 246)
+          changed.
+        - python/src/attention_model.py: the module docstring changed.
+        - With docstrings masked, the AST is identical in both files, and the line count is kept.
+        - Nothing reads either docstring. The branch's three __doc__ readers (python/smollm_extract.py,
+          test/controller/run.py, test/top/run.py) read their own, unchanged modules (A1/doc_readers.txt).
+    - .github/workflows/test.yaml: one step removed, "make -C test/spi_byte test lint". It built only
+      src/Memaccess/*, which is removed too (25c9e22f:test/spi_byte/{Makefile,run_verilog.py,
+      test_cocotb_runner.py}). The rest of the parsed YAML is identical.
+    - docs/info.md: only lines inside the leading HTML comment changed. TT check_info_md (tt 21568ef7) reports no
+      error before or after.
+    - .gitignore: only pd_flow/ patterns and the comment lines above them were removed, and the comment on tt/
+      was reworded (git diff 25c9e22f ca67175f -- .gitignore). No consumer (A2).
+    - Behaviour check: A1/rtl_tests/ (tools/rtl_tests.sh).
+        - Setup: test.yaml's steps on exports of 25c9e22f and of ca67175f, with cocotb 2.1.0 and pytest 8.4.2
+          from test/requirements.txt, iverilog 13.0, verilator 5.046, seed 1.
+        - Every step rc 0 on both exports.
+        - Top (4 testcases) and the blocks (1 each): outcomes and sim times equal.
+        - Controller and divider logs: identical once run-time statistics are masked (A1/rtl_tests/
+          log_compare.txt).
+        - The removed spi_byte step still passes at 25c9e22f.
+
+A2. Removed files: nothing that remains reads them. PASS.
+    - Path scan, A2/a2_refs.txt (tools/a2_refs.py):
+        - Scope: the 88 remaining files, tt/ at 21568ef7, and tt-gds-action at df73a1e7. df73a1e7 is tag
+          ttgf26c, confirmed read-only on GitHub.
+        - 148 hits, all sorted by fixed rules in A2/a2_decide.txt, 0 undecided:
+            - 95 the bare word pdk or scripts;
+            - 49 names a tool writes at run time: every deleted file of those names was under pd_flow/ or
+              codex-reference/;
+            - 3 comments;
+            - 1 shuttle-only code.
+    - Globs and includes: no remaining file globs. The DRC deck's rule_decks/*.rb glob covers an unchanged
+      directory with no deletions. No `include.
+    - pdk submodule (A2/submodule_gitignore.txt):
+        - At 25c9e22f it was referenced only by files the branch removes: .gitmodules,
+          docs/spi-byte-gf180-area.md, scripts/gf180_one_tile.py.
+        - No workflow, test, TT tool or action uses it. The actions install the PDK with ciel (the gds, gl_test,
+          precheck and eqy_test actions name ciel; gl_test sets PDK_ROOT=/home/runner/pdk).
+        - Checkout rehearsal on a fresh clone of the branch, with checkout@v6's submodule commands (sync, then
+          update --init --force --depth=1 --recursive): rc 0, no submodules.
+    - TT tools use git only for the commit hash and the remote URL: no dirty-tree, submodule or ignore-rule
+      check.
+
+A3. Tracked gds/ and lef/: the signed-off files, and unread by every workflow. PASS.
+    - Evidence: A3/a3_gds_lef.txt.
+    - GDS:
+        - Raw sha256 c12a48b6... equals the 7026faf arm64 final GDS. Without timestamps: 2b6f65fe....
+        - The same timestamp-free hash holds for all 7 builds of this layout checked: 7026faf arm/amd, wv_r3d,
+          wv_r3p_r3d arm/amd, ca67175f arm/amd.
+        - Second method, KLayout 0.30.14 LayoutDiff: the tracked GDS equals the ca67175f arm/amd and 7026faf amd
+          final GDS (67 cells, 22 layers, 27,597 shapes).
+        - Controls: the c4643b6 layout is DIFFERENT; a 1-dbu edit is DIFFERENT and changes the hash.
+    - LEF: e8b8f6e9... (15,254 bytes) equals the final LEF of the same 7 builds.
+    - gds/gds_notime_sha.py: 82875117... (my pin), mode 100755.
+    - Consumers, every line of the actions and per-project tools that names a GDS, LEF or OAS (A3/consumers.txt):
+        - The gds job writes runs/wokwi and tt_submission/ (copied from runs/wokwi/final), and uploads src/*,
+          docs/*, tt_submission/*, info.yaml and LICENSE.
+        - precheck, gl_test and viewer read tt_submission/ from that artifact. The precheck job checks out
+          nothing of the repo.
+        - docs reads info.yaml and docs/info.md. fpga reads the info.yaml sources.
+        - get_final_gds uses runs/wokwi/final/gds unless GDS_PATH is set; only custom_gds sets it, and it is not
+          used here.
+        - No CI step runs pytest at the root, and gds_notime_sha.py does not match test_*.py.
+        - Nothing reads gds/ or lef/.
+
+A4. The two builds of ca67175f equal my pins. PASS.
+    - Mirrors (A4/mirror_eq_*.txt, tools/mirror_eq.py):
+        - The 88 files of the commit are byte-identical, with the same mode bits; 0 extra files outside the
+          build outputs.
+        - Second method, the mirror's own git: HEAD ca67175f, no tracked file modified.
+            - Untracked: only the harness files harden.{start,end,image,log,userconfig.log} and MIRROR_SYNC.txt.
+            - Ignored: runs/, src/config_merged.json, src/user_config.json, tt/.
+            - My tool labels those 6 untracked lines "status lines other than build outputs"; they are the
+              harness files.
+        - Control: the 7026faf mirror against ca67175f FAILs (A4/mirror_eq_control.txt).
+    - Harden: rc=0 in harden.end on both (arm64 16:56:19 to 16:58:04, amd64 16:56:19 to 17:01:54 EST, from
+      harden.start and harden.end in the mirrors).
+        - commit_id.json names ca67175f, with app "Tiny Tapeout main 21568ef7"; tt/ is at 21568ef7.
+    - Non-zero statuses, each expected on this branch:
+        - stage5 pins_check, working-tree mode (A4/pins_s5_wt_{arm64,amd64}.txt): PINS: FAIL, rc 1, with 50
+          PASS and 2 FAIL on each build.
+            - The 2 FAILs: check0 src/config.json (2076dd06...) and check0 src/w1_pnr.sdc (2d14dcd1...).
+            - Both are exactly ca67175f's files, against 7026faf's pins; A1 proves the differences
+              comment-only.
+            - Everything else passes: the 8 views, all 312 metrics, the step-32 DEF dd4683e6..., w1_signoff.sdc,
+              the tools and the repo scripts.
+            - Expected.
+        - stage5 pins_check, commit mode with ca67175f (A4/pins_s5_commit_arm64.txt): rc 1, 51 PASS, 20 FAIL.
+            - The 20 FAILs:
+                - the 2 check-0 lines above;
+                - "committed" src/config.json and src/w1_pnr.sdc (the same two files);
+                - 13 committed pd_flow/ files absent;
+                - 2 PLAN files absent;
+                - the build-input list since 7b53fea (the removals and the comment edits).
+            - Expected: 989f10da removed pd_flow/ on purpose, so commit mode does not apply to this branch.
+        - H A3 v3 against the stage-5 reference, orch_head_17808ff (H/{arm64,amd64}/A3v3_vs_head.txt): exit 1.
+            - 53 differences, 14 outside the allowlist.
+            - The 14 are files the tool pins byte for byte: src/{exp_lut,max_reg,project,ripple_add}.v (comment
+              edits, A1); src/{custom_mult.sv,gate_adder.v} (removed, not in info.yaml, unread, A2); test/
+              spi_byte/* (5 files), test/README.md, test/tb.gtkw (removed, A2); test/top/test_top_qspi.py
+              (docstring, A1).
+            - The other 39 are stage 5's 39 allowed differences.
+            - Against stage 5's output, with paths normalised (H/compare_sectionH_with_stage5.txt), the only
+              other differing lines are:
+                - the count line;
+                - the 28 ref/cand hash lines of the 14 items;
+                - the final PASS/FAIL;
+                - the tool's display of the config.json text diff: 55 "//" lines, 2 blank lines and the hunk
+                  headers. No reader sees any of these (A1).
+            - Expected.
+        - The wrong-pin control (H/*/A3v3_vs_head_wrongpin.txt) adds MANUAL_GLOBAL_PLACEMENTS, as in stage 5.
+        - H A3 against the 7026faf build of the same architecture (H/*/A3_vs_7026faf.txt): exit 1.
+            - 23 differences: the same 14, plus 9 allowed path-only SDC reads (content 34c8f331...).
+            - Expected.
+        - H A9, GL test with the branch's test/ (H/A9/*.stdout): exit 1, "DIFFERENT".
+            - The only reason is the test/ tree hash, 9366259371c54ba5 -> 31dd24f7d14bfc43. That is expected:
+              the branch removed files under test/ and changed one docstring.
+            - Equal to the stage-2 reference and to stage 5's 7026faf signatures: per testcase name, outcome,
+              message, sim time, traceback lines and netlist (H/A9/compare_with_stage5.txt).
+            - Results: pass at 708,180 / 931,760 / 1,644,800 ns, and real_smollm_head skip.
+    - Section-H checks that passed (H/{arm64,amd64}/, tools/section_h.sh). They are set beside stage 5's
+      outputs, with paths normalised, in H/compare_sectionH_with_stage5.txt.
+        - A1 drive reports: PASS, identical to stage 5.
+        - Step parity against head: PASS, arm64 output identical to stage 5's. On amd64 only STAPostPNR's
+          ThreadPoolExecutor file names differ (1 line on each side).
+            - My first run passed "33-odb-..." where the tool wants the step name without its number. It failed
+              on that, and I reran with the right argument.
+        - Step parity against 7026faf: PASS, no config key differs.
+        - A13 (pin 769e6b8a): PASS, identical to stage 5.
+        - Warning census: against head identical to stage 5; against 7026faf, 0 differences in all four
+          sections.
+        - set_load: 33 nets + 24 ports. The step-32 SDC is byte-identical to the 7026faf builds' (11f191d8...).
+        - A7, EQY against each mirror's own src/ (the branch's RTL; tools/eqy_check_rtl.sh, the stage-4 wrapper
+          plus the frozen script's own rtl_dir argument): PASS on both builds.
+            - eqy_rc 0, 314 flops, 326 matched; the negative control ends with eqy_rc 2.
+            - The RTL is each mirror's src/, which mirror_eq (A4) proves equal to ca67175f's files.
+    - Identity covers the rest: the layout-only checks (A2 independent STA, cap margin, A6, A11) have the same
+      inputs as in stage 5.
+
+B. THE ACCEPTANCE SCRIPTS AT 8429e61c (cases run, results; the rest NOT CHECKED)
+-------------------------------------------------------------------------------
+- 1efde836 (on physical-design since) does not change these four scripts.
+- I did not re-run the orchestrator's controls_v3 (31 + 19 cases); I read them.
+Run by me:
+  - clk_cone_check.py, B/clk_cone_misreads.txt (tools/b_clk_cone_misreads.sh, the tool taken from git at
+    8429e61c).
+      - Setup: each case is the shipped netlist with one edit that breaks the property the tool states. The
+        right verdict is FAIL for every case.
+      - The shipped netlist PASSes. The control (a second clock-net driver, normal indentation) is caught.
+      - FALSE PASS on six cases:
+          K1 the leaf-7 clock buffer inside /* ... */, with the comment closing on a 4-space continuation line:
+             its 16 flops' clock (10 dffq_1, 6 dffq_2) is undriven, and the tool still counts the buffer;
+          K2 "wire x = clknet_leaf_7_clk;" (a net declaration assignment, IEEE 1364-2005 6.1.2), with x into a
+             nand2 data pin;
+          K3 a second driver of a clock net, with its statement indented by 4 spaces: it is read as a
+             continuation line and never parsed;
+          K4 "assign x = ~clknet_leaf_7_clk;" into a data pin: the assign sides are compared as whole strings;
+          K5 a second driver on "\clknet_leaf_7_clk " (the escaped spelling of the same net, 1364-2005 3.7.1;
+             iverilog confirms it is one net: B/escaped_same_net.*);
+          K6 "assign {a, b} = {clknet_leaf_7_clk, 1'b0};".
+      - The shipped netlist has none of these (B/shipped_netlist_constructs.txt): no comment in the body, no net
+        declaration assignment, every instance at one-space indentation, all 18 assigns
+        "<identifier> = <identifier>;", no escaped spelling of a plain name. So its PASS stands.
+  - run_complete_check.py, B/rc_ec_cases.txt: 8 cases, all fail-closed as required.
+      - Usage errors: no argument, two arguments.
+      - FAIL: a nonexistent run, a metric that is inf, -1, false or NaN, and "Flow complete." not at the start
+        of the line.
+  - expect_compare.sh, B/rc_ec_cases.txt.
+      - Correct:
+          - a run path with a space works;
+          - EXPECT given as a symlink to the run is REFUSED (rc 2);
+          - a GDS with one coordinate moved by 1 dbu is DIFFERENT.
+      - Two limits, by design but not stated, both return rc 0:
+          - EC3: EXPECT is a copy of the candidate. Identity is only as strong as the choice of EXPECT.
+          - EC4: only the LEF differs. The LEF is compared nowhere, while TT ships it in tt_submission/.
+Read only, not executed (final_signoff.sh):
+  FS1 With SKIP_DONE=1, SUMMARY is not truncated (line 46). A resumed run's SUMMARY therefore also holds the
+      earlier run's lines, including an earlier "FINAL_SIGNOFF: PASS". The exit status and the last line are
+      this run's verdict, but anything that greps SUMMARY for the verdict can read a stale PASS.
+  FS2 ALLOW_DIRTY_TOOLS=1 records unclean tools as a note. The verdict line can still be a bare
+      "FINAL_SIGNOFF: PASS"; for EXPECT=none it is qualified, here it is not.
+  FS3 SKIP_DONE=1 with an amd64 harden.start but no harden.end (a killed harden) waits forever at line 125. No
+      false PASS, but no verdict either.
+  FS4 Step 8 does not pin the expected run's hashes: any copy of the build given as EXPECT passes (EC3).
+  FS5 The LEF is in neither step 7 nor step 8 (nor in expect_compare.sh) (EC4).
+  FS6 TAG is not validated, yet it builds rm -rf paths ($T/orch_<tag>_glt and _regress) and picks the mirrors to
+      re-sync. A reused or malformed tag deletes or rebuilds existing evidence.
+  FS7 regress.sh, which step 9 relies on:
+      - The "blocks" suite checks only the last block's results.xml. cocotb's make exits 0 on failing tests, so
+        a failing mac_unit or max_reg block passes "6 of 6".
+      - "tt_make" greps "<failure" only. CI's check, cocotb_tools.check_results (cocotb 2.1.0), also counts the
+        testsuite "errors" attribute. I did not determine whether cocotb ever reports a test as an error.
+      - CI itself checks each block (.github/workflows/test.yaml at ca67175f, line 31: "make will return success
+        even if the tests fail"; line 40: "results.xml is overwritten per block, so check each one").
+      - On this branch, each block passes check_results: A1/rtl_tests/.
+B3, my stage-5 required change 2: met, by reading plus my EC/RC cases.
+  - F1: the SAME condition requires a non-empty hash (final_signoff.sh step 7, expect_compare.sh line()).
+  - E8/E9: expect_compare.sh refuses zero runs and a run equal to EXPECT, a symlink included (EC2).
+  - F3: EXPECT is required; with EXPECT=none the verdict says identity was not checked.
+  - F4: the bands are in SUMMARY (line 61).
+  - F5: the exit status is the verdict.
+B2, exit statuses reach the verdict:
+  - By reading: every step goes through step(); FAILED[] decides; exit 1 iff any step failed.
+  - Executed only through the orchestrator's wrong-reference control (exit 1, fail on identity only).
+NOT CHECKED (no end-to-end run of final_signoff.sh by me; the stub harness was not started, per the time bound):
+  - B1, missing or empty files: harden outputs, precheck reports, EQY RESULT, GL log, regress SUMMARY.
+  - B1, stale results: a reused evidence dir; the stale amd64.rc fix; a kept precheck of another GDS.
+  - B1, crashed or killed steps: arm64 or amd64 harden, precheck, EQY, its negative control, the clock check,
+    the GL test, regress.
+  - B1, odd arguments beyond the orchestrator's F01-F04: relative or spaced paths, the same dir twice, a reused
+    or malformed tag.
+  - B1, SKIP_DONE reuse of a failed or foreign arm64 run, amd64 run or precheck (FS1 and FS3 are from reading).
+  - B2 by execution, except the orchestrator's wrong-reference control.
+
+C. THE TWO AUDIT NOTES ON MY pins_check.sh (audit B, G8): DECIDED
+-----------------------------------------------------------------
+C1. "tt" in the commit-mode pathspec (stage5/gate/pins_check.sh, the build-input git diff)
+    - Decision: harmless, because no false PASS is possible. An untracked path never appears in git diff, so the
+      word checks nothing either way. But it reads as a tt check that does not exist.
+    - The tt version is checked nowhere in the tool. It matters for check 15: tt-gds-action@ttgf26c takes
+      tt-support-tools at "main" at CI time (tools-ref default 'main', action.yml), so CI may harden with another
+      tt version than 21568ef7. commit_id.json records the one used ("app": "Tiny Tapeout main <sha>").
+C2. Check 0 hashes the mirror's flow files but not its RTL
+    - Decision: no false PASS of the layout claim.
+        - An RTL change that reaches synthesis changes nl/pnl, which are pinned.
+        - One that does not reach synthesis leaves the chip identical.
+    - The gap is the RTL-side claims: the RTL tests, and EQY against that RTL. --fallback requires A7/A9 only when
+      nl/pnl differ.
+    - For this branch, A1 (token level), A7 against the branch's RTL and the RTL test comparison close it.
+C3. Consequence for check 15 on this branch
+    - stage5 pins_check FAILs check 0 by construction. Required change 7 gives the rule to use; the tool was not
+      changed in stage 6.
+
+REQUIRED CHANGES (numbered; none concerns the branch "submission")
+------------------------------------------------------------------
+ 1. [tools on physical-design] clk_cone_check.py: K1-K6 give a false PASS.
+    - Either parse with a Verilog front end (for example yosys read_verilog with blackbox cells + write_json,
+      tracing bits), or reject: comments in the body, any statement indentation other than OpenROAD's one space,
+      net declaration assignments, and any assign whose sides are not single identifiers. Normalise escaped
+      names.
+    - Add K1-K6 to controls_v3.
+    - Evidence: B/clk_cone_misreads.txt, B/escaped_same_net.*, B/shipped_netlist_constructs.txt.
+ 2. [tools] final_signoff.sh FS1: start SUMMARY fresh on every run, keeping the previous one as SUMMARY.prev, so
+    it holds exactly one verdict. Evidence: final_signoff.sh line 46 at 8429e61c.
+ 3. [tools] final_signoff.sh FS2: put ALLOW_DIRTY_TOOLS into the verdict line, as IDNOTE does for EXPECT=none.
+    Evidence: line 80.
+ 4. [tools] final_signoff.sh FS3: bound the amd64 wait (line 125), or require a live harden process.
+ 5. [tools] final_signoff.sh FS4/FS5 and expect_compare.sh:
+    - add final/lef to the identity items;
+    - pin the expected run's identity, for example require EXPECT's timestamp-free GDS hash and netlist hash as
+      arguments, or run my pins_check.
+    - Evidence: B/rc_ec_cases.txt (EC3, EC4).
+ 6. [tools] Validate TAG (FS6: [A-Za-z0-9_-]+, not an existing tag unless SKIP_DONE). Fix regress.sh (FS7):
+    check_results per block, and fail on <error too. Evidence: pd_flow/scripts/regress.sh at 8429e61c.
+ 7. [tools; needed before check 15 on this branch] Until a new pins_check exists, accept CI's run of the pushed
+    submission commit only if all of these hold:
+    - CI's harden exits 0.
+    - The pushed commit's tree is 04651def4b713318e37723a63d2e5d98acf1085e (ca67175f's).
+    - commit_id.json names the pushed commit. The tt sha in its "app" is reported; if it is not 21568ef7, that
+      alone sends the run to the fallback.
+    - stage5 pins_check in working-tree mode, on CI's run with a clean clone of that commit, FAILs on exactly
+      these two lines with exactly these hashes, and nothing else:
+        - "check0 src/config.json" got 2076dd06a2bd534c1c8e828e386d0ed2a27b17a1d998f0b9aa27a04fb671f068
+        - "check0 src/w1_pnr.sdc" got 2d14dcd11981914cfc14cce33e7836d4f773ca89030bdde2795c4b8a8c52bc3f
+    - If check 2 differs, use --fallback with A7 run against that clone's src/ (tools/eqy_check_rtl.sh) and A9
+      run with its test/. The A3 / A9 non-zero statuses listed in A4 are the expected ones; any other difference
+      fails.
+    - The next pins_check version should do this itself: ca67175f's check-0 pins and RTL hashes, the tree pin,
+      commit_id.json with the tt sha, the LEF pin e8b8f6e9..., and "tt" dropped from the pathspec.
+    - Evidence: A4/pins_s5_wt_*.txt, C above.
+
+WHAT I COULD NOT DETERMINE
+--------------------------
+- final_signoff.sh end to end on synthetic failures (see NOT CHECKED); B rests on reading for that script.
+- TT's server-side intake (the app that takes the gds workflow's artifact for the shuttle) is not in
+  tt-support-tools. That it never reads the repo's gds/ is inferred from the actions and tools I read.
+- Which tt-support-tools commit CI will use: "main" at CI time, unknown until the first real CI run.
+- Tool semantics beyond what I ran: no yosys parse of the K1-K6 netlists. K1-K6's right verdicts rest on the
+  IEEE 1364-2005 rules cited and the iverilog check of K5's rule.
+- The frozen run_chip_equiv.sh makes its work dir with mktemp under /tmp, as in stages 4 and 5; none is left
+  behind.

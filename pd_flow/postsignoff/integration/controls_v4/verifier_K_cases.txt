@@ -1,0 +1,12 @@
+# The verifier's own cases (waived_verify/stage6/tools/b_clk_cone_misreads.sh, unchanged except for the line that
+# fetches the tool) run against the reworked clk_cone_check.py. Its result with the 8429e61c version is in
+# waived_verify/stage6/B/clk_cone_misreads.txt: K1 to K6 were false PASSes there.
+tool: clk_cone_check.py of the working tree (the reworked version), sha256 071a6540fe58e9c8...
+K0_shipped                     tool=CLK_CONE: PASS (right=PASS)
+K1_buffer_commented_out        tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 0 drivers
+K2_wire_decl_assign            tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  line 7602: wire declaration of evil_w with an assignment
+K3_indented_second_driver      tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers
+K4_assign_expression           tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  1 characters outside the accepted subset, first '~' on line 7603
+K5_escaped_alias_driver        tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers
+K6_concat_assign               tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  4 characters outside the accepted subset, first '{' on line 7604
+K7_control_second_driver       tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers

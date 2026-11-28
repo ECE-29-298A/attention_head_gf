@@ -1,0 +1,66 @@
+tt-gds-action at df73a1e7b52e940423ff55f9354b2b8140d38cb7 (tag ttgf26c = df73a1e7b52e940423ff55f9354b2b8140d38cb7); every line naming gds, lef, oas or a path glob:
+HEAD:action.yml:1:name: 'Tiny Tapeout GDS Action'
+HEAD:action.yml:2:description: 'This action builds a GDS file from your Tiny Tapeout project'
+HEAD:action.yml:72:        version: tinytapeout_gds_action # I think naming a version builds a reusable packages cache for that name.
+HEAD:action.yml:99:    - name: Make GDS with LibreLane
+HEAD:action.yml:111:        LINTER_LOG=(runs/wokwi/*-verilator-lint/verilator-lint.log)
+HEAD:action.yml:114:        echo "DEBUG LINTER_LOG *$LINTER_LOG*"
+HEAD:action.yml:170:        name: GDS_logs
+HEAD:action.yml:172:          src/*
+HEAD:action.yml:173:          runs/wokwi/*
+HEAD:action.yml:184:          src/*
+HEAD:action.yml:185:          docs/*
+HEAD:action.yml:186:          tt_submission/*
+HEAD:action.yml:191:    - name: Render PNG from GDS
+HEAD:action.yml:193:      run: './tt/tt_tool.py --create-png $TT_ARGS 2>&1 || echo "WARNING: Failed to render PNG preview from GDS; error $?"'
+HEAD:action.yml:195:    - name: Upload gds_render (png) artifact
+HEAD:action.yml:198:        name: gds_render
+HEAD:action.yml:199:        path: 'gds_render.png'
+HEAD:custom_gds/action.yml:1:name: 'Tiny Tapeout Custom GDS Action'
+HEAD:custom_gds/action.yml:2:description: 'This action builds prepares a custom GDS project for submitting to Tiny Tapeout'
+HEAD:custom_gds/action.yml:20:  gds_path:
+HEAD:custom_gds/action.yml:21:    description: 'Path to the GDS file'
+HEAD:custom_gds/action.yml:57:          --arg app "custom_gds action" \
+HEAD:custom_gds/action.yml:77:    - name: Copy GDS / LEF files to tt_submission
+HEAD:custom_gds/action.yml:80:        cp ${{ inputs.gds_path }} tt_submission/${{ inputs.top_module }}.gds
+HEAD:custom_gds/action.yml:81:        strm2oas ${{ inputs.gds_path }} tt_submission/${{ inputs.top_module }}.oas
+HEAD:custom_gds/action.yml:82:        cp ${{ inputs.lef_path }} tt_submission/${{ inputs.top_module }}.lef
+HEAD:custom_gds/action.yml:96:          docs/*
+HEAD:custom_gds/action.yml:97:          tt_submission/*
+HEAD:custom_gds/action.yml:123:    - name: Render PNG from GDS
+HEAD:custom_gds/action.yml:125:      run: './tt/tt_tool.py --create-png $TT_ARGS 2>&1 || echo "WARNING: Failed to render PNG preview from GDS; error $?"'
+HEAD:custom_gds/action.yml:127:        GDS_PATH: ${{ inputs.gds_path }}
+HEAD:custom_gds/action.yml:129:    - name: Upload gds_render (png) artifact
+HEAD:custom_gds/action.yml:132:        name: gds_render
+HEAD:custom_gds/action.yml:133:        path: 'gds_render.png'
+HEAD:eqy_test/action.yml:10:    - name: Download GDS artifact
+HEAD:eqy_test/action.yml:13:        name: GDS
+HEAD:eqy_test/action.yml:48:        cp runs/wokwi/final/nl/*.nl.v src/gate_level_netlist.v
+HEAD:fpga/ice40up5k/action.yml:65:          build/*
+HEAD:fpga/ice40up5k/action.yml:66:          docs/*
+HEAD:fpga/ice40up5k/action.yml:67:          src/*
+HEAD:gl_test/action.yml:2:description: 'This action will copy the GL netlist from the GDS action and run your testbench on it'
+HEAD:gl_test/action.yml:15:    - name: Download GDS artifact
+HEAD:gl_test/action.yml:70:        cp tt_submission/*.v "${{ inputs.test-dir }}/gate_level_netlist.v"
+HEAD:gl_test/action.yml:94:            ${{ inputs.test-dir }}/output/*
+HEAD:precheck/action.yml:29:    - name: Download GDS artifact
+HEAD:precheck/action.yml:90:      run: nix-shell --run "python precheck.py --gds ${{ github.workspace }}/tt_submission/*.gds* --tech ${{ env.PDK }}"
+HEAD:viewer/action.yml:10:    - name: Download GDS artifact
+HEAD:viewer/action.yml:22:    - name: Download gds_render (png) artifact
+HEAD:viewer/action.yml:25:        name: gds_render
+HEAD:viewer/action.yml:28:    - name: Copy OAS And GDSII
+HEAD:viewer/action.yml:31:        cp tt_submission/*.gds gh-pages/tinytapeout.gds
+HEAD:viewer/action.yml:32:        cp tt_submission/*.oas gh-pages/tinytapeout.oas
+HEAD:viewer/action.yml:48:              location.href = "https://gds-viewer.tinytapeout.com/?pdk=${{ env.PDK }}&model=" + encodeURIComponent(location.href + '/tinytapeout.oas');
+HEAD:viewer/action.yml:96:        [Open 3D viewer](https://gds-viewer.tinytapeout.com/?model=$PAGE_URL/tinytapeout.oas&pdk=$PDK)
+HEAD:viewer/action.yml:99:        [Open in Tiny Tapeout Explorer](https://gds-explorer.tinytapeout.com/viewer?file=$PAGE_URL/tinytapeout.oas&pdk=$PDK)
+HEAD:viewer/action.yml:102:        ![png]($PAGE_URL/gds_render.png)
+
+tt-support-tools at 21568ef7dc774bfadfd3ff6793f36f8437d088b2: every path to a .gds/.lef the per-project commands use (project.py, tt_tool.py):
+tt/project.py:379:        return f"{self.info.top_module}.gds"
+tt/project.py:385:        return f"{self.info.top_module}.lef"
+tt/project.py:598:        # strm2oas tt_submission/${TOP_MODULE}.gds tt_submission/${TOP_MODULE}.oas
+tt/project.py:600:        gds_file = os.path.join(final_dir, "gds", f"{top_module}.gds")
+tt/project.py:610:            os.path.join(final_dir, "gds", f"{top_module}.gds"),
+tt/project.py:611:            os.path.join(final_dir, "lef", f"{top_module}.lef"),
+tt/project.py:721:                os.path.join(self.local_dir, "runs/wokwi/final/gds/*.gds")

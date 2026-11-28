@@ -1,0 +1,337 @@
+{
+ "ref": "/Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi",
+ "cand": "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/runs/wokwi",
+ "diffs": [
+  {
+   "area": "signoff STA",
+   "key": "max_ff_n40C_3v60 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "max_ss_125C_3v00 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "max_tt_025C_3v30 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "min_ff_n40C_3v60 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "min_ss_125C_3v00 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "min_tt_025C_3v30 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "nom_ff_n40C_3v60 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "nom_ss_125C_3v00 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "signoff STA",
+   "key": "nom_tt_025C_3v30 SDC read (path only: content = frozen base.sdc)",
+   "ref": [
+    [
+     "/Users/samuelzhang/ttharden/orch_7026faf_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "cand": [
+    [
+     "/Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_signoff.sdc",
+     "34c8f331c366db51a78ed8a0d2a7bbac3b6c1cfe0277a04c6aca9ba4948e7f78"
+    ]
+   ],
+   "allowed": true
+  },
+  {
+   "area": "src/*.v,*.sv",
+   "key": "custom_mult.sv",
+   "ref": "fa54b1699eb06bb54b8e8b909bfd7c2482c25cdf987234bf76a32754ef578b58",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "src/*.v,*.sv",
+   "key": "exp_lut.v",
+   "ref": "873546cc033491e1dac8eade86c1a2520b372aacdeb288f759ec119aeab90402",
+   "cand": "82befdc2defac6902c12052143aca4e00060d1bcb21e3a875e46f2416c06ad10",
+   "allowed": false
+  },
+  {
+   "area": "src/*.v,*.sv",
+   "key": "gate_adder.v",
+   "ref": "7a66a4197f44ea3972e1143a087e2c0d43c879a80d21a4984799c52a69d1e93b",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "src/*.v,*.sv",
+   "key": "max_reg.v",
+   "ref": "d7cdf3813e57fab5812438c3535700d05812d8905623913a118d997d1027fd4c",
+   "cand": "f1434bb329a1f8dd5e14e9a4061f762f4f0b35b84e9194deb7ef8bfd69b3f675",
+   "allowed": false
+  },
+  {
+   "area": "src/*.v,*.sv",
+   "key": "project.v",
+   "ref": "f1b260e4f0935b4a91579a64519e11e849beae279bb3cc4486b70dfbf486a440",
+   "cand": "92fbf59b3637e0a5f04cd758b900f745bbc4cfeaafbf5685c2237cef91bf1aa7",
+   "allowed": false
+  },
+  {
+   "area": "src/*.v,*.sv",
+   "key": "ripple_add.v",
+   "ref": "5977cad965966530d8ef79ad2ace0b1a5558f53e2da17dddcfddfdbe9a90cf7a",
+   "cand": "efd2222be12412c9e99f2ea6312cc00a41bbe5233cc9cd2e2ad4e385ef6147d6",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "README.md",
+   "ref": "725c04fcc2293d2ac2b3bdca4faad1125a424ee7fcebc8fd66276d87bf30a6e6",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "spi_byte/Makefile",
+   "ref": "8f00b0dd9e6c0e559085969bc3d2c4c6cc4ca6c746da12d58292e3b2e5aff774",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "spi_byte/cocotb_spi_byte.py",
+   "ref": "00cdd43a06786ad9f934133a0a44cb89994b2254ba6b98ff639abedd9a663071",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "spi_byte/run_verilog.py",
+   "ref": "f5b2c7ff5311c9b4ea41e86e0a9d868c69d7c29597eecd999772ad461074b07d",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "spi_byte/tb_spi_byte.v",
+   "ref": "0f05fd1d1a843baa69672903abdccd2aa396455f06c05a4c9c389226b9c8f119",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "spi_byte/test_cocotb_runner.py",
+   "ref": "3cc7c8f401727836c4940fbbb1b35724f19de04290cddcce94c4c3e1a3d6095c",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "tb.gtkw",
+   "ref": "aad62770ad1b98dc6151569c325fdb6101e5fd74e3412e2a0ccb7fbab08c4ba6",
+   "cand": "<absent>",
+   "allowed": false
+  },
+  {
+   "area": "test/",
+   "key": "top/test_top_qspi.py",
+   "ref": "9db6f7d0e245506dd1e116ac7b8d4cf3082ad48a3b114dd571ab1a1ea2d410e9",
+   "cand": "682a62501866f8ce4f1d238d644ae684978eb7b148f8ce3fe79ebdabbdb3e4b5",
+   "allowed": false
+  }
+ ],
+ "config_diff": [
+  "--- reference src/config.json",
+  "+++ candidate src/config.json",
+  "@@ -29,2 +29 @@",
+  "-  \"//\": \"16 (chip_flow_area/cap_zero F3, user decision D13; F3 also set a 300 um repair wire length, which W3\",",
+  "-  \"//\": \"below turns off): zero max-cap violations at signoff. At 20 the post-GPL split buffers on mux-select\",",
+  "+  \"//\": \"16: zero max-cap violations at signoff. At 20 the post-GPL split buffers on mux-select\",",
+  "@@ -35 +34 @@",
+  "-  \"//\": \"Slew 0% (chip_flow_area h2): repair to the limit itself; -369 um2 of driver upsizing. Cap 10%: no area effect.\",",
+  "+  \"//\": \"Slew 0%: repair to the limit itself; -369 um2 of driver upsizing. Cap 10%: no area effect.\",",
+  "@@ -38,5 +37,5 @@",
+  "-  \"//\": \"No wire-length repair (0 = off; W3, pd_flow/postsignoff/waived/plan/PLAN_round3.txt). It was 300 um\",",
+  "-  \"//\": \"(cap_zero F3, D13): below the resizer's own threshold, so every harden printed RSZ-0065. Without it max\",",
+  "-  \"//\": \"cap and max slew are 0 at all 9 corners with this layout, but the max-cap margin is small: net24\",",
+  "-  \"//\": \"(fanout24/Z, buf_3) carries 0.1955 of 0.2 pF at max_ss (4.5 fF margin). The same buffer violated\",",
+  "-  \"//\": \"(0.2043 pF) in trial t36, where only this limit was removed from the previous config.\",",
+  "+  \"//\": \"No wire-length repair (0 = off). It was 300 um, which is below the resizer's own threshold, so every\",",
+  "+  \"//\": \"harden printed RSZ-0065. Without it max cap and max slew are 0 at all 9 corners with this layout,\",",
+  "+  \"//\": \"but the max-cap margin is small: net24 (fanout24/Z, buf_3) carries 0.1955 of 0.2 pF at max_ss\",",
+  "+  \"//\": \"(4.5 fF margin). The same buffer violated (0.2043 pF) in a trial that only removed this limit from\",",
+  "+  \"//\": \"the previous config.\",",
+  "@@ -46 +45 @@",
+  "-  \"//\": \"Repair/CTS dont-use (chip_flow_area h2). Fanout repair inserts the weakest buffer in the library:\",",
+  "+  \"//\": \"Repair/CTS dont-use. Fanout repair inserts the weakest buffer in the library:\",",
+  "@@ -57 +56 @@",
+  "-  \"//\": \"mux2_1 allowed (chip_flow_area/min_drive x0). The PDK file this replaces (drc_exclude.cells) bans mux2_1\",",
+  "+  \"//\": \"mux2_1 allowed. The PDK file this replaces (drc_exclude.cells) bans mux2_1\",",
+  "@@ -63 +62 @@",
+  "-  \"//\": \"Clock tree (chip_flow_area h2): clkbuf_4 sink buffers in clusters of <= 16 sinks, clkbuf_8 root,\",",
+  "+  \"//\": \"Clock tree: clkbuf_4 sink buffers in clusters of <= 16 sinks, clkbuf_8 root,\",",
+  "@@ -66 +65 @@",
+  "-  \"//\": \"(MAX_FANOUT_CONSTRAINT): 314 sinks in 20 clusters, 23 clock buffers. h2 had fanout 20: 17 clusters of <= 20.\",",
+  "+  \"//\": \"(MAX_FANOUT_CONSTRAINT): 314 sinks in 20 clusters, 23 clock buffers.\",",
+  "@@ -83 +82 @@",
+  "-  \"//\": \"KLAYOUT_DRC_RUNSET - Tiny Tapeout's KLayout DRC as a flow step (user request; RUN_KLAYOUT_DRC 1 below).\",",
+  "+  \"//\": \"KLAYOUT_DRC_RUNSET - Tiny Tapeout's KLayout DRC as a flow step (RUN_KLAYOUT_DRC is 1 below).\",",
+  "@@ -95 +94 @@",
+  "-  \"//\": \"Signoff checkers (pd_flow/postsignoff/flow_gate). A violation fails the harden only at the corners\",",
+  "+  \"//\": \"Signoff checkers. A violation fails the harden only at the corners\",",
+  "@@ -97 +96 @@",
+  "-  \"//\": \"Max cap: the LibreLane default lists no corner (warn only). * fails on any corner (D13: max cap 0).\",",
+  "+  \"//\": \"Max cap: the LibreLane default lists no corner (warn only). * fails on any corner.\",",
+  "@@ -100 +99 @@",
+  "-  \"//\": \"any of the 9 corners (D6: setup WNS >= 0 everywhere). Hold already defaults to * (all corners, D6).\",",
+  "+  \"//\": \"any of the 9 corners. Hold already defaults to * (all corners).\",",
+  "@@ -102 +101 @@",
+  "-  \"//\": \"Max slew: * fails on any of the 9 corners (W1: no max-slew violation at signoff; was waived, D15).\",",
+  "+  \"//\": \"Max slew: * fails on any of the 9 corners (no max-slew violation at signoff).\",",
+  "@@ -105,3 +104,2 @@",
+  "-  \"//\": \"W1 slow-corner max slew (pd_flow/postsignoff/waived/plan/PLAN_round2.txt and\",",
+  "-  \"//\": \"pd_flow/postsignoff/waived/plan/PLAN_round3.txt). The P&R estimate of wire cap is about 1/3 of the\",",
+  "-  \"//\": \"signoff (OpenRCX) value, so repair left nets over 3.0 ns at the ss corners (D15). PNR_SDC_FILE =\",",
+  "+  \"//\": \"Slow-corner max slew. The P&R estimate of wire cap is about 1/3 of the\",",
+  "+  \"//\": \"signoff (OpenRCX) value, so repair left nets over 3.0 ns at the ss corners. PNR_SDC_FILE =\",",
+  "@@ -112 +110 @@",
+  "-  \"//\": \"include the set_loads (+1.1 to +1.7 % on t37; power__total comes from STAPostPNR, unchanged).\",",
+  "+  \"//\": \"include the set_loads (+1.1 to +1.7 % on a trial layout; power__total comes from STAPostPNR, unchanged).\",",
+  "@@ -117,2 +115,2 @@",
+  "-  \"//\": \"W1 placement, 1351 instances: every standard cell of the RepairDesignPostGPL netlist at a legal site. It\",",
+  "-  \"//\": \"is the 17808ff harden's post-CTS placement, with the cells that step resized or added re-legalized at\",",
+  "+  \"//\": \"Placement, 1351 instances: every standard cell of the RepairDesignPostGPL netlist at a legal site. It\",",
+  "+  \"//\": \"is the previous layout's post-CTS placement, with the cells that step resized or added re-legalized at\",",
+  "@@ -124,5 +122,6 @@",
+  "-  \"//\": \"position and detailed placement legalizes it, so another layout would ship. The gate's completeness\",",
+  "-  \"//\": \"check (pd_flow/postsignoff/waived/scripts/vtools_r3/check_mgp_handoff.py, P2) is what catches that.\",",
+  "-  \"//\": \"After any change that reaches synthesis or step 32, the set_loads above are invalid as well as this\",",
+  "-  \"//\": \"dictionary: re-fit both. Generator: pd_flow/postsignoff/waived/scripts/tetris/freeze.py with\",",
+  "-  \"//\": \"pd_flow/postsignoff/waived/placements/fz_r3d/freeze_args.json.\",",
+  "+  \"//\": \"position and detailed placement legalizes it, so another layout would ship. No flow step catches\",",
+  "+  \"//\": \"that. Check a build against gds/tt_um_attention_head_gf.gds with gds/gds_notime_sha.py: the hash\",",
+  "+  \"//\": \"without timestamps must be 2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf.\",",
+  "+  \"//\": \"After any change that reaches synthesis or RepairDesignPostGPL, the set_loads above are invalid as\",",
+  "+  \"//\": \"well as this dictionary: both must be re-fitted. The generator, the fitting record and the\",",
+  "+  \"//\": \"verification record are on the physical-design branch (pd_flow/postsignoff/waived*/).\","
+ ],
+ "notes": [
+  "PNR_SDC_FILE /Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/src/w1_pnr.sdc: OK, base.sdc + 33 set_load lines on nets + 0 tighter-limit lines, nothing else",
+  "PNR_SDC_FILE is also read by OpenROAD.IRDropReport (read_current_odb -> _SDC_IN = PNR_SDC_FILE): its power and IR-drop numbers see the set_load lines (stage2/probes q1, q2, q4; not gated)"
+ ],
+ "pass_": false
+}

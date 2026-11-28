@@ -1,0 +1,65 @@
+# Verifier stage 6: section-H outputs on the ca67175f builds against stage 5's on the 7026faf builds (same tools, same
+# reference orch_head_17808ff). Run paths are normalised (orch_sub_ca67175_<arch> and orch_7026faf_<arch> -> orch_RUN_<arch>),
+# and the exit= line my wrapper appends is dropped. Lines that differ are listed under each pair.
+== arm64 A1_drv_reports vs stage5/A1/orch_7026faf_arm64.txt: IDENTICAL
+== arm64 A13_mgp_handoff vs stage5/A13/orch_7026faf_arm64.txt: IDENTICAL
+== arm64 census_vs_head vs stage5/warnings/orch_7026faf_arm64.txt: IDENTICAL
+== arm64 step_parity_vs_head vs stage5/A3/step_parity_orch_7026faf_arm64.txt: IDENTICAL
+== arm64 A3v3_vs_head vs stage5/A3/orch_7026faf_arm64_v3.txt: 117 differing lines
+< 39 differences, 0 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+> 53 differences, 14 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+>   [NOT ALLOWED] src/*.v,*.sv: custom_mult.sv
+>       ref:  "fa54b1699eb06bb54b8e8b909bfd7c2482c25cdf987234bf76a32754ef578b58"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: exp_lut.v
+>       ref:  "873546cc033491e1dac8eade86c1a2520b372aacdeb288f759ec119aeab90402"
+>       cand: "82befdc2defac6902c12052143aca4e00060d1bcb21e3a875e46f2416c06ad10"
+>   [NOT ALLOWED] src/*.v,*.sv: gate_adder.v
+>       ref:  "7a66a4197f44ea3972e1143a087e2c0d43c879a80d21a4984799c52a69d1e93b"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: max_reg.v
+== arm64 A3v3_vs_head_wrongpin vs stage5/A3/orch_7026faf_arm64_v3_wrongpin.txt: 115 differing lines
+< 39 differences, 1 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+> 53 differences, 15 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+>   [NOT ALLOWED] src/*.v,*.sv: custom_mult.sv
+>       ref:  "fa54b1699eb06bb54b8e8b909bfd7c2482c25cdf987234bf76a32754ef578b58"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: exp_lut.v
+>       ref:  "873546cc033491e1dac8eade86c1a2520b372aacdeb288f759ec119aeab90402"
+>       cand: "82befdc2defac6902c12052143aca4e00060d1bcb21e3a875e46f2416c06ad10"
+>   [NOT ALLOWED] src/*.v,*.sv: gate_adder.v
+>       ref:  "7a66a4197f44ea3972e1143a087e2c0d43c879a80d21a4984799c52a69d1e93b"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: max_reg.v
+== amd64 A1_drv_reports vs stage5/A1/orch_7026faf_amd64.txt: IDENTICAL
+== amd64 A13_mgp_handoff vs stage5/A13/orch_7026faf_amd64.txt: IDENTICAL
+== amd64 census_vs_head vs stage5/warnings/orch_7026faf_amd64.txt: IDENTICAL
+== amd64 step_parity_vs_head vs stage5/A3/step_parity_orch_7026faf_amd64.txt: 2 differing lines
+<     55-openroad-stapostpnr: files only in ref ['max_ff_n40C_3v60/_env_ThreadPoolExecutor-4_8.tcl', 'max_ss_125C_3v00/_env_ThreadPoolExecutor-4_7.tcl', 'max_tt
+>     55-openroad-stapostpnr: files only in ref ['max_ff_n40C_3v60/_env_ThreadPoolExecutor-4_8.tcl', 'max_ss_125C_3v00/_env_ThreadPoolExecutor-4_7.tcl', 'max_tt
+== amd64 A3v3_vs_head vs stage5/A3/orch_7026faf_amd64_v3.txt: 117 differing lines
+< 39 differences, 0 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+> 53 differences, 14 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+>   [NOT ALLOWED] src/*.v,*.sv: custom_mult.sv
+>       ref:  "fa54b1699eb06bb54b8e8b909bfd7c2482c25cdf987234bf76a32754ef578b58"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: exp_lut.v
+>       ref:  "873546cc033491e1dac8eade86c1a2520b372aacdeb288f759ec119aeab90402"
+>       cand: "82befdc2defac6902c12052143aca4e00060d1bcb21e3a875e46f2416c06ad10"
+>   [NOT ALLOWED] src/*.v,*.sv: gate_adder.v
+>       ref:  "7a66a4197f44ea3972e1143a087e2c0d43c879a80d21a4984799c52a69d1e93b"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: max_reg.v
+== amd64 A3v3_vs_head_wrongpin vs stage5/A3/orch_7026faf_amd64_v3_wrongpin.txt: 115 differing lines
+< 39 differences, 1 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+> 53 differences, 15 outside the P&R allowlist; every signoff corner read the frozen base.sdc content: True
+>   [NOT ALLOWED] src/*.v,*.sv: custom_mult.sv
+>       ref:  "fa54b1699eb06bb54b8e8b909bfd7c2482c25cdf987234bf76a32754ef578b58"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: exp_lut.v
+>       ref:  "873546cc033491e1dac8eade86c1a2520b372aacdeb288f759ec119aeab90402"
+>       cand: "82befdc2defac6902c12052143aca4e00060d1bcb21e3a875e46f2416c06ad10"
+>   [NOT ALLOWED] src/*.v,*.sv: gate_adder.v
+>       ref:  "7a66a4197f44ea3972e1143a087e2c0d43c879a80d21a4984799c52a69d1e93b"
+>       cand: "<absent>"
+>   [NOT ALLOWED] src/*.v,*.sv: max_reg.v

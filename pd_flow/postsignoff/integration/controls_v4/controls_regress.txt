@@ -1,0 +1,14 @@
+== 1 a failing block that is not the last one, make exits 0 (stub)
+S01_old_script_blocks_suite expected=rc=0 got=rc=0 OK :: the gap: the failing max_reg result is overwritten by exp_lut's
+S02_new_script_blocks_suite expected=rc=1 got=rc=1 OK :: 1 testcases, 1 failed or errored ['t'], suite counters 0
+== 2 xml_ok.py
+X01_one_passing_testcase expected=pass got=pass OK :: 1 testcases, 0 failed or errored [], suite counters 0
+X02_failure expected=fail got=fail OK :: 1 testcases, 1 failed or errored ['t'], suite counters 0
+X03_error expected=fail got=fail OK :: 1 testcases, 1 failed or errored ['t'], suite counters 0
+X04_no_testcase expected=fail got=fail OK :: 0 testcases, 0 failed or errored [], suite counters 0
+X05_suite_error_counter expected=fail got=fail OK :: 1 testcases, 0 failed or errored [], suite counters 1
+X06_no_file expected=fail got=fail OK :: [Errno 2] No such file or directory: '~/ttharden/orch_ctl_regress_v4/does
+== 3 the new script on real trees
+T01_export_as_is expected=rc=0, 6 of 6 got=rc=0, 6 of 6 OK :: blocks rc=0 19s;controller rc=0 20s;divider rc=0 12s;python rc=0 0s;top rc=0 26s;tt_make rc=0 26s;
+T02_max_reg_comparison_inverted expected=fails, blocks fails got=fails, blocks fails OK :: blocks rc=1 16s;controller rc=1 4s;divider rc=0 12s;python rc=0 0s;top rc=1 6s;tt_make rc=2 6s;
+ALL-AS-INTENDED

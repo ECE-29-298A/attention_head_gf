@@ -1,0 +1,55 @@
+== clk_cone_check.py
+C00_shipped expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+C01_shipped_no_count expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+C02_wrong_flop_count expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  314 flops, expected 313
+C03_clk_on_data_net expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  _1942_: clock path net _0039_ is driven by _1497_ (aoi21_1), not a buffer
+C04_inverter_on_clock_path expected=FAIL got=FAIL rc=1 OK :: 17 reported; first: VIOLATION  _1942_: clock path net clknet_leaf_7_clk is driven by clkbuf_leaf_7_clk (clkinv_4), not a buffer
+C05_second_driver_on_clock_net expected=FAIL got=FAIL rc=1 OK :: 17 reported; first: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers
+C06_clock_used_as_data expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  clock-network net clknet_leaf_7_clk feeds _1024_ (nand2_1) pin A1: the clock is used as data
+C07_falling_edge_flop expected=FAIL got=FAIL rc=1 OK :: 2 reported; first: VIOLATION  _1942_ (dffnq_1, pins ['CLKN', 'D', 'Q']): not a plain dffq with pins D, CLK, Q
+C08_flop_with_async_reset expected=FAIL got=FAIL rc=1 OK :: 2 reported; first: VIOLATION  _1942_ (dffrnq_1, pins ['CLK', 'D', 'Q', 'RN']): not a plain dffq with pins D, CLK, Q
+C09_no_flops expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  the netlist has no flop
+C10_assign_on_clock_path expected=FAIL got=FAIL rc=1 OK :: 17 reported; first: VIOLATION  _1942_: its clock path goes through an assign (clknet_leaf_7_clk)
+C11_foreign_statement expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  line 7602: unrecognized statement starting with 'evil_cell'
+C12_latch_added expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  evil (latq_1, pins ['D', 'E', 'Q']): not a plain dffq with pins D, CLK, Q
+C13_dummy_load_drives_a_net expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  clock-network net clknet_1_1__leaf_clk feeds clkload0 (inv_4) pin I: the clock is used as data
+C14_clock_gate_on_path expected=FAIL got=FAIL rc=1 OK :: 17 reported; first: VIOLATION  _1942_: clock path net clknet_leaf_7_clk is driven by clkbuf_leaf_7_clk (and2_1), not a buffer
+C15_unknown_pin expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  _1024_ (nand2_1): unknown pin X9
+C16_flop_clocked_from_port_directly expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+C17_clock_net_to_output_port expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  clock-network net clknet_leaf_7_clk is used in an assign
+C18_missing_file expected=ERROR got=ERROR rc=2 OK :: 0 reported; first: 
+C19_K1_buffer_inside_block_comment expected=FAIL got=FAIL rc=1 OK :: 16 reported; first: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 0 drivers
+C20_K2_net_declaration_assignment expected=FAIL got=FAIL rc=1 OK :: 2 reported; first: VIOLATION  line 7602: wire declaration of evil_w with an assignment
+C21_K3_second_driver_indented_4 expected=FAIL got=FAIL rc=1 OK :: 17 reported; first: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers
+C22_K4_assign_expression expected=FAIL got=FAIL rc=1 OK :: 2 reported; first: VIOLATION  1 characters outside the accepted subset, first '~' on line 7603
+C23_K5_second_driver_escaped_spelling expected=FAIL got=FAIL rc=1 OK :: 17 reported; first: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers
+C24_K6_concatenation_assign expected=FAIL got=FAIL rc=1 OK :: 2 reported; first: VIOLATION  4 characters outside the accepted subset, first '{' on line 7604
+C25_expression_in_a_pin expected=FAIL got=FAIL rc=1 OK :: 2 reported; first: VIOLATION  1 characters outside the accepted subset, first '~' on line 3046
+C26_buffer_inside_line_comments expected=FAIL got=FAIL rc=1 OK :: 16 reported; first: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 0 drivers
+C27_second_module expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  the file holds 2 modules, not exactly one
+C28_vector_used_whole expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  _1024_ pin A1: the vector ui_in is used whole, not bit by bit
+C29_undeclared_net expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  _1024_ pin A1: net not_declared is not declared
+C30_positional_connection expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  line 7603: instance evil (only named pin connections are accepted): expected '.', found 'clknet_leaf_7_clk'
+C31_attribute expected=FAIL got=FAIL rc=1 OK :: 18 reported; first: VIOLATION  2 characters outside the accepted subset, first '*' on line 7478
+C32_constant_on_a_flop_clock expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  _1942_: its clock path ends at a pin that is unconnected or tied to a constant
+C33_unterminated_comment expected=FAIL got=FAIL rc=1 OK :: 18 reported; first: VIOLATION  2 characters outside the accepted subset, first '/' on line 7478
+C34_gate_primitive_on_the_clock expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  line 7603: unrecognized statement starting with 'not'
+C35_part_select expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: VIOLATION  line 3046: instance _1024_ pin A1 (only a net, one bit of a vector or a constant is accepted) (only one bit of a vector may be named): expe
+C36_clock_declared_as_a_vector expected=FAIL got=FAIL rc=1 OK :: 2 reported; first: VIOLATION  clk is not a scalar input port of the module
+C37_harmless_comments expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+C38_other_white_space expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+C39_escaped_spelling_of_a_clock_net expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+== run_complete_check.py
+R00_shipped expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+R01_copy expected=PASS got=PASS rc=0 OK :: 0 reported; first: 
+R02_no_flow_complete expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  flow-complete    flow.log has no 'Flow complete.' line
+R03_error_log_not_empty expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  error-log        error.log has 10 bytes
+R04_no_error_log expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  error-log        no error.log ([Errno 2] No such file or directory: '<scratch>
+R05_flow_errors expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  metrics          flow__errors__count=1
+R06_power_grid_net expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  metrics          design__power_grid_violation__count__net:VPWR=3
+R07_metric_missing expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  metrics          missing: synthesis__check_error__count
+R08_critical_disconnected expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  metrics          design__critical_disconnected_pin__count=1
+R09_unmapped expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  metrics          design__instance_unmapped__count=2
+R10_metric_not_a_number expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  metrics          missing: design__lint_error__count
+R11_no_metrics expected=FAIL got=FAIL rc=1 OK :: 1 reported; first: FAIL  metrics          cannot read final/metrics.json ([Errno 2] No such file or directory: '<scratch>
+ALL-AS-INTENDED

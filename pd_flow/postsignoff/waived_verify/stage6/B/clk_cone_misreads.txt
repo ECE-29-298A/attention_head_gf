@@ -1,0 +1,10 @@
+tool: clk_cone_check.py at 8429e61c, sha256 a2407b5ff859e328...
+K0_shipped                     tool=CLK_CONE: PASS (right=PASS)
+K1_buffer_commented_out        tool=PASS rc=0  right=FAIL  MISREAD (false PASS) :: 
+K2_wire_decl_assign            tool=PASS rc=0  right=FAIL  MISREAD (false PASS) :: 
+K3_indented_second_driver      tool=PASS rc=0  right=FAIL  MISREAD (false PASS) :: 
+K4_assign_expression           tool=PASS rc=0  right=FAIL  MISREAD (false PASS) :: 
+K5_escaped_alias_driver        tool=PASS rc=0  right=FAIL  MISREAD (false PASS) :: 
+K6_concat_assign               tool=PASS rc=0  right=FAIL  MISREAD (false PASS) :: 
+K7_control_second_driver       tool=FAIL rc=1  right=FAIL  caught :: VIOLATION  _1942_: clock path net clknet_leaf_7_clk has 2 drivers
+exit=0

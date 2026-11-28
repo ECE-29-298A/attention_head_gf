@@ -1,0 +1,25 @@
+iverilog: Icarus Verilog version 13.0 (stable) (v13_0); verilator: Verilator 5.046 2026-02-28 rev vUNKNOWN-built20260228; cocotb: 2.1.0
+== old (25c9e22f)
+top rc=0
+block_mac_unit rc=0
+block_max_reg rc=0
+block_exp_lut rc=0
+controller rc=0
+divider rc=0
+spi_byte_removed_step rc=0
+== new (ca67175f43da947a71d7129eb935e3280c1f3ee4)
+top rc=0
+block_mac_unit rc=0
+block_max_reg rc=0
+block_exp_lut rc=0
+controller rc=0
+divider rc=0
+SAME  top.results.xml: 4 testcases; outcomes and sim times equal
+SAME  block_mac_unit.results.xml: 1 testcases; outcomes and sim times equal
+SAME  block_max_reg.results.xml: 1 testcases; outcomes and sim times equal
+SAME  block_exp_lut.results.xml: 1 testcases; outcomes and sim times equal
+SAME  controller.log: 9 result lines (paths and run times masked)
+SAME  divider.log: 0 result lines (paths and run times masked)
+SAME  step results: old ['top rc=0', 'block_mac_unit rc=0', 'block_max_reg rc=0', 'block_exp_lut rc=0', 'controller rc=0', 'divider rc=0'] new ['top rc=0', 'block_mac_unit rc=0', 'block_max_reg rc=0', 'block_exp_lut rc=0', 'controller rc=0', 'divider rc=0']
+RTL_TESTS: PASS
+exit=0

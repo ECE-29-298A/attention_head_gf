@@ -1,0 +1,7 @@
+reference /Users/samuelzhang/ttharden/orch_7026faf_amd64/runs/wokwi
+candidate /Users/samuelzhang/ttharden/orch_sub_ca67175_amd64/runs/wokwi
+(1) metrics flow__warnings/errors__count*: 7 classes; 0 differ
+(2) warning.log lines (numbers and paths masked): 14 classes; 0 differ
+(3) step-log message lines per (step, id): 31 classes; 0 differ
+(3b) step-log message lines per id (all steps): 12 classes; 0 differ
+exit=0

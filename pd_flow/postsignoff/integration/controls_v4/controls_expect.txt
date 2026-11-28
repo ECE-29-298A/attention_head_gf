@@ -1,0 +1,35 @@
+== expect_compare.sh
+E01_identical_build expected rc=0 got rc=0 OK :: 11 SAME, 0 DIFFERENT: expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E02_other_layout expected rc=1 got rc=1 OK :: 0 SAME, 11 DIFFERENT: final/nl/tt_um_attention_head_gf.nl.v final/pnl/tt_um_attention_head_gf.pnl.v final/def/tt_um_attention_head_gf.def final/odb/tt_um_attention_head_gf.odb final/lef/tt_um_attention_head_gf.lef gds_notime spef_nodate_max spef_nodate_nom spef_nodate_min metrics config_merged expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E03_no_run expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: usage: ~/Desktop/2B ECE/attention_head_gf/pd_flow/postsignoff/integration/expect_compare.sh <
+E04_run_is_the_reference expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: REFUSED: this run is the expected run itself: ~/ttharden/orch_7026faf_arm64/runs/wokwi
+E05_reference_without_gds expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: REFUSED: the expected run has no final GDS: <scratch>
+E06_private_copy expected rc=0 got rc=0 OK :: 11 SAME, 0 DIFFERENT: expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E07_one_metric_differs expected rc=1 got rc=1 OK :: 10 SAME, 1 DIFFERENT: metrics expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E08_view_missing_in_run expected rc=1 got rc=1 OK :: 10 SAME, 1 DIFFERENT: final/odb/tt_um_attention_head_gf.odb expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E09_view_missing_in_both expected rc=1 got rc=1 OK :: 10 SAME, 1 DIFFERENT: final/odb/tt_um_attention_head_gf.odb expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E10_config_merged_differs expected rc=1 got rc=1 OK :: 10 SAME, 1 DIFFERENT: config_merged expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E11_config_merged_absent_is_not_compared expected rc=0 got rc=0 OK :: 10 SAME, 0 DIFFERENT: expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E12_metrics_missing expected rc=1 got rc=1 OK :: 10 SAME, 1 DIFFERENT: metrics expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E13_spef_differs expected rc=1 got rc=1 OK :: 10 SAME, 1 DIFFERENT: spef_nodate_max expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E14_only_the_spef_date_differs expected rc=0 got rc=0 OK :: 11 SAME, 0 DIFFERENT: expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E15_two_runs_one_other_layout expected rc=1 got rc=1 OK :: 11 SAME, 11 DIFFERENT: final/nl/tt_um_attention_head_gf.nl.v final/pnl/tt_um_attention_head_gf.pnl.v final/def/tt_um_attention_head_gf.def final/odb/tt_um_attention_head_gf.odb final/lef/tt_um_attention_head_gf.lef gds_notime spef_nodate_max spef_nodate_nom spef_nodate_min metrics config_merged expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E16_only_the_lef_differs expected rc=1 got rc=1 OK :: 10 SAME, 1 DIFFERENT: final/lef/tt_um_attention_head_gf.lef expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E17_pinned_reference_identical_build expected rc=0 got rc=0 OK :: 11 SAME, 0 DIFFERENT: expected run pins: MATCH (gds_notime 2b6f65fe97a2d3d6, final/nl faee98438c14315d)
+E18_copy_of_the_candidate_as_reference_no_pins expected rc=0 got rc=0 OK :: 11 SAME, 0 DIFFERENT: expected run pins: NOT GIVEN (identity is then only as strong as the choice of the expected run)
+E19_copy_of_the_candidate_as_reference_pinned expected rc=1 got rc=1 OK :: 11 SAME, 1 DIFFERENT: run expected run pins: gds_notime pinned=2b6f65fe97a2d3d6 has=8bfc0042bf2e2d57; final/nl pinned=faee98438c14315d h
+E20_wrong_netlist_pin expected rc=1 got rc=1 OK :: 11 SAME, 1 DIFFERENT: run expected run pins: gds_notime pinned=2b6f65fe97a2d3d6 has=2b6f65fe97a2d3d6; final/nl pinned=faee98438c14315d h
+E21_only_one_pin_given expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: REFUSED: EXPECT_GDS_NOTIME and EXPECT_NL_SHA256 must both be 64 hex digits
+E22_malformed_pin expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: REFUSED: EXPECT_GDS_NOTIME and EXPECT_NL_SHA256 must both be 64 hex digits
+== final_signoff.sh argument checks (nothing is built)
+F01_no_arguments expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: usage: EXPECT=<run dir>|none [REV=<commit>] ~/Desktop/2B ECE/attention_head_gf/pd_flow/postsi
+F02_expect_unset expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: EXPECT is required: a reference run directory (.../runs/wokwi), or EXPECT=none for a layout meant to be new
+F03_expect_not_a_run expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: EXPECT is not a finished run directory: <scratch>
+F04_not_a_commit expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: not a commit: 0000000000000000000000000000000000000000
+F05_tag_with_other_characters expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: the tag may hold only letters, digits, _ and -: 'ctl x/..'
+F06_tag_in_use expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: the tag '7026faf' is in use (~/ttharden/orch_7026faf_arm64 exists): take a new tag, or SKIP_D
+F07_reference_without_pins expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: with a reference run, EXPECT_GDS_NOTIME and EXPECT_NL_SHA256 are required (64 hex digits each): the reference'
+F08_reference_with_a_malformed_pin expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: with a reference run, EXPECT_GDS_NOTIME and EXPECT_NL_SHA256 are required (64 hex digits each): the reference'
+F09_evidence_dir_not_empty expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: the evidence dir is not empty: <scratch>
+F10_wait_not_a_number expected rc=2 got rc=2 OK :: 0 SAME, 0 DIFFERENT: AMD64_WAIT_MIN must be a number of minutes
+ALL-AS-INTENDED

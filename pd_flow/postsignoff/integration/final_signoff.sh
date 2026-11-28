@@ -7,11 +7,21 @@
 #                            (expect_compare.sh). "none" leaves that step out on purpose, for a layout that is
 #                            meant to be new; the verdict line then says so, and the placement hand-off check and
 #                            the verifier's checks have to be run on the new layout separately.
+#   EXPECT_GDS_NOTIME=<sha256>, EXPECT_NL_SHA256=<sha256>
+#                            required with a reference run: its timestamp-free GDS hash and the sha256 of its
+#                            final/nl netlist, taken from the record and not from the run directory. The run
+#                            given as EXPECT must have them, or it is not the reference. For the signed-off
+#                            layout (pd_flow/REPORT.md section 10):
+#                              EXPECT_GDS_NOTIME=2b6f65fe97a2d3d605ad4be2b0fad8c562ce16c7e7589f6fba4c4ea06cb043bf
+#                              EXPECT_NL_SHA256=faee98438c14315d803dff2ecba02a2334196062012615b4800b8f57366a7fb5
 #   REV=<commit>             the commit to build (default: the repo's HEAD). It may be one without pd_flow/.
 #   SKIP_DONE=1              resume: keep an arm64 harden that ended with rc=0, an amd64 harden already started
-#                            and a finished arm64 precheck. Kept builds still get every check below.
+#                            and a finished arm64 precheck. Kept builds still get every check below. Without it,
+#                            <tag> must be new (no ~/ttharden/orch_<tag>_* directory) and <evidence_dir> empty.
+#   AMD64_WAIT_MIN=<n>       how long to wait for the amd64 harden to end before the step fails (default 120)
 #   FANOUT_BAND=<n>          the gate's --fanout-band;  [slew_band] is its --slew-band (defaults: the gate's, 0)
-#   ALLOW_DIRTY_TOOLS=1      only for working on these scripts: the tool checks are recorded but do not fail
+#   ALLOW_DIRTY_TOOLS=1      only for working on these scripts: the tool checks are recorded but do not fail,
+#                            and the verdict line says that the tools were not pinned
 #
 # Steps (each one's result goes to <evidence_dir>/SUMMARY):
 #   0 the tools: every script used is tracked and unmodified in <repo>, this script runs from <repo>, the harden
@@ -24,16 +34,20 @@
 #   5 TT gate-level test on the run's powered netlist (CI's steps, cocotb 2.1.0)
 #   6 the same build on CI's amd64 image (emulated, 4 threads)         -> ~/ttharden/orch_<tag>_amd64
 #     with the mirror, commit, run-finished, precheck and gate checks of steps 1 and 2
-#   7 the two builds' layouts and metrics are equal
-#   8 identity with the reference run (EXPECT)
+#   7 the two builds' layouts (LEF included) and metrics are equal
+#   8 the reference run (EXPECT) has the pinned hashes, and both builds are identical to it
 #   9 the 6 regression suites on an export of the commit, with <repo>'s regress.sh
-# SUMMARY ends with "FINAL_SIGNOFF: PASS" or "FINAL_SIGNOFF: FAIL (...)". Exit 0 only on PASS, 2 on a usage or
-# setup error. Nothing is written to the repo except <evidence_dir>.
+# SUMMARY is written fresh by every run (an earlier one is kept as SUMMARY.prev), so it holds one verdict. It ends
+# with "FINAL_SIGNOFF: PASS" or "FINAL_SIGNOFF: FAIL (...)". Exit 0 only on PASS, 2 on a usage or setup error.
+# Nothing is written to the repo except <evidence_dir>.
 #
 # History: the version that produced signoff_7026faf/ is in git at 25c9e22f. The verifier's review of it
 # (waived_verify/stage5/followup.txt, required change 2) and audit B (findings G1, G3, G4, G6, G7, B2) asked for
 # what this version adds: no step can pass on a missing file, stale result or crashed control; the exit status
 # is the verdict; EXPECT is required; both builds get the same checks; the tools are pinned to the repo.
+# The verifier's review of that version (waived_verify/stage6/review.txt, required changes 2 to 6) asked for:
+# one verdict per SUMMARY (FS1), ALLOW_DIRTY_TOOLS in the verdict (FS2), a bounded amd64 wait (FS3), pinned
+# hashes for the reference run and the LEF among the compared views (FS4, FS5), a validated tag (FS6).
 set -uo pipefail
 [ $# -ge 3 ] || { echo "usage: EXPECT=<run dir>|none [REV=<commit>] $0 <repo> <tag> <evidence_dir> [slew_band]" >&2; exit 2; }
 REPO="$(cd "$1" && pwd)" || exit 2
@@ -41,9 +55,21 @@ TAG="$2"; EV="$3"; BAND="${4:-}"
 HERE="$(cd "$(dirname "$0")" && pwd)"
 [ -n "${EXPECT:-}" ] || { echo "EXPECT is required: a reference run directory (.../runs/wokwi), or EXPECT=none for a layout meant to be new" >&2; exit 2; }
 [ "$EXPECT" = none ] || [ -f "$EXPECT/final/metrics.json" ] || { echo "EXPECT is not a finished run directory: $EXPECT" >&2; exit 2; }
+case "$TAG" in ""|*[!A-Za-z0-9_-]*) echo "the tag may hold only letters, digits, _ and -: '$TAG'" >&2; exit 2;; esac
+is_sha() { [ ${#1} -eq 64 ] && [ -z "$(printf %s "$1" | tr -d '0-9a-f')" ]; }
+if [ "$EXPECT" != none ]; then
+  is_sha "${EXPECT_GDS_NOTIME:-}" && is_sha "${EXPECT_NL_SHA256:-}" || { echo "with a reference run, EXPECT_GDS_NOTIME and EXPECT_NL_SHA256 are required (64 hex digits each): the reference's timestamp-free GDS hash and final/nl sha256, from the record" >&2; exit 2; }
+fi
 T=$HOME/ttharden; A=$T/orch_${TAG}_arm64; X=$T/orch_${TAG}_amd64; TOP=tt_um_attention_head_gf
 ARM_IMAGE=ghcr.io/librelane/librelane:3.0.14; X_IMAGE=cip-librelane-amd64:3.0.14
-mkdir -p "$EV"; EV="$(cd "$EV" && pwd)"; S="$EV/SUMMARY"; [ -n "${SKIP_DONE:-}" ] || : > "$S"
+if [ -z "${SKIP_DONE:-}" ]; then
+  for d in "$A" "$X" "$T/orch_${TAG}_glt" "$T/orch_${TAG}_regress"; do
+    [ ! -e "$d" ] || { echo "the tag '$TAG' is in use ($d exists): take a new tag, or SKIP_DONE=1 to resume that run" >&2; exit 2; }
+  done
+  [ ! -e "$EV" ] || [ -z "$(ls -A "$EV" 2>/dev/null)" ] || { echo "the evidence dir is not empty: $EV (take a new one, or SKIP_DONE=1 to resume that run)" >&2; exit 2; }
+fi
+mkdir -p "$EV"; EV="$(cd "$EV" && pwd)"; S="$EV/SUMMARY"; [ ! -f "$S" ] || mv -f "$S" "$S.prev"; : > "$S"; rm -f "$EV/expect_compare.txt"
+WAIT_MIN="${AMD64_WAIT_MIN:-120}"; case "$WAIT_MIN" in ""|*[!0-9]*) echo "AMD64_WAIT_MIN must be a number of minutes" >&2; exit 2;; esac
 fresh_end() { [ -f "$1/harden.end" ] && [ -f "$1/harden.start" ] && [ ! "$1/harden.start" -nt "$1/harden.end" ]; }
 KEEP_A=""; [ -n "${SKIP_DONE:-}" ] && fresh_end "$A" && grep -q "^rc=0" "$A/harden.end" && KEEP_A=1
 KEEP_X=""; [ -n "${SKIP_DONE:-}" ] && [ -f "$X/harden.start" ] && KEEP_X=1
@@ -59,6 +85,7 @@ GATE=(python3 -I "$REPO/pd_flow/scripts/signoff_gate.py"); BANDARG=(); [ -n "$BA
 SHA="$(G rev-parse --verify --quiet "${REV:-HEAD}^{commit}")" || { note "not a commit: ${REV:-HEAD}"; exit 2; }
 note "commit under test: $SHA; tools from $REPO at $(G rev-parse HEAD)"
 note "gate bands: slew ${BAND:-gate default}, fanout ${FANOUT_BAND:-gate default}; reference run: $EXPECT"
+[ "$EXPECT" = none ] || note "reference pins: gds_notime $EXPECT_GDS_NOTIME, final/nl sha256 $EXPECT_NL_SHA256"
 
 # ---- 0 the tools --------------------------------------------------------------------------------------------
 TOOLS=(pd_flow/scripts/mirror_sync.sh pd_flow/scripts/tt_precheck.sh pd_flow/scripts/signoff_gate.py pd_flow/scripts/regress.sh
@@ -77,7 +104,11 @@ cmp -s "$T/orch_tools/cip_harden.sh" "$REPO/pd_flow/postsignoff/ci_parity/script
 cmp -s "$T/orch_tools/shim_ci4/docker" "$REPO/pd_flow/postsignoff/ci_parity/scripts/shim_ci4/docker" || { trc=1; tdetail="${tdetail}orch_tools/shim_ci4/docker differs from its tracked copy; "; }
 ttd="$(git --no-optional-locks -C "$REPO/tt" status --porcelain 2>&1 | tr '\n' ';')"; [ -z "$ttd" ] || { trc=1; tdetail="${tdetail}tt/ has local changes: $ttd "; }
 tdetail="${tdetail}${#TOOLS[@]} tools, hashes in tools.sha256; tt tools $(git --no-optional-locks -C "$REPO/tt" rev-parse HEAD 2>/dev/null)"
-if [ -n "${ALLOW_DIRTY_TOOLS:-}" ] && [ $trc -ne 0 ]; then note "tools: NOT CLEAN, allowed by ALLOW_DIRTY_TOOLS ($tdetail)"; else step "tools are the repo's tracked, unmodified ones" $trc "$tdetail"; fi
+TOOLNOTE=""
+if [ -n "${ALLOW_DIRTY_TOOLS:-}" ] && [ $trc -ne 0 ]; then
+  note "tools: NOT CLEAN, allowed by ALLOW_DIRTY_TOOLS ($tdetail)"
+  TOOLNOTE=" (the tools were NOT the repo's tracked, unmodified ones: ALLOW_DIRTY_TOOLS=1; not an acceptance)"
+else step "tools are the repo's tracked, unmodified ones" $trc "$tdetail"; fi
 
 # mirror_is_commit <mirror>: its HEAD is the commit under test and no tracked file differs from it
 mirror_is_commit() { [ "$(git -C "$1" rev-parse HEAD 2>/dev/null)" = "$SHA" ] && [ -z "$(git -C "$1" status --porcelain --untracked-files=no 2>&1)" ]; }
@@ -121,12 +152,14 @@ GL=$T/orch_${TAG}_glt; rm -rf "$GL"; mkdir -p "$GL"; for d in test src python; d
 VENV=$T/orch_tools/venv_ci bash "$REPO/pd_flow/postsignoff/gl_test/sim/tools/glt_ci_gl.sh" "$GL" "$R/final/pnl/$TOP.pnl.v" > "$EV/gl_test.log" 2>&1; step "gate-level test" $? "$(grep -h 'TESTS=' "$EV/gl_test.log" | tail -1 | tr -s ' ' | cut -c1-60)"
 
 # ---- 6 amd64 build ----------------------------------------------------------------------------------------------
+# wait_for <test command...>: poll every 15 s, at most WAIT_MIN minutes; non-zero if the time is up
+wait_for() { local n=0; while ! "$@"; do [ $n -lt $((WAIT_MIN * 4)) ] || return 1; sleep 15; n=$((n + 1)); done; }
 if [ -n "$KEEP_X" ]; then
-  while ! fresh_end "$X"; do sleep 15; done
-  xrc="$(sed -n 's/^rc=//p' "$X/harden.end" | tail -1)"; note "harden amd64: kept from an earlier run"
+  if wait_for fresh_end "$X"; then xrc="$(sed -n 's/^rc=//p' "$X/harden.end" | tail -1)"; note "harden amd64: kept from an earlier run"
+  else xrc="no harden.end after $WAIT_MIN min (kept run; killed or still running)"; fi
 else
-  while [ ! -f "$EV/amd64.rc" ]; do sleep 15; done
-  xrc="$(cat "$EV/amd64.rc")"
+  if wait_for test -f "$EV/amd64.rc"; then xrc="$(cat "$EV/amd64.rc")"
+  else xrc="not finished after $WAIT_MIN min"; fi
 fi
 step "harden amd64" "${xrc:-missing}"
 RX=$X/runs/wokwi
@@ -141,7 +174,7 @@ bash "$REPO/pd_flow/scripts/tt_precheck.sh" "$RX" "$EV/tt_precheck_amd64" > "$EV
 # ---- 7 the two builds are equal -------------------------------------------------------------------------------
 {
   cmp=0
-  for f in final/nl/$TOP.nl.v final/pnl/$TOP.pnl.v final/def/$TOP.def final/odb/$TOP.odb; do
+  for f in final/nl/$TOP.nl.v final/pnl/$TOP.pnl.v final/def/$TOP.def final/odb/$TOP.odb final/lef/$TOP.lef; do
     a=$(shasum -a 256 "$R/$f" 2>/dev/null | cut -c1-16); x=$(shasum -a 256 "$RX/$f" 2>/dev/null | cut -c1-16)
     if [ -n "$a" ] && [ "$a" = "$x" ]; then v=SAME; else v=DIFFERENT; cmp=1; fi
     echo "$f arm64=${a:-missing} amd64=${x:-missing} $v"
@@ -172,8 +205,8 @@ if [ "$EXPECT" = none ]; then
   note "identity with a reference run: NOT CHECKED (EXPECT=none)"
   IDNOTE=" (identity with a reference run NOT CHECKED: run the placement hand-off check and the verifier's checks on this layout)"
 else
-  bash "$HERE/expect_compare.sh" "$REPO" "$EXPECT" "$R" "$RX" > "$EV/expect_compare.txt" 2>&1
-  step "identity with the reference run" $? "$(grep -c ' SAME$' "$EV/expect_compare.txt") items SAME, $(grep -c ' DIFFERENT$' "$EV/expect_compare.txt") DIFFERENT; expected run $EXPECT"
+  EXPECT_GDS_NOTIME="$EXPECT_GDS_NOTIME" EXPECT_NL_SHA256="$EXPECT_NL_SHA256" bash "$HERE/expect_compare.sh" "$REPO" "$EXPECT" "$R" "$RX" > "$EV/expect_compare.txt" 2>&1
+  step "identity with the reference run" $? "$(grep -c ' SAME$' "$EV/expect_compare.txt") items SAME, $(grep -c ' DIFFERENT$' "$EV/expect_compare.txt") DIFFERENT; $(grep -m1 '^expected run pins' "$EV/expect_compare.txt" | cut -c1-60); expected run $EXPECT"
 fi
 
 # ---- 9 regression suites on an export of the commit, driven by the repo's regress.sh ---------------------------
@@ -184,6 +217,6 @@ bash "$RG/pd_flow/scripts/regress.sh" "$EV/regress" > "$EV/regress.console.log" 
 nok=$(grep -c ' rc=0 ' "$EV/regress/SUMMARY" 2>/dev/null); nall=$(grep -c . "$EV/regress/SUMMARY" 2>/dev/null)
 step "regression suites, 6 of 6" "$([ $rrc -eq 0 ] && [ "${nok:-0}" = 6 ] && [ "${nall:-0}" = 6 ] && echo 0 || echo 1)" "$(tr '\n' ';' < "$EV/regress/SUMMARY" 2>/dev/null | cut -c1-160)"
 
-if [ ${#FAILED[@]} -eq 0 ]; then note "FINAL_SIGNOFF: PASS$IDNOTE"; rc=0
+if [ ${#FAILED[@]} -eq 0 ]; then note "FINAL_SIGNOFF: PASS$IDNOTE$TOOLNOTE"; rc=0
 else note "FINAL_SIGNOFF: FAIL (${#FAILED[@]} failed: $(IFS=';'; echo "${FAILED[*]}"))"; rc=1; fi
 exit $rc

@@ -1,0 +1,86 @@
+STAGE 6: ACCEPTANCE CRITERIA, WRITTEN BEFORE LOOKING AT THE DIFFS (2026-11-27 17:01 EST)
+=======================================================================================
+Verifier: agent 5. Subject:
+  - the local branch "submission" (ca67175f, on top of 25c9e22f);
+  - the reworked acceptance scripts at 8429e61c;
+  - two audit notes on my pin check.
+Owner's requirement: remove every doc and leave only the final cleaned code and GDS; never change the behaviour.
+
+A. THE SUBMISSION BRANCH
+A1. Classify every path that differs between 25c9e22f and ca67175f. Each must fall into one of:
+    (a) not read by any consumer;
+    (b) byte-identical where it matters;
+    (c) changed only in comments, under the rules of the consumer that reads it;
+    (d) removed, and nothing remaining reads it (see A2).
+    The consumers:
+      - the harden: tt_tool.py at 21568ef7, then LibreLane 3.0.14;
+      - the test workflow and its Makefile/cocotb;
+      - the gds, docs and fpga workflows of tt-gds-action@ttgf26c;
+      - the GL test.
+    Anything else is a behaviour change and fails A1 unless it is justified on its own.
+    For (c), each file type needs two independent methods:
+      - Verilog/SV:
+          - my lexer: the token streams without comments are identical;
+          - a second tool's comment-free view is identical;
+          - no comment that is a tool pragma was added, removed or moved (translate_off/on, synopsys,
+            synthesis, pragma, verilator, lint, full_case, parallel_case, yosys);
+          - no `__LINE__`/`__FILE__`.
+          - Comment-only is necessary but not sufficient: if synthesis names depend on line numbers, the
+            netlist could still change. Only A4 decides that.
+      - JSON (src/config.json):
+          - parse with duplicate-key detection;
+          - drop exactly the comment keys, the way LibreLane drops them (confirmed from its source);
+          - the rest must be identical, including order and types;
+          - check how tt_tool.py reads the file.
+      - SDC (Tcl):
+          - strip comments by Tcl's rule, including backslash-newline continuation inside a comment;
+          - run both files in tclsh with SDC commands stubbed; the command traces must be identical.
+      - Cell list: parse it with the consumer's own rule, taken from its source; the lists must be identical.
+      - YAML: the parsed data must be identical, or differ only in steps that use only removed files.
+      - Python: the token streams without COMMENT/NL tokens are identical, and ast.dump is identical
+        (docstrings count as code).
+      - docs/info.md: allowed to change (documentation), but TT's docs check must still pass.
+A2. Removed files.
+    - No remaining file, and no TT tool or action at the pinned versions, may read a removed path.
+    - A glob a consumer uses may not lose a file whose loss changes its result.
+    - The pdk submodule and .gitmodules: no workflow or tool used in CI may read pdk/ or depend on the
+      submodule. A checkout must still work.
+    - .gitignore: no tool may depend on what it ignores (for example a dirty-tree check).
+A3. Tracked gds/ and lef/.
+    - The GDS timestamp-free hash must be 2b6f65fe..., and its raw sha256 must equal the arm64 build's final
+      GDS.
+    - The LEF must be byte-identical to the final LEF of both 7026faf builds and of the rehearsals.
+    - gds/gds_notime_sha.py must equal the pinned 82875117....
+    - No workflow, action or tool at the pinned versions may read gds/ or lef/ in the repo tree, or glob
+      them into its inputs or outputs.
+A4. The two builds of ca67175f.
+    - Clean mirror equal to the commit for every tracked build input.
+    - Harden rc 0.
+    - commit_id.json names ca67175f and the tt tools at 21568ef7.
+    - stage5 pins_check in working-tree mode: FAILs on exactly check0 src/config.json and check0
+      src/w1_pnr.sdc. Everything else PASSes, including the 8 views, the 312 metrics and the step-32 DEF.
+    - Section-H checks that depend on inputs rather than on the layout are re-run on one build at least:
+      A1, A3 v3, step parity, A13 (dictionary pin unchanged), the set_load count, and the warning census.
+    - The behaviour checks whose inputs changed in comments are re-run: A7 (EQY against the mirror's src/)
+      and A9 (GL test with the branch's test/).
+    - Identity covers the rest (A2, cap margin, A6, A11).
+
+B. THE ACCEPTANCE SCRIPTS (final_signoff.sh, expect_compare.sh, clk_cone_check.py, run_complete_check.py at 8429e61c)
+B1. Each script must give FAIL, a non-zero exit, or an explicit "not checked" in each of these cases; never PASS:
+      - a missing or empty file;
+      - a stale result (from an earlier run, an earlier commit, or older than the run);
+      - a crashed or killed step (non-zero rc, missing output, partial log);
+      - odd arguments (none, too few, nonexistent, relative, with spaces, the same dir twice, the reference
+        as the candidate);
+      - SKIP_DONE reuse of a failed or foreign run;
+      - for the clock check, a netlist it can misread: escaped names, multi-line instances, comments,
+        assign aliases, clock through logic or an inverter, a second clock, a clock reaching a data pin.
+B2. Exit statuses must reach the verdict, and the verdict must say which checks ran.
+B3. My stage5/followup.txt required change 2 (F1, E8/E9, F3/F4, F5) must be met.
+    Method: my own synthetic runs and stubs in ~/ttharden/wvv_*. No LibreLane container.
+
+C. THE AUDIT NOTES ON MY pins_check (G8)
+    - A note matters if it can produce a false PASS, or if it leaves out a check that the submission or
+      check 15 needs. I decide that with a control.
+    - If the tool changes: the new tool goes in stage6/, together with controls that FAIL on what it must
+      catch.

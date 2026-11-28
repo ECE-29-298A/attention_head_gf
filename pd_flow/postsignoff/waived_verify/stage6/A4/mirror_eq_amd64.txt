@@ -1,0 +1,22 @@
+/Users/samuelzhang/ttharden/orch_sub_ca67175_amd64: 88 files of ca67175f compared, 0 extra files; .git/HEAD of the mirror: ca67175f43da947a71d7129eb935e3280c1f3ee4
+MIRROR_EQ: PASS
+rc=0
+--- second method: the mirror's own git (no optional locks, nothing written)
+ca67175f43da947a71d7129eb935e3280c1f3ee4
+?? MIRROR_SYNC.txt
+?? harden.end
+?? harden.image
+?? harden.log
+?? harden.start
+?? harden.userconfig.log
+status lines other than build outputs:        6
+?? MIRROR_SYNC.txt
+?? harden.end
+?? harden.image
+?? harden.log
+?? harden.start
+?? harden.userconfig.log
+!! runs/
+!! src/config_merged.json
+!! src/user_config.json
+!! tt/

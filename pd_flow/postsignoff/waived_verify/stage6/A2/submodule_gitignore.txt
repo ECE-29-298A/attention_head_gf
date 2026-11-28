@@ -1,0 +1,22 @@
+1. pdk submodule: references at 25c9e22f outside pd_flow/ and codex-reference/ (git grep 'gf180mcu-pdk|pdk/'), with the file's fate on the branch:
+   .gitmodules                              removed on the branch
+   docs/spi-byte-gf180-area.md              removed on the branch
+   scripts/gf180_one_tile.py                removed on the branch
+   (src/klayout_drc/deck/*.rb only cite gf180mcu-pdk.readthedocs.io URLs in comments; unchanged files)
+
+2. actions/checkout@v6 'submodules: recursive' on the branch, rehearsed on a fresh clone of the local branch (~/ttharden/wvv_s6_subm/clone):
+   HEAD ca67175f43da947a71d7129eb935e3280c1f3ee4; .gitmodules present: no; gitlinks in the tree: 0
+   git submodule sync --recursive: rc=0
+   git submodule update --init --force --depth=1 --recursive: rc=0
+   git submodule status: 0 lines
+
+3. TT tools (tt/ at 21568ef7dc774bfadfd3ff6793f36f8437d088b2) use of git and of ignore rules:
+   tt/logo.py:37:                commit = Repo(".").commit().hexsha
+   tt/documentation.py:30:        repo = git.Repo(".")
+   tt/rom.py:72:        repo_url = list(Repo(".").remotes[0].urls)[0]
+   tt/rom.py:76:        return Repo(".").commit().hexsha
+   tt/project.py:303:            return list(Repo(self.local_dir).remotes[0].urls)[0]
+   tt/project.py:308:        return Repo(self.local_dir).commit().hexsha
+   tt/project.py:311:        repo = Repo(os.path.join(self.local_dir, "tt"))
+   tt/shuttle.py:156:        repo = git.Repo(".")
+   => commit hexsha and remote URL only; no dirty-tree, submodule or ignore-rule check

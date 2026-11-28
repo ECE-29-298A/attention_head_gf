@@ -1,0 +1,13 @@
+controller.log and divider.log of the old (25c9e22f) and new (ca67175f) exports, compared line by line with paths and Verilator's run-time statistics (walltime, speed, cpu, allocated, build time) masked:
+SAME  controller.log (57 lines; 9 PASS lines)
+SAME  divider.log (5 lines; 1 PASS lines)
+PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=8, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=4, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: integrated RTL controller, OUTPUTS=2, 79 Python cases; reset in every phase, serial output reads at random pace, ignored shifts and CS# rises while busy, 
+PASS: divider 1099545 vectors; 24-cycle latency, 12-bit signed rounding, result shift, invalid inputs, input latching, busy starts, resets and consecutive opera

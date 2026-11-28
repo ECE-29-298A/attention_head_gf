@@ -1,0 +1,8 @@
+reference /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi
+candidate /Users/samuelzhang/ttharden/orch_sub_ca67175_arm64/runs/wokwi
+steps: 74 vs 74, names and order identical: True
+config keys that differ, and the steps whose config.json holds the difference:
+steps that ran in one run only: none
+steps with different file-name sets (both ran): 0
+PASS
+exit=0

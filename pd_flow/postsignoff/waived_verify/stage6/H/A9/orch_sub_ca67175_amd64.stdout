@@ -1,0 +1,6 @@
+test/ from /Users/samuelzhang/ttharden/orch_sub_ca67175_amd64 (tree 31dd24f7d14bfc43)
+GL test: end_to_end_flash_and_host=pass@708180.0, hardware_matches_python_model=pass@931759.9999999999, continue_runs_share_pass_one=pass@1644799.9999999998, real_smollm_head=skip@0
+  test/ tree differs from the reference signature: 9366259371c54ba5 31dd24f7d14bfc43
+DIFFERENT from the reference signature
+work dir /Users/samuelzhang/ttharden/wvv_glt.rCcgHt (scratch)
+exit=1

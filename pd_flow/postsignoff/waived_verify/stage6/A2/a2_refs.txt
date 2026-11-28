@@ -1,0 +1,151 @@
+25c9e22f -> ca67175f: 15255 deleted files, 1915 directories gone (top level: .agents .devcontainer .vscode benchmarks codex-reference pd_flow pdk scripts), 5906 basenames gone; scanning 88 remaining files and 2 extra dirs
+HIT .github/workflows/gds.yaml:19: [gone directory pdk] pdk: gf180mcuD
+HIT .github/workflows/test.yaml:31: [basename of a deleted file (results.xml)] # make will return success even if the tests fail, so check results.xml for failed tests
+HIT .github/workflows/test.yaml:32: [basename of a deleted file (results.xml)] python -m cocotb_tools.check_results results.xml
+HIT .github/workflows/test.yaml:38: [basename of a deleted file (results.xml)] rm -rf sim_build/$block results.xml
+HIT .github/workflows/test.yaml:40: [basename of a deleted file (results.xml)] # results.xml is overwritten per block, so check each one
+HIT .github/workflows/test.yaml:41: [basename of a deleted file (results.xml)] python -m cocotb_tools.check_results results.xml
+HIT .github/workflows/test.yaml:53: [basename of a deleted file (results.xml)] paths: "test/results.xml"
+HIT .github/workflows/test.yaml:63: [basename of a deleted file (results.xml)] test/results.xml
+HIT .gitignore:12: [basename of a deleted file (results.xml)] test/results.xml
+HIT .gitignore:15: [basename of a deleted file (results.xml)] test/blocks/results.xml
+HIT src/config.json:24: [gone directory scripts] "//": "AREA 2 is the smallest of the LibreLane ABC scripts for this design.",
+HIT src/config.json:127: [gone directory pd_flow/postsignoff/waived] "//": "verification record are on the physical-design branch (pd_flow/postsignoff/waived*/).",
+HIT src/klayout_drc/deck/rule_framework.rb:330: [basename of a deleted file (RESULT)] return logger.info('DRC RESULT: SUCCESS (0 violations)') if success?
+HIT src/klayout_drc/deck/rule_framework.rb:332: [basename of a deleted file (RESULT)] logger.error("DRC RESULT: FAILURE (#{@rdb.num_items} violation(s))")
+HIT src/klayout_drc/tt_precheck_drc.rb:16: [deleted file README.md] # e8daeda73ca8f5814dbc0b11d1d05802251a3750, gf180mcuD/libs.tech/klayout/tech/drc without testing/ and README.md;
+HIT src/klayout_drc/tt_precheck_drc.rb:20: [basename of a deleted file (drc_gf180mcuD.xml)] # Both reports are kept next to <lyrdb> under the precheck's names (drc_gf180mcuD.xml, drc_antenna.xml) and
+HIT src/klayout_drc/tt_precheck_drc.rb:20: [basename of a deleted file (drc_antenna.xml)] # Both reports are kept next to <lyrdb> under the precheck's names (drc_gf180mcuD.xml, drc_antenna.xml) and
+HIT test/top/run.py:44: [basename of a deleted file (results.xml)] str(build / "results.xml")], check=True)
+HIT documentation.py:175: [basename of a deleted file (doc.typ)] group_typ_path = f"projects/{info['macro']}/docs/doc.typ"
+HIT documentation.py:203: [basename of a deleted file (doc.typ)] typ_path = os.path.join(partial_doc_path, "doc.typ")
+HIT documentation.py:233: [basename of a deleted file (doc.typ)] project_typ_path = f"projects/{info['macro']}/docs/doc.typ"
+HIT project_checks.py:25: [gone directory pdk] def check_info_yaml(project_dir: str, pdk: str) -> list[str]:
+HIT project_checks.py:38: [gone directory pdk] tile_sizes_yaml = f"tech/{pdk}/tile_sizes.yaml"
+HIT project_checks.py:52: [gone directory pdk] def check_project_docs(project_dir: str, pdk: str) -> None:
+HIT project_checks.py:54: [gone directory pdk] info_yaml_errors = check_info_yaml(project_dir, pdk)
+HIT config.py:44: [gone directory pdk] pdk: TechName
+HIT configure.py:67: [gone directory pdk] pdk=config["pdk"],
+HIT configure.py:67: [gone directory pdk] pdk=config["pdk"],
+HIT configure.py:311: [gone directory pdk] logo = LogoGenerator("tt", pdk=config["pdk"], config=config)
+HIT configure.py:311: [gone directory pdk] logo = LogoGenerator("tt", pdk=config["pdk"], config=config)
+HIT tt_tool.py:163: [gone directory pdk] pdk: TechName = args.pdk or (
+HIT tt_tool.py:168: [gone directory pdk] check_project_docs(args.project_dir, pdk)
+HIT tt_tool.py:170: [gone directory pdk] project = Project(0, "unknown", args.project_dir, pdk, is_user_project=True)
+HIT shuttle.py:50: [gone directory pdk] pdk = config.get("pdk")
+HIT shuttle.py:50: [gone directory pdk] pdk = config.get("pdk")
+HIT shuttle.py:51: [gone directory pdk] if pdk is None:
+HIT shuttle.py:53: [gone directory pdk] self.tech = tech_map[pdk]
+HIT shuttle.py:311: [deleted file README.md] copy_print("shuttle_index.md", f"{target_dir}/README.md")
+HIT logo.py:18: [gone directory pdk] def __init__(self, tt_dir, pdk: TechName, config: Config | None = None):
+HIT logo.py:20: [gone directory pdk] self.pdk = pdk
+HIT logo.py:21: [gone directory pdk] self.tech = tech_map[pdk]
+HIT logo.py:132: [gone directory pdk] generator = LogoGenerator(".", pdk=args.pdk)
+HIT doc_utils.py:432: [gone directory pdk] # determine appropriate pinout table from pdk first, otherwise fall back to shuttle id
+HIT doc_utils.py:433: [gone directory pdk] if "pdk" in shuttle_config:
+HIT doc_utils.py:434: [gone directory pdk] match shuttle_config["pdk"]:
+HIT doc_utils.py:466: [gone directory pdk] f"either define 'pinout' or 'pdk' in shuttle config"
+HIT doc_utils.py:520: [basename of a deleted file (datasheet.pdf)] "datasheet.pdf",
+HIT tt_fpga.py:317: [gone directory pdk] 0, "unknown", args.project_dir, pdk="fpgaUp5k", is_user_project=True
+HIT project.py:67: [gone directory pdk] pdk: TechName,
+HIT project.py:71: [gone directory pdk] self.pdk = pdk
+HIT project.py:72: [gone directory pdk] self.tech = tech_map[pdk]
+HIT project.py:255: [deleted file README.md] # docs stuff for index on README.md
+HIT project.py:355: [basename of a deleted file (metrics.csv)] return os.path.join(self.local_dir, "runs/wokwi/final/metrics.csv")
+HIT project.py:357: [basename of a deleted file (metrics.csv)] return os.path.join(self.local_dir, "stats/metrics.csv")
+HIT project.py:544: [basename of a deleted file (docker)] # Nix/No-Docker support: Conditionally include docker flags
+HIT project.py:571: [basename of a deleted file (resolved.json)] with open(os.path.join(run_dir, "resolved.json"), "r") as f:
+HIT project.py:608: [basename of a deleted file (resolved.json)] os.path.join(run_dir, "resolved.json"),
+HIT project.py:626: [basename of a deleted file (metrics.csv)] os.path.join(final_dir, "metrics.csv"),
+HIT project.py:627: [basename of a deleted file (metrics.csv)] os.path.join(stats_dir, "metrics.csv"),
+HIT project.py:638: [basename of a deleted file (docker)] # Nix/No-Docker support: Conditionally include docker flags
+HIT project.py:709: [basename of a deleted file (doc.typ)] with open(os.path.abspath(f"./docs/doc.typ"), "w") as f:
+HIT project.py:710: [basename of a deleted file (doc.typ)] logging.info("writing datasheet to ./docs/doc.typ")
+HIT project.py:713: [basename of a deleted file (doc.typ)] DocsHelper.compile("./docs/doc.typ")
+HIT docs/typst/resources/fonts/Martian_Mono/OFL.txt:31: [gone directory scripts] include source files, build scripts and documentation.
+HIT docs/typst/resources/fonts/Montserrat/OFL.txt:31: [gone directory scripts] include source files, build scripts and documentation.
+HIT docs/product/build.py:157: [gone directory pdk] appended once per PDK. Inside either, {{pdk.<key>}} is that PDK's fact.
+HIT docs/product/build.py:159: [gone directory pdk] contexts = [{**facts, "pdk": facts["pdk"][pdk]} for pdk in facts["pdk_order"]]
+HIT docs/product/build.py:159: [gone directory pdk] contexts = [{**facts, "pdk": facts["pdk"][pdk]} for pdk in facts["pdk_order"]]
+HIT docs/product/build.py:159: [gone directory pdk] contexts = [{**facts, "pdk": facts["pdk"][pdk]} for pdk in facts["pdk_order"]]
+HIT docs/product/build.py:159: [gone directory pdk] contexts = [{**facts, "pdk": facts["pdk"][pdk]} for pdk in facts["pdk_order"]]
+HIT docs/product/facts.py:175: [gone directory pdk] for pdk in pdks:
+HIT docs/product/facts.py:176: [gone directory pdk] tech_dir = ROOT / "tech" / pdk
+HIT docs/product/facts.py:182: [gone directory pdk] f"pdk.{pdk}.tile_1x1", f"{width} × {height} µm", src_tiles.format(pdk)
+HIT docs/product/facts.py:182: [gone directory pdk] f"pdk.{pdk}.tile_1x1", f"{width} × {height} µm", src_tiles.format(pdk)
+HIT docs/product/facts.py:182: [gone directory pdk] f"pdk.{pdk}.tile_1x1", f"{width} × {height} µm", src_tiles.format(pdk)
+HIT docs/product/facts.py:189: [gone directory pdk] max_blocks[pdk] = largest.replace("x", "×")
+HIT docs/product/facts.py:190: [gone directory pdk] facts.set(f"pdk.{pdk}.max_block", max_blocks[pdk], src_max.format(pdk))
+HIT docs/product/facts.py:190: [gone directory pdk] facts.set(f"pdk.{pdk}.max_block", max_blocks[pdk], src_max.format(pdk))
+HIT docs/product/facts.py:190: [gone directory pdk] facts.set(f"pdk.{pdk}.max_block", max_blocks[pdk], src_max.format(pdk))
+HIT docs/product/facts.py:190: [gone directory pdk] facts.set(f"pdk.{pdk}.max_block", max_blocks[pdk], src_max.format(pdk))
+HIT docs/product/facts.py:192: [gone directory pdk] corner = tech_map[pdk].tt_corner  # type: ignore[index]
+HIT docs/product/facts.py:193: [gone directory pdk] volts = need(r"_(\d)[vp](\d\d)", corner, f"a voltage in {pdk}'s tt_corner")
+HIT docs/product/facts.py:195: [gone directory pdk] f"pdk.{pdk}.core_voltage",
+HIT docs/product/facts.py:195: [gone directory pdk] f"pdk.{pdk}.core_voltage",
+HIT docs/product/facts.py:205: [gone directory pdk] for pdk in pdks:
+HIT docs/product/facts.py:206: [gone directory pdk] groups.setdefault(max_blocks[pdk], []).append(pdk)
+HIT docs/product/facts.py:206: [gone directory pdk] groups.setdefault(max_blocks[pdk], []).append(pdk)
+HIT docs/product/facts.py:239: [gone directory pdk] for pdk in pdks:
+HIT docs/product/facts.py:240: [gone directory pdk] template = next((ROOT / "tech" / pdk / "def").glob("tt_block_1x1_*.def"))
+HIT docs/product/facts.py:242: [gone directory pdk] per_pdk[pdk] = {name: widths[pin] for name, pin in GPIO_SIGNALS.items()}
+HIT docs/product/facts.py:244: [gone directory pdk] for pdk, widths in per_pdk.items():
+HIT docs/product/facts.py:247: [gone directory pdk] f"GPIO pins differ between {pdks[0]} and {pdk}: {first} vs {widths}"
+HIT docs/product/facts.py:293: [gone directory pdk] for pdk in pdks:
+HIT docs/product/facts.py:294: [gone directory pdk] shuttle_type = config["pdks"][pdk]["calculator"]
+HIT docs/product/facts.py:297: [gone directory pdk] f"facts.yaml: {pdk} calculator '{shuttle_type}' is not one of "
+HIT docs/product/facts.py:427: [gone directory pdk] for pdk in pdks:
+HIT docs/product/facts.py:428: [gone directory pdk] for key, value in config["pdks"][pdk].items():
+HIT docs/product/facts.py:430: [gone directory pdk] facts.set(f"pdk.{pdk}.{key}", escape(value), src)
+HIT docs/product/facts.py:430: [gone directory pdk] facts.set(f"pdk.{pdk}.{key}", escape(value), src)
+HIT docs/product/facts.py:475: [gone directory pdk] for pdk in pdks:
+HIT docs/product/facts.py:476: [gone directory pdk] facts.set(f"pdk.{pdk}.name", pdk, f"{src}: PDK list")
+HIT docs/product/facts.py:476: [gone directory pdk] facts.set(f"pdk.{pdk}.name", pdk, f"{src}: PDK list")
+HIT docs/product/facts.py:476: [gone directory pdk] facts.set(f"pdk.{pdk}.name", pdk, f"{src}: PDK list")
+HIT docs/product/datasheet.yaml:29: [gone directory pdk] #     {{pdk.<key>}} is that PDK's value.
+HIT docs/product/datasheet.yaml:87: [gone directory pdk] eyebrow: 'Multi project chip · <span class="pdk">{{pdks.slash}}</span>'
+HIT docs/product/datasheet.yaml:219: [gone directory pdk] # One row per PDK, in facts.yaml order. {{pdk.<key>}} is that PDK's fact.
+HIT docs/product/datasheet.yaml:232: [gone directory pdk] - {label: '<span class="pdk">{{pdk.name}}</span>', width: "13%", style: num, per_pdk: true}
+HIT docs/product/datasheet-universities.yaml:123: [gone directory scripts] "Packaged chip on a breakout board, mounted on the demoboard. Control via USBC, 3 Pmod ports, clock and power supply. Write test scripts with MicroPyt
+HIT docs/product/datasheet-universities.yaml:195: [gone directory pdk] # One row per PDK, in facts.yaml order. {{pdk.<key>}} is that PDK's fact.
+HIT docs/product/datasheet-universities.yaml:208: [gone directory pdk] - {label: '<span class="pdk">{{pdk.name}}</span>', width: "13%", style: num, per_pdk: true}
+HIT docs/product/facts.yaml:7: [gone directory pdk] #   repo        tech/<pdk>/tile_sizes.yaml, the DEF templates, tech.py,
+HIT docs/product/facts.yaml:21: [gone directory pdk] # that have a tech/<pdk>/tile_sizes.yaml, or the build fails.
+HIT docs/product/assets/OFL.txt:31: [gone directory scripts] include source files, build scripts and documentation.
+HIT rom/config.json:26: [gone directory pdk] "pdk::sky130A": {
+HIT rom/config.json:32: [gone directory pdk] "pdk::gf180mcuD": {
+HIT rom/config.json:39: [gone directory pdk] "pdk::ihp-sg13g2": {
+HIT rom/config.json:45: [gone directory pdk] "pdk::ihp-sg13cmos5l": {
+HIT logo/font/LICENSE:19: [gone directory scripts] include source files, build scripts and documentation.
+HIT .github/workflows/test-harden.yaml:13: [gone directory pdk] pdk: [sky130A, ihp-sg13g2, ihp-sg13cmos5l, gf180mcuD]
+HIT precheck/precheck.py:62: [basename of a deleted file (magic_drc.tcl)] "magic_drc.tcl",
+HIT precheck/precheck.py:646: [basename of a deleted file (results.xml)] xunit_report.write(f"{REPORTS_PATH}/results.xml", encoding="unicode")
+HIT precheck/precheck.py:648: [basename of a deleted file (results.md)] with open(f"{REPORTS_PATH}/results.md", "w") as f:
+HIT precheck/tech-files/update.sh:7: [basename of a deleted file (README.txt)] echo "Don't forget to update the revision numbers in README.txt"
+HIT precheck/reports/.gitignore:4: [basename of a deleted file (drc_pin_label_purposes_overlapping_drawing.xml)] drc_pin_label_purposes_overlapping_drawing.xml
+HIT precheck/reports/.gitignore:5: [basename of a deleted file (drc_zero_area.xml)] drc_zero_area.xml
+HIT precheck/reports/.gitignore:9: [basename of a deleted file (drc_antenna.xml)] drc_antenna.xml
+HIT precheck/reports/.gitignore:10: [basename of a deleted file (drc_gf180mcuD.xml)] drc_gf180mcuD.xml
+HIT precheck/reports/.gitignore:13: [basename of a deleted file (results.md)] results.md
+HIT precheck/reports/.gitignore:14: [basename of a deleted file (results.xml)] results.xml
+HIT action.yml:18: [gone directory pdk] pdk:
+HIT action.yml:44: [gone directory pdk] # Backward compatibility with old 'pdk' values
+HIT custom_gds/action.yml:8: [gone directory pdk] pdk:
+HIT custom_gds/action.yml:65: [gone directory pdk] --arg pdk "${{ inputs.pdk }}" \
+HIT custom_gds/action.yml:66: [gone directory pdk] '{PDK: $pdk}' \
+HIT gl_test/action.yml:72: [basename of a deleted file (results.xml)] rm -f tb.vcd tb.fst results.xml
+HIT gl_test/action.yml:76: [basename of a deleted file (results.xml)] # `make` will return success even if the tests fail, so check results.xml for failed tests.
+HIT gl_test/action.yml:78: [basename of a deleted file (results.xml)] python -m cocotb_tools.check_results results.xml
+HIT gl_test/action.yml:81: [basename of a deleted file (results.xml)] test -f results.xml
+HIT gl_test/action.yml:82: [basename of a deleted file (results.xml)] ! grep -E '<(failure|error)' results.xml
+HIT gl_test/action.yml:93: [basename of a deleted file (results.xml)] ${{ inputs.test-dir }}/results.xml
+HIT gl_test/action.yml:100: [basename of a deleted file (results.xml)] paths: ${{ inputs.test-dir }}/results.xml
+HIT docs/action.yml:18: [gone directory pdk] pdk:
+HIT docs/action.yml:88: [basename of a deleted file (datasheet.pdf)] path: datasheet.pdf
+HIT viewer/action.yml:48: [gone directory pdk] location.href = "https://gds-viewer.tinytapeout.com/?pdk=${{ env.PDK }}&model=" + encodeURIComponent(location.href + '/tinytapeout.oas');
+HIT viewer/action.yml:96: [gone directory pdk] [Open 3D viewer](https://gds-viewer.tinytapeout.com/?model=$PAGE_URL/tinytapeout.oas&pdk=$PDK)
+HIT viewer/action.yml:99: [gone directory pdk] [Open in Tiny Tapeout Explorer](https://gds-explorer.tinytapeout.com/viewer?file=$PAGE_URL/tinytapeout.oas&pdk=$PDK)
+HIT precheck/action.yml:95: [basename of a deleted file (results.xml)] paths: 'tt/precheck/reports/results.xml'
+HIT precheck/action.yml:102: [basename of a deleted file (results.md)] run: cat reports/results.md >> $GITHUB_STEP_SUMMARY
+A2_REFS: 148 hits
+rc=0

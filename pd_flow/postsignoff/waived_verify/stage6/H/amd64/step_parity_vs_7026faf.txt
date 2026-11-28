@@ -1,0 +1,9 @@
+reference /Users/samuelzhang/ttharden/orch_7026faf_amd64/runs/wokwi
+candidate /Users/samuelzhang/ttharden/orch_sub_ca67175_amd64/runs/wokwi
+steps: 74 vs 74, names and order identical: True
+config keys that differ, and the steps whose config.json holds the difference:
+steps that ran in one run only: none
+steps with different file-name sets (both ran): 1
+    55-openroad-stapostpnr: files only in ref ['max_ss_125C_3v00/_env_ThreadPoolExecutor-4_2.tcl', 'max_tt_025C_3v30/_env_ThreadPoolExecutor-4_0.tcl', 'min_ff_n40C_3v60/_env_ThreadPoolExecutor-4_3.tcl'], only in cand ['max_ss_125C_3v00/_env_ThreadPoolExecutor-4_0.tcl', 'max_tt_025C_3v30/_env_ThreadPoolExecutor-4_3.tcl', 'min_ff_n40C_3v60/_env_ThreadPoolExecutor-4_2.tcl']
+PASS
+exit=0

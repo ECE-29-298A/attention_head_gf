@@ -1,0 +1,57 @@
+OK   none                       rc=0 expected FAIL none
+OK   v_token                    rc=1 expected FAIL ['exp_lut.v: my lexer: token streams', 'exp_lut.v: my lexer: every token', 'exp_lut.v: verilator', 'design: yosys']
+        FAIL src/exp_lut.v: my lexer: token streams without comments identical (608 tokens)
+        FAIL src/exp_lut.v: my lexer: every token also on the same line (line structure kept)
+        FAIL src/exp_lut.v: verilator -E -P: comment-free outputs identical (rc 0/0, 1824 chars)
+        FAIL design: yosys 0.71+post read_verilog -sv + hierarchy + proc of the info.yaml sources: RTLIL identical, src attributes included (279862 bytes)
+OK   v_line_shift               rc=1 expected FAIL ['ripple_add.v: my lexer: every token', 'design: yosys']
+        FAIL src/ripple_add.v: my lexer: every token also on the same line (line structure kept)
+        FAIL design: yosys 0.71+post read_verilog -sv + hierarchy + proc of the info.yaml sources: RTLIL identical, src attributes included (279862 bytes)
+OK   v_directive                rc=1 expected FAIL ['max_reg.v: tool-directive', 'max_reg.v: verilator']
+        FAIL src/max_reg.v: tool-directive comments (first word synopsys/synthesis/pragma/verilator/lint_*/...) identical in text and token position (0 old, 1 new)
+        FAIL src/max_reg.v: verilator -E -P: comment-free outputs identical (rc 0/0, 220 chars)
+OK   v_translate_off            rc=1 expected FAIL ['ripple_add.v: tool-directive', 'design: yosys']
+        FAIL src/ripple_add.v: tool-directive comments (first word synopsys/synthesis/pragma/verilator/lint_*/...) identical in text and token position (0 old, 1 n
+        FAIL design: yosys 0.71+post read_verilog -sv + hierarchy + proc of the info.yaml sources: RTLIL identical, src attributes included (279862 bytes)
+OK   j_value                    rc=1 expected FAIL ['config.json: method 1', 'config.json: method 2']
+        FAIL src/config.json: method 1 (LibreLane rule, config.py: top-level keys starting with "//" are skipped): the other 43 keys identical in order, value and 
+        FAIL src/config.json: method 2 (TT read_json_config + json.dump as create_merged_config writes it): identical (147048 bytes)
+OK   j_type                     rc=1 expected FAIL ['config.json: method 1', 'config.json: method 2']
+        FAIL src/config.json: method 1 (LibreLane rule, config.py: top-level keys starting with "//" are skipped): the other 43 keys identical in order, value and 
+        FAIL src/config.json: method 2 (TT read_json_config + json.dump as create_merged_config writes it): identical (147048 bytes)
+OK   j_bool                     rc=1 expected FAIL ['config.json: method 1', 'config.json: method 2']
+        FAIL src/config.json: method 1 (LibreLane rule, config.py: top-level keys starting with "//" are skipped): the other 43 keys identical in order, value and 
+        FAIL src/config.json: method 2 (TT read_json_config + json.dump as create_merged_config writes it): identical (147048 bytes)
+OK   j_nested_value             rc=1 expected FAIL ['config.json: method 1', 'config.json: method 2']
+        FAIL src/config.json: method 1 (LibreLane rule, config.py: top-level keys starting with "//" are skipped): the other 43 keys identical in order, value and 
+        FAIL src/config.json: method 2 (TT read_json_config + json.dump as create_merged_config writes it): identical (147048 bytes)
+OK   j_duplicate                rc=1 expected FAIL ['config.json: no duplicate', 'config.json: method 1']
+        FAIL src/config.json: no duplicate non-comment key at any level (old, new)
+        FAIL src/config.json: method 1 (LibreLane rule, config.py: top-level keys starting with "//" are skipped): the other 43 keys identical in order, value and 
+OK   j_new_comment_key          rc=0 expected FAIL none
+OK   j_comment_key_lookalike    rc=1 expected FAIL ['config.json: method 1', 'config.json: method 2']
+        FAIL src/config.json: method 1 (LibreLane rule, config.py: top-level keys starting with "//" are skipped): the other 43 keys identical in order, value and 
+        FAIL src/config.json: method 2 (TT read_json_config + json.dump as create_merged_config writes it): identical (147048 bytes)
+OK   s_backslash                rc=1 expected FAIL ['w1_pnr.sdc: method 1']
+        FAIL src/w1_pnr.sdc: method 1 (Tcl rule): every changed line, old and new, is a whole-line comment at a command boundary (complete prefix, no backslash con
+OK   s_value                    rc=1 expected FAIL ['w1_pnr.sdc: method 1', 'w1_pnr.sdc: method 2']
+        FAIL src/w1_pnr.sdc: method 1 (Tcl rule): every changed line, old and new, is a whole-line comment at a command boundary (complete prefix, no backslash con
+        FAIL src/w1_pnr.sdc: method 2 (tclsh with SDC commands recorded, env of the old build): traces identical (98 commands, 34 set_load, no error)
+OK   s_hidden_command           rc=1 expected FAIL ['w1_pnr.sdc: method 1', 'w1_pnr.sdc: method 2']
+        FAIL src/w1_pnr.sdc: method 1 (Tcl rule): every changed line, old and new, is a whole-line comment at a command boundary (complete prefix, no backslash con
+        FAIL src/w1_pnr.sdc: method 2 (tclsh with SDC commands recorded, env of the old build): traces identical (98 commands, 34 set_load, no error)
+OK   s_semicolon_in_comment     rc=0 expected FAIL none
+OK   c_new_cell                 rc=1 expected FAIL ['pnr_exclude_md.cells: method 1', 'pnr_exclude_md.cells: method 2']
+        FAIL src/pnr_exclude_md.cells: method 1 (LibreLane 3.0.14 common/misc.py process_list_file, the reader of PNR_EXCLUDED_CELL_FILE): identical lists ['gf180m
+        FAIL src/pnr_exclude_md.cells: method 2 (line diff): every changed line is a "#" line (3 lines)
+OK   c_indented_comment         rc=0 expected FAIL none
+OK   p_code                     rc=1 expected FAIL ['test_top_qspi.py']
+        FAIL test/top/test_top_qspi.py: NOT comment-only: the change is inside a docstring (a string literal); with every docstring replaced, the ast is identical 
+OK   p_docstring_to_code        rc=1 expected FAIL ['attention_model.py']
+        FAIL python/src/attention_model.py: NOT comment-only: the change is inside a docstring (a string literal); with every docstring replaced, the ast is identi
+OK   y_step                     rc=1 expected FAIL ['test.yaml']
+        FAIL .github/workflows/test.yaml: NOT comment-only: parsed YAML differs only in 2 removed step(s) of job "test": [{'name': 'Run divider block test', 'run':
+OK   md_body                    rc=1 expected FAIL ['info.md']
+        FAIL docs/info.md: documentation; every changed line is inside the leading HTML comment; TT check_info_md (tt 21568ef7) gives no error before or after
+A1 CONTROLS: PASS (22/22 as expected)
+rc=0

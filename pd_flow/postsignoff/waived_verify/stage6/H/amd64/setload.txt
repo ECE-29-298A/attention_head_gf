@@ -1,0 +1,5 @@
+step-32 SDC (written by OpenROAD) /Users/samuelzhang/ttharden/orch_sub_ca67175_amd64/runs/wokwi/32-openroad-repairdesignpostgpl/tt_um_attention_head_gf.sdc
+set_load: nets 33 ports 24
+sha256 11f191d8a25ecab6...; the 7026faf amd64 build's: 11f191d8a25ecab6...
+byte-identical to the 7026faf amd64 build's step-32 SDC
+input w1_pnr.sdc set_load lines: 34 (33 on nets + 1 on [all_outputs])

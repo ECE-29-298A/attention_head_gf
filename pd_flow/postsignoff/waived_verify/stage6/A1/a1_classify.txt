@@ -1,0 +1,51 @@
+25c9e22f -> ca67175f: 12 modified, 3 added, 15255 deleted, 0 other (15152 of the deleted under pd_flow/)
+PASS  no rename, copy, type change or mode change
+PASS  .github/workflows/test.yaml: NOT comment-only: parsed YAML differs only in 1 removed step(s) of job "test": [{'name': 'Run QSPI and OSPI byte engine tests', 'run': 'make -C test/spi_byte test lint'}]
+INFO  .gitignore: read by git only (no consumer reads it; see A.2)
+PASS  docs/info.md: documentation; every changed line is inside the leading HTML comment; TT check_info_md (tt 21568ef7) gives no error before or after
+PASS  python/src/attention_model.py: NOT comment-only: the change is inside a docstring (a string literal); with every docstring replaced, the ast is identical (line count kept: True)
+      docstring changed: Module <module> (line 1), decorators []
+PASS  src/config.json: no duplicate non-comment key at any level (old, new)
+PASS  src/config.json: "//" keys only at the top level
+PASS  src/config.json: method 1 (LibreLane rule, config.py: top-level keys starting with "//" are skipped): the other 43 keys identical in order, value and type
+PASS  src/config.json: method 2 (TT read_json_config + json.dump as create_merged_config writes it): identical (147048 bytes)
+      "//" entries: 87 -> 86
+PASS  src/config.json: the two builds' src/config_merged.json are byte-identical (148494 bytes)
+PASS  src/config.json: no "//" key reaches config_merged.json
+PASS  src/exp_lut.v: my lexer: token streams without comments identical (608 tokens)
+PASS  src/exp_lut.v: my lexer: every token also on the same line (line structure kept)
+PASS  src/exp_lut.v: tool-directive comments (first word synopsys/synthesis/pragma/verilator/lint_*/...) identical in text and token position (0 old, 0 new)
+PASS  src/exp_lut.v: no __LINE__/__FILE__
+      new comment text: "/*\nTurns a score into a weight:\n\n    W ≈ 255 · e^(-D' / 4),   D = M - S >= 0,   D' = round(D / 2^shift)\n\nScore"
+PASS  src/exp_lut.v: verilator -E -P: comment-free outputs identical (rc 0/0, 1824 chars)
+PASS  src/max_reg.v: my lexer: token streams without comments identical (66 tokens)
+PASS  src/max_reg.v: my lexer: every token also on the same line (line structure kept)
+PASS  src/max_reg.v: tool-directive comments (first word synopsys/synthesis/pragma/verilator/lint_*/...) identical in text and token position (0 old, 0 new)
+      INFO old: directive word 'keep' inside a comment, not as its first word, at line 15: "Every time we finished a score (from score_mac), max_reg compares to the biggest one it's "
+      INFO new: directive word 'keep' inside a comment, not as its first word, at line 15: "Every time we finished a score (from mac_unit), max_reg compares to the biggest one it's s"
+PASS  src/max_reg.v: no __LINE__/__FILE__
+      new comment text: "/*\nEvery time we finished a score (from mac_unit), max_reg compares to the biggest one it's seen so far and ke"
+PASS  src/max_reg.v: verilator -E -P: comment-free outputs identical (rc 0/0, 220 chars)
+PASS  src/pnr_exclude_md.cells: method 1 (LibreLane 3.0.14 common/misc.py process_list_file, the reader of PNR_EXCLUDED_CELL_FILE): identical lists ['gf180mcu_fd_sc_mcu7t5v0__oai33_2']
+PASS  src/pnr_exclude_md.cells: method 2 (line diff): every changed line is a "#" line (2 lines)
+PASS  src/project.v: my lexer: token streams without comments identical (447 tokens)
+PASS  src/project.v: my lexer: every token also on the same line (line structure kept)
+PASS  src/project.v: tool-directive comments (first word synopsys/synthesis/pragma/verilator/lint_*/...) identical in text and token position (0 old, 0 new)
+PASS  src/project.v: no __LINE__/__FILE__
+      new comment text: '// docs/info.md has the host timing rules.'
+PASS  src/project.v: verilator -E -P: comment-free outputs identical (rc 0/0, 1419 chars)
+PASS  src/ripple_add.v: my lexer: token streams without comments identical (150 tokens)
+PASS  src/ripple_add.v: my lexer: every token also on the same line (line structure kept)
+PASS  src/ripple_add.v: tool-directive comments (first word synopsys/synthesis/pragma/verilator/lint_*/...) identical in text and token position (0 old, 0 new)
+PASS  src/ripple_add.v: no __LINE__/__FILE__
+      new comment text: '/*\nUsed twice in mac_unit: the shared score/accumulate adder and the L adder.\n*/'
+PASS  src/ripple_add.v: verilator -E -P: comment-free outputs identical (rc 0/0, 335 chars)
+PASS  src/w1_pnr.sdc: method 1 (Tcl rule): every changed line, old and new, is a whole-line comment at a command boundary (complete prefix, no backslash continuation)
+PASS  src/w1_pnr.sdc: method 2 (tclsh with SDC commands recorded, env of the old build): traces identical (98 commands, 34 set_load, no error)
+PASS  test/top/test_top_qspi.py: NOT comment-only: the change is inside a docstring (a string literal); with every docstring replaced, the ast is identical (line count kept: True)
+      docstring changed: AsyncFunctionDef power_up (line 246), decorators []
+PASS  design: yosys 0.71+post read_verilog -sv + hierarchy + proc of the info.yaml sources: RTLIL identical, src attributes included (279862 bytes)
+ADDED   gds/gds_notime_sha.py gds/tt_um_attention_head_gf.gds lef/tt_um_attention_head_gf.lef
+DELETED (outside pd_flow/) .agents/skills/asic-flow-operator/SKILL.md .agents/skills/formal-operator/SKILL.md .agents/skills/fpga-operator/SKILL.md .agents/skills/kernel-roofline-explainer/SKILL.md .agents/skills/rtl-reviewer/SKILL.md .agents/skills/signoff-operator/SKILL.md .agents/skills/synthesis-triage/SKILL.md .agents/skills/verilog-testbench-writer/SKILL.md .devcontainer/Dockerfile .devcontainer/copy_tt_support_tools.sh .devcontainer/devcontainer.json .gitmodules .vscode/extensions.json .vscode/settings.json INTEGRATION_LOG.md README.md benchmarks/spi_byte_baseline.v codex-reference/Attention-one-tile-physical-report.md codex-reference/Attention-tile-layout.png codex-reference/ECE298A-Full-Engineering-Report.md codex-reference/SmolLM2-RTL-test-report.md codex-reference/attention-extended/norm_odd.v codex-reference/attention-extended/physical/openroad.sh codex-reference/attention-extended/physical/report_ppa.tcl codex-reference/attention-extended/physical/report_ppa/electrical_ff_n40C_1v95.rpt codex-reference/attention-extended/physical/report_ppa/electrical_ss_100C_1v60.rpt codex-reference/attention-extended/physical/report_ppa/electrical_tt_025C_1v80.rpt codex-reference/attention-extended/physical/report_ppa/results.json codex-reference/attention-extended/physical/report_ppa/timing_ff_n40C_1v95.rpt codex-reference/attention-extended/physical/report_ppa/timing_ss_100C_1v60.rpt codex-reference/attention-extended/physical/report_ppa/timing_tt_025C_1v80.rpt codex-reference/attention-extended/physical/report_ppa_ff.log codex-reference/attention-extended/physical/report_ppa_ss.log codex-reference/attention-extended/physical/report_ppa_tt.log codex-reference/attention-extended/physical/report_ss_power.log codex-reference/attention-extended/physical/report_ss_power.tcl codex-reference/attention-extended/physical/run6/constraints.sdc codex-reference/attention-extended/physical/run6/instances.csv codex-reference/attention-extended/physical/run6/summary.json codex-reference/build_full_report.py codex-reference/norm_odd.v codex-reference/physical/openroad.sh codex-reference/physical/report_ppa.tcl codex-reference/physical/report_ppa/electrical_ff_n40C_1v95.rpt codex-reference/physical/report_ppa/electrical_ss_100C_1v60.rpt codex-reference/physical/report_ppa/electrical_tt_025C_1v80.rpt codex-reference/physical/report_ppa/results.json codex-reference/physical/report_ppa/timing_ff_n40C_1v95.rpt codex-reference/physical/report_ppa/timing_ss_100C_1v60.rpt codex-reference/physical/report_ppa/timing_tt_025C_1v80.rpt codex-reference/physical/report_ppa_ff.log codex-reference/physical/report_ppa_ss.log codex-reference/physical/report_ppa_tt.log codex-reference/physical/report_ss_power.log codex-reference/physical/report_ss_power.tcl codex-reference/physical/run6/constraints.sdc codex-reference/physical/run6/instances.csv codex-reference/physical/run6/summary.json codex-reference/smol-rtl-test/comparison-results.json codex-reference/smol-rtl-test/crosscheck-results.json codex-reference/smol-rtl-test/float-results.json codex-reference/smol-rtl-test/limits-results.json codex-reference/smol-rtl-test/provenance.json codex-reference/smol-rtl-test/ref_attn-results.json codex-reference/smol-rtl-test/ref_block-results.json codex-reference/smol-rtl-test/ref_full-results.json codex-reference/smol-rtl-test/rtl_attn-results.json codex-reference/smol-rtl-test/rtl_block-results.json codex-reference/smol-rtl-test/rtl_full-results.json docs/blocks.md docs/controller.md docs/divider.md docs/int4-controller-sequence-v1.md docs/int4-controller-sequence-v2.md docs/integration-report.md docs/pin-protocol.md docs/spi-byte-gf180-area.md docs/spi-byte.md docs/spi-target-plan.md pdk/gf180mcu-pdk pyrightconfig.json python/accuracy_report.md python/accuracy_report.py python/smollm_compare.py python/smollm_e2e.py scripts/gf180_one_tile.py scripts/gf180_one_tile.tcl scripts/gf180_one_tile_sta.tcl scripts/spi_byte_gf180_area.py src/Memaccess/addr_gen.v src/Memaccess/ospi_byte.v src/Memaccess/qspi_byte.v src/Memaccess/qspi_read_adapter.v src/Memaccess/spi_multi_io_byte.v src/custom_mult.sv src/gate_adder.v test/README.md test/spi_byte/Makefile test/spi_byte/cocotb_spi_byte.py test/spi_byte/run_verilog.py test/spi_byte/tb_spi_byte.v test/spi_byte/test_cocotb_runner.py test/tb.gtkw
+A1: PASS (0 failed)
+rc=0
