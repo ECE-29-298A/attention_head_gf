@@ -1,5 +1,5 @@
 /*
-Shared by accum and score_mac.
+Used twice in mac_unit: the shared score/accumulate adder and the L adder.
 */
 
 // Hand-written ripple-carry adder: N full adders chained, carry out dropped (wraps like +).

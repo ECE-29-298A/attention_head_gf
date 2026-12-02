@@ -17,3 +17,5 @@ __pycache__/
 .venv/
 .docs/
 /build/
+# Tiny Tapeout support tools (the TT GitHub action and local builds check them out here)
+/tt/

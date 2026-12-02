@@ -47,13 +47,38 @@ def cases():
         yield value, denominator, 0
 
 
+def digest(vectors):
+    """Count and 32-bit hash of the vectors, as tb_divider.sv recomputes them.
+
+    The testbench must read back exactly what was generated: the count rules out
+    a truncated or cut-short file, the hash rules out any misread field (for
+    example, Verilog %d accepts x/z digits). $fscanf's end-of-file status is not
+    used, because it differs across Verilator versions (0 in 5.020, -1 in 5.046).
+    """
+    count, digest_value = 0, 0
+    for vector in vectors:
+        for field in vector:
+            digest_value = (digest_value * 31 + field) & 0xFFFFFFFF
+        count += 1
+    return count, digest_value
+
+
+def write_vectors(path, vectors):
+    path.write_text("".join(f"{o} {l} {y}\n" for o, l, y in vectors))
+
+
+def run(work, vectors_path, count, digest_value):
+    binary = build(work, "tb_divider", ["test/divider/tb_divider.sv", "src/divider.v"])
+    simulate(binary, f"+VECTORS={vectors_path}", f"+COUNT={count}", f"+DIGEST={digest_value}")
+
+
 def main():
+    vectors = list(cases())
+    count, digest_value = digest(vectors)
     with tempfile.TemporaryDirectory(prefix="attention-divider-") as directory:
         work = Path(directory)
-        vectors = work / "vectors.txt"
-        vectors.write_text("\n".join(f"{o} {l} {y}" for o, l, y in cases()) + "\n")
-        binary = build(work, "tb_divider", ["test/divider/tb_divider.sv", "src/divider.v"])
-        simulate(binary, f"+VECTORS={vectors}")
+        write_vectors(work / "vectors.txt", vectors)
+        run(work, work / "vectors.txt", count, digest_value)
 
 
 if __name__ == "__main__":

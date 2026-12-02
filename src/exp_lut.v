@@ -21,7 +21,7 @@ are only 25 possible answers, so we just store them: W = round(255 · e^(-D'/4))
     W : 255 199 155 120 94 73 57 44 35 27 21 16 13 10  8  6  5  4  3  2  2  1  1  1  1 |  0
 
 (Originally /2 with 13 entries. /4 halves the score step, the largest error
-source on real SmolLM attention: see python/smollm_compare.py.)
+source on real SmolLM attention.)
 
 Must match exp_weight() / EXP_TABLE in python/src/attention_model.py.
 Checked at every shift over the score range plus random pairs: test/blocks/test_exp_lut.py.
@@ -34,35 +34,50 @@ Handshake (matches attention_controller):
     done:  high for exactly one cycle, the cycle AFTER start
     W:     valid when done is high, held until the next start
 
-If M < S (contract violation, the controller always passes the real
-max), D is treated as 0, so W = 255.
+With REGISTERED = 0 the block is combinational: W follows D and shift, and
+done = start. The controller uses this because it already holds D and shift
+stable for the whole accumulate step.
+
+The controller computes D = M - S itself (its pass-2 score starts at M and
+subtracts), so this block has no subtractor. D is never negative.
 */
 
-module exp_lut (
+module exp_lut #(parameter REGISTERED = 1) (
     input  wire              clk,
     input  wire              rst_n,
     input  wire              start,
-    input  wire signed [21:0] M,      // final maximum score
-    input  wire signed [21:0] S,      // this token's score
+    input  wire        [21:0] D,      // M - S >= 0 (< 2^21 for INT8 scores)
     input  wire        [3:0] shift,   // D is rounded and shifted right by this; sampled on start
-    output reg               done,
-    output reg         [7:0] W        // 0 to 255, UNSIGNED
+    output wire              done,
+    output wire        [7:0] W        // 0 to 255, UNSIGNED
 );
 
-// D = M - S, one extra bit so a negative result is visible in diff[22]
-wire signed [22:0] diff = {M[21], M} - {S[21], S};
-// D < 2^21 for valid scores, so D + 2^14 still fits 22 bits.
-wire [21:0] half = (22'd1 << shift) >> 1;
-wire [21:0] scaled = (diff[21:0] + half) >> shift;
+wire [21:0] diff = D;
+
+// D >= 2^20 gives a zero weight even at the largest shift (15).
+// Append a zero so bit 0 of the shifted window is the rounding bit, including
+// shift = 0, when there is no rounding. The other five bits index the table.
+wire [20:0] delta_guard = {diff[19:0], 1'b0};
+wire [12:0] stage8 = shift[3] ? delta_guard[20:8] : delta_guard[12:0];
+wire [8:0] stage4 = shift[2] ? stage8[12:4] : stage8[8:0];
+wire [6:0] stage2 = shift[1] ? stage4[8:2] : stage4[6:0];
+wire [5:0] aligned = shift[0] ? stage2[6:1] : stage2[5:0];
+wire [5:0] index = {1'b0, aligned[5:1]} + {5'b0, aligned[0]};
+
+// Each stage keeps only the bits that can still reach the six-bit window.
+// A discarded high bit or a carry from rounding means the index is >= 32.
+wire out_of_range = (|diff[21:20]) || index[5] ||
+    (!shift[3] && (|delta_guard[20:13])) ||
+    (!shift[2] && (|stage8[12:9])) ||
+    (!shift[1] && (|stage4[8:7])) ||
+    (!shift[0] && stage2[6]);
 
 reg [7:0] weight;
 always @(*) begin
-    if (diff[22]) begin
-        weight = 8'd255;              // M < S: clamp to D = 0
-    end else if (scaled[21:5] != 17'd0) begin
+    if (out_of_range) begin
         weight = 8'd0;                // D' >= 32: way too far behind
     end else begin
-        case (scaled[4:0])
+        case (index[4:0])
             5'd0:  weight = 8'd255;
             5'd1:  weight = 8'd199;
             5'd2:  weight = 8'd155;
@@ -93,16 +108,26 @@ always @(*) begin
     end
 end
 
-always @(posedge clk) begin
-    if (!rst_n) begin
-        done <= 1'b0;
-        W    <= 8'd0;
-    end else begin
-        done <= start;
-        if (start) begin
-            W <= weight;
+if (REGISTERED) begin : g_registered
+    reg done_r;
+    reg [7:0] W_r;
+    always @(posedge clk) begin
+        if (!rst_n) begin
+            done_r <= 1'b0;
+            W_r    <= 8'd0;
+        end else begin
+            done_r <= start;
+            if (start) begin
+                W_r <= weight;
+            end
         end
     end
+    assign done = done_r;
+    assign W = W_r;
+end else begin : g_combinational
+    assign done = start;
+    assign W = weight;
+    wire _unused = &{clk, rst_n, 1'b0};
 end
 
 endmodule
