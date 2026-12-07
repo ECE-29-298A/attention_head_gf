@@ -6,10 +6,10 @@ Serial Multiply Accumulation
 // Score MAC and V accumulator sharing one 22-bit ripple adder and one shifter.
 
 /*
-Pass 1:             S = Q * K, store 22 bits
-Pass 2:             S = M - Q * K, store in the same 22 bits
-Weighted Values:    Oi <- Oi + WVi, store 160 bits
-Weighted Sum:       L <- L + W, 12 bits.
+What does this file compute (pass 1, pass 2, weighted values, weighted sum)?
+And how much does it store?
+
+See docs/design.md
 */
 
 /*
@@ -19,17 +19,6 @@ AREA SAVING!!!!
 
 accum_mode = 0: Compute query-key scores
 accum_mode = 1: Accumulate weighted values, or rotate the ring while idle
-*/
-
-/*
-We have 3 types of storage.
-S: 22 bits -> score, score difference
-L: 12 bits -> sum of exp. weights
-Ring: 160 bits
-Total 194 bits of storage
-
-Important to note that the Q, K, V are not stored here, rather they are stored
-externally and streamed in.
 */
 
 /*
@@ -50,25 +39,14 @@ This ring is awesome.
 The lowest 20 bits are the head of the ring. 
 On every clock, the head is removed, optionally updated by the shared adder, and inserted at the tail.
 
-Why not just use eight stationary registers and an index?
-
-That would require selecting one of 8 20 bit values, feeding it to adder and routing the updated value back
-The ring removes much of that selection logic by making the next accumulator automatically arrive at the adder.
-The trade-off is that all 160 ring bits are clocked every cycle, even when their mathematical values are unchanged.
+(Why not just use eight stationary registers and an index? See docs/design.md)
 */
 
 /*
 To make the ring work, v is not stored as consecutive INT8 elements. Instead the host has to do work to arrange them into planes
+One plane per bit, bit 7 first. Whenever the next bit arrives, its corresponding accumulator is already at the head of the ring.
 
-v0[7] v1[7] ... v7[7]
-v0[6] v1[6] ... v7[6]
-.
-.
-.
-v0[0] v1[0] ... v7[0]
-
-Where each row is streamed left to right 
-Whenever the next bit arrives, its corresponding accumulator is already at the head of the ring.
+Layout: docs/design.md
 */
 
 /*

@@ -39,8 +39,8 @@ There is no requirement for M to have a valid value before that point.
 */
 
 /*
-Hand-built ripple compare instead of S_in > M: about 450-510 um2 smaller in GF180.
-(Reusing the MAC adder saved only slightly more but lengthened the critical path by 14%.)
+Hand-built ripple compare instead of S_in > M, because it's smaller in GF180.
+(Numbers, and why not reuse the MAC adder: docs/design.md)
 
 Walk up from bit 0: wherever S_in and M differ, that bit decides who is bigger,
 and a higher differing bit overrides any lower one.

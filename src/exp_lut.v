@@ -20,26 +20,14 @@ Why shifting?
 
 The scores are raw 64 dimension INT8 dot products which is way bigger than this table.
 The host picks shifts (from 0 to 15) from the Q/K scale so one step of D' is 0.25 of real (float) attention score
-- Each time D' goes up by 1, the real score gap between token and max grows by 0.25 (Since D'/4)
-- With shift = 0, D is as is
 
-The host therefore supplies a shift that converts raw integer score differences into appropriate exponential indices.
-
-For host picking shift:
-1. The host turns Q and K into INT8
-2. Attention real score is q * k / sqrt(d), in this case q * k / 8
-3. The chip shifts right by shift, so one step of D' is 2^shift raw units. This is worth 2^(shift - eq - ek - 3) of real score
-
-This means that the host (after some calculations) should calculate k = eq + ek + 1
-
-For example, if both Q and K were quantized by multiplying their original floating-point values by 32, then eq = ek = 5
-and the host should configure shift = 11 here
+How the host picks shift: docs/design.md
 */
 
 
 module exp_lut (
     input  wire        [21:0] D,      // M - S >= 0 (< 2^21 for INT8 scores)
-    input  wire        [3:0] shift,   // D is rounded and shifted right by this; sampled on start
+    input  wire        [3:0] shift,   // D is rounded and shifted right by this
     output wire        [7:0] W        // 0 to 255, UNSIGNED
 );
 /*
@@ -56,9 +44,9 @@ Here we use 13 + 9 + 7 + 6 = 35 mux
 
 
 wire [20:0] delta_guard = {D[19:0], 1'b0}; // 20 bits + 1 bit of 0
-// If shift bit 4 is true, then we take the top 13 bits, otherwise the bottom 13 bits
+// If shift[3] is true (shift by 8), then we take the top 13 bits, otherwise the bottom 13 bits
 wire [12:0] stage8 = shift[3] ? delta_guard[20:8] : delta_guard[12:0];
-// If shift bit 3 is true, ...
+// Same for shift[2] (by 4), shift[1] (by 2) and shift[0] (by 1)
 wire [8:0] stage4 = shift[2] ? stage8[12:4] : stage8[8:0];
 wire [6:0] stage2 = shift[1] ? stage4[8:2] : stage4[6:0];
 wire [5:0] aligned = shift[0] ? stage2[6:1] : stage2[5:0];
@@ -70,8 +58,8 @@ wire [5:0] index = {1'b0, aligned[5:1]} + {5'b0, aligned[0]};
 /*
 A large number could hide as a small number.
 
-Consider 255 and shift = 0. If we just take the lower integers we get 0 and LUT would return 255.
-Therefore the maximum weight would receive the smallest attention (zero actually)
+Consider 32 and shift = 0. If we just take the lower integers we get 0 and LUT would return 255.
+a token that should get weight 0 would get 255
 */
 
 // Here the reduction OR is just OR of every bit.
