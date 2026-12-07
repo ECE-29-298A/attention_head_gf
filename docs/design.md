@@ -87,19 +87,24 @@ and the host should configure shift = 11 here
 
 ## max_reg.v
 
-### Why a hand-built ripple compare?
+### Compare options
 
-The compare `S_in > M` was replaced by a hand-built ripple compare, about 450-510 um2 smaller in GF180.
-Reusing the MAC adder for the compare saved only slightly more but lengthened the critical path by 14%.
+max_reg uses the plain `S_in > M`. Two smaller alternatives were measured but are not used:
+a hand-built ripple compare (about 450-510 um2 smaller in GF180), and reusing the MAC adder
+for the compare (slightly smaller again, but the critical path gets 14% longer).
 
 Measured on the whole design, before placement (Yosys + ABC, GF180 7-track library, typical corner,
 two different area scripts):
 
 | Compare | Area (script A) | Area (script B) | Longest path |
 |---|---|---|---|
-| `S_in > M` (before) | 40,464 um2 | 39,852 um2 | 17.8 ns |
-| Hand-built ripple (now) | 39,953 um2 | 39,408 um2 | 18.3 ns |
+| `S_in > M` (used) | 40,464 um2 | 39,852 um2 | 17.8 ns |
+| Hand-built ripple | 39,953 um2 | 39,408 um2 | 18.3 ns |
 | Reuse the MAC adder | 39,698 um2 | 39,367 um2 | 20.4 ns |
+
+The ripple compare walks up from bit 0: wherever S_in and M differ, that bit decides who is
+bigger, and a higher differing bit overrides any lower one. Flipping the sign bit turns the
+signed compare into an unsigned one.
 
 The MAC version did the compare in pass 1's `score_done` cycle, when the adder is idle,
 so it took no extra clocks. But it put a mux in front of the adder, which is already

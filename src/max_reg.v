@@ -38,30 +38,9 @@ even if the old value is undefined.
 There is no requirement for M to have a valid value before that point.
 */
 
-/*
-Hand-built ripple compare instead of S_in > M, because it's smaller in GF180.
-(Numbers, and why not reuse the MAC adder: docs/design.md)
-
-Walk up from bit 0: wherever S_in and M differ, that bit decides who is bigger,
-and a higher differing bit overrides any lower one.
-Flipping the sign bit turns the signed compare into an unsigned one.
-*/
-
-/* Custom Ripple */
-wire [21:0] a = {~S_in[21], S_in[20:0]};
-wire [21:0] b = {~M[21], M[20:0]};
-wire [22:0] gt; // gt[i]: a[i-1:0] > b[i-1:0]
-assign gt[0] = 1'b0;
-genvar i;
-generate
-    for (i = 0; i < 22; i = i + 1) begin : cmp
-        assign gt[i + 1] = (a[i] ^ b[i]) ? a[i] : gt[i];
-    end
-endgenerate
-
 always @(posedge clk) begin
     // If enabled and, either this is the first, or S_in is bigger than M
-    if (en && (first || gt[22])) begin
+    if (en && (first || S_in > M)) begin
         // Max is S_in
         M <= S_in;
     end
