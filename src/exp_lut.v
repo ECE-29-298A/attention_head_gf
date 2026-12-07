@@ -4,78 +4,90 @@ Exponent LUT (softmax weight)
 */
 
 /*
-Turns a score into a weight:
+What does this file do?
 
-    W ≈ 255 · e^(-D' / 4),   D = M - S >= 0,   D' = round(D / 2^shift)
+This turns D = M - S (how far this score is below max) into a softmax weight W from 0 to 255
+D' = D / 2^shift, rounded to the nearest
+W = round(255 * e^(-D'/4))
 
-Scores are raw 64-dim INT8 dot products, far bigger than the table's range.
-The host picks shift (0..15) from its Q/K quantization scales so that one unit
-of D' is 0.25 nat. D' rounds to nearest (add 2^(shift-1), then shift):
-truncating instead cost 1.3% next-token agreement on SmolLM. shift = 0 looks
-up D directly. Must match exp_weight(..., score_shift, score_round=True).
-
-D' is a whole number, and once D' >= 25 the weight rounds to 0. That means there
-are only 25 possible answers, so we just store them: W = round(255 · e^(-D'/4)).
-
-    D':  0   1   2   3   4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 | 25+
-    W : 255 199 155 120 94 73 57 44 35 27 21 16 13 10  8  6  5  4  3  2  2  1  1  1  1 |  0
-
-(Originally /2 with 13 entries. /4 halves the score step, the largest error
-source on real SmolLM attention.)
-
-Must match exp_weight() / EXP_TABLE in python/src/attention_model.py.
-Checked at every shift over the score range plus random pairs: test/blocks/test_exp_lut.py.
-
-NOTE: this holds for any integer scores. If someone ever changes the /4 scaling,
-regenerate the table from exp_table() in the Python model.
-
-Handshake (matches attention_controller):
-    start: one-cycle pulse, M, S and shift valid on that edge
-    done:  high for exactly one cycle, the cycle AFTER start
-    W:     valid when done is high, held until the next start
-
-With REGISTERED = 0 the block is combinational: W follows D and shift, and
-done = start. The controller uses this because it already holds D and shift
-stable for the whole accumulate step.
-
-The controller computes D = M - S itself (its pass-2 score starts at M and
-subtracts), so this block has no subtractor. D is never negative.
+W is 0 once D' reaches 25, so the whole function is this 25 entry table:
+D':  0   1   2   3   4  5  6  7  8  9 10 11 12 13 14 15 16 17 18 19 20 21 22 23 24 | 25+
+W : 255 199 155 120 94 73 57 44 35 27 21 16 13 10  8  6  5  4  3  2  2  1  1  1  1 |  0
 */
 
-module exp_lut #(parameter REGISTERED = 1) (
-    input  wire              clk,
-    input  wire              rst_n,
-    input  wire              start,
+/*
+Why shifting?
+
+The scores are raw 64 dimension INT8 dot products which is way bigger than this table.
+The host picks shifts (from 0 to 15) from the Q/K scale so one step of D' is 0.25 of real (float) attention score
+- Each time D' goes up by 1, the real score gap between token and max grows by 0.25 (Since D'/4)
+- With shift = 0, D is as is
+
+The host therefore supplies a shift that converts raw integer score differences into appropriate exponential indices.
+
+For host picking shift:
+1. The host turns Q and K into INT8
+2. Attention real score is q * k / sqrt(d), in this case q * k / 8
+3. The chip shifts right by shift, so one step of D' is 2^shift raw units. This is worth 2^(shift - eq - ek - 3) of real score
+
+This means that the host (after some calculations) should calculate k = eq + ek + 1
+
+For example, if both Q and K were quantized by multiplying their original floating-point values by 32, then eq = ek = 5
+and the host should configure shift = 11 here
+*/
+
+
+module exp_lut (
     input  wire        [21:0] D,      // M - S >= 0 (< 2^21 for INT8 scores)
     input  wire        [3:0] shift,   // D is rounded and shifted right by this; sampled on start
-    output wire              done,
     output wire        [7:0] W        // 0 to 255, UNSIGNED
 );
+/*
 
-wire [21:0] diff = D;
+The lines below shift D right by shift, and keep an extra low bit
+aligned[0] is the rounding bit and aligned[5:1] is the table index.
+Append 0 below D makes rounding bit 0 when shift is 0.
 
-// D >= 2^20 gives a zero weight even at the largest shift (15).
-// Append a zero so bit 0 of the shifted window is the rounding bit, including
-// shift = 0, when there is no rounding. The other five bits index the table.
-wire [20:0] delta_guard = {diff[19:0], 1'b0};
+Rather than implementing a full-width barrel shifter, we do a progressive narrow shifter
+
+A full width barrel shifter (21 bits every stage) uses 21 + 21 + 21 + 21 = 84 mux.
+Here we use 13 + 9 + 7 + 6 = 35 mux
+*/
+
+
+wire [20:0] delta_guard = {D[19:0], 1'b0}; // 20 bits + 1 bit of 0
+// If shift bit 4 is true, then we take the top 13 bits, otherwise the bottom 13 bits
 wire [12:0] stage8 = shift[3] ? delta_guard[20:8] : delta_guard[12:0];
+// If shift bit 3 is true, ...
 wire [8:0] stage4 = shift[2] ? stage8[12:4] : stage8[8:0];
 wire [6:0] stage2 = shift[1] ? stage4[8:2] : stage4[6:0];
 wire [5:0] aligned = shift[0] ? stage2[6:1] : stage2[5:0];
+// If the rounding bit is one, the original fractional portion was at least 0.5, 
+// so the integer portion is incremented. 
+// Otherwise, it is left unchanged.
 wire [5:0] index = {1'b0, aligned[5:1]} + {5'b0, aligned[0]};
 
-// Each stage keeps only the bits that can still reach the six-bit window.
-// A discarded high bit or a carry from rounding means the index is >= 32.
-wire out_of_range = (|diff[21:20]) || index[5] ||
-    (!shift[3] && (|delta_guard[20:13])) ||
-    (!shift[2] && (|stage8[12:9])) ||
-    (!shift[1] && (|stage4[8:7])) ||
-    (!shift[0] && stage2[6]);
+/*
+A large number could hide as a small number.
 
+Consider 255 and shift = 0. If we just take the lower integers we get 0 and LUT would return 255.
+Therefore the maximum weight would receive the smallest attention (zero actually)
+*/
+
+// Here the reduction OR is just OR of every bit.
+// This is the smallest possible implementation. Reads 22 signals in total and we use 21 gates here.
+
+wire out_of_range = (|D[21:20]) || index[5] ||      //  Detect extremely large input, detect overflow caused by rounding
+    (!shift[3] && (|delta_guard[20:13])) ||         // 	Detect overflow at first stage
+    (!shift[2] && (|stage8[12:9])) ||               // 	Detect overflow at second stage
+    (!shift[1] && (|stage4[8:7])) ||                // 	Detect overflow at third stage
+    (!shift[0] && stage2[6]);                       // 	Detect overflow at final stage
+
+// Calculate the weight
 reg [7:0] weight;
 always @(*) begin
     if (out_of_range) begin
-        weight = 8'd0;                // D' >= 32: way too far behind
+        weight = 8'd0; // D' >= 32: way too far behind, round to 0
     end else begin
         case (index[4:0])
             5'd0:  weight = 8'd255;
@@ -103,31 +115,11 @@ always @(*) begin
             5'd22: weight = 8'd1;
             5'd23: weight = 8'd1;
             5'd24: weight = 8'd1;
-            default: weight = 8'd0;   // D' = 25 .. 31
+            default: weight = 8'd0;   // D' = 25 .. 31, Already round to 0
         endcase
     end
 end
 
-if (REGISTERED) begin : g_registered
-    reg done_r;
-    reg [7:0] W_r;
-    always @(posedge clk) begin
-        if (!rst_n) begin
-            done_r <= 1'b0;
-            W_r    <= 8'd0;
-        end else begin
-            done_r <= start;
-            if (start) begin
-                W_r <= weight;
-            end
-        end
-    end
-    assign done = done_r;
-    assign W = W_r;
-end else begin : g_combinational
-    assign done = start;
-    assign W = weight;
-    wire _unused = &{clk, rst_n, 1'b0};
-end
+assign W = weight;
 
 endmodule

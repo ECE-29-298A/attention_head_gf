@@ -105,9 +105,8 @@ module attention_controller #(parameter int OUTPUTS = 8) ( // 2, 4 or 8
     max_reg max_unit (
         .clk(clk), .first(token == 4'd0), .en(score_done && !second_pass), .S_in(score), .M(maximum)
     );
-    exp_lut #(.REGISTERED(0)) exponent_unit (
-        .clk(clk), .rst_n(rst_n), .start(1'b0), .D(score), .shift(score_shift),
-        .done(exp_done), .W(weight)
+    exp_lut exponent_unit (
+        .D(score), .shift(score_shift), .W(weight)
     );
     divider #(.LATCH_DENOMINATOR(0), .CHECK_INVALID(0)) divider_unit (
         .clk(clk), .rst_n(rst_n), .start(state == DIV_START && pos[P-1:0] == token[P-1:0]),
