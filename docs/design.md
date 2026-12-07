@@ -105,3 +105,21 @@ The MAC version did the compare in pass 1's `score_done` cycle, when the adder i
 so it took no extra clocks. But it put a mux in front of the adder, which is already
 the longest path, and it tied max_reg to the adder's timing across 4 files.
 The clock is 100 ns, so all three meet timing.
+
+## Python model
+
+The Python in `python/` is the reference the RTL is tested against.
+
+| File | What it is | Run |
+|---|---|---|
+| `python/src/attention_model.py` | Bit-exact model of the chip. `chip_attention()` computes the expected outputs, `tape()` lays out the flash data, `config_frame()` and `decode_result_frame()` build and read the SPI frames, `quantize()` turns floats into INT8 the way the host should. | imported by the tests |
+| `python/test_attention_model.py` | Checks the model itself: the plain and numpy versions agree, the register widths match the RTL, and the LUT table, rounding, quantization, SPI frames and tape layout are right. | `pytest python/` |
+| `python/smollm_extract.py` | Runs SmolLM-135M on 4 prompts and saves real Q, K, V and the model's float attention output. | `.venv/bin/python python/smollm_extract.py` (needs torch and transformers) |
+
+Which tests use it:
+
+- `test/controller/run.py` and `test/top/test_top_qspi.py` compare every RTL output
+  with `chip_attention()`. If you change what the chip computes, change the model too.
+- `real_smollm_head` in `test/top/test_top_qspi.py` reads `build/smollm_attention.npz`
+  from `smollm_extract.py`. `build/` is not in git, so on a fresh clone this test is
+  **skipped** (not failed) until you run the extract script once.
