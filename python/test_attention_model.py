@@ -47,7 +47,7 @@ def test_numpy_batches_and_extremes():
 
 
 def test_exp_tables():
-    # lut_res = 2 is what exp_lut.v stores; 4 is the finer table (fix 2).
+    # lut_res = 2 was the original chip; 4 is the finer table exp_lut.v stores now (fix 2).
     assert exp_table(2) == [255, 155, 94, 57, 35, 21, 13, 8, 5, 3, 2, 1, 1]
     fine = exp_table(4)
     assert len(fine) == 25 and fine[::2] == [round(255 * np.exp(-D / 2)) for D in range(13)]
