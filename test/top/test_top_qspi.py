@@ -1,4 +1,8 @@
-"""End-to-end Tiny Tapeout top test: an asynchronous SPI host and a bit-accurate 0x6B quad-output flash model."""
+"""End-to-end Tiny Tapeout top test.
+
+An asynchronous SPI host and a bit-accurate 0x6B quad-output flash model
+drive the pins of the top.
+"""
 import os
 import random
 import sys
@@ -9,336 +13,495 @@ from cocotb.clock import Clock
 from cocotb.handle import HierarchyObject
 from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "python/src"))
-from attention_model import chip_attention, config_frame, decode_result_frame, quantize, tape
+REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(REPOSITORY_ROOT / "python/src"))
+from attention_model import (  # noqa: E402 (needs the path above)
+    chip_attention, config_frame, decode_result_frame, quantize, tape)
 
-# The top's OUTPUTS parameter (8 on the chip); test/top/run.py --outputs sets both.
+# The top's OUTPUTS parameter (8 on the chip); test/top/run.py --outputs
+# sets both.
 OUTPUTS = int(os.environ.get("OUTPUTS", "8"))
-SMOLLM = Path(__file__).resolve().parents[2] / "build/smollm_attention.npz"  # python/smollm_extract.py
+DIMENSION = 64
+CHUNK_COUNT = DIMENSION // OUTPUTS
+# Written by python/smollm_extract.py.
+SMOLLM_ACTIVATIONS = REPOSITORY_ROOT / "build/smollm_attention.npz"
+
 
 def pad(row):
     """A short Q/K/V row, zero-extended to 64 components."""
-    return list(row) + [0] * (64 - len(row))
+    return list(row) + [0] * (DIMENSION - len(row))
 
 
-# TT QSPI Pmod on uio: CS0# (flash), IO0, IO1, SCK, IO2, IO3, CS1#, CS2# (RAMs).
+def output_slice(row, chunk):
+    """The OUTPUTS components of `row` that `chunk` computes."""
+    return row[OUTPUTS * chunk:OUTPUTS * (chunk + 1)]
+
+
+# TT QSPI Pmod on uio: CS0# (flash), IO0, IO1, SCK, IO2, IO3, CS1#, CS2#
+# (RAMs).
 IO_PINS = (1, 2, 4, 5)  # IO0..IO3
+COMMAND_BITS = 32       # 8-bit command, then 24-bit address
+DATA_START_RISE = 40    # after the 8 dummy clocks
+READ_COMMAND = 0x6B000000
 
 
 class Flash:
-    """W25Q128JV Fast Read Quad Output (0x6B): command and 24-bit address on IO0, 8 dummy
-    clocks, then nibbles in order on IO3..IO0 (high nibble first) until CS# rises. The
-    outputs change after each SCK falling edge; undriven lines read as junk."""
+    """W25Q128JV Fast Read Quad Output (0x6B) model.
 
-    def __init__(self, rng):
-        self.rng = rng
+    Command and 24-bit address on IO0, 8 dummy clocks, then nibbles in
+    order on IO3..IO0 (high nibble first) until CS# rises. The outputs
+    change after each SCK falling edge; undriven lines read as junk.
+    """
+
+    def __init__(self, random_generator):
+        self.random_generator = random_generator
         self.memory = [0]
-        self.prev_cs = 1
-        self.prev_sck = 0
-        self.prev_io0 = 0
-        self.bits = 0               # SCK rises since CS# fell
+        self.previous_chip_select = 1
+        self.previous_serial_clock = 0
+        self.previous_io0 = 0
+        self.serial_clock_rises = 0  # SCK rises since CS# fell
         self.command_address = 0
-        self.nibble = None          # driven on IO3..IO0, or None when high-Z
+        self.driven_nibble = None    # driven on IO3..IO0, None when high-Z
 
-    def pins(self):
-        """uio_in: the driven nibble on the IO pins, junk on undriven ones."""
-        value = self.rng.getrandbits(8)
-        if self.nibble is not None:
+    def uio_in_value(self):
+        """uio_in: the driven nibble on the IO pins, junk elsewhere."""
+        value = self.random_generator.getrandbits(8)
+        if self.driven_nibble is not None:
             for lane, pin in enumerate(IO_PINS):
-                value = value & ~(1 << pin) | (self.nibble >> lane & 1) << pin
+                lane_bit = self.driven_nibble >> lane & 1
+                value = value & ~(1 << pin) | lane_bit << pin
         return value
 
-    def observe(self, cs, sck, io0, io0_oe):
-        """Pins in the clk cycle just started; the flash acts on its SCK and CS# edges."""
-        assert not (sck and (cs or self.prev_cs)), "SCK high while CS# high or falling (mode 0)"
-        if self.prev_cs and not cs:
-            self.bits = 0
+    def observe(self, chip_select, serial_clock, io0, io0_output_enable):
+        """Pins in the clk cycle just started.
+
+        The flash acts on its SCK and CS# edges.
+        """
+        assert not (serial_clock
+                    and (chip_select or self.previous_chip_select)), (
+            "SCK high while CS# high or falling (mode 0)")
+        if self.previous_chip_select and not chip_select:
+            self.serial_clock_rises = 0
             self.command_address = 0
-        if cs:
-            self.nibble = None
-        elif not self.prev_sck and sck:
-            if self.bits < 32:
-                assert io0_oe, f"IO0 not driven for command bit {self.bits}"
-                assert io0 == self.prev_io0, f"IO0 changes at SCK rise {self.bits}"
+        if chip_select:
+            self.driven_nibble = None
+        elif not self.previous_serial_clock and serial_clock:
+            rises = self.serial_clock_rises
+            if rises < COMMAND_BITS:
+                assert io0_output_enable, (
+                    f"IO0 not driven for command bit {rises}")
+                assert io0 == self.previous_io0, (
+                    f"IO0 changes at SCK rise {rises}")
                 self.command_address = (self.command_address << 1) | io0
-            self.bits += 1
-            if self.bits == 32:
-                assert self.command_address == 0x6B000000, f"flash command {self.command_address:#010x}"
-        elif self.prev_sck and not sck and self.bits >= 40:
-            index = self.bits - 40  # after the 8th dummy clock
-            address = (self.command_address & 0xFFFFFF) + index // 2
-            self.nibble = (self.memory[address] >> (0 if index % 2 else 4) & 0xF
-                           if address < len(self.memory) else self.rng.getrandbits(4))
-        # No contention: IO0 is released by the first dummy clock and never driven deselected.
-        if cs or self.bits > 32:
-            assert not io0_oe, f"IO0 driven at SCK rise {self.bits}, CS# {cs}"
-        assert not (io0_oe and self.nibble is not None), "IO0 contention"
-        self.prev_cs = cs
-        self.prev_sck = sck
-        self.prev_io0 = io0
+            self.serial_clock_rises += 1
+            if self.serial_clock_rises == COMMAND_BITS:
+                assert self.command_address == READ_COMMAND, (
+                    f"flash command {self.command_address:#010x}")
+        elif (self.previous_serial_clock and not serial_clock
+              and self.serial_clock_rises >= DATA_START_RISE):
+            nibble_index = self.serial_clock_rises - DATA_START_RISE
+            address = (self.command_address & 0xFFFFFF) + nibble_index // 2
+            if address < len(self.memory):
+                nibble_shift = 0 if nibble_index % 2 else 4
+                self.driven_nibble = self.memory[address] >> nibble_shift & 0xF
+            else:
+                self.driven_nibble = self.random_generator.getrandbits(4)
+        # No contention: IO0 is released by the first dummy clock and
+        # never driven deselected.
+        if chip_select or self.serial_clock_rises > COMMAND_BITS:
+            assert not io0_output_enable, (
+                f"IO0 driven at SCK rise {self.serial_clock_rises}, "
+                f"CS# {chip_select}")
+        assert not (io0_output_enable and self.driven_nibble is not None), (
+            "IO0 contention")
+        self.previous_chip_select = chip_select
+        self.previous_serial_clock = serial_clock
+        self.previous_io0 = io0
 
 
-CLK_PS = 10_000  # 10 ns clk; the SPI host below is timed independently of it
-PROFILES = ("limit", "aligned", "jitter", "slow")
+CLOCK_PERIOD_PS = 10_000  # 10 ns clk; the SPI host is timed independently
+TIMING_PROFILES = ("limit", "aligned", "jitter", "slow")
+# ui_in bits driven by the SPI host.
+SERIAL_CLOCK_BIT, MOSI_BIT, CHIP_SELECT_BIT = 0, 1, 2
+UI_IN_IDLE = 0b100  # SCK low, MOSI low, CS# high
+FRAME_BITS = 16
 
 
 class Harness:
-    """Pins of the TT top: the flash model is clocked by clk, the SPI host runs on its own timers."""
+    """Pins of the TT top.
+
+    The flash model is clocked by clk; the SPI host runs on its own
+    timers.
+    """
 
     def __init__(self, dut):
         self.dut = dut
-        self.rng = random.Random(8)  # host timing, junk bits, busy writes
+        # Host timing, junk bits, busy writes.
+        self.random_generator = random.Random(8)
         self.flash = Flash(random.Random(9))
         self.cycles = 0
-        self.ui = 0b100  # ui_in: SCK low, MOSI low, CS# high
-        self.runs = 0
-        self.profile = PROFILES[0]
-        cocotb.start_soon(self.clock_side())
+        self.ui_in_value = UI_IN_IDLE
+        self.run_count = 0
+        self.timing_profile = TIMING_PROFILES[0]
+        cocotb.start_soon(self.check_pins_every_clock())
 
-    async def clock_side(self):
-        d = self.dut
+    async def check_pins_every_clock(self):
+        dut = self.dut
         while True:
-            await FallingEdge(d.clk)
-            d.uio_in.value = self.flash.pins()
-            await RisingEdge(d.clk)
+            await FallingEdge(dut.clk)
+            dut.uio_in.value = self.flash.uio_in_value()
+            await RisingEdge(dut.clk)
             await Timer(1, unit="ns")
-            oe, out = int(d.uio_oe.value), d.uio_out.value
-            # Outputs: CS0#, SCK, and CS1#/CS2# held high (the Pmod has no pull-ups on
-            # them). IO1..IO3 are always inputs; IO0 is checked by the flash, and its
-            # output value only while driven.
-            assert oe & 0xFD == 0xC9, f"pin directions {oe:#04x}"
-            assert int(out[7]) == int(out[6]) == 1, "RAM chip selects not high"
-            assert int(d.uo_out.value) >> 2 == 0, "unused outputs not 0"
-            io0_oe = oe >> 1 & 1
-            self.flash.observe(int(out[0]), int(out[3]), int(out[1]) if io0_oe else 0, io0_oe)
+            output_enables = int(dut.uio_oe.value)
+            uio_out = dut.uio_out.value
+            # Outputs: CS0#, SCK, and CS1#/CS2# held high (the Pmod has
+            # no pull-ups on them). IO1..IO3 are always inputs; IO0 is
+            # checked by the flash, and its output value only while
+            # driven.
+            assert output_enables & 0xFD == 0xC9, (
+                f"pin directions {output_enables:#04x}")
+            assert int(uio_out[7]) == int(uio_out[6]) == 1, (
+                "RAM chip selects not high")
+            assert int(dut.uo_out.value) >> 2 == 0, "unused outputs not 0"
+            io0_output_enable = output_enables >> 1 & 1
+            io0 = int(uio_out[1]) if io0_output_enable else 0
+            self.flash.observe(int(uio_out[0]), int(uio_out[3]), io0,
+                               io0_output_enable)
             self.cycles += 1
 
-    def drdy(self):
+    def data_ready(self):
+        """The DRDY output pin."""
         return int(self.dut.uo_out.value[1])
 
-    def set_pins(self, sck=None, mosi=None, cs=None):
-        for bit, level in ((0, sck), (1, mosi), (2, cs)):
+    def set_pins(self, serial_clock=None, mosi=None, chip_select=None):
+        """Drive the given SPI host pins; None leaves a pin as is."""
+        for bit, level in ((SERIAL_CLOCK_BIT, serial_clock),
+                           (MOSI_BIT, mosi),
+                           (CHIP_SELECT_BIT, chip_select)):
             if level is not None:
-                self.ui = self.ui & ~(1 << bit) | level << bit
-        self.dut.ui_in.value = self.ui
+                self.ui_in_value = (self.ui_in_value & ~(1 << bit)
+                                    | level << bit)
+        self.dut.ui_in.value = self.ui_in_value
 
-    def phase(self):
-        """One SCK or CS# level in ps. The limit is 4 clk; the host is not related to clk."""
-        if self.profile in ("limit", "aligned"):
-            return 4 * CLK_PS                        # SCK = clk / 8 exactly
-        if self.profile == "slow":
-            return 103_700                           # 10.37 clk: SCK = clk / 20.74
-        return self.rng.randint(4 * CLK_PS, 7 * CLK_PS)  # jittered, non-integer
+    def half_period_ps(self):
+        """One SCK or CS# level in ps.
 
-    async def frame(self, word):
-        """One 16-bit mode-0 frame, MSB first: send `word` on MOSI and return the MISO bits.
-
-        Ends with CS# high for one phase (>= 4 clk), after which DRDY is valid.
+        The limit is 4 clk; the host is not related to clk.
         """
-        if self.profile == "aligned":
-            await RisingEdge(self.dut.clk)           # every pin change lands on a clk edge
-        self.ui = self.rng.randrange(32) << 3 | self.ui & 7  # unused ui_in bits are junk
-        self.set_pins(cs=0, mosi=word >> 15 & 1)
+        if self.timing_profile in ("limit", "aligned"):
+            return 4 * CLOCK_PERIOD_PS               # SCK = clk / 8 exactly
+        if self.timing_profile == "slow":
+            return 103_700                     # 10.37 clk: SCK = clk / 20.74
+        # Jittered, non-integer.
+        return self.random_generator.randint(4 * CLOCK_PERIOD_PS,
+                                             7 * CLOCK_PERIOD_PS)
+
+    async def transfer_frame(self, word):
+        """One 16-bit mode-0 frame, MSB first.
+
+        Sends `word` on MOSI and returns the MISO bits. Ends with CS#
+        high for one half period (>= 4 clk), after which DRDY is valid.
+        """
+        if self.timing_profile == "aligned":
+            # Every pin change lands on a clk edge.
+            await RisingEdge(self.dut.clk)
+        # Unused ui_in bits are junk.
+        junk = self.random_generator.randrange(32)
+        self.ui_in_value = junk << 3 | self.ui_in_value & 7
+        self.set_pins(chip_select=0, mosi=word >> 15 & 1)
         received = 0
-        for i in range(16):
-            await Timer(self.phase(), unit="ps")     # SCK low (the first: CS# fall to SCK rise)
-            self.set_pins(sck=1)
+        for bit_index in range(FRAME_BITS):
+            # SCK low (the first: CS# fall to SCK rise).
+            await Timer(self.half_period_ps(), unit="ps")
+            self.set_pins(serial_clock=1)
             received = received << 1 | int(self.dut.uo_out.value[0])
-            await Timer(self.phase(), unit="ps")     # SCK high
-            # MOSI changes right at the falling edge; after the last bit it is junk.
-            self.set_pins(sck=0, mosi=word >> (14 - i) & 1 if i < 15 else self.rng.randrange(2))
-        if self.profile == "jitter":
-            await Timer(self.rng.randrange(3 * CLK_PS), unit="ps")
-        self.set_pins(cs=1)                          # at the limit, together with the last SCK fall
-        await Timer(self.phase(), unit="ps")
+            await Timer(self.half_period_ps(), unit="ps")  # SCK high
+            # MOSI changes right at the falling edge; after the last bit
+            # it is junk.
+            if bit_index < FRAME_BITS - 1:
+                next_mosi = word >> (14 - bit_index) & 1
+            else:
+                next_mosi = self.random_generator.randrange(2)
+            self.set_pins(serial_clock=0, mosi=next_mosi)
+        if self.timing_profile == "jitter":
+            await Timer(self.random_generator.randrange(3 * CLOCK_PERIOD_PS),
+                        unit="ps")
+        # At the limit, together with the last SCK fall.
+        self.set_pins(chip_select=1)
+        await Timer(self.half_period_ps(), unit="ps")
         return received
 
-    async def wait_drdy(self, name):
+    async def wait_for_data_ready(self, name):
         start = self.cycles
-        while not self.drdy():
-            assert self.cycles - start < 200000, f"{name}: timeout waiting for DRDY"
-            await Timer(self.rng.randint(CLK_PS, 20 * CLK_PS), unit="ps")
+        while not self.data_ready():
+            assert self.cycles - start < 200000, (
+                f"{name}: timeout waiting for DRDY")
+            await Timer(self.random_generator.randint(CLOCK_PERIOD_PS,
+                                                      20 * CLOCK_PERIOD_PS),
+                        unit="ps")
 
-    async def run(self, n, shift, cont, expected, name):
-        """One run: a config frame, then one result frame per component (OUTPUTS) while DRDY is high."""
-        self.profile = PROFILES[self.runs % len(PROFILES)]
-        self.runs += 1
-        await self.frame(config_frame(n, shift, cont))
-        if self.rng.randrange(2):
-            # A config write while busy (DRDY low throughout) is ignored.
-            assert not self.drdy(), f"{name}: DRDY right after start"
-            await self.frame(config_frame(self.rng.randint(1, 16), self.rng.randrange(16), 1 - cont))
-            assert not self.drdy(), f"{name}: busy config write overlapped DRDY"
+    async def run(self, token_count, shift, continue_run, expected, name):
+        """One run: a config frame, then one result frame per component.
+
+        There are OUTPUTS result frames, each read while DRDY is high.
+        """
+        self.timing_profile = TIMING_PROFILES[self.run_count
+                                              % len(TIMING_PROFILES)]
+        self.run_count += 1
+        await self.transfer_frame(
+            config_frame(token_count, shift, continue_run))
+        if self.random_generator.randrange(2):
+            # A config write while busy (DRDY low throughout) is
+            # ignored.
+            assert not self.data_ready(), f"{name}: DRDY right after start"
+            await self.transfer_frame(config_frame(
+                self.random_generator.randint(1, 16),
+                self.random_generator.randrange(16),
+                1 - continue_run))
+            assert not self.data_ready(), (
+                f"{name}: busy config write overlapped DRDY")
         actual = []
         for component in range(OUTPUTS):
-            await self.wait_drdy(f"{name} component {component}")
+            await self.wait_for_data_ready(f"{name} component {component}")
             # SCK edges while deselected (CS# high) must be ignored.
-            for _ in range(self.rng.randrange(3)):
-                self.set_pins(sck=1); await Timer(self.phase(), unit="ps")
-                self.set_pins(sck=0); await Timer(self.phase(), unit="ps")
-            actual.append(decode_result_frame(await self.frame(self.rng.getrandbits(16))))
-            assert not self.drdy(), f"{name}: DRDY still high 4 clk after the read"
-        # After the last read the chip is idle: no further division raises DRDY (one takes about 25 clk).
+            for _ in range(self.random_generator.randrange(3)):
+                self.set_pins(serial_clock=1)
+                await Timer(self.half_period_ps(), unit="ps")
+                self.set_pins(serial_clock=0)
+                await Timer(self.half_period_ps(), unit="ps")
+            result_frame = await self.transfer_frame(
+                self.random_generator.getrandbits(16))
+            actual.append(decode_result_frame(result_frame))
+            assert not self.data_ready(), (
+                f"{name}: DRDY still high 4 clk after the read")
+        # After the last read the chip is idle: no further division
+        # raises DRDY (one takes about 25 clk).
         for _ in range(40):
             await RisingEdge(self.dut.clk)
-            assert not self.drdy(), f"{name}: DRDY after {OUTPUTS} reads"
-        assert actual == expected, f"{name} (N={n}, {self.profile}): hardware={actual}, Python={expected}"
+            assert not self.data_ready(), (
+                f"{name}: DRDY after {OUTPUTS} reads")
+        assert actual == expected, (
+            f"{name} (N={token_count}, {self.timing_profile}): "
+            f"hardware={actual}, Python={expected}")
 
-    async def head(self, q, k, v, shift=0, chunks=(0,), *, name="query"):
-        """q: 64 ints; k, v: N rows of 64. Runs the chunks in order: one fresh run, then cont runs.
+    async def run_head(self, query, keys, values, shift=0, chunks=(0,), *,
+                       name="query"):
+        """Run the chunks of one head in order.
 
-        Chunk numbers are taken modulo 64 / OUTPUTS, so the same tests run at every OUTPUTS."""
-        q, k, v = pad(q), [pad(r) for r in k], [pad(r) for r in v]
-        chunks = [c % (64 // OUTPUTS) for c in chunks]
-        self.flash.memory = tape(q, k, v, chunks, OUTPUTS)
+        query: 64 ints; keys, values: N rows of 64. The first chunk is a
+        fresh run, the rest are continue runs. Chunk numbers are taken
+        modulo 64 / OUTPUTS, so the same tests run at every OUTPUTS.
+        """
+        query = pad(query)
+        keys = [pad(row) for row in keys]
+        values = [pad(row) for row in values]
+        chunks = [chunk % CHUNK_COUNT for chunk in chunks]
+        self.flash.memory = tape(query, keys, values, chunks, OUTPUTS)
         start = self.cycles
-        for i, chunk in enumerate(chunks):
-            expected = chip_attention(q, k, [row[OUTPUTS*chunk:OUTPUTS*(chunk + 1)] for row in v], score_shift=shift)
-            await self.run(len(k), shift, int(i > 0), expected, f"{name} chunk {chunk}")
-            # The chip clocks exactly the bits of the tape so far, and never restarts mid-head.
-            consumed = 128 * len(k) * (2 + i) + OUTPUTS * len(k) * (1 + i)
-            assert self.flash.bits == 40 + 2 * consumed, f"{name}: {self.flash.bits - 40} tape nibbles read"
+        for run_index, chunk in enumerate(chunks):
+            expected = chip_attention(
+                query, keys, [output_slice(row, chunk) for row in values],
+                score_shift=shift)
+            await self.run(len(keys), shift, int(run_index > 0), expected,
+                           f"{name} chunk {chunk}")
+            # The chip clocks exactly the bits of the tape so far, and
+            # never restarts mid-head.
+            consumed = (128 * len(keys) * (2 + run_index)
+                        + OUTPUTS * len(keys) * (1 + run_index))
+            nibbles_read = self.flash.serial_clock_rises - DATA_START_RISE
+            assert nibbles_read == 2 * consumed, (
+                f"{name}: {nibbles_read} tape nibbles read")
         assert consumed == len(self.flash.memory)
-        self.dut._log.info("%s (N=%d, shift=%d, chunks=%s): matches Python, %d cycles",
-                           name, len(k), shift, list(chunks), self.cycles - start)
+        self.dut._log.info(
+            "%s (N=%d, shift=%d, chunks=%s): matches Python, %d cycles",
+            name, len(keys), shift, list(chunks), self.cycles - start)
 
-    async def query(self, q, k, v, shift=0, chunk=0, *, name="query"):
-        await self.head(q, k, v, shift, (chunk,), name=name)
+    async def run_query(self, query, keys, values, shift=0, chunk=0, *,
+                        name="query"):
+        """Run a single chunk of one head."""
+        await self.run_head(query, keys, values, shift, (chunk,), name=name)
 
-    async def abort(self, signal):
-        """Hold rst_n or ena low for 3 clk with CS# high; the flash must be released."""
-        d = self.dut
-        await FallingEdge(d.clk)
-        getattr(d, signal).value = 0
+    async def abort(self, signal_name):
+        """Hold rst_n or ena low for 3 clk with CS# high.
+
+        The flash must be released.
+        """
+        dut = self.dut
+        await FallingEdge(dut.clk)
+        getattr(dut, signal_name).value = 0
         for _ in range(3):
-            await FallingEdge(d.clk)
-        getattr(d, signal).value = 1
-        assert self.flash.prev_cs == 1, f"{signal} low did not release flash CS"
+            await FallingEdge(dut.clk)
+        getattr(dut, signal_name).value = 1
+        assert self.flash.previous_chip_select == 1, (
+            f"{signal_name} low did not release flash CS")
 
-    async def wait_flash(self, done, what):
+    async def wait_for_flash(self, condition, failure_message):
         for _ in range(1000):
             await RisingEdge(self.dut.clk)
             await Timer(2, unit="ns")
-            if done():
+            if condition():
                 return
-        assert False, what
+        assert False, failure_message
 
 
-FLOP_CELL = "gf180mcu_fd_sc_mcu7t5v0__dffq_"  # every flop of the gate-level netlist
+FLOP_CELL = "gf180mcu_fd_sc_mcu7t5v0__dffq_"  # every flop of the netlist
+OTHER_SEQUENTIAL_CELLS = ("__dff", "__sdff", "__lat", "__icg")
 
 
-def gate_flops(dut):
-    """The PDK flop cells of a gate-level top; none for the RTL. Fails on any other sequential cell."""
+def gate_level_flops(dut):
+    """The PDK flop cells of a gate-level top; none for the RTL.
+
+    Fails on any other sequential cell.
+    """
     flops = []
-    for child in getattr(dut, "user_project", dut):  # tb.v wraps the top; test/top/run.py does not
+    # tb.v wraps the top; test/top/run.py does not.
+    for child in getattr(dut, "user_project", dut):
         if isinstance(child, HierarchyObject):
-            if child._def_name.startswith(FLOP_CELL):
+            cell_name = child._def_name
+            if cell_name.startswith(FLOP_CELL):
                 flops.append(child)
             else:
-                assert not any(s in child._def_name for s in ("__dff", "__sdff", "__lat", "__icg")), \
-                    f"no power-up model for {child._def_name}"
+                assert not any(sequential in cell_name
+                               for sequential in OTHER_SEQUENTIAL_CELLS), (
+                    f"no power-up model for {cell_name}")
     return flops
 
 
-POWERED_UP = False  # power_up() sets random values once per simulation (the first test)
+# power_up() sets random values once per simulation (the first test).
+POWERED_UP = False
 
 
 async def power_up(dut):
-    """Gate level only: give every flop that is still X a random power-up value, as silicon has.
+    """Gate level only: give every X flop a random power-up value.
 
-    The PDK flop model powers up X, and 4-state logic keeps the unreset registers' X through
-    reconvergent gates (pos[0] stays X across the start that clears it), so with X flops SCK,
-    IO0 and DRDY go X whatever the stimulus. With 0/1 values they do not: under the documented
-    protocol, which this test follows, every power-up state gives the same pins (two-copy
-    formal proof of src/, carried to the shipped netlist by an equivalence check). The value
-    goes on the UDP output IQ1 (Q = !IQ1). The UDP itself still holds X, so
-    its first capture differs and overwrites the deposit: that is why only X flops are set, and
-    why no D may be X at that capture. Only the first test powers up; later tests keep the state
-    the previous one left, as before, and any X flop then fails the test instead of being
-    replaced. COCOTB_RANDOM_SEED reproduces the state."""
+    Silicon powers up with 0/1 values. The PDK flop model powers up X,
+    and 4-state logic keeps the unreset registers' X through
+    reconvergent gates (pos[0] stays X across the start that clears it),
+    so with X flops SCK, IO0 and DRDY go X whatever the stimulus. With
+    0/1 values they do not: under the documented protocol, which this
+    test follows, every power-up state gives the same pins (two-copy
+    formal proof of src/, carried to the shipped netlist by an
+    equivalence check).
+
+    The value goes on the UDP output IQ1 (Q = !IQ1). The UDP itself
+    still holds X, so its first capture differs and overwrites the
+    deposit: that is why only X flops are set, and why no D may be X at
+    that capture. Only the first test powers up; later tests keep the
+    state the previous one left, as before, and any X flop then fails
+    the test instead of being replaced. COCOTB_RANDOM_SEED reproduces
+    the state.
+    """
     global POWERED_UP
-    flops = gate_flops(dut)
-    bits = []
+    flops = gate_level_flops(dut)
+    power_up_bits = []
     for flop in flops:
-        iq = flop.gf180mcu_fd_sc_mcu7t5v0__dffq_inst.IQ1
-        if not POWERED_UP and str(iq.value) not in ("0", "1"):
-            bits.append(random.getrandbits(1))
-            iq.value = bits[-1]
+        udp_state = flop.gf180mcu_fd_sc_mcu7t5v0__dffq_inst.IQ1
+        if not POWERED_UP and str(udp_state.value) not in ("0", "1"):
+            power_up_bits.append(random.getrandbits(1))
+            udp_state.value = power_up_bits[-1]
     POWERED_UP = True
     await Timer(1, unit="ns")
-    unknown = [flop._name for flop in flops if not {str(flop.D.value), str(flop.Q.value)} <= {"0", "1"}]
-    assert not unknown, f"X left in {len(unknown)} flops after power-up, e.g. {unknown[:4]}"
-    if bits:
-        dut._log.info("power-up: %d of %d gate-level flops set at random (%d ones)",
-                      len(bits), len(flops), sum(bits))
+    unknown_flops = [
+        flop._name for flop in flops
+        if not {str(flop.D.value), str(flop.Q.value)} <= {"0", "1"}]
+    assert not unknown_flops, (
+        f"X left in {len(unknown_flops)} flops after power-up, "
+        f"e.g. {unknown_flops[:4]}")
+    if power_up_bits:
+        dut._log.info(
+            "power-up: %d of %d gate-level flops set at random (%d ones)",
+            len(power_up_bits), len(flops), sum(power_up_bits))
 
 
 async def start_harness(dut):
-    """Power-up: rst_n low with CS# high for 3 real rising clk edges (the documented minimum).
+    """Power-up: rst_n low with CS# high for 3 real rising clk edges.
 
-    Only 0-to-1 edges count. The clock starts high, so its first level is not an edge: the
-    gate-level flop models ignore that X-to-1 step at t = 0 (only behavioural RTL clocks on
-    it), and a later test may restart the clock while it is already high. Three edges with
-    CS# high fill the two CS# synchronizer flops and the edge-detect flop; with two, the
-    power-up value of the oldest one can start a run the host never asked for."""
+    Three edges is the documented minimum. Only 0-to-1 edges count. The
+    clock starts high, so its first level is not an edge: the gate-level
+    flop models ignore that X-to-1 step at t = 0 (only behavioural RTL
+    clocks on it), and a later test may restart the clock while it is
+    already high. Three edges with CS# high fill the two CS#
+    synchronizer flops and the edge-detect flop; with two, the power-up
+    value of the oldest one can start a run the host never asked for.
+    """
     dut.rst_n.value = 0
     dut.ena.value = 1
-    dut.ui_in.value = 0b100
+    dut.ui_in.value = UI_IN_IDLE
     dut.uio_in.value = 0
     cocotb.start_soon(Clock(dut.clk, 10, unit="ns").start())
-    h = Harness(dut)
-    await FallingEdge(dut.clk)  # the clock is running; every rising edge from here is real
+    harness = Harness(dut)
+    # The clock is running; every rising edge from here is real.
+    await FallingEdge(dut.clk)
     await power_up(dut)
     for _ in range(3):
         await RisingEdge(dut.clk)
     await FallingEdge(dut.clk)
     dut.rst_n.value = 1
-    return h
+    return harness
+
+
+def flash_reached(harness, serial_clock_rises):
+    """A condition: flash selected and at least that many SCK rises."""
+    def condition():
+        return (not harness.flash.previous_chip_select
+                and harness.flash.serial_clock_rises >= serial_clock_rises)
+    return condition
 
 
 @cocotb.test()
 async def end_to_end_flash_and_host(dut):
-    h = await start_harness(dut)
-    await h.query([1, 0, 0, 0], [[-128, 0, 0, 0]], [[-128, -1, 0, 127]])
-    await h.query([1, 0, 0, 0], [[-128, 0, 0, 0]], [[-128, -1, 0, 127]], chunk=1)
-    await h.query([1, 0, 0, 0], [[0, 0, 0, 0], [1, 0, 0, 0]],
-                  [[-128, 0, 127, 1], [127, 1, -128, -1]])
-    rng = random.Random(298)
-    q = [1, 0, 0, 0]
-    k = [[t-8, 0, 0, 0] for t in range(16)]  # maximum at last token
-    v = [[rng.randint(-128, 127) for _ in range(64)] for _ in range(16)]
-    await h.query(q, k, v, shift=1, chunk=31)
+    harness = await start_harness(dut)
+    await harness.run_query([1, 0, 0, 0], [[-128, 0, 0, 0]],
+                            [[-128, -1, 0, 127]])
+    await harness.run_query([1, 0, 0, 0], [[-128, 0, 0, 0]],
+                            [[-128, -1, 0, 127]], chunk=1)
+    await harness.run_query([1, 0, 0, 0], [[0, 0, 0, 0], [1, 0, 0, 0]],
+                            [[-128, 0, 127, 1], [127, 1, -128, -1]])
+    random_generator = random.Random(298)
+    query = [1, 0, 0, 0]
+    # The maximum is at the last token.
+    keys = [[token - 8, 0, 0, 0] for token in range(16)]
+    values = [[random_generator.randint(-128, 127) for _ in range(DIMENSION)]
+              for _ in range(16)]
+    await harness.run_query(query, keys, values, shift=1, chunk=31)
 
     # Abort after a flash transaction begins, then start a fresh query.
-    await h.frame(config_frame(1, 0, 0))
-    await h.wait_flash(lambda: not h.flash.prev_cs and h.flash.bits >= 12, "flash read never started")
-    await h.abort("rst_n")
-    await h.query([0, 0, 0, 0], [[0, 0, 0, 0]], [[127, -128, 1, -1]])
-    await h.frame(config_frame(1, 0, 0))
-    await h.wait_flash(lambda: not h.flash.prev_cs and h.flash.bits >= 12,
-                       "flash read never started before ena abort")
-    await h.abort("ena")
-    await h.query([0, 0, 0, 0], [[0, 0, 0, 0]], [[-1, 0, 1, 127]])
-    # Abort in the dummy clocks and in the data, just after the flash starts driving.
-    for bits in (36, 41):
-        await h.frame(config_frame(1, 0, 0))
-        await h.wait_flash(lambda: not h.flash.prev_cs and h.flash.bits >= bits, f"flash never reached rise {bits}")
-        await h.abort("rst_n")
-        await h.query([3, 0, 0, 0], [[5, 0, 0, 0]], [[-7, 9, 11, -13]])
-    dut._log.info("PASS top: tape reads, SPI target frames at and above the SCK limit, "
-                  "busy config writes, reset/ena abort; %d cycles", h.cycles)
+    await harness.transfer_frame(config_frame(1, 0, 0))
+    await harness.wait_for_flash(flash_reached(harness, 12),
+                                 "flash read never started")
+    await harness.abort("rst_n")
+    await harness.run_query([0, 0, 0, 0], [[0, 0, 0, 0]],
+                            [[127, -128, 1, -1]])
+    await harness.transfer_frame(config_frame(1, 0, 0))
+    await harness.wait_for_flash(flash_reached(harness, 12),
+                                 "flash read never started before ena abort")
+    await harness.abort("ena")
+    await harness.run_query([0, 0, 0, 0], [[0, 0, 0, 0]], [[-1, 0, 1, 127]])
+    # Abort in the dummy clocks and in the data, just after the flash
+    # starts driving.
+    for serial_clock_rises in (36, 41):
+        await harness.transfer_frame(config_frame(1, 0, 0))
+        await harness.wait_for_flash(
+            flash_reached(harness, serial_clock_rises),
+            f"flash never reached rise {serial_clock_rises}")
+        await harness.abort("rst_n")
+        await harness.run_query([3, 0, 0, 0], [[5, 0, 0, 0]],
+                                [[-7, 9, 11, -13]])
+    dut._log.info("PASS top: tape reads, SPI target frames at and above the "
+                  "SCK limit, busy config writes, reset/ena abort; "
+                  "%d cycles", harness.cycles)
 
 
 @cocotb.test()
 async def hardware_matches_python_model(dut):
-    h = await start_harness(dut)
-    await h.query(
+    harness = await start_harness(dut)
+    await harness.run_query(
         [127, -128, 37, -9],
         [[-128, 127, 11, 3]],
         [[-128, 127, -1, 0]],
         name="single token with signed extremes",
     )
-    await h.query(
+    await harness.run_query(
         [0, 0, 0, 0],
         [[1, -2, 3, -4], [-5, 6, -7, 8]],
         [[0, 0, 127, -128], [1, -1, 126, -127]],
@@ -346,39 +509,45 @@ async def hardware_matches_python_model(dut):
     )
     # Score deltas are 24, 1, 25, 0. The first two outputs distinguish
     # dropping the weight at delta 24 from retaining one at delta 25.
-    await h.query(
+    await harness.run_query(
         [1, 0, 0, 0],
         [[-25, 0, 0, 0], [-2, 0, 0, 0], [-26, 0, 0, 0], [-1, 0, 0, 0]],
-        [[-128, 0, -128, 127], [0, 0, 127, -128], [0, -128, 127, -128], [1, 1, -128, 127]],
+        [[-128, 0, -128, 127], [0, 0, 127, -128], [0, -128, 127, -128],
+         [1, 1, -128, 127]],
         name="negative scores at the LUT cutoff",
     )
-    # Largest 64-dim score gap (2088960): only shift 15 brings it near the table.
-    await h.query(
-        [-128] * 64,
-        [[127] * 64, [-128] * 64],
+    # Largest 64-dim score gap (2088960): only shift 15 brings it near
+    # the table.
+    await harness.run_query(
+        [-128] * DIMENSION,
+        [[127] * DIMENSION, [-128] * DIMENSION],
         [[127, -128, 7, -11], [-1, 3, -9, 42]],
         shift=15,
         name="largest representable INT8 dot product gap",
     )
-    # Shift 3: D = 19, 20, 21 round to 2, 3 (tie, half up), 3; truncating gives 2, 2, 2.
-    await h.query(
+    # Shift 3: D = 19, 20, 21 round to 2, 3 (tie, half up), 3;
+    # truncating gives 2, 2, 2.
+    await harness.run_query(
         [1],
         [[0], [-19], [-20], [-21]],
-        [[1, 2, 3, 4], [-128, 127, 0, 0], [0, 0, -128, 127], [64, -64, 32, -32]],
+        [[1, 2, 3, 4], [-128, 127, 0, 0], [0, 0, -128, 127],
+         [64, -64, 32, -32]],
         shift=3,
         name="rounded score shift ties",
     )
-    rng = random.Random(2026)
-    await h.query(
-        [rng.randint(-40, 40) for _ in range(64)],
-        [[rng.randint(-40, 40) for _ in range(64)] for _ in range(8)],
-        [[rng.randint(-128, 127) for _ in range(64)] for _ in range(8)],
+    random_generator = random.Random(2026)
+    await harness.run_query(
+        [random_generator.randint(-40, 40) for _ in range(DIMENSION)],
+        [[random_generator.randint(-40, 40) for _ in range(DIMENSION)]
+         for _ in range(8)],
+        [[random_generator.randint(-128, 127) for _ in range(DIMENSION)]
+         for _ in range(8)],
         shift=8, chunk=27,
         name="seeded 64-dim mixed weights",
     )
-    await h.query(
-        [-128] * 64,
-        [[-128] * 64] * 16,
+    await harness.run_query(
+        [-128] * DIMENSION,
+        [[-128] * DIMENSION] * 16,
         [[-128, 127, -1, 1] * 16] * 16,
         shift=15, chunk=30,
         name="sixteen maximum weights with extreme values",
@@ -387,40 +556,79 @@ async def hardware_matches_python_model(dut):
 
 @cocotb.test()
 async def continue_runs_share_pass_one(dut):
-    """Several chunks of one head: a fresh run, then cont runs that reuse the maximum and the open read."""
-    h = await start_harness(dut)
-    rng = random.Random(64)
-    vec = lambda lo=-128, hi=127: [rng.randint(lo, hi) for _ in range(64)]
-    for n, shift in ((16, 13), (5, 9), (1, 0)):
-        await h.head(vec(-40, 40) if n == 5 else vec(), [vec() for _ in range(n)], [vec() for _ in range(n)],
-                     shift, (0, 31, 17, 5), name="four chunks")
-    # A fresh run after cont runs restarts the read; a reset mid-head releases the flash.
-    await h.head(vec(), [vec() for _ in range(3)], [vec() for _ in range(3)], 12, (9, 10), name="restart")
-    before = h.flash.bits
-    await h.frame(config_frame(3, 12, 1))
-    await h.wait_flash(lambda: h.flash.bits > before + 64, "cont run did not clock the flash")
-    assert h.flash.prev_cs == 0, "cont run dropped the flash read"
-    await h.abort("rst_n")
-    await h.query(vec(), [vec() for _ in range(2)], [vec() for _ in range(2)], 14, 3, name="after abort")
+    """Several chunks of one head.
+
+    A fresh run, then continue runs that reuse the maximum and the open
+    read.
+    """
+    harness = await start_harness(dut)
+    random_generator = random.Random(64)
+
+    def random_row(low=-128, high=127):
+        return [random_generator.randint(low, high)
+                for _ in range(DIMENSION)]
+
+    for token_count, shift in ((16, 13), (5, 9), (1, 0)):
+        query = random_row(-40, 40) if token_count == 5 else random_row()
+        await harness.run_head(
+            query,
+            [random_row() for _ in range(token_count)],
+            [random_row() for _ in range(token_count)],
+            shift, (0, 31, 17, 5), name="four chunks")
+    # A fresh run after continue runs restarts the read; a reset
+    # mid-head releases the flash.
+    await harness.run_head(random_row(), [random_row() for _ in range(3)],
+                           [random_row() for _ in range(3)], 12, (9, 10),
+                           name="restart")
+    rises_before = harness.flash.serial_clock_rises
+    await harness.transfer_frame(config_frame(3, 12, 1))
+    await harness.wait_for_flash(
+        lambda: harness.flash.serial_clock_rises > rises_before + 64,
+        "continue run did not clock the flash")
+    assert harness.flash.previous_chip_select == 0, (
+        "continue run dropped the flash read")
+    await harness.abort("rst_n")
+    await harness.run_query(random_row(), [random_row() for _ in range(2)],
+                            [random_row() for _ in range(2)], 14, 3,
+                            name="after abort")
 
 
-@cocotb.test(skip=not SMOLLM.exists())
+@cocotb.test(skip=not SMOLLM_ACTIVATIONS.exists())
 async def real_smollm_head(dut):
-    """One real SmolLM-135M head (layer 14, head 4, last of 16 tokens) through the pins."""
+    """One real SmolLM-135M head through the pins.
+
+    Layer 14, head 4, the last of 16 tokens.
+    """
     import numpy as np
-    data = np.load(SMOLLM)
-    prompt, layer, head, chunk = 0, 14, 4, 5 % (64 // OUTPUTS)
-    q = data["q"][prompt, layer, head, -1].astype(np.float64)
-    k, v = (data[n][prompt, layer, head // 3].astype(np.float64) for n in ("k", "v"))
-    ref = data["out"][prompt, layer, head, -1]
-    # Host side: power-of-two INT8, per-channel V; shift makes one LUT unit 0.25 nat.
-    qi, eq = quantize(q, axis=-1)
-    ki, ek = quantize(k, axis=(-2, -1))
-    vi, ev = quantize(v, axis=-2)
-    shift = int(eq[0] + ek[0, 0] + 1)  # q·k · 2^-(eq+ek) / 8 nats, 4 units per nat
-    h = await start_harness(dut)
-    await h.query(qi.tolist(), ki.tolist(), vi.tolist(), shift, chunk, name="real SmolLM head")
-    got = chip_attention(qi.tolist(), ki.tolist(), [r[OUTPUTS*chunk:OUTPUTS*(chunk + 1)] for r in vi.tolist()],
-                         score_shift=shift)  # = the RTL, asserted inside query()
-    est = np.array(got) / 16 * 2.0 ** -ev[0, OUTPUTS*chunk:OUTPUTS*(chunk + 1)]
-    dut._log.info("SmolLM float output %s, chip %s", np.round(ref[OUTPUTS*chunk:OUTPUTS*(chunk + 1)], 4), np.round(est, 4))
+    activations = np.load(SMOLLM_ACTIVATIONS)
+    prompt_index, layer_index, head_index = 0, 14, 4
+    key_value_head_index = head_index // 3  # grouped-query attention
+    chunk = 5 % CHUNK_COUNT
+    query = activations["q"][prompt_index, layer_index, head_index, -1]
+    keys = activations["k"][prompt_index, layer_index, key_value_head_index]
+    values = activations["v"][prompt_index, layer_index, key_value_head_index]
+    float_reference = activations["out"][prompt_index, layer_index,
+                                         head_index, -1]
+    # Host side: power-of-two INT8, per-channel V; shift makes one LUT
+    # unit 0.25 nat.
+    query_int8, query_exponents = quantize(query.astype(np.float64), axis=-1)
+    keys_int8, key_exponents = quantize(keys.astype(np.float64),
+                                        axis=(-2, -1))
+    values_int8, value_exponents = quantize(values.astype(np.float64),
+                                            axis=-2)
+    # q.k * 2^-(eq+ek) / 8 nats, 4 units per nat.
+    shift = int(query_exponents[0] + key_exponents[0, 0] + 1)
+    harness = await start_harness(dut)
+    await harness.run_query(query_int8.tolist(), keys_int8.tolist(),
+                            values_int8.tolist(), shift, chunk,
+                            name="real SmolLM head")
+    # Equal to the RTL output, which run_query() asserts.
+    chip_output = chip_attention(
+        query_int8.tolist(), keys_int8.tolist(),
+        [output_slice(row, chunk) for row in values_int8.tolist()],
+        score_shift=shift)
+    chip_estimate = (np.array(chip_output) / 16
+                     * 2.0 ** -output_slice(value_exponents[0], chunk))
+    dut._log.info("SmolLM float output %s, chip %s",
+                  np.round(output_slice(float_reference, chunk), 4),
+                  np.round(chip_estimate, 4))
