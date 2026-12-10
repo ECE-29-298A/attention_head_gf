@@ -1,0 +1,145 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="920" viewBox="0 0 1900 920" font-family="Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse" markerUnits="userSpaceOnUse" >
+      <path d="M0,0 L10,5 L0,10 z" fill="#222"/>
+    </marker>
+  </defs>
+  <style>
+    .box  { stroke:#333; stroke-width:2; }
+    .dp   { fill:#ebebeb; }
+    .ctl  { fill:#ffffff; }
+    .w    { stroke:#222; stroke-width:2; fill:none; marker-end:url(#a); }
+    .wn   { stroke:#222; stroke-width:2; fill:none; }
+    .t    { font-size:21px; font-weight:bold; fill:#111; text-anchor:middle; }
+    .s    { font-size:16px; fill:#555; text-anchor:middle; }
+    .l    { font-size:16px; fill:#222; }
+    .pin  { font-size:18px; fill:#111; }
+  </style>
+  <rect width="1900" height="920" fill="#fff"/>
+
+  <!-- ===== Boxes ===== -->
+  <!-- Host SPI interface -->
+  <rect class="box ctl" x="200" y="90" width="240" height="120"/>
+  <text class="t" x="320" y="143">Host SPI interface</text>
+  <text class="s" x="320" y="170">sync + config shift</text>
+
+  <!-- Controller FSM -->
+  <rect class="box ctl" x="600" y="80" width="400" height="140"/>
+  <text class="t" x="800" y="145">Controller FSM</text>
+  <text class="s" x="800" y="172">pass 1, pass 2, divide, output</text>
+
+  <!-- QSPI flash interface -->
+  <rect class="box ctl" x="200" y="380" width="240" height="120"/>
+  <text class="t" x="320" y="433">QSPI flash interface</text>
+  <text class="s" x="320" y="460">nibble shift register</text>
+
+  <!-- Q register -->
+  <rect class="box dp" x="560" y="360" width="160" height="80"/>
+  <text class="t" x="640" y="407">Q register [8]</text>
+
+  <!-- MAC unit -->
+  <rect class="box dp" x="800" y="340" width="300" height="260"/>
+  <text class="t" x="950" y="460">MAC unit</text>
+  <text class="s" x="950" y="488">22-bit adder</text>
+  <text class="s" x="950" y="510">8 × 20-bit ring</text>
+
+  <!-- Divider -->
+  <rect class="box dp" x="1300" y="370" width="240" height="120"/>
+  <text class="t" x="1420" y="425">Divider</text>
+  <text class="s" x="1420" y="452">round(16·O / L)</text>
+
+  <!-- Max register -->
+  <rect class="box dp" x="640" y="720" width="220" height="90"/>
+  <text class="t" x="750" y="772">Max register [22]</text>
+
+  <!-- Exponent LUT -->
+  <rect class="box dp" x="1040" y="720" width="220" height="90"/>
+  <text class="t" x="1150" y="760">Exponent LUT</text>
+  <text class="s" x="1150" y="786">25-entry table</text>
+
+  <!-- ===== Host pins ===== -->
+  <text class="pin" x="20" y="126">SCK</text>
+  <path class="w" d="M140,120 H200"/>
+  <text class="pin" x="20" y="156">MOSI</text>
+  <path class="w" d="M140,150 H200"/>
+  <text class="pin" x="20" y="186">CS#</text>
+  <path class="w" d="M140,180 H200"/>
+
+  <!-- Host -> FSM -->
+  <path class="w" d="M440,130 H600"/>
+  <text class="l" x="470" y="122">config [9]</text>
+  <path class="w" d="M440,185 H600"/>
+  <text class="l" x="470" y="177">CS# rise</text>
+
+  <!-- ===== Flash pins ===== -->
+  <path class="w" d="M200,410 H20"/>
+  <text class="pin" x="20" y="400">flash SCK, CS#, IO0</text>
+  <path class="w" d="M20,470 H200"/>
+  <text class="pin" x="20" y="462">flash IO[3:0]</text>
+
+  <!-- FSM -> flash interface -->
+  <path class="w" d="M620,220 V290 H320 V380"/>
+  <text class="l" x="335" y="282">SCK rise, command</text>
+
+  <!-- FSM -> Q register -->
+  <path class="w" d="M680,220 V360"/>
+  <text class="l" x="690" y="300">load</text>
+
+  <!-- FSM -> MAC -->
+  <path class="w" d="M900,220 V340"/>
+  <text class="l" x="910" y="300">mode, bit_sel, sel</text>
+
+  <!-- FSM -> divider start -->
+  <path class="w" d="M1000,180 H1420 V370"/>
+  <text class="l" x="1430" y="300">start</text>
+
+  <!-- FSM -> DRDY -->
+  <path class="w" d="M1000,110 H1780"/>
+  <text class="pin" x="1792" y="116">DRDY</text>
+
+  <!-- ===== Datapath ===== -->
+  <!-- serial bit -->
+  <path class="w" d="M440,470 H800"/>
+  <circle cx="500" cy="470" r="5" fill="#222"/>
+  <path class="w" d="M500,470 V400 H560"/>
+  <text class="l" x="580" y="462">serial K / V bit</text>
+
+  <!-- Q -> MAC -->
+  <path class="w" d="M720,400 H800"/>
+  <text class="l" x="730" y="392">qi [8]</text>
+
+  <!-- MAC -> divider -->
+  <path class="w" d="M1100,400 H1300"/>
+  <text class="l" x="1150" y="392">O0 [20]</text>
+  <path class="w" d="M1100,460 H1300"/>
+  <text class="l" x="1150" y="452">L [12]</text>
+
+  <!-- divider -> MISO -->
+  <path class="w" d="M1540,430 H1780"/>
+  <text class="pin" x="1792" y="436">MISO</text>
+
+  <!-- out_shift stub -->
+  <path class="w" d="M1420,560 V490"/>
+  <text class="l" x="1420" y="582" text-anchor="middle">out_shift (SCK fall)</text>
+
+  <!-- S -> max register and exponent LUT -->
+  <path class="wn" d="M950,600 V765"/>
+  <circle cx="950" cy="765" r="5" fill="#222"/>
+  <path class="w" d="M950,765 H860"/>
+  <path class="w" d="M950,765 H1040"/>
+  <text class="l" x="960" y="660">S [22]</text>
+
+  <!-- M -> MAC -->
+  <path class="w" d="M830,720 V600"/>
+  <text class="l" x="770" y="660">M [22]</text>
+
+  <!-- W -> MAC -->
+  <path class="w" d="M1070,720 V600"/>
+  <text class="l" x="1080" y="660">W [8]</text>
+
+  <!-- control stubs -->
+  <path class="w" d="M750,870 V810"/>
+  <text class="l" x="750" y="892" text-anchor="middle">en</text>
+  <path class="w" d="M1150,870 V810"/>
+  <text class="l" x="1150" y="892" text-anchor="middle">shift [4]</text>
+</svg>

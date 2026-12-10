@@ -38,6 +38,28 @@ chip streams it with a single Fast Read Quad Output (`0x6B`) command. The host s
 The full datasheet, with the exact rounding, SPI timing, tape layout and a worked
 example, is in [docs/info.md](docs/info.md).
 
+## Block diagram
+
+![Top-level block diagram](docs/block_diagram.png)
+
+- **Host SPI interface** synchronizes the host's SCK, MOSI and CS# and shifts in the
+  config frame: N−1, the score scale `shift`, and `cont` (fresh run or next chunk). A
+  CS# rise starts a run.
+- **Controller FSM** runs everything else. It opens the flash with one Fast Read Quad
+  (`0x6B`) command, then steps the datapath through two passes over the data, the
+  divisions and the result readout.
+- **QSPI flash interface** takes a nibble from IO[3:0] on each flash clock and shifts it
+  into the datapath one bit per clock.
+- **Q register** holds the current Q byte. K and V bits go straight into the MAC unit.
+- **MAC unit** multiplies bit by bit (shift-and-add), with one 22-bit adder shared
+  between scoring and accumulation. Pass 1 computes each score S = Q·K[t]. Pass 2
+  computes each score again as M − S, then adds W·V into a ring of eight 20-bit sums
+  (O) and adds W into the weight total (L).
+- **Max register** keeps the largest pass-1 score, M.
+- **Exponent LUT** turns M − S into the softmax weight W (0 to 255).
+- **Divider** computes round(16·O / L) for each output, a signed 12-bit result with 4
+  fractional bits. The FSM then raises DRDY, and the host clocks the result out on MISO.
+
 ## Documentation
 
 - [docs/info.md](docs/info.md): datasheet. Covers what the chip computes, the pins, the SPI protocol, the flash tape format and a worked example.
