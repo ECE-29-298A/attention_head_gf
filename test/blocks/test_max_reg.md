@@ -73,8 +73,8 @@ This mixes loads, updates, holds and ties without following any controller patte
 ## Formal verification
 
 `max_reg` is sequential, so it was proven with SymbiYosys. The harness is
-`pd_flow/modules/max_reg/verif/formal/max_reg_props.sv` (and `max_reg.sby`) on branch
-`physical-design`. **The full contract was rerun on this branch's `src/max_reg.v` on
+`test/formal/max_reg/verif/formal/max_reg_props.sv` (and `max_reg.sby`); run it with
+`test/formal/run_formal.sh max_reg`. **The full contract was rerun on this branch's `src/max_reg.v` on
 2026-12-09: 17 items, all ok** (see [../README.md](../README.md)).
 
 ### Setup

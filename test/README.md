@@ -48,41 +48,82 @@ document.
 
 ## Where the formal proofs live, and which RTL they cover
 
-The formal harnesses are **not on this branch**. They are on branch `physical-design`, under
-`pd_flow/modules/<block>/verif/`:
+There are two formal suites in this folder. Both run against `src/` as it is.
 
-- `formal/` holds the property harness (`*_props.sv` or `*.vh`) and the SymbiYosys scripts (`*.sby`);
-- `SPEC.md` holds the requirements;
-- `RTM.md` maps each requirement to the items that check it;
-- `run_all.sh` reruns everything.
+### Per-module contracts: `formal/`
 
-The final full run is `pd_flow/final_assembly/contracts/SUMMARY`, and every contract passed.
-It ran against `src/` as it was then, which is the RTL of the submission (`ca67175f`) apart from
-comment lines. The chip-level power-up proof is in `pd_flow/postsignoff/gl_test/formal/`.
+`formal/<block>/` holds each block's verification contract. These were copied from branch
+`physical-design` (`pd_flow/modules/<block>/`) on 2026-12-09, without their old logs and
+results:
 
-This branch has changed `src/` since `ca67175f`. **On 2026-12-09 every contract was rerun on
-this branch's RTL, together with the chip-level proof.** The runs used a worktree of
-`physical-design` with this branch's `src/` copied in. Every gating item passes:
+- `verif/formal/` holds the property harness (`*_props.sv` or `*.vh`) and the SymbiYosys scripts (`*.sby`);
+- `verif/SPEC.md` holds the requirements;
+- `verif/RTM.md` maps each requirement to the items that check it;
+- `verif/run_all.sh` reruns everything (lint, simulations, proofs, equivalence) and writes `results.json`;
+- `snapshot/` holds the golden: the RTL the contract was written against. This is the
+  pre-optimisation RTL, not `ca67175f`. A candidate must prove equivalent to it.
 
-| File | Change since `ca67175f` | Rerun result |
+Run all six from the repo root:
+
+```
+test/formal/run_formal.sh                    # all blocks, about 2 min
+test/formal/run_formal.sh divider mac_unit   # a subset
+```
+
+The script passes each `src/` file to that block's `run_all.sh` as the candidate (`--rtl`) and
+writes the results to `test/formal/build/<block>/`, which git ignores. It ends with one line per
+block and `== FORMAL PASS` or `== FORMAL FAIL`. A run fails if any gating item fails, and
+`results.json` names the item. The candidate for `mac_unit` is `mac_unit.v` plus `ripple_add.v`.
+The candidate for `attention_controller` is the controller plus the current `exp_lut.v`. The flow
+adds the golden copies of the other blocks, as the final contract run did; each block has its own
+contract.
+
+`divider.v` and `attention_controller.sv` are optimised versions of their goldens, with renamed or
+merged registers. So EQY (`eqy_rtl_*`) fails on them by design, and equivalence comes from the
+sequential miter (`seq_eq_*`). It is strengthened by the lemma files in
+`formal/<block>/lemmas/`, which come from `pd_flow/modules/<block>/opt/best/`. Every lemma is
+proven together with the equivalence, never assumed. The gating item `equiv_*` passes if either
+EQY or `seq_eq` is proven.
+
+`exp_lut.v` no longer has the `REGISTERED` parameter or the `clk`, `rst_n`, `start` and `done`
+ports. The chip always used REGISTERED = 0, where `done = start`. So `run_formal.sh` renames the
+`src/` module to `exp_lut_core`, puts the test-only wrapper
+[formal/exp_lut/verif/compat_wrapper.v](formal/exp_lut/verif/compat_wrapper.v) around it to add
+back the old ports, and runs only the REGISTERED = 0 items (`--registered 0`). The
+REGISTERED = 1 property proofs no longer apply.
+
+The scripts expect the same tools as the original flow: `yosys`, SymbiYosys (`sby`) and EQY in
+`~/.local/bin`, Python at `/usr/local/bin/python3`, `iverilog`, `verilator` and `z3`. Gate-level
+mode (`--gate`) also needs the GF180 PDK path set in each `run_all.sh`.
+
+Result on this branch's `src/`, 2026-12-09:
+
+| Block | Gating items | Equivalence with the golden |
 |---|---|---|
-| `ripple_add.v` | the final carry `c[N]` is no longer declared or computed (it was never used) | 68 items, all ok |
-| `max_reg.v` | comments only | 17 items, all ok |
-| `mac_unit.v` | comments, a reformatted `if`/`else` for S, and one unused-signal wire removed | 30 items, all ok. Also passes with this branch's `ripple_add.v` linked in. |
-| `divider.v` | none | same result as the submission run. The result proof `a_comp` is on the golden, and this file is proven equivalent to it (`seq_eq`); see [divider/tb_divider.md](divider/tb_divider.md). |
-| `exp_lut.v` | `REGISTERED` parameter removed, with ports `clk`, `rst_n`, `start` and `done`; the block is now combinational only | run through a test-only wrapper that adds back the old ports: EQY against the golden (REGISTERED = 0) **proven**, edge/spot pass. The REGISTERED = 1 items no longer apply. |
-| `attention_controller.sv` | the `exp_lut` instance uses the new ports, and the dead `exp_done` wire is removed | same result as the submission run. Sequential equivalence with the golden (`seq_eq`) is proven at P = 8, 4 and 2, so the internal proofs and covers carry over. |
-| `project.v` | none | chip-level power-up proof: `w3k`, `proto c` and `proto m` proven, every negative control failing as expected |
+| `ripple_add` | 68/68 | (property proofs only) |
+| `max_reg` | 17/17 | (property proofs only) |
+| `exp_lut` | 6/6 (REGISTERED = 0 only) | EQY proven |
+| `divider` | 23/23 | `seq_eq` proven at 00 and 11, with lemmas |
+| `mac_unit` | 24/24 | EQY and `seq_eq` proven at P = 8, 4, 2 |
+| `attention_controller` | 15/15 | `seq_eq` proven at P = 8, 4, 2, with lemmas |
 
-Two small `src/` edits were needed for the rerun, because the contracts' lint is strict. Neither
-one changes behaviour:
+The `divider` and `attention_controller` items match the final contract run on `physical-design`
+(`pd_flow/final_assembly/contracts/`) one for one.
 
-- `max_reg.v`: a newline at the end of the file. Without it, Verilator reports EOFNEWLINE.
-- `attention_controller.sv`: the wire `exp_done` was removed. It was undriven and unused after
-  the `exp_lut` ports were removed, and Verilator reported it as UNDRIVEN.
+The chip-level power-up proof (`pd_flow/postsignoff/gl_test/formal/`) was not copied. It is
+still on branch `physical-design`.
 
-After these edits the CI tests were rerun as CI runs them, with Icarus: the top test, the three
-block tests, the divider and the controller all pass, as does `pytest python/`.
+### Behavioural freeze: `freeze/`
+
+[freeze/README.md](freeze/README.md) explains this suite. It fails if the pin-level behaviour of
+`src/` differs from the submission (`ca67175f`), with a formal equivalence proof (Tier A), a
+4-state simulation (Tier B) and per-module checks (Tier C). Run it after every RTL edit:
+
+```
+test/freeze/run_freeze.sh      # about 45 s
+```
+
+It was copied from branch `code-refactor` on 2026-12-09 and passes on this branch's `src/`.
 
 ## Coverage
 
@@ -90,6 +131,3 @@ Code and functional coverage of every testbench are measured by
 [coverage/run_coverage.sh](coverage/README.md). The method, the bin definitions and all results
 are in [coverage/README.md](coverage/README.md). Each testbench's document has its own numbers
 and explains every miss.
-
-The behavioural freeze suite (`test/freeze/`, formal pin-level equivalence with `ca67175f`)
-lives on branch `code-refactor` and is not on this branch.

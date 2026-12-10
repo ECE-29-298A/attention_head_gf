@@ -45,8 +45,7 @@ counted once per instance, and a point is covered if any run hits it:
 ### Functional coverage
 
 A functional bin is a scenario from the spec that the test must reach. The bins are not new:
-they are **the cover points of the formal contracts** (`pd_flow/modules/<block>/verif/formal/`,
-branch `physical-design`), which were written from each block's `SPEC.md` and already
+they are **the cover points of the formal contracts** (`test/formal/<block>/verif/formal/`), which were written from each block's `SPEC.md` and already
 reviewed. Each monitor re-implements those covers as SystemVerilog `cover property` statements
 on the DUT's ports or internal state, with the same conditions. A bin is hit if any run reaches
 it at least once.

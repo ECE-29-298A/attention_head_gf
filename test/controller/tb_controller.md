@@ -132,7 +132,7 @@ All randomness comes from `random.Random(298)` in `run.py`.
 
 The controller's state machine, SPI pins and output protocol were proven with SymbiYosys,
 with the golden datapath blocks in place. The files are in
-`pd_flow/modules/attention_controller/verif/formal/` on branch `physical-design`:
+`test/formal/attention_controller/verif/formal/` (run with `test/formal/run_formal.sh attention_controller`):
 
 - `ctrl_int_props.vh` (internal invariants);
 - `ref_ctrl.v` (an independent pin reference);

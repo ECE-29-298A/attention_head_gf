@@ -118,8 +118,8 @@ At the end, there are at least P idle cycles, so every slot passes the head. The
 ## Formal verification: mac_unit
 
 `mac_unit` is sequential, so it was proven with SymbiYosys. The files are
-`pd_flow/modules/mac_unit/verif/formal/mac_props.sv`, `ref_mac_next.v`, `mac.sby`,
-`mac_miter.sv` and `seq_eq.sby`, on branch `physical-design`. The logic of `mac_unit.v` is
+`test/formal/mac_unit/verif/formal/mac_props.sv`, `ref_mac_next.v`, `mac.sby`,
+`mac_miter.sv` and `seq_eq.sby` (run with `test/formal/run_formal.sh mac_unit`). The logic of `mac_unit.v` is
 unchanged since the proven RTL (the diff only adds comments and removes one unused-signal wire).
 **The contract was rerun on this branch's file on 2026-12-09, and every item passes**; see
 "Status on this branch" below.
@@ -243,7 +243,7 @@ $$
 
 `ripple_add` is combinational. It was proven before the project's "edge cases for
 combinational logic" rule, and the proof is kept. The harness is
-`pd_flow/modules/ripple_add/verif/formal/ripple_add_props.sv`, on branch `physical-design`.
+`test/formal/ripple_add/verif/formal/ripple_add_props.sv` (run with `test/formal/run_formal.sh ripple_add`).
 
 ### Setup
 

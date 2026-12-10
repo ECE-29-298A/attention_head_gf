@@ -168,12 +168,12 @@ All random rows use seed 64.
 
 ## Formal verification
 
-The top test itself is a simulation. Two formal proofs cover the top's own behaviour. Both are
-on branch `physical-design`.
+The top test itself is a simulation. Two formal proofs cover the top's own behaviour. The first is in
+`test/formal/attention_controller/`; the second is on branch `physical-design`.
 
 ### 1. Tiny Tapeout wrapper properties (`fv_top_8`, E1–E3)
 
-**Files:** `pd_flow/modules/attention_controller/verif/formal/top_props.vh`, included into
+**Files:** `test/formal/attention_controller/verif/formal/top_props.vh`, included into
 `project.v`.
 
 **Method:** no assumptions, every pin free, k-induction, at OUTPUTS = 8.

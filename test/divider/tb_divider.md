@@ -112,8 +112,8 @@ All other vectors start immediately in the `done` cycle. That tests back-to-back
 ## Formal verification
 
 The divider is sequential, so it was proven with SymbiYosys. The files are
-`pd_flow/modules/divider/verif/formal/divider_props.sv`, `ref_divider_seq.v`, `divider.sby`,
-`divider_miter.sv` and `seq_eq.sby`, on branch `physical-design`. `src/divider.v` has not
+`test/formal/divider/verif/formal/divider_props.sv`, `ref_divider_seq.v`, `divider.sby`,
+`divider_miter.sv` and `seq_eq.sby` (run with `test/formal/run_formal.sh divider`). `src/divider.v` has not
 changed since the submission (`ca67175f`), and the contract was rerun on it on 2026-12-09.
 
 **Which proof covers which file.** The contract's golden is an earlier divider. The

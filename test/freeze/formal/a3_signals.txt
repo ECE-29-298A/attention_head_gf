@@ -1,0 +1,29 @@
+# alias  flattened-golden-wire  width   (golden internals exposed for the golden-only lemma A3)
+# contract monitor inputs (also used by the main miter, see freeze_model.py ENV_SIGNALS)
+csr          cs_rise                            1
+sckr         sck_rise                           1
+csl          cs_low                             1
+idle         core_idle                          1
+cfg          config_chain                       9
+sd           core.score_done                    1
+sp           core.second_pass                   1
+tok          core.token                         4
+# the other golden registers
+sckq         sck_sync                           3
+csq          cs_sync                            3
+st           core.state                         3
+fo           core.flash_open                    1
+nib          core.nibble                        4
+pos          core.pos                           10
+q            core.q                             8
+sck          core.spi_sck                       1
+S            core.mac.S                         22
+L            core.mac.L                         12
+ring         core.mac.ring                      160
+M            core.max_unit.M                    22
+dneg         core.divider_unit.negative         1
+drem         core.divider_unit.remainder_value  12
+dq           core.divider_unit.dq               19
+dstep        core.divider_unit.step             5
+dres         core.divider_unit.result           12
+ddone        core.divider_unit.done             1

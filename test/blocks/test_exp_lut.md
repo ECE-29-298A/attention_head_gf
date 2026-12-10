@@ -59,7 +59,7 @@ repeats add no new inputs. Group 2 is really 37 distinct D values at shift 0, an
 
 **The function in use was not proven with a property, by design.** The project rule is that
 combinational logic gets directed edge cases and spot checks, not a formal proof. What was
-done formally for this block on branch `physical-design` (`pd_flow/modules/exp_lut/verif/`):
+done formally for this block (`test/formal/exp_lut/verif/`, run with `test/formal/run_formal.sh exp_lut`):
 
 ### 1. EQY equivalence with the golden (REGISTERED = 0, the configuration the chip uses)
 
