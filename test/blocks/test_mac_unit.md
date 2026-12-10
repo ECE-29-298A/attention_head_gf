@@ -70,9 +70,8 @@ There is one cocotb test, `mac_unit_directed_and_random`, which runs four groups
 3. Eight cycles with qi = ki = −128, bits 0 to 7: S = (−128)·(−128) = 16,384. Bit 7 checks the
    −128 weight.
 
-The source comment says "load wins over enable". Every load cycle in this test has
-`score_en = 0`, though, so that priority is not exercised here. The formal proof covers it
-(R3, cover `c_load_prio`).
+Every load cycle in this test has `score_en = 0`, so the priority of `load` over `score_en`
+is not exercised here. The formal proof covers it (R3, cover `c_load_prio`).
 
 ### 2. Full 64-dimension scores (64 cases, each with pass 1 and pass 2)
 

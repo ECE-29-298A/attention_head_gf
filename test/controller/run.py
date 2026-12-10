@@ -10,6 +10,9 @@ import random
 import sys
 import tempfile
 
+# Make the shared helper (test/rtl_sim.py) and the Python reference
+# model (python/src/attention_model.py) importable, without leaving
+# __pycache__ directories in the source tree.
 sys.dont_write_bytecode = True
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY_ROOT / "test"))
@@ -28,6 +31,12 @@ def encode_case(outputs, query, keys, values, shift=0, chunks=(0,)):
 
     query: 64 ints; keys and values: N rows of 64 ints. The chunks run
     in order: one fresh run, then continue runs.
+
+    Returns one line of space-separated integers, in the order that
+    tb_controller.sv reads them: the token count, the shift, the
+    number of runs and the tape length; the tape bytes; the N scores
+    and N weights; then, for each chunk, the OUTPUTS accumulator sums
+    and the OUTPUTS final results.
     """
     scores = [dot(query, key) for key in keys]
     weights = [exp_weight(max(scores), score, score_shift=shift)
@@ -36,8 +45,10 @@ def encode_case(outputs, query, keys, values, shift=0, chunks=(0,)):
     fields = [len(keys), shift, len(chunks), len(tape_image)]
     fields += tape_image + scores + weights
     for chunk in chunks:
+        # The OUTPUTS value components that this chunk computes.
         chunk_values = [row[outputs * chunk:outputs * (chunk + 1)]
                         for row in values]
+        # Accumulator sums: sum over tokens of weight * value.
         fields.extend(
             sum(weight * row[component]
                 for weight, row in zip(weights, chunk_values))
@@ -50,13 +61,16 @@ def encode_case(outputs, query, keys, values, shift=0, chunks=(0,)):
 
 def vectors(outputs):
     """Yield one encoded test case per line of the vector file."""
+    # Fixed seed, so every run checks the same cases.
     random_generator = random.Random(298)
 
     def random_row(low=-128, high=127):
+        """Return a row of 64 random integers in [low, high]."""
         return [random_generator.randint(low, high)
                 for _ in range(DIMENSION)]
 
     def pad(row):
+        """Zero-extend a short row to 64 components."""
         return row + [0] * (DIMENSION - len(row))
 
     def values_at_group(rows, group):
@@ -74,7 +88,8 @@ def vectors(outputs):
             full_rows.append(full_row)
         return full_rows
 
-    unit_query = [1] + [0] * (DIMENSION - 1)
+    # Building blocks for the directed cases.
+    unit_query = [1] + [0] * (DIMENSION - 1)  # score = first key component
     all_min = [-128] * DIMENSION
     all_max = [127] * DIMENSION
     all_zero = [0] * DIMENSION
@@ -96,6 +111,7 @@ def vectors(outputs):
         *[(all_min, [all_min, all_max],
            values_at_group([[1, 2, 3, 4], [-128, 127, -1, 1]], 3), shift, 3)
           for shift in (0, 14, 15)],
+        # Two zero scores, so two equal weights.
         (all_zero, [all_zero] * 2,
          values_at_group([[0] * 4, [1] * 4], 1), 0, 1),
         # D = 25 at shift 0: the tail tokens get weight 0.
@@ -125,12 +141,15 @@ def vectors(outputs):
         (query, keys,
          values_at_group([[1, -1, 1, -1], [9, -9, 10, -10]], 14), 0, 14),
     ]
+    # Run each directed case on the chunks that hold its 4 chosen
+    # components: one chunk at OUTPUTS 4 and 8, two at OUTPUTS 2.
     for query, keys, values, shift, group in directed_cases:
         first = GROUP_WIDTH * group
         chunks = sorted({(first + offset) // outputs
                          for offset in range(GROUP_WIDTH)})
         yield encode_case(outputs, query, keys, values, shift, chunks)
 
+    # Random cases at every token count from 1 to 16.
     chunk_count = DIMENSION // outputs
     for token_count in range(1, MAX_TOKENS + 1):
         for _ in range(2):
@@ -150,6 +169,7 @@ def vectors(outputs):
                 [random_row() for _ in range(token_count)],
                 random_generator.randint(4, 12),
                 [random_generator.randrange(chunk_count)])
+    # All zeros: 16 equal weights and zero outputs.
     yield encode_case(outputs, all_zero, [all_zero] * MAX_TOKENS,
                       [all_zero] * MAX_TOKENS, 0)
     # A whole head: all 64 / OUTPUTS chunks from one pass 1.
@@ -160,6 +180,12 @@ def vectors(outputs):
 
 
 def main():
+    """Generate the vectors, then build and run tb_controller.
+
+    For each OUTPUTS value: write the vector file, build the testbench
+    with that ring depth, and simulate it with three Verilator seeds.
+    Everything is built in a temporary directory.
+    """
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--outputs", type=int, nargs="+", choices=(2, 4, 8),
                         default=[8, 4, 2])
@@ -176,6 +202,8 @@ def main():
             vectors_path = build_directory / "vectors.txt"
             lines = list(vectors(outputs))
             vectors_path.write_text("\n".join(lines) + "\n")
+            # The testbench reads the vector file path and the number
+            # of cases from these plusargs.
             plusargs = (f"+VECTORS={vectors_path}", f"+CASES={len(lines)}")
             binary_path = build(build_directory, "tb_controller",
                                 source_paths, f"-GOUTPUTS={outputs}")

@@ -4,6 +4,9 @@ import random
 import sys
 import tempfile
 
+# Make the shared helper (test/rtl_sim.py) and the Python reference
+# model (python/src/attention_model.py) importable, without leaving
+# __pycache__ directories in the source tree.
 sys.dont_write_bytecode = True
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY_ROOT / "test"))
@@ -45,8 +48,11 @@ def cases():
                     expected = divide_round(sign * magnitude,
                                             ROUNDING_DENOMINATOR)
                 except AssertionError:
+                    # The quotient does not fit in 12 bits; the
+                    # model refuses it, so skip it here.
                     continue
                 yield sign * magnitude, ROUNDING_DENOMINATOR, expected
+    # Random spot checks with valid INT8 ratios, from a fixed seed.
     random_generator = random.Random(298)
     for _ in range(10000):
         denominator = random_generator.randint(1, MAXIMUM_DENOMINATOR)
@@ -76,6 +82,7 @@ def digest(vectors):
     Verilator versions (0 in 5.020, -1 in 5.046).
     """
     count, digest_value = 0, 0
+    # Polynomial hash over every field, kept to 32 bits.
     for vector in vectors:
         for field in vector:
             digest_value = (digest_value * 31 + field) & 0xFFFFFFFF
@@ -99,6 +106,7 @@ def run(work_directory, vectors_path, count, digest_value):
 
 
 def main():
+    """Generate every vector, then check the RTL in a temporary dir."""
     vectors = list(cases())
     count, digest_value = digest(vectors)
     with tempfile.TemporaryDirectory(prefix="attention-divider-") as directory:

@@ -13,6 +13,8 @@ from cocotb.clock import Clock
 from cocotb.handle import HierarchyObject
 from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
+# Make the Python reference model (python/src/attention_model.py)
+# importable.
 REPOSITORY_ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(REPOSITORY_ROOT / "python/src"))
 from attention_model import (  # noqa: E402 (needs the path above)
@@ -21,19 +23,19 @@ from attention_model import (  # noqa: E402 (needs the path above)
 # The top's OUTPUTS parameter (8 on the chip); test/top/run.py --outputs
 # sets both.
 OUTPUTS = int(os.environ.get("OUTPUTS", "8"))
-DIMENSION = 64
-CHUNK_COUNT = DIMENSION // OUTPUTS
+DIMENSION = 64                     # components per query, key and value row
+CHUNK_COUNT = DIMENSION // OUTPUTS  # runs needed for a whole head
 # Written by python/smollm_extract.py.
 SMOLLM_ACTIVATIONS = REPOSITORY_ROOT / "build/smollm_attention.npz"
 
 
 def pad(row):
-    """A short Q/K/V row, zero-extended to 64 components."""
+    """Zero-extend a short Q/K/V row to 64 components."""
     return list(row) + [0] * (DIMENSION - len(row))
 
 
 def output_slice(row, chunk):
-    """The OUTPUTS components of `row` that `chunk` computes."""
+    """Return the OUTPUTS components of `row` that `chunk` computes."""
     return row[OUTPUTS * chunk:OUTPUTS * (chunk + 1)]
 
 
@@ -42,7 +44,7 @@ def output_slice(row, chunk):
 IO_PINS = (1, 2, 4, 5)  # IO0..IO3
 COMMAND_BITS = 32       # 8-bit command, then 24-bit address
 DATA_START_RISE = 40    # after the 8 dummy clocks
-READ_COMMAND = 0x6B000000
+READ_COMMAND = 0x6B000000  # command 0x6B, then address 0
 
 
 class Flash:
@@ -54,8 +56,14 @@ class Flash:
     """
 
     def __init__(self, random_generator):
+        """Start deselected, with a one-byte memory.
+
+        `random_generator` supplies the junk on undriven lines. The
+        test replaces `memory` with the tape before each head.
+        """
         self.random_generator = random_generator
-        self.memory = [0]
+        self.memory = [0]           # flash contents, one int per byte
+        # Pin levels at the previous clk, for edge detection.
         self.previous_chip_select = 1
         self.previous_serial_clock = 0
         self.previous_io0 = 0
@@ -67,6 +75,7 @@ class Flash:
         """uio_in: the driven nibble on the IO pins, junk elsewhere."""
         value = self.random_generator.getrandbits(8)
         if self.driven_nibble is not None:
+            # Replace the junk on each IO pin with its nibble bit.
             for lane, pin in enumerate(IO_PINS):
                 lane_bit = self.driven_nibble >> lane & 1
                 value = value & ~(1 << pin) | lane_bit << pin
@@ -80,12 +89,16 @@ class Flash:
         assert not (serial_clock
                     and (chip_select or self.previous_chip_select)), (
             "SCK high while CS# high or falling (mode 0)")
+        # CS# falling starts a new transaction.
         if self.previous_chip_select and not chip_select:
             self.serial_clock_rises = 0
             self.command_address = 0
         if chip_select:
+            # Deselected: the IO lines are released.
             self.driven_nibble = None
         elif not self.previous_serial_clock and serial_clock:
+            # SCK rising: the first 32 rises shift in the command and
+            # address from IO0, which must be driven and stable.
             rises = self.serial_clock_rises
             if rises < COMMAND_BITS:
                 assert io0_output_enable, (
@@ -99,6 +112,9 @@ class Flash:
                     f"flash command {self.command_address:#010x}")
         elif (self.previous_serial_clock and not serial_clock
               and self.serial_clock_rises >= DATA_START_RISE):
+            # SCK falling after the dummy clocks: drive the next
+            # nibble, high nibble of each byte first. Past the end of
+            # memory the data is junk.
             nibble_index = self.serial_clock_rises - DATA_START_RISE
             address = (self.command_address & 0xFFFFFF) + nibble_index // 2
             if address < len(self.memory):
@@ -114,6 +130,7 @@ class Flash:
                 f"CS# {chip_select}")
         assert not (io0_output_enable and self.driven_nibble is not None), (
             "IO0 contention")
+        # Remember this clk's levels for the next edge detection.
         self.previous_chip_select = chip_select
         self.previous_serial_clock = serial_clock
         self.previous_io0 = io0
@@ -124,7 +141,7 @@ TIMING_PROFILES = ("limit", "aligned", "jitter", "slow")
 # ui_in bits driven by the SPI host.
 SERIAL_CLOCK_BIT, MOSI_BIT, CHIP_SELECT_BIT = 0, 1, 2
 UI_IN_IDLE = 0b100  # SCK low, MOSI low, CS# high
-FRAME_BITS = 16
+FRAME_BITS = 16           # bits per SPI frame
 
 
 class Harness:
@@ -135,17 +152,25 @@ class Harness:
     """
 
     def __init__(self, dut):
+        """Attach to `dut` and start the per-clock pin checks."""
         self.dut = dut
         # Host timing, junk bits, busy writes.
         self.random_generator = random.Random(8)
         self.flash = Flash(random.Random(9))
-        self.cycles = 0
-        self.ui_in_value = UI_IN_IDLE
-        self.run_count = 0
+        self.cycles = 0                 # clk cycles checked so far
+        self.ui_in_value = UI_IN_IDLE   # the host's current ui_in
+        self.run_count = 0              # runs so far; picks the profile
         self.timing_profile = TIMING_PROFILES[0]
         cocotb.start_soon(self.check_pins_every_clock())
 
     async def check_pins_every_clock(self):
+        """Check the output pins after every rising clk edge, forever.
+
+        At each falling edge the flash model's data goes on uio_in.
+        Just after each rising edge the pin directions and fixed
+        outputs are checked, and the flash pins are passed to the
+        flash model.
+        """
         dut = self.dut
         while True:
             await FallingEdge(dut.clk)
@@ -170,7 +195,7 @@ class Harness:
             self.cycles += 1
 
     def data_ready(self):
-        """The DRDY output pin."""
+        """Return the level of the DRDY output pin."""
         return int(self.dut.uo_out.value[1])
 
     def set_pins(self, serial_clock=None, mosi=None, chip_select=None):
@@ -209,6 +234,7 @@ class Harness:
         junk = self.random_generator.randrange(32)
         self.ui_in_value = junk << 3 | self.ui_in_value & 7
         self.set_pins(chip_select=0, mosi=word >> 15 & 1)
+        # MISO is sampled at each SCK rise, MSB first.
         received = 0
         for bit_index in range(FRAME_BITS):
             # SCK low (the first: CS# fall to SCK rise).
@@ -232,6 +258,10 @@ class Harness:
         return received
 
     async def wait_for_data_ready(self, name):
+        """Poll DRDY at random intervals until it is high.
+
+        Fails after 200,000 clk cycles. `name` labels the failure.
+        """
         start = self.cycles
         while not self.data_ready():
             assert self.cycles - start < 200000, (
@@ -305,7 +335,10 @@ class Harness:
             await self.run(len(keys), shift, int(run_index > 0), expected,
                            f"{name} chunk {chunk}")
             # The chip clocks exactly the bits of the tape so far, and
-            # never restarts mid-head.
+            # never restarts mid-head. Pass 1 and each run's pass 2
+            # read 128 bytes per token (Q and K interleaved); each
+            # pass 2 also reads OUTPUTS bytes of V bit planes per
+            # token. Each byte is two nibbles.
             consumed = (128 * len(keys) * (2 + run_index)
                         + OUTPUTS * len(keys) * (1 + run_index))
             nibbles_read = self.flash.serial_clock_rises - DATA_START_RISE
@@ -336,6 +369,10 @@ class Harness:
             f"{signal_name} low did not release flash CS")
 
     async def wait_for_flash(self, condition, failure_message):
+        """Wait up to 1000 clk cycles for `condition()` to be true.
+
+        Fails with `failure_message` if it never is.
+        """
         for _ in range(1000):
             await RisingEdge(self.dut.clk)
             await Timer(2, unit="ns")
@@ -345,17 +382,19 @@ class Harness:
 
 
 FLOP_CELL = "gf180mcu_fd_sc_mcu7t5v0__dffq_"  # every flop of the netlist
+# Name parts of other sequential cells, which power_up() cannot handle.
 OTHER_SEQUENTIAL_CELLS = ("__dff", "__sdff", "__lat", "__icg")
 
 
 def gate_level_flops(dut):
-    """The PDK flop cells of a gate-level top; none for the RTL.
+    """Return the PDK flop cells of a gate-level top; none for the RTL.
 
     Fails on any other sequential cell.
     """
     flops = []
     # tb.v wraps the top; test/top/run.py does not.
     for child in getattr(dut, "user_project", dut):
+        # Cell instances are hierarchy objects; nets and ports are not.
         if isinstance(child, HierarchyObject):
             cell_name = child._def_name
             if cell_name.startswith(FLOP_CELL):
@@ -394,12 +433,14 @@ async def power_up(dut):
     global POWERED_UP
     flops = gate_level_flops(dut)
     power_up_bits = []
+    # Deposit a random bit on every X flop, in the first test only.
     for flop in flops:
         udp_state = flop.gf180mcu_fd_sc_mcu7t5v0__dffq_inst.IQ1
         if not POWERED_UP and str(udp_state.value) not in ("0", "1"):
             power_up_bits.append(random.getrandbits(1))
             udp_state.value = power_up_bits[-1]
     POWERED_UP = True
+    # Let the deposits propagate, then require 0/1 on every D and Q.
     await Timer(1, unit="ns")
     unknown_flops = [
         flop._name for flop in flops
@@ -424,6 +465,7 @@ async def start_harness(dut):
     synchronizer flops and the edge-detect flop; with two, the power-up
     value of the oldest one can start a run the host never asked for.
     """
+    # Inputs at their idle levels, with reset asserted.
     dut.rst_n.value = 0
     dut.ena.value = 1
     dut.ui_in.value = UI_IN_IDLE
@@ -441,8 +483,13 @@ async def start_harness(dut):
 
 
 def flash_reached(harness, serial_clock_rises):
-    """A condition: flash selected and at least that many SCK rises."""
+    """Return a condition: flash selected and that many SCK rises.
+
+    The condition is true once the flash is selected and has seen at
+    least `serial_clock_rises` SCK rises.
+    """
     def condition():
+        """Check the flash state now."""
         return (not harness.flash.previous_chip_select
                 and harness.flash.serial_clock_rises >= serial_clock_rises)
     return condition
@@ -450,13 +497,21 @@ def flash_reached(harness, serial_clock_rises):
 
 @cocotb.test()
 async def end_to_end_flash_and_host(dut):
+    """Run short queries through the pins, with resets mid-read.
+
+    Covers the tape reads, SPI frames at and above the SCK limit, busy
+    config writes, and aborts by rst_n and by ena while the flash is
+    being read.
+    """
     harness = await start_harness(dut)
+    # Directed queries: one token, another chunk, two tokens.
     await harness.run_query([1, 0, 0, 0], [[-128, 0, 0, 0]],
                             [[-128, -1, 0, 127]])
     await harness.run_query([1, 0, 0, 0], [[-128, 0, 0, 0]],
                             [[-128, -1, 0, 127]], chunk=1)
     await harness.run_query([1, 0, 0, 0], [[0, 0, 0, 0], [1, 0, 0, 0]],
                             [[-128, 0, 127, 1], [127, 1, -128, -1]])
+    # 16 tokens with random values.
     random_generator = random.Random(298)
     query = [1, 0, 0, 0]
     # The maximum is at the last token.
@@ -494,6 +549,11 @@ async def end_to_end_flash_and_host(dut):
 
 @cocotb.test()
 async def hardware_matches_python_model(dut):
+    """Compare directed edge cases and seeded random heads with Python.
+
+    Each run_query() asserts that the chip's results equal the Python
+    model's.
+    """
     harness = await start_harness(dut)
     await harness.run_query(
         [127, -128, 37, -9],
@@ -535,6 +595,7 @@ async def hardware_matches_python_model(dut):
         shift=3,
         name="rounded score shift ties",
     )
+    # Seeded random query with SmolLM-like small activations.
     random_generator = random.Random(2026)
     await harness.run_query(
         [random_generator.randint(-40, 40) for _ in range(DIMENSION)],
@@ -565,9 +626,11 @@ async def continue_runs_share_pass_one(dut):
     random_generator = random.Random(64)
 
     def random_row(low=-128, high=127):
+        """Return a row of 64 random integers in [low, high]."""
         return [random_generator.randint(low, high)
                 for _ in range(DIMENSION)]
 
+    # Four chunks, in an irregular order, at three token counts.
     for token_count, shift in ((16, 13), (5, 9), (1, 0)):
         query = random_row(-40, 40) if token_count == 5 else random_row()
         await harness.run_head(
@@ -580,6 +643,8 @@ async def continue_runs_share_pass_one(dut):
     await harness.run_head(random_row(), [random_row() for _ in range(3)],
                            [random_row() for _ in range(3)], 12, (9, 10),
                            name="restart")
+    # Start a continue run: the flash read must stay open (CS# low)
+    # and keep clocking; then reset in the middle of it.
     rises_before = harness.flash.serial_clock_rises
     await harness.transfer_frame(config_frame(3, 12, 1))
     await harness.wait_for_flash(
@@ -627,6 +692,8 @@ async def real_smollm_head(dut):
         query_int8.tolist(), keys_int8.tolist(),
         [output_slice(row, chunk) for row in values_int8.tolist()],
         score_shift=shift)
+    # Back to real units: remove the 4 fractional output bits and the
+    # per-channel V scale. Logged for comparison only; not asserted.
     chip_estimate = (np.array(chip_output) / 16
                      * 2.0 ** -output_slice(value_exponents[0], chunk))
     dut._log.info("SmolLM float output %s, chip %s",

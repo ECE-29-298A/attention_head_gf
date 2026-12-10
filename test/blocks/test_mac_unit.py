@@ -21,14 +21,17 @@ from cocotb.clock import Clock
 from cocotb.triggers import FallingEdge, RisingEdge, Timer
 
 
+# Ring depth; the Makefile passes the same value to the build.
 OUTPUTS = int(os.environ.get("OUTPUTS", "8"))
+# Extremes of a 64-component INT8 dot product.
 SCORE_MIN = -1040384  # 64 * (-128 * 127)
 SCORE_MAX = 1048576   # 64 * (-128 * -128)
-DIMENSION = 64
-MAX_TOKENS = 16
+DIMENSION = 64        # components per query and key row
+MAX_TOKENS = 16       # the most tokens one run accumulates
+# Register widths in src/mac_unit.v; the model wraps to the same widths.
 SCORE_BITS = 22
 ACCUMULATOR_BITS = 20
-SIGN_BIT = 7
+SIGN_BIT = 7          # bit index of the sign in an INT8 value
 
 
 def wrap_signed(number, bits):
@@ -43,12 +46,16 @@ def bit_weight(bit_index):
 
 
 def random_int8(random_generator):
+    """Return a uniformly random signed 8-bit integer."""
     return random_generator.randint(-128, 127)
 
 
 @cocotb.test()
 async def mac_unit_directed_and_random(dut):
+    """Compare S, L and O0 with a Python model after every cycle."""
+    # Fixed seed, so every run checks the same cases.
     random_generator = random.Random(29801)
+    # Start with every input at 0, then start the 10 ns clock.
     for input_name in ("accum_mode", "load", "subtract", "M", "score_en",
                        "qi", "ki", "first", "accum_en", "W", "sel", "v",
                        "bit_sel"):
@@ -66,6 +73,15 @@ async def mac_unit_directed_and_random(dut):
                     score_enable=0, query_component=0, key_component=0,
                     first=0, accum_enable=0, weight=0, value_component=0,
                     bit_index=0):
+        """Run one clock cycle and check the outputs after it.
+
+        The inputs are driven at the falling edge, the model is
+        updated with the same inputs, and S, O0 and L are compared
+        just after the next rising edge. Inputs not given are 0, in
+        accumulate mode.
+        """
+        # The controller never enables a mode's datapath in the other
+        # mode; keep the test inside the same rules.
         assert not (score_enable and accum_mode)
         assert not (accum_enable and not accum_mode)
         await FallingEdge(dut.clk)
@@ -83,6 +99,8 @@ async def mac_unit_directed_and_random(dut):
         dut.v.value = value_component
         dut.bit_sel.value = bit_index
 
+        # Model of S: load sets it to 0 or M; otherwise, when enabled,
+        # add or subtract qi times one bit of ki.
         if load:
             model["score"] = maximum if subtract else 0
         elif score_enable and model["score"] is not None:
@@ -95,6 +113,10 @@ async def mac_unit_directed_and_random(dut):
             else:
                 new_score = model["score"] + product
             model["score"] = wrap_signed(new_score, SCORE_BITS)
+        # Model of the ring: in accumulate mode the head adds W times
+        # one bit of v, starting from 0 at the first token's MSB. Then
+        # the ring rotates by one slot (in both modes), so the updated
+        # head moves to the tail.
         ring = model["ring"]
         head = ring[0]
         if accum_mode:
@@ -105,6 +127,8 @@ async def mac_unit_directed_and_random(dut):
                 head = wrap_signed(head + weight * bit_weight(bit_index),
                                    ACCUMULATOR_BITS)
         model["ring"] = ring[1:] + [head]
+        # Model of L: one weight per token, taken at phase 0 of the
+        # bit-0 plane, which comes once per token.
         if accum_enable and model["phase"] == 0 and bit_index == 0:
             if first:
                 model["weight_sum"] = weight
@@ -112,6 +136,8 @@ async def mac_unit_directed_and_random(dut):
                 model["weight_sum"] += weight
         model["phase"] = (model["phase"] + 1) % OUTPUTS
 
+        # Compare after the rising edge; values still unknown (None)
+        # are skipped.
         await RisingEdge(dut.clk)
         await Timer(1, unit="ns")
         if model["score"] is not None:
@@ -143,7 +169,12 @@ async def mac_unit_directed_and_random(dut):
                         value_component=random_int8(random_generator))
 
     async def accumulate_token(weight, values, first):
-        """Add weight * values into the ring, MSB first."""
+        """Add weight * values into the ring, MSB first.
+
+        Waits for ring phase 0, so that component c is added into the
+        slot for output c. Then each bit plane, from bit 7 down to
+        bit 0, takes OUTPUTS cycles: one per component.
+        """
         while model["phase"] != 0:
             await idle(1)
         for bit_index in reversed(range(8)):
@@ -152,7 +183,8 @@ async def mac_unit_directed_and_random(dut):
                             bit_index=bit_index,
                             value_component=values[component])
 
-    # Directed score cases: load wins over enable, hold while disabled.
+    # Directed score cases: load, hold while disabled, then a full
+    # -128 * -128 product (bit 7 has place value -128).
     await cycle(accum_mode=0, load=1, score_enable=0, query_component=-128,
                 key_component=-128, bit_index=7)
     await cycle(accum_mode=0, score_enable=0, query_component=127,
@@ -169,6 +201,7 @@ async def mac_unit_directed_and_random(dut):
         ([127] * DIMENSION, [127] * DIMENSION),
         ([0] * DIMENSION, [-128, -1, 1, 127] * 16),
     ]
+    # Plus 60 random (query, key) pairs.
     score_cases.extend(
         ([random_int8(random_generator) for _ in range(DIMENSION)],
          [random_int8(random_generator) for _ in range(DIMENSION)])
@@ -178,6 +211,7 @@ async def mac_unit_directed_and_random(dut):
                     for query_component, key_component in zip(query, key))
         await score_pass(query, key)
         assert model["score"] == score
+        # Any M at or above the score, as the maximum register gives.
         maximum = random_generator.randint(score, SCORE_MAX)
         await score_pass(query, key, subtract=1, maximum=maximum)
         assert model["score"] == maximum - score
@@ -196,6 +230,7 @@ async def mac_unit_directed_and_random(dut):
         [(255, (-128, 127) * half), (255, (127, -128) * half)],
         [(255, (-1, 1) * half), (255, (1, -1) * half)],
     ]
+    # Plus 150 random cases of 1 to 16 tokens.
     for _ in range(150):
         accumulate_cases.append([
             (random_generator.randint(0, 255),
@@ -206,6 +241,8 @@ async def mac_unit_directed_and_random(dut):
         # Arbitrary phase and stale sums before token 0.
         await idle(random_generator.randrange(6))
         for token_index, (weight, values) in enumerate(tokens):
+            # About one token in three is preceded by a short score
+            # pass of 1 to 3 components.
             if random_generator.randrange(3) == 0:
                 query = [random_int8(random_generator)
                          for _ in range(random_generator.randint(1, 3))]
@@ -217,6 +254,10 @@ async def mac_unit_directed_and_random(dut):
             await idle(random_generator.randrange(3))
         # Every sum passes the checked head.
         await idle(random_generator.randrange(9) + OUTPUTS)
+        # The model must hold the exact sums: L = sum of the weights,
+        # and output c = sum of weight * values[c]. The ring has moved
+        # on by `phase` slots since phase 0, so output c is in slot
+        # (c - phase) mod OUTPUTS.
         assert model["weight_sum"] == sum(weight for weight, _ in tokens)
         sums = [model["ring"][(component - model["phase"]) % OUTPUTS]
                 for component in range(OUTPUTS)]
