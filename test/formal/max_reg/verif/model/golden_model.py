@@ -1,267 +1,389 @@
 #!/usr/bin/env python3
-"""Independent golden model for max_reg (22-bit signed running maximum, no reset).
+"""Independent golden model for max_reg.
 
-Reference semantics (SPEC.md section 3), on Python's unbounded signed integers:
-  one step   M' = S_in  if en and (first or S_in > M)   else M        (R1 to R5)
-  sequence   after a cycle with en = first = 1, M equals max() of every S_in accepted
-             (en = 1) since the most recent such cycle, including it          (R7)
-Before the first `first` load M is unknown (None): the model never predicts it (R6, R8).
-The model does not use the RTL's bit-level comparator; values are converted from 22-bit
-two's complement with an explicit subtraction and compared as Python ints.
+max_reg is a 22-bit signed running maximum with no reset.
+
+Reference semantics (SPEC.md section 3), on Python's unbounded signed
+integers:
+  one step   M' = S_in  if en and (first or S_in > M)   else M
+             (R1 to R5)
+  sequence   after a cycle with en = first = 1, M equals max() of every
+             S_in accepted (en = 1) since the most recent such cycle,
+             including it (R7)
+Before the first `first` load M is unknown (None): the model never
+predicts it (R6, R8). The model does not use the RTL's bit-level
+comparator; values are converted from 22-bit two's complement with an
+explicit subtraction and compared as Python ints.
 
 Subcommands
-  selftest                              known-answer tests and model self-consistency
-  vectors --random K --seed S --out F   cycle-by-cycle stimulus with expected M, as
-                                        "first en S_in M" (hex, M = 'x' when unknown):
-                                        directed corners + controller-style sequences +
-                                        K cycles of unconstrained random sequences
+  selftest                              known-answer tests and model
+                                        self-consistency
+  vectors --random K --seed S --out F   cycle-by-cycle stimulus with
+                                        expected M, as "first en S_in M"
+                                        (hex, M = 'x' when unknown):
+                                        directed corners + controller-style
+                                        sequences + K cycles of
+                                        unconstrained random sequences
 """
 import argparse
 import random
 import sys
 
-W = 22
-MASK = (1 << W) - 1
-MINV = -(1 << (W - 1))          # -2097152, 22'h200000
-MAXV = (1 << (W - 1)) - 1       #  2097151, 22'h1FFFFF
-SCORE_MIN = 64 * (-128 * 127)   # -1040384: INT8 score range used by the controller
-SCORE_MAX = 64 * (-128 * -128)  #  1048576
+WIDTH = 22
+MASK = (1 << WIDTH) - 1
+MIN_VALUE = -(1 << (WIDTH - 1))     # -2097152, 22'h200000
+MAX_VALUE = (1 << (WIDTH - 1)) - 1  # 2097151, 22'h1FFFFF
+# INT8 score range used by the controller.
+SCORE_MIN = 64 * (-128 * 127)       # -1040384
+SCORE_MAX = 64 * (-128 * -128)      # 1048576
 
 
-def to_signed(x: int) -> int:
-    x &= MASK
-    return x - (1 << W) if x >= (1 << (W - 1)) else x
+def to_signed(bits: int) -> int:
+    """Interpret the low 22 bits of `bits` as two's complement."""
+    bits &= MASK
+    return bits - (1 << WIDTH) if bits >= (1 << (WIDTH - 1)) else bits
 
 
-def to_bits(v: int) -> int:
-    if not MINV <= v <= MAXV:
-        raise ValueError(f"value {v} out of 22-bit signed range")
-    return v & MASK
+def to_bits(value: int) -> int:
+    """Encode a signed value as 22-bit two's complement."""
+    if not MIN_VALUE <= value <= MAX_VALUE:
+        raise ValueError(f"value {value} out of 22-bit signed range")
+    return value & MASK
 
 
-def step(m, first: int, en: int, s: int):
-    """One clock edge. m is the current M (signed int) or None (unknown); s is signed."""
-    if en and first:
-        return s
-    if en and m is not None and s > m:
-        return s
-    if en and m is None:
-        return None             # the compare against an unknown M has an unknown result
-    return m
+def step(maximum, first: int, enable: int, score: int):
+    """One clock edge; return the next M.
+
+    `maximum` is the current M (signed int) or None (unknown); `score` is
+    S_in, signed.
+    """
+    if enable and first:
+        return score
+    if enable and maximum is not None and score > maximum:
+        return score
+    if enable and maximum is None:
+        # The compare against an unknown M has an unknown result.
+        return None
+    return maximum
 
 
 class Sequence:
-    """Sequence-level reference (R7): the list of scores accepted since the last first load.
-    Expected M = max(list). Kept as a list (not a running compare) so it is a different
-    formulation from step(); long lists are compacted to their max, which max() preserves."""
+    """Sequence-level reference (R7).
+
+    Keeps the list of scores accepted since the last first load; the
+    expected M is max(list). Kept as a list (not a running compare) so it
+    is a different formulation from step(); long lists are compacted to
+    their max, which max() preserves.
+    """
 
     def __init__(self):
-        self.acc = None
+        """Start with no first load seen (M unknown)."""
+        self.accepted_scores = None
 
-    def clock(self, first: int, en: int, s: int):
-        if en and first:
-            self.acc = [s]
-        elif en and self.acc is not None:
-            self.acc.append(s)
-            if len(self.acc) > 64:
-                self.acc = [max(self.acc)]
+    def clock(self, first: int, enable: int, score: int):
+        """Apply one clock edge."""
+        if enable and first:
+            self.accepted_scores = [score]
+        elif enable and self.accepted_scores is not None:
+            self.accepted_scores.append(score)
+            if len(self.accepted_scores) > 64:
+                self.accepted_scores = [max(self.accepted_scores)]
 
     def expected(self):
-        return None if self.acc is None else max(self.acc)
+        """Return the expected M, or None while it is unknown."""
+        if self.accepted_scores is None:
+            return None
+        return max(self.accepted_scores)
 
 
 # ---------------------------------------------------------------- self test
 def selftest() -> int:
-    bad = 0
-    conv = [(0x000000, 0), (0x000001, 1), (0x1FFFFF, MAXV), (0x200000, MINV), (0x3FFFFF, -1),
-            (0x200001, MINV + 1), (0x0F0000, 983040), (0x300000, -1048576)]
-    for bits, v in conv:
-        if to_signed(bits) != v or to_bits(v) != bits:
-            print(f"CONV FAIL {bits:#x} {v}")
-            bad += 1
-    kat = [  # (M, first, en, S, expected M'), hand-computed
-        (0, 0, 0, 5, 0), (0, 1, 0, 5, 0),          # en = 0 holds, also with first
-        (0, 0, 1, 5, 5), (5, 0, 1, 0, 5),          # greater updates, smaller holds
-        (5, 0, 1, 5, 5),                           # tie: unchanged
-        (5, 1, 1, -7, -7),                         # first overrides the compare
-        (-1, 0, 1, 0, 0), (0, 0, 1, -1, 0),        # signed, not unsigned
-        (MINV, 0, 1, MAXV, MAXV), (MAXV, 0, 1, MINV, MAXV),
-        (MINV, 0, 1, MINV, MINV), (MAXV, 0, 1, MAXV, MAXV),
-        (MAXV, 1, 1, MINV, MINV), (MINV, 0, 1, MINV + 1, MINV + 1),
-        (-1040384, 0, 1, 1048576, 1048576), (None, 0, 0, 3, None), (None, 1, 1, 3, 3),
+    """Check conversions, known answers and step() against Sequence."""
+    mismatches = 0
+    conversions = [
+        (0x000000, 0), (0x000001, 1), (0x1FFFFF, MAX_VALUE),
+        (0x200000, MIN_VALUE), (0x3FFFFF, -1), (0x200001, MIN_VALUE + 1),
+        (0x0F0000, 983040), (0x300000, -1048576),
+    ]
+    for bits, value in conversions:
+        if to_signed(bits) != value or to_bits(value) != bits:
+            print(f"CONV FAIL {bits:#x} {value}")
+            mismatches += 1
+    # (M, first, en, S, expected M'), hand-computed.
+    known_answers = [
+        # en = 0 holds, also with first.
+        (0, 0, 0, 5, 0), (0, 1, 0, 5, 0),
+        # Greater updates, smaller holds.
+        (0, 0, 1, 5, 5), (5, 0, 1, 0, 5),
+        # Tie: unchanged.
+        (5, 0, 1, 5, 5),
+        # first overrides the compare.
+        (5, 1, 1, -7, -7),
+        # Signed, not unsigned.
+        (-1, 0, 1, 0, 0), (0, 0, 1, -1, 0),
+        (MIN_VALUE, 0, 1, MAX_VALUE, MAX_VALUE),
+        (MAX_VALUE, 0, 1, MIN_VALUE, MAX_VALUE),
+        (MIN_VALUE, 0, 1, MIN_VALUE, MIN_VALUE),
+        (MAX_VALUE, 0, 1, MAX_VALUE, MAX_VALUE),
+        (MAX_VALUE, 1, 1, MIN_VALUE, MIN_VALUE),
+        (MIN_VALUE, 0, 1, MIN_VALUE + 1, MIN_VALUE + 1),
+        (-1040384, 0, 1, 1048576, 1048576), (None, 0, 0, 3, None),
+        (None, 1, 1, 3, 3),
         (None, 0, 1, 3, None),
     ]
-    for m, f, e, s, exp in kat:
-        got = step(m, f, e, s)
-        if got != exp:
-            print(f"KAT FAIL M={m} first={f} en={e} S={s} got={got} exp={exp}")
-            bad += 1
-    # step() iterated from a first load equals max() of the accepted list (two formulations)
-    rng = random.Random(11)
+    for maximum, first, enable, score, expected in known_answers:
+        actual = step(maximum, first, enable, score)
+        if actual != expected:
+            print(f"KAT FAIL M={maximum} first={first} en={enable} "
+                  f"S={score} got={actual} exp={expected}")
+            mismatches += 1
+    # step() iterated from a first load equals max() of the accepted list
+    # (two formulations).
+    random_generator = random.Random(11)
     for trial in range(3000):
-        seq, m = Sequence(), None
-        for _ in range(rng.randrange(1, 40)):
-            f, e = int(rng.random() < 0.15), int(rng.random() < 0.7)
-            s = rng.choice([rng.randint(MINV, MAXV), rng.randint(-3, 3), MINV, MAXV])
-            m = step(m, f, e, s)
-            seq.clock(f, e, s)
-            if seq.expected() is not None and m != seq.expected():
-                print(f"SEQ FAIL trial={trial} step={m} seq={seq.expected()}")
-                bad += 1
+        sequence, maximum = Sequence(), None
+        for _ in range(random_generator.randrange(1, 40)):
+            first = int(random_generator.random() < 0.15)
+            enable = int(random_generator.random() < 0.7)
+            score = random_generator.choice([
+                random_generator.randint(MIN_VALUE, MAX_VALUE),
+                random_generator.randint(-3, 3), MIN_VALUE, MAX_VALUE])
+            maximum = step(maximum, first, enable, score)
+            sequence.clock(first, enable, score)
+            if (sequence.expected() is not None
+                    and maximum != sequence.expected()):
+                print(f"SEQ FAIL trial={trial} step={maximum} "
+                      f"seq={sequence.expected()}")
+                mismatches += 1
                 break
-    print(f"RESULT selftest conv={len(conv)} kat={len(kat)} seq_trials=3000 mismatches={bad}")
-    return 1 if bad else 0
+    print(f"RESULT selftest conv={len(conversions)} kat={len(known_answers)} "
+          f"seq_trials=3000 mismatches={mismatches}")
+    return 1 if mismatches else 0
 
 
 # ---------------------------------------------------------------- stimulus
-def directed(rng):
-    """Directed corners. Each yields (first, en, S). Expected values come from Sequence."""
-    # power-up preamble: no first load yet; en = 1 with and without first = 0
-    for s in (0, MAXV, MINV, -1, 1, 12345):
-        yield 0, 1, s
-    yield 1, 0, MAXV                      # first without en does nothing
-    yield 0, 0, MINV
+def directed_stimulus(random_generator):
+    """Yield directed corners as (first, en, S).
 
-    def load(v):
-        return [(1, 1, v)]
-    corners = [MINV, MINV + 1, -2, -1, 0, 1, 2, MAXV - 1, MAXV, SCORE_MIN, SCORE_MAX,
-               -(1 << 20), (1 << 20) - 1, 1 << 20, -(1 << 20) - 1]
-    out = []
-    # every ordered pair of corner values: load M = a, then offer b (non-first), then
-    # offer b with en = 0, then with first = 1 and en = 0, then a first load of b
+    Expected values come from Sequence.
+    """
+    # Power-up preamble: no first load yet; en = 1 with first = 0.
+    for score in (0, MAX_VALUE, MIN_VALUE, -1, 1, 12345):
+        yield 0, 1, score
+    # first without en does nothing.
+    yield 1, 0, MAX_VALUE
+    yield 0, 0, MIN_VALUE
+
+    def load(value):
+        """Return the cycles that load M = value (first = en = 1)."""
+        return [(1, 1, value)]
+
+    corners = [
+        MIN_VALUE, MIN_VALUE + 1, -2, -1, 0, 1, 2, MAX_VALUE - 1, MAX_VALUE,
+        SCORE_MIN, SCORE_MAX, -(1 << 20), (1 << 20) - 1, 1 << 20,
+        -(1 << 20) - 1,
+    ]
+    cycles = []
+    # Every ordered pair of corner values: load M = a, then offer b
+    # (non-first), then offer b with en = 0, then with first = 1 and
+    # en = 0, then a first load of b.
     for a in corners:
         for b in corners:
-            out += load(a) + [(0, 0, b), (1, 0, b), (0, 1, b), (0, 1, a), (0, 0, MAXV)]
-            out += load(a) + [(1, 1, b), (0, 1, a)]
-    # single-bit differences at every bit, both directions, around several bases
-    for base in (0, -1, MINV, MAXV, 0x0AAAAA, to_signed(0x355555), SCORE_MIN, SCORE_MAX):
-        for k in range(W):
-            other = to_signed(to_bits(base) ^ (1 << k))
-            out += load(base) + [(0, 1, other)]
-            out += load(other) + [(0, 1, base)]
-            for d in (-1, 1):
-                v = base + d * (1 << k)
-                if MINV <= v <= MAXV:
-                    out += load(base) + [(0, 1, v), (0, 1, base)]
-    # ties and near ties
-    for v in corners:
-        out += load(v) + [(0, 1, v), (0, 1, v), (0, 0, v)]
-        if v > MINV:
-            out += [(0, 1, v - 1)]
-        if v < MAXV:
-            out += [(0, 1, v + 1)]
-    # monotone up and down runs, repeated firsts
-    up = sorted(rng.sample(range(SCORE_MIN, SCORE_MAX), 40))
-    out += load(up[0]) + [(0, 1, v) for v in up[1:]]
-    out += load(up[-1]) + [(0, 1, v) for v in reversed(up[:-1])]
-    out += [(1, 1, v) for v in up] + [(1, 1, v) for v in reversed(up)]
-    out += [(1, 1, MAXV), (1, 1, MINV), (0, 1, MINV), (0, 0, MAXV)]
-    for t in out:
-        yield t
+            cycles += load(a) + [(0, 0, b), (1, 0, b), (0, 1, b), (0, 1, a),
+                                 (0, 0, MAX_VALUE)]
+            cycles += load(a) + [(1, 1, b), (0, 1, a)]
+    # Single-bit differences at every bit, both directions, around several
+    # bases.
+    for base in (0, -1, MIN_VALUE, MAX_VALUE, 0x0AAAAA, to_signed(0x355555),
+                 SCORE_MIN, SCORE_MAX):
+        for bit in range(WIDTH):
+            other = to_signed(to_bits(base) ^ (1 << bit))
+            cycles += load(base) + [(0, 1, other)]
+            cycles += load(other) + [(0, 1, base)]
+            for direction in (-1, 1):
+                value = base + direction * (1 << bit)
+                if MIN_VALUE <= value <= MAX_VALUE:
+                    cycles += load(base) + [(0, 1, value), (0, 1, base)]
+    # Ties and near ties.
+    for value in corners:
+        cycles += load(value) + [(0, 1, value), (0, 1, value),
+                                 (0, 0, value)]
+        if value > MIN_VALUE:
+            cycles += [(0, 1, value - 1)]
+        if value < MAX_VALUE:
+            cycles += [(0, 1, value + 1)]
+    # Monotone up and down runs, repeated firsts.
+    ascending = sorted(random_generator.sample(range(SCORE_MIN, SCORE_MAX),
+                                               40))
+    cycles += load(ascending[0])
+    for value in ascending[1:]:
+        cycles.append((0, 1, value))
+    cycles += load(ascending[-1])
+    for value in reversed(ascending[:-1]):
+        cycles.append((0, 1, value))
+    for value in ascending:
+        cycles.append((1, 1, value))
+    for value in reversed(ascending):
+        cycles.append((1, 1, value))
+    cycles += [(1, 1, MAX_VALUE), (1, 1, MIN_VALUE), (0, 1, MIN_VALUE),
+               (0, 0, MAX_VALUE)]
+    for cycle in cycles:
+        yield cycle
 
 
-def controller(rng, queries):
-    """Stimulus as attention_controller drives max_reg: first = (token == 0) as a level,
-    en = score_done && !second_pass as a one-cycle pulse per key; S_in carries MAC partial
-    sums (arbitrary values) while en = 0. Continue runs (second_pass = 1 from start) never
-    assert en, so M must hold the previous query's maximum."""
+def controller_stimulus(random_generator, query_count):
+    """Yield (first, en, S) as attention_controller drives max_reg.
+
+    first = (token == 0) as a level, en = score_done && !second_pass as a
+    one-cycle pulse per key; S_in carries MAC partial sums (arbitrary
+    values) while en = 0. Continue runs (second_pass = 1 from start) never
+    assert en, so M must hold the previous query's maximum.
+    """
     started = False
-    for _ in range(queries):
-        n = rng.randint(1, 16)
-        cont = started and rng.random() < 0.25
-        idle = rng.randint(1, 6)
-        for _ in range(idle):                     # IDLE: token = 0
-            yield 1, 0, rng.randint(MINV, MAXV)
-        if not cont:
+    for _ in range(query_count):
+        token_count = random_generator.randint(1, 16)
+        continue_run = started and random_generator.random() < 0.25
+        idle_cycles = random_generator.randint(1, 6)
+        # IDLE: token = 0.
+        for _ in range(idle_cycles):
+            yield 1, 0, random_generator.randint(MIN_VALUE, MAX_VALUE)
+        if not continue_run:
             started = True
             scores = []
-            for k in range(n):                    # pass 1
-                gap = rng.choice([0, 1, 2, rng.randint(3, 12), rng.randint(13, 40)])
+            # Pass 1.
+            for token in range(token_count):
+                gap = random_generator.choice([
+                    0, 1, 2, random_generator.randint(3, 12),
+                    random_generator.randint(13, 40)])
                 for _ in range(gap):
-                    yield int(k == 0), 0, rng.randint(MINV, MAXV)
-                r = rng.random()
-                if r < 0.1 and scores:
-                    s = rng.choice(scores)        # tie with an earlier score
-                elif r < 0.2 and scores:
-                    s = max(scores) + rng.choice([-1, 1])
-                elif r < 0.3:
-                    s = rng.randint(MINV, MAXV)
+                    yield (int(token == 0), 0,
+                           random_generator.randint(MIN_VALUE, MAX_VALUE))
+                draw = random_generator.random()
+                if draw < 0.1 and scores:
+                    # Tie with an earlier score.
+                    score = random_generator.choice(scores)
+                elif draw < 0.2 and scores:
+                    score = max(scores) + random_generator.choice([-1, 1])
+                elif draw < 0.3:
+                    score = random_generator.randint(MIN_VALUE, MAX_VALUE)
                 else:
-                    s = rng.randint(SCORE_MIN, SCORE_MAX)
-                s = min(MAXV, max(MINV, s))
-                scores.append(s)
-                yield int(k == 0), 1, s
-        for k in range(n):                        # pass 2 (and the whole continue run)
-            for _ in range(rng.randint(0, 8)):
-                yield int(k == 0), 0, rng.randint(MINV, MAXV)
-            yield int(k == 0), 0, rng.randint(MINV, MAXV)   # score_done, en = 0
-            for _ in range(rng.randint(0, 4)):              # VALUE: token advances
-                yield 0, 0, rng.randint(MINV, MAXV)
+                    score = random_generator.randint(SCORE_MIN, SCORE_MAX)
+                score = min(MAX_VALUE, max(MIN_VALUE, score))
+                scores.append(score)
+                yield int(token == 0), 1, score
+        # Pass 2 (and the whole continue run).
+        for token in range(token_count):
+            for _ in range(random_generator.randint(0, 8)):
+                yield (int(token == 0), 0,
+                       random_generator.randint(MIN_VALUE, MAX_VALUE))
+            # score_done, en = 0.
+            yield (int(token == 0), 0,
+                   random_generator.randint(MIN_VALUE, MAX_VALUE))
+            # VALUE: token advances.
+            for _ in range(random_generator.randint(0, 4)):
+                yield 0, 0, random_generator.randint(MIN_VALUE, MAX_VALUE)
 
 
-def unconstrained(rng, cycles, model):
-    """Random first/en/S_in with regime switching (probabilities and value distributions)."""
-    i = 0
-    while i < cycles:
-        p_first = rng.choice([0.0, 1 / 64, 1 / 8, 0.5, 1.0])
-        p_en = rng.choice([0.05, 0.5, 0.95, 1.0])
-        mode = rng.randrange(6)
-        for _ in range(min(cycles - i, rng.randint(50, 2000))):
-            m = model.expected()
-            if mode == 0 or m is None:
-                s = rng.randint(MINV, MAXV)
-            elif mode == 1:
-                s = rng.choice([MINV, MINV + 1, -1, 0, 1, MAXV - 1, MAXV])
-            elif mode == 2:
-                s = min(MAXV, max(MINV, m + rng.randint(-3, 3)))
-            elif mode == 3:
-                s = m if rng.random() < 0.5 else to_signed(to_bits(m) ^ (1 << rng.randrange(W)))
-            elif mode == 4:
-                s = rng.randint(SCORE_MIN, SCORE_MAX)
+def unconstrained_stimulus(random_generator, cycle_count, model):
+    """Yield random (first, en, S_in) with regime switching.
+
+    Each regime picks new probabilities and a new value distribution.
+    """
+    cycle = 0
+    while cycle < cycle_count:
+        first_probability = random_generator.choice(
+            [0.0, 1 / 64, 1 / 8, 0.5, 1.0])
+        enable_probability = random_generator.choice([0.05, 0.5, 0.95, 1.0])
+        value_mode = random_generator.randrange(6)
+        regime_length = min(cycle_count - cycle,
+                            random_generator.randint(50, 2000))
+        for _ in range(regime_length):
+            maximum = model.expected()
+            if value_mode == 0 or maximum is None:
+                # Uniform over the whole range.
+                score = random_generator.randint(MIN_VALUE, MAX_VALUE)
+            elif value_mode == 1:
+                # Range corners.
+                score = random_generator.choice(
+                    [MIN_VALUE, MIN_VALUE + 1, -1, 0, 1, MAX_VALUE - 1,
+                     MAX_VALUE])
+            elif value_mode == 2:
+                # Near the current maximum.
+                score = min(MAX_VALUE, max(
+                    MIN_VALUE, maximum + random_generator.randint(-3, 3)))
+            elif value_mode == 3:
+                # Equal to the maximum, or one bit away from it.
+                if random_generator.random() < 0.5:
+                    score = maximum
+                else:
+                    flipped_bit = 1 << random_generator.randrange(WIDTH)
+                    score = to_signed(to_bits(maximum) ^ flipped_bit)
+            elif value_mode == 4:
+                # The controller's score range.
+                score = random_generator.randint(SCORE_MIN, SCORE_MAX)
             else:
-                s = to_signed(rng.getrandbits(W) & rng.getrandbits(W)) if rng.random() < 0.5 \
-                    else to_signed(rng.getrandbits(W) | rng.getrandbits(W))
-            yield int(rng.random() < p_first), int(rng.random() < p_en), s
-            i += 1
+                # Sparse or dense bit patterns.
+                if random_generator.random() < 0.5:
+                    score = to_signed(random_generator.getrandbits(WIDTH)
+                                      & random_generator.getrandbits(WIDTH))
+                else:
+                    score = to_signed(random_generator.getrandbits(WIDTH)
+                                      | random_generator.getrandbits(WIDTH))
+            first = int(random_generator.random() < first_probability)
+            enable = int(random_generator.random() < enable_probability)
+            yield first, enable, score
+            cycle += 1
 
 
-def gen_vectors(k: int, seed: int, path: str) -> None:
-    rng = random.Random(seed)
+def generate_vectors(random_cycles: int, seed: int, path: str) -> None:
+    """Write every stimulus cycle with the expected M after the edge."""
+    random_generator = random.Random(seed)
     model = Sequence()
-    count = known = 0
-    with open(path, "w") as f:
-        f.write(f"# max_reg golden vectors random={k} seed={seed}\n")
-        f.write("# first en S_in M_after_edge (hex; M = x while unknown)\n")
+    vector_count = known_count = 0
+    with open(path, "w") as vector_file:
+        vector_file.write(f"# max_reg golden vectors random={random_cycles} "
+                          f"seed={seed}\n")
+        vector_file.write("# first en S_in M_after_edge "
+                          "(hex; M = x while unknown)\n")
 
-        def emit(first, en, s):
-            nonlocal count, known
-            model.clock(first, en, s)
-            e = model.expected()
-            f.write(f"{first} {en} {to_bits(s):06x} {'x' if e is None else format(to_bits(e), '06x')}\n")
-            count += 1
-            known += e is not None
+        def write_vector(first, enable, score):
+            """Clock the model and write one vector line."""
+            nonlocal vector_count, known_count
+            model.clock(first, enable, score)
+            expected = model.expected()
+            if expected is None:
+                expected_text = "x"
+            else:
+                expected_text = format(to_bits(expected), "06x")
+            vector_file.write(f"{first} {enable} {to_bits(score):06x} "
+                              f"{expected_text}\n")
+            vector_count += 1
+            known_count += expected is not None
 
-        for t in directed(rng):
-            emit(*t)
-        for t in controller(rng, 3000):
-            emit(*t)
-        for t in unconstrained(rng, k, model):
-            emit(*t)
-    print(f"RESULT vectors written={count} checked_values={known} file={path}")
+        for cycle in directed_stimulus(random_generator):
+            write_vector(*cycle)
+        for cycle in controller_stimulus(random_generator, 3000):
+            write_vector(*cycle)
+        for cycle in unconstrained_stimulus(random_generator, random_cycles,
+                                            model):
+            write_vector(*cycle)
+    print(f"RESULT vectors written={vector_count} "
+          f"checked_values={known_count} file={path}")
 
 
 def main() -> int:
-    ap = argparse.ArgumentParser()
-    sub = ap.add_subparsers(dest="cmd", required=True)
-    sub.add_parser("selftest")
-    v = sub.add_parser("vectors")
-    v.add_argument("--random", type=int, default=200000)
-    v.add_argument("--seed", type=int, default=1)
-    v.add_argument("--out", required=True)
-    a = ap.parse_args()
-    if a.cmd == "selftest":
+    """Parse the subcommand and run it."""
+    parser = argparse.ArgumentParser()
+    subparsers = parser.add_subparsers(dest="cmd", required=True)
+    subparsers.add_parser("selftest")
+    vectors_parser = subparsers.add_parser("vectors")
+    vectors_parser.add_argument("--random", type=int, default=200000)
+    vectors_parser.add_argument("--seed", type=int, default=1)
+    vectors_parser.add_argument("--out", required=True)
+    args = parser.parse_args()
+    if args.cmd == "selftest":
         return selftest()
-    gen_vectors(a.random, a.seed, a.out)
+    generate_vectors(args.random, args.seed, args.out)
     return 0
 
 
