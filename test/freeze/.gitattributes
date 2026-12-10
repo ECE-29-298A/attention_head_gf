@@ -1,0 +1,3 @@
+# Byte-exact checkout: the golden copy is compared with git ca67175f and the
+# Tier B testbench with its recorded sha256, so no end-of-line conversion.
+* -text

@@ -1,0 +1,39 @@
+== CDC: the first cells each input pin drives
+  ui_in[0]   -> _2067_(dffq_1).D                              SCK, host, asynchronous
+  ui_in[1]   -> _1916_(mux2_1).I0                             MOSI, host, held by the protocol
+  ui_in[2]   -> _2070_(dffq_1).D                              CS#, host, asynchronous
+  uio_in[1]  -> _1498_(mux2_1).I1                             flash IO0, timed to our SCK
+  uio_in[2]  -> _1515_(mux2_1).I1                             flash IO1
+  uio_in[4]  -> _1517_(mux2_1).I1                             flash IO2
+  uio_in[5]  -> _1519_(mux2_1).I1                             flash IO3
+  rst_n      -> _1487_(and2_2).A2, _1488_(nand2_1).A2         TT reset
+  ena        -> _1487_(and2_2).A1, _1488_(nand2_1).A1         TT enable
+== CDC: synchronizers on the asynchronous host inputs
+  ui_in[0]: 2 flop stage(s) with fanout 1 before any logic: _2067_ -> _2068_
+  ui_in[2]: 2 flop stage(s) with fanout 1 before any logic: _2070_ -> _2071_
+== Output pins: what drives each one
+  uo_out[0]   flop      buf_3 <- dffq_1
+  uo_out[1]   decoded   decoded from flops ['\\core.state[0]', '\\core.state[1]', '\\core.state[2]']
+  uo_out[2]   constant  tiel
+  uo_out[3]   constant  tiel
+  uo_out[4]   constant  tiel
+  uo_out[5]   constant  tiel
+  uo_out[6]   constant  tiel
+  uo_out[7]   constant  tiel
+  uio_out[0]  flop      buf_3 <- clkinv_1 <- dffq_1
+  uio_out[1]  decoded   decoded from flops ['\\core.mac.sel[2]', '\\core.pos[3]', '\\core.pos[4]', '\\core.pos[5]', '\\core.pos[6]']
+  uio_out[2]  constant  tiel
+  uio_out[3]  flop      buf_3 <- dffq_1
+  uio_out[4]  constant  tiel
+  uio_out[5]  constant  tiel
+  uio_out[6]  constant  tieh
+  uio_out[7]  constant  tieh
+  uio_oe[0]   constant  tieh
+  uio_oe[1]   decoded   decoded from flops ['\\core.pos[7]', '\\core.state[0]', '\\core.state[1]', '\\core.state[2]']
+  uio_oe[2]   constant  tiel
+  uio_oe[3]   constant  tieh
+  uio_oe[4]   constant  tiel
+  uio_oe[5]   constant  tiel
+  uio_oe[6]   constant  tieh
+  uio_oe[7]   constant  tieh
+== CDC/GLITCH PASS

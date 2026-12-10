@@ -17,8 +17,31 @@ After the last key it will hold M (top score). The first score is loaded
 directly, so no reset or sentinel value is needed.
 */
 
+/* 
+Why 22 bits?
+Each Qi, Ki is between -128 and 127
+the largest possible multiplication is 16384
+with 64 dimensions it is 1048576
+and the smallest is -1040384
+21 bit signed IS NOT ENOUGH BY 1 !!!!
+*/
+
+/*
+On first:
+
+This is area optimization. Otherwise we would have rst
+Which introduces reset logic and requires initializing the register 
+to a sufficiently negative sentinel value.
+
+The first valid score overwrites whatever was previously stored, 
+even if the old value is undefined. 
+There is no requirement for M to have a valid value before that point.
+*/
+
 always @(posedge clk) begin
+    // If enabled and, either this is the first, or S_in is bigger than M
     if (en && (first || S_in > M)) begin
+        // Max is S_in
         M <= S_in;
     end
 end

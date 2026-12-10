@@ -1,0 +1,13 @@
+run                         power mW  VPWR drop uV  VGND drop uV  % of VDD
+ff_n40C_3v60_act1.0             4.03          50.5          45.6    0.0014
+ff_n40C_3v60_actdefault         2.96          59.2          52.9    0.0016
+ss_125C_3v00_act1.0             2.76          41.4          37.5    0.0014
+ss_125C_3v00_actdefault         2.03          48.7          43.5    0.0016
+tt_025C_3v30_act1.0             3.32          45.4          41.1    0.0014
+tt_025C_3v30_actdefault         2.44          53.3          47.6    0.0016
+== EM (DC limits from the tech LEF: metal 0.67 mA/um, via 0.18 mA/cut)
+  Metal1               worst 0.0126 mA ->  8.14% of the limit  (ff_n40C_3v60_actdefault_VPWR_em.csv)
+  via Metal1-Metal2    worst 0.0129 mA ->  7.14% of the limit  (ff_n40C_3v60_actdefault_VPWR_em.csv)
+  via Metal2-Metal3    worst 0.0129 mA ->  7.14% of the limit  (ff_n40C_3v60_actdefault_VPWR_em.csv)
+  via Metal3-Metal4    worst 0.0129 mA ->  7.14% of the limit  (ff_n40C_3v60_actdefault_VPWR_em.csv)
+== IR/EM PASS

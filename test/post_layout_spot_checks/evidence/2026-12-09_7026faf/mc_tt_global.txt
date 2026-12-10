@@ -1,0 +1,4 @@
+MC nom_tt_025C_3v30 (models typical, global variation on, mismatch on): 150 samples x rising/falling data = 300 bisections
+  critical skew ps: mean 526.0, sd 39.7, min 475.6, max 581.1
+  margin over the STA skew 100 ps: worst sample 375.9 ps, mean - 4.5 sd 247.5 ps; samples failing at the STA skew: 0/300
+== SPICE PASS

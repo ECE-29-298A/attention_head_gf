@@ -1,0 +1,19 @@
+next-state function: 50 registers, 600 bits
+reset-determined bits: 55 of 600 (239 SAT rounds)
+  cs_sync                              3/3
+  miso                                 1/1
+  spi_sck                              1/1
+  core.divider_unit.done               1/1
+  core.divider_unit.result            12/12
+  core.divider_unit.step               5/5
+  core.divider_unit.remainder_value   12/12
+  core.result                         12/12
+  core.div_done                        1/1
+  core.score_done                      1/1
+  core.flash_open                      1/1
+  core.state                           3/3
+  core.out_bit                         1/1
+  core.spi_sck                         1/1
+PASS  release proof: every reset-determined bit is the same whether reset releases at this edge or the next
+PASS  negative control: the all-bits version fails as it must, in core.mac.sel[0]; core.pos[0]
+== RDC PASS

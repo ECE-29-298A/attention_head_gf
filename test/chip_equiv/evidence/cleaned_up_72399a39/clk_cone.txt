@@ -1,0 +1,6 @@
+netlist: ~/ttharden/orch_7026faf_arm64/runs/wokwi/final/nl/tt_um_attention_head_gf.nl.v
+syntax: 45494 tokens, 0 comments (skipped, as Verilog does), module tt_um_attention_head_gf, 8 ports, 1376 declared names
+instances: 2925 (1376 with pins, 1549 without: fill, tap, end cap); assigns: 18
+flops: 314 (dffq_1: 304, dffq_2: 10)
+clock network: 24 nets, 23 buffers; buffer levels from clk to a flop: {3: 314}; dummy loads: 2 (clkload0, clkload1)
+CLK_CONE: PASS
