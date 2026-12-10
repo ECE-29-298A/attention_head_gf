@@ -1,0 +1,16 @@
+corner             data  clk->Q ps critical skew ps STA skew ps margin ps
+max_ff_n40C_3v60   fall        299              341          64       276
+max_ff_n40C_3v60   rise        330              337          64       272
+nom_tt_025C_3v30   fall        487              487         100       388
+nom_tt_025C_3v30   rise        553              565         100       466
+max_ss_125C_3v00   fall        921              929         203       725
+max_ss_125C_3v00   rise       1068             1089         203       886
+fs_n40C_3v60       fall        363              460          64       395
+fs_n40C_3v60       rise        403              421          64       356
+sf_n40C_3v60       fall        405              360          64       296
+sf_n40C_3v60       rise        457              458          64       394
+ff_125C_3v60       fall        410              421          64       356
+ff_125C_3v60       rise        456              481          64       417
+ff_n40C_3v00       fall        347              401          64       337
+ff_n40C_3v00       rise        385              397          64       333
+== SPICE PASS

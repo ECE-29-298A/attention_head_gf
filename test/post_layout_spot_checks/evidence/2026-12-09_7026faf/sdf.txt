@@ -1,0 +1,7 @@
+PASS  ss_100 (max_ss_125C_3v00, 100 ns clock, must pass): TESTS=4 PASS=3 FAIL=0 SKIP=1; edges drdy=481 oe=49 io0=16020 glitches drdy=0 oe=0 io0=0; unmatched SDF arcs 600
+PASS  tt_100 (nom_tt_025C_3v30, 100 ns clock, must pass): TESTS=4 PASS=3 FAIL=0 SKIP=1; edges drdy=481 oe=49 io0=16020 glitches drdy=0 oe=0 io0=0; unmatched SDF arcs 600
+PASS  ff_100 (min_ff_n40C_3v60, 100 ns clock, must pass): TESTS=4 PASS=3 FAIL=0 SKIP=1; edges drdy=481 oe=49 io0=16020 glitches drdy=0 oe=0 io0=0; unmatched SDF arcs 600
+PASS  ctl_ss_10 (max_ss_125C_3v00, 10 ns clock, must fail): TESTS=4 PASS=0 FAIL=3 SKIP=1; edges drdy=1 oe=1 io0=1 glitches drdy=0 oe=0 io0=0; unmatched SDF arcs 600; first failure: AssertionError: SCK high while CS# high or falling (mode 0)
+PASS  ctl_ss_20 (max_ss_125C_3v00, 20 ns clock, must fail): TESTS=4 PASS=0 FAIL=3 SKIP=1; edges drdy=49 oe=7 io0=2108 glitches drdy=0 oe=0 io0=0; unmatched SDF arcs 600; first failure: AssertionError: query chunk 0 (N=1, limit): hardware=[0, 0, 0, 0, 0, 0, 0, 0], Python=[-2048, -16, 0, 2032
+PASS  ctl_ss_30 (max_ss_125C_3v00, 30 ns clock, must fail): TESTS=4 PASS=0 FAIL=3 SKIP=1; edges drdy=49 oe=7 io0=2103 glitches drdy=0 oe=0 io0=0; unmatched SDF arcs 600; first failure: AssertionError: query chunk 0 (N=1, limit): hardware=[0, 0, 0, 0, 0, 0, 0, 0], Python=[-2048, -16, 0, 2032
+== SDF PASS

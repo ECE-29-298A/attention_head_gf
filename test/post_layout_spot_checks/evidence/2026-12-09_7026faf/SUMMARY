@@ -1,0 +1,10 @@
+spot checks of /Users/samuelzhang/ttharden/orch_7026faf_arm64/runs/wokwi
+netlist sha256 faee98438c14315d
+repo 3b95a3fb
+PASS  cdc
+PASS  rdc
+PASS  sta
+PASS  ir
+PASS  sdf
+PASS  spice
+PASS  mc (run_spice.sh mc, same harden and repo; mc_*.txt)

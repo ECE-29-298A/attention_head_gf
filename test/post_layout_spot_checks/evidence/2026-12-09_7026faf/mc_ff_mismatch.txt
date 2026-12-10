@@ -1,0 +1,4 @@
+MC max_ff_n40C_3v60 (models ff, global variation off, mismatch on): 150 samples x rising/falling data = 300 bisections
+  critical skew ps: mean 333.9, sd 14.4, min 286.1, max 350.6
+  margin over the STA skew 64 ps: worst sample 221.6 ps, mean - 4.5 sd 204.7 ps; samples failing at the STA skew: 0/300
+== SPICE PASS

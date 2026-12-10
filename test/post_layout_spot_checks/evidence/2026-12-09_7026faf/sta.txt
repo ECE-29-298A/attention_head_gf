@@ -1,0 +1,37 @@
+corner             coupling  setup ns  hold ns  MPW ns slew/cap violators
+max_ff_n40C_3v60         0x     76.43    0.130   49.56                  0
+max_ff_n40C_3v60         1x     75.79    0.120   49.55                  0
+max_ff_n40C_3v60         2x     75.15    0.090   49.54                  5
+max_ss_125C_3v00         0x     46.94    1.210   48.41                  0
+max_ss_125C_3v00         1x     41.23    1.150   48.37                  0
+max_ss_125C_3v00         2x     34.97    1.050   48.33                236
+max_tt_025C_3v30         0x     73.77    0.460   49.22                  0
+max_tt_025C_3v30         1x     70.84    0.420   49.21                  0
+max_tt_025C_3v30         2x     67.69    0.370   49.19                  5
+min_ff_n40C_3v60         0x     76.49    0.130   49.56                  0
+min_ff_n40C_3v60         1x     76.00    0.130   49.55                  0
+min_ff_n40C_3v60         2x     75.48    0.100   49.54                  2
+min_ss_125C_3v00         0x     47.60    1.210   48.42                  0
+min_ss_125C_3v00         1x     43.03    1.180   48.39                  0
+min_ss_125C_3v00         2x     38.34    1.100   48.35                 78
+min_tt_025C_3v30         0x     74.11    0.450   49.23                  0
+min_tt_025C_3v30         1x     71.76    0.440   49.22                  0
+min_tt_025C_3v30         2x     69.40    0.400   49.20                  2
+nom_ff_n40C_3v60         0x     76.47    0.130   49.56                  0
+nom_ff_n40C_3v60         1x     75.90    0.120   49.55                  0
+nom_ff_n40C_3v60         2x     75.33    0.090   49.54                  3
+nom_ss_125C_3v00         0x     47.32    1.210   48.41                  0
+nom_ss_125C_3v00         1x     42.21    1.170   48.38                  0
+nom_ss_125C_3v00         2x     36.79    1.080   48.34                143
+nom_tt_025C_3v30         0x     73.97    0.460   49.23                  0
+nom_tt_025C_3v30         1x     71.34    0.430   49.21                  0
+nom_tt_025C_3v30         2x     68.61    0.380   49.19                  3
+recovery/removal: No paths found.
+== glitch window at the decoded output pins (latest minus earliest arrival from the state flops)
+  ff_n40C_3v60   uo_out[1]  6 paths, arrivals 2.46 to 3.75 ns: widest possible glitch 1.29 ns
+  ff_n40C_3v60   uio_oe[1]  8 paths, arrivals 2.51 to 3.58 ns: widest possible glitch 1.07 ns
+  ss_125C_3v00   uo_out[1]  6 paths, arrivals 8.34 to 12.88 ns: widest possible glitch 4.54 ns
+  ss_125C_3v00   uio_oe[1]  8 paths, arrivals 8.52 to 12.55 ns: widest possible glitch 4.03 ns
+  tt_025C_3v30   uo_out[1]  6 paths, arrivals 4.22 to 6.46 ns: widest possible glitch 2.24 ns
+  tt_025C_3v30   uio_oe[1]  8 paths, arrivals 4.31 to 6.25 ns: widest possible glitch 1.94 ns
+== STA PASS
