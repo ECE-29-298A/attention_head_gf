@@ -81,7 +81,7 @@ module attention_controller #(parameter int OUTPUTS = 8) ( // 2, 4 or 8
     wire signed [19:0] o0;
     wire [11:0] weight_sum;
     wire [7:0] weight;
-    wire exp_done, div_busy, div_done;
+    wire div_busy, div_done;
     wire signed [11:0] result;
     // The MAC takes one K or V bit at position bit_sel; replicate the serial bit.
     wire signed [7:0] serial = {8{nibble[3]}};
@@ -113,7 +113,7 @@ module attention_controller #(parameter int OUTPUTS = 8) ( // 2, 4 or 8
         .sum_in(o0), .denominator(weight_sum), .shift(out_shift && out_valid),
         .busy(div_busy), .done(div_done), .result(result)
     );
-    wire _unused = &{div_busy, exp_done, result[10:0], 1'b0};
+    wire _unused = &{div_busy, result[10:0], 1'b0};
 
     always_ff @(posedge clk) begin
         if (!rst_n) begin
