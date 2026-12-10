@@ -26,8 +26,11 @@ def main():
     """Build and test the top with coverage; save <outdir>/top.dat."""
     root, out = Path(sys.argv[1]), Path(sys.argv[2])
     # The RTL, plus the functional-coverage monitors listed in FCOV.
-    sources = [root / name for name in SOURCES]
-    sources += [Path(name) for name in os.environ.get("FCOV", "").split()]
+    sources = []
+    for name in SOURCES:
+        sources.append(root / name)
+    for name in os.environ.get("FCOV", "").split():
+        sources.append(Path(name))
     build = out / "top_build"
     build.mkdir(parents=True, exist_ok=True)
     runner = get_runner("verilator")

@@ -92,9 +92,10 @@ def digest(vectors):
 
 def write_vectors(path, vectors):
     """Write one 'numerator denominator quotient' line per vector."""
-    path.write_text("".join(
-        f"{numerator} {denominator} {quotient}\n"
-        for numerator, denominator, quotient in vectors))
+    lines = []
+    for numerator, denominator, quotient in vectors:
+        lines.append(f"{numerator} {denominator} {quotient}\n")
+    path.write_text("".join(lines))
 
 
 def run(work_directory, vectors_path, count, digest_value):

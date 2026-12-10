@@ -202,13 +202,18 @@ async def mac_unit_directed_and_random(dut):
         ([0] * DIMENSION, [-128, -1, 1, 127] * 16),
     ]
     # Plus 60 random (query, key) pairs.
-    score_cases.extend(
-        ([random_int8(random_generator) for _ in range(DIMENSION)],
-         [random_int8(random_generator) for _ in range(DIMENSION)])
-        for _ in range(60))
+    for _ in range(60):
+        query = []
+        for _ in range(DIMENSION):
+            query.append(random_int8(random_generator))
+        key = []
+        for _ in range(DIMENSION):
+            key.append(random_int8(random_generator))
+        score_cases.append((query, key))
     for query, key in score_cases:
-        score = sum(query_component * key_component
-                    for query_component, key_component in zip(query, key))
+        score = 0
+        for query_component, key_component in zip(query, key):
+            score += query_component * key_component
         await score_pass(query, key)
         assert model["score"] == score
         # Any M at or above the score, as the maximum register gives.
@@ -232,11 +237,14 @@ async def mac_unit_directed_and_random(dut):
     ]
     # Plus 150 random cases of 1 to 16 tokens.
     for _ in range(150):
-        accumulate_cases.append([
-            (random_generator.randint(0, 255),
-             tuple(random_int8(random_generator) for _ in range(OUTPUTS)))
-            for _ in range(random_generator.randint(1, MAX_TOKENS))
-        ])
+        tokens = []
+        for _ in range(random_generator.randint(1, MAX_TOKENS)):
+            weight = random_generator.randint(0, 255)
+            values = []
+            for _ in range(OUTPUTS):
+                values.append(random_int8(random_generator))
+            tokens.append((weight, tuple(values)))
+        accumulate_cases.append(tokens)
     for tokens in accumulate_cases:
         # Arbitrary phase and stale sums before token 0.
         await idle(random_generator.randrange(6))
@@ -244,9 +252,12 @@ async def mac_unit_directed_and_random(dut):
             # About one token in three is preceded by a short score
             # pass of 1 to 3 components.
             if random_generator.randrange(3) == 0:
-                query = [random_int8(random_generator)
-                         for _ in range(random_generator.randint(1, 3))]
-                key = [random_int8(random_generator) for _ in query]
+                query = []
+                for _ in range(random_generator.randint(1, 3)):
+                    query.append(random_int8(random_generator))
+                key = []
+                for _ in query:
+                    key.append(random_int8(random_generator))
                 await score_pass(
                     query, key, subtract=random_generator.randrange(2),
                     maximum=random_generator.randint(SCORE_MIN, SCORE_MAX))
@@ -258,10 +269,16 @@ async def mac_unit_directed_and_random(dut):
         # and output c = sum of weight * values[c]. The ring has moved
         # on by `phase` slots since phase 0, so output c is in slot
         # (c - phase) mod OUTPUTS.
-        assert model["weight_sum"] == sum(weight for weight, _ in tokens)
-        sums = [model["ring"][(component - model["phase"]) % OUTPUTS]
-                for component in range(OUTPUTS)]
-        expected_sums = [sum(weight * values[component]
-                             for weight, values in tokens)
-                         for component in range(OUTPUTS)]
+        weight_sum = 0
+        for weight, _ in tokens:
+            weight_sum += weight
+        assert model["weight_sum"] == weight_sum
+        sums = []
+        expected_sums = []
+        for component in range(OUTPUTS):
+            sums.append(model["ring"][(component - model["phase"]) % OUTPUTS])
+            expected_sum = 0
+            for weight, values in tokens:
+                expected_sum += weight * values[component]
+            expected_sums.append(expected_sum)
         assert sums == expected_sums

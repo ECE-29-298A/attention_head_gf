@@ -63,8 +63,10 @@ async def exp_lut_exhaustive(dut):
     # and sign/bit boundaries).
     boundary_maxima = [SCORE_MIN + 36, -32768, -257, -32, -1, 0, 1, 31, 32,
                        255, 256, 32767, 32768, SCORE_MAX]
-    random_maxima = [random_generator.randint(SCORE_MIN + 36, SCORE_MAX)
-                     for _ in range(200)]
+    random_maxima = []
+    for _ in range(200):
+        random_maxima.append(
+            random_generator.randint(SCORE_MIN + 36, SCORE_MAX))
     for maximum in boundary_maxima + random_maxima:
         for difference in range(37):
             await check(maximum, maximum - difference)

@@ -38,25 +38,33 @@ def encode_case(outputs, query, keys, values, shift=0, chunks=(0,)):
     and N weights; then, for each chunk, the OUTPUTS accumulator sums
     and the OUTPUTS final results.
     """
-    scores = [dot(query, key) for key in keys]
-    weights = [exp_weight(max(scores), score, score_shift=shift)
-               for score in scores]
+    scores = []
+    for key in keys:
+        scores.append(dot(query, key))
+    weights = []
+    for score in scores:
+        weights.append(exp_weight(max(scores), score, score_shift=shift))
     tape_image = tape(query, keys, values, chunks, outputs)
     fields = [len(keys), shift, len(chunks), len(tape_image)]
     fields += tape_image + scores + weights
     for chunk in chunks:
         # The OUTPUTS value components that this chunk computes.
-        chunk_values = [row[outputs * chunk:outputs * (chunk + 1)]
-                        for row in values]
+        chunk_values = []
+        for row in values:
+            chunk_values.append(row[outputs * chunk:outputs * (chunk + 1)])
         # Accumulator sums: sum over tokens of weight * value.
-        fields.extend(
-            sum(weight * row[component]
-                for weight, row in zip(weights, chunk_values))
-            for component in range(outputs))
+        for component in range(outputs):
+            accumulator = 0
+            for weight, row in zip(weights, chunk_values):
+                accumulator += weight * row[component]
+            fields.append(accumulator)
         # Signed 12-bit results.
         fields.extend(chip_attention(query, keys, chunk_values,
                                      score_shift=shift))
-    return " ".join(str(field) for field in fields)
+    words = []
+    for field in fields:
+        words.append(str(field))
+    return " ".join(words)
 
 
 def vectors(outputs):
@@ -66,8 +74,10 @@ def vectors(outputs):
 
     def random_row(low=-128, high=127):
         """Return a row of 64 random integers in [low, high]."""
-        return [random_generator.randint(low, high)
-                for _ in range(DIMENSION)]
+        row = []
+        for _ in range(DIMENSION):
+            row.append(random_generator.randint(low, high))
+        return row
 
     def pad(row):
         """Zero-extend a short row to 64 components."""
@@ -93,8 +103,15 @@ def vectors(outputs):
     all_min = [-128] * DIMENSION
     all_max = [127] * DIMENSION
     all_zero = [0] * DIMENSION
-    alternating = [[-128, 127, -1, 1] if token % 2 else [127, -128, 1, -1]
-                   for token in range(MAX_TOKENS)]
+    alternating = []
+    for token in range(MAX_TOKENS):
+        if token % 2:
+            alternating.append([-128, 127, -1, 1])
+        else:
+            alternating.append([127, -128, 1, -1])
+    ramp_keys = []
+    for score in range(-8, 8):
+        ramp_keys.append(pad([score]))
     tie_values = [[-128, 127, 0, 0], [0, 0, -128, 127], [64, -64, 32, -32]]
     directed_cases = [  # (query, keys, values, shift, group)
         # Single token, signed extremes.
@@ -106,11 +123,15 @@ def vectors(outputs):
          values_at_group([[-128] * 4] * MAX_TOKENS, 15), 15, 15),
         (all_min, [all_max] * MAX_TOKENS,
          values_at_group([[127] * 4] * MAX_TOKENS, 7), 0, 7),
-        # Largest possible D (2088960) at every relevant shift: only
-        # shift 15 gets near the table.
-        *[(all_min, [all_min, all_max],
-           values_at_group([[1, 2, 3, 4], [-128, 127, -1, 1]], 3), shift, 3)
-          for shift in (0, 14, 15)],
+    ]
+    # Largest possible D (2088960) at every relevant shift: only shift
+    # 15 gets near the table.
+    for shift in (0, 14, 15):
+        directed_cases.append(
+            (all_min, [all_min, all_max],
+             values_at_group([[1, 2, 3, 4], [-128, 127, -1, 1]], 3),
+             shift, 3))
+    directed_cases += [
         # Two zero scores, so two equal weights.
         (all_zero, [all_zero] * 2,
          values_at_group([[0] * 4, [1] * 4], 1), 0, 1),
@@ -119,8 +140,7 @@ def vectors(outputs):
          values_at_group([[-128] * 4] + [[127] * 4] * 15, 2), 0, 2),
         # The final key changes the maximum: no exponent may run
         # prematurely.
-        (unit_query, [pad([score]) for score in range(-8, 8)],
-         values_at_group(alternating, 9), 0, 9),
+        (unit_query, ramp_keys, values_at_group(alternating, 9), 0, 9),
         # Rounded shift at shift 3: D = 19, 20, 21 round to 2, 3 (tie,
         # half up), 3; truncating would give 2, 2, 2.
         (unit_query, [pad([0]), pad([-19]), pad([-20]), pad([-21])],
@@ -145,8 +165,10 @@ def vectors(outputs):
     # components: one chunk at OUTPUTS 4 and 8, two at OUTPUTS 2.
     for query, keys, values, shift, group in directed_cases:
         first = GROUP_WIDTH * group
-        chunks = sorted({(first + offset) // outputs
-                         for offset in range(GROUP_WIDTH)})
+        chunk_set = set()
+        for offset in range(GROUP_WIDTH):
+            chunk_set.add((first + offset) // outputs)
+        chunks = sorted(chunk_set)
         yield encode_case(outputs, query, keys, values, shift, chunks)
 
     # Random cases at every token count from 1 to 16.
@@ -155,28 +177,42 @@ def vectors(outputs):
         for _ in range(2):
             # Full-range INT8: score gaps up to ~10^5, so shifts 10..15
             # keep several weights alive.
+            query = random_row()
+            keys = []
+            for _ in range(token_count):
+                keys.append(random_row())
+            values = []
+            for _ in range(token_count):
+                values.append(random_row())
             yield encode_case(
-                outputs, random_row(),
-                [random_row() for _ in range(token_count)],
-                [random_row() for _ in range(token_count)],
+                outputs, query, keys, values,
                 random_generator.randint(10, 15),
                 random_generator.sample(range(chunk_count), 3))
         for _ in range(2):
             # SmolLM-like small activations with mid-range shifts.
+            query = random_row(-40, 40)
+            keys = []
+            for _ in range(token_count):
+                keys.append(random_row(-40, 40))
+            values = []
+            for _ in range(token_count):
+                values.append(random_row())
             yield encode_case(
-                outputs, random_row(-40, 40),
-                [random_row(-40, 40) for _ in range(token_count)],
-                [random_row() for _ in range(token_count)],
+                outputs, query, keys, values,
                 random_generator.randint(4, 12),
                 [random_generator.randrange(chunk_count)])
     # All zeros: 16 equal weights and zero outputs.
     yield encode_case(outputs, all_zero, [all_zero] * MAX_TOKENS,
                       [all_zero] * MAX_TOKENS, 0)
     # A whole head: all 64 / OUTPUTS chunks from one pass 1.
-    yield encode_case(outputs, random_row(),
-                      [random_row() for _ in range(MAX_TOKENS)],
-                      [random_row() for _ in range(MAX_TOKENS)], 13,
-                      range(chunk_count))
+    query = random_row()
+    keys = []
+    for _ in range(MAX_TOKENS):
+        keys.append(random_row())
+    values = []
+    for _ in range(MAX_TOKENS):
+        values.append(random_row())
+    yield encode_case(outputs, query, keys, values, 13, range(chunk_count))
 
 
 def main():

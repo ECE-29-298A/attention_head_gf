@@ -323,15 +323,26 @@ class Harness:
         modulo 64 / OUTPUTS, so the same tests run at every OUTPUTS.
         """
         query = pad(query)
-        keys = [pad(row) for row in keys]
-        values = [pad(row) for row in values]
-        chunks = [chunk % CHUNK_COUNT for chunk in chunks]
+        padded_keys = []
+        for row in keys:
+            padded_keys.append(pad(row))
+        keys = padded_keys
+        padded_values = []
+        for row in values:
+            padded_values.append(pad(row))
+        values = padded_values
+        wrapped_chunks = []
+        for chunk in chunks:
+            wrapped_chunks.append(chunk % CHUNK_COUNT)
+        chunks = wrapped_chunks
         self.flash.memory = tape(query, keys, values, chunks, OUTPUTS)
         start = self.cycles
         for run_index, chunk in enumerate(chunks):
-            expected = chip_attention(
-                query, keys, [output_slice(row, chunk) for row in values],
-                score_shift=shift)
+            chunk_values = []
+            for row in values:
+                chunk_values.append(output_slice(row, chunk))
+            expected = chip_attention(query, keys, chunk_values,
+                                      score_shift=shift)
             await self.run(len(keys), shift, int(run_index > 0), expected,
                            f"{name} chunk {chunk}")
             # The chip clocks exactly the bits of the tape so far, and
@@ -400,9 +411,9 @@ def gate_level_flops(dut):
             if cell_name.startswith(FLOP_CELL):
                 flops.append(child)
             else:
-                assert not any(sequential in cell_name
-                               for sequential in OTHER_SEQUENTIAL_CELLS), (
-                    f"no power-up model for {cell_name}")
+                for sequential in OTHER_SEQUENTIAL_CELLS:
+                    assert sequential not in cell_name, (
+                        f"no power-up model for {cell_name}")
     return flops
 
 
@@ -442,9 +453,10 @@ async def power_up(dut):
     POWERED_UP = True
     # Let the deposits propagate, then require 0/1 on every D and Q.
     await Timer(1, unit="ns")
-    unknown_flops = [
-        flop._name for flop in flops
-        if not {str(flop.D.value), str(flop.Q.value)} <= {"0", "1"}]
+    unknown_flops = []
+    for flop in flops:
+        if not {str(flop.D.value), str(flop.Q.value)} <= {"0", "1"}:
+            unknown_flops.append(flop._name)
     assert not unknown_flops, (
         f"X left in {len(unknown_flops)} flops after power-up, "
         f"e.g. {unknown_flops[:4]}")
@@ -515,9 +527,15 @@ async def end_to_end_flash_and_host(dut):
     random_generator = random.Random(298)
     query = [1, 0, 0, 0]
     # The maximum is at the last token.
-    keys = [[token - 8, 0, 0, 0] for token in range(16)]
-    values = [[random_generator.randint(-128, 127) for _ in range(DIMENSION)]
-              for _ in range(16)]
+    keys = []
+    for token in range(16):
+        keys.append([token - 8, 0, 0, 0])
+    values = []
+    for _ in range(16):
+        row = []
+        for _ in range(DIMENSION):
+            row.append(random_generator.randint(-128, 127))
+        values.append(row)
     await harness.run_query(query, keys, values, shift=1, chunk=31)
 
     # Abort after a flash transaction begins, then start a fresh query.
@@ -597,12 +615,23 @@ async def hardware_matches_python_model(dut):
     )
     # Seeded random query with SmolLM-like small activations.
     random_generator = random.Random(2026)
+    query = []
+    for _ in range(DIMENSION):
+        query.append(random_generator.randint(-40, 40))
+    keys = []
+    for _ in range(8):
+        row = []
+        for _ in range(DIMENSION):
+            row.append(random_generator.randint(-40, 40))
+        keys.append(row)
+    values = []
+    for _ in range(8):
+        row = []
+        for _ in range(DIMENSION):
+            row.append(random_generator.randint(-128, 127))
+        values.append(row)
     await harness.run_query(
-        [random_generator.randint(-40, 40) for _ in range(DIMENSION)],
-        [[random_generator.randint(-40, 40) for _ in range(DIMENSION)]
-         for _ in range(8)],
-        [[random_generator.randint(-128, 127) for _ in range(DIMENSION)]
-         for _ in range(8)],
+        query, keys, values,
         shift=8, chunk=27,
         name="seeded 64-dim mixed weights",
     )
@@ -627,22 +656,28 @@ async def continue_runs_share_pass_one(dut):
 
     def random_row(low=-128, high=127):
         """Return a row of 64 random integers in [low, high]."""
-        return [random_generator.randint(low, high)
-                for _ in range(DIMENSION)]
+        row = []
+        for _ in range(DIMENSION):
+            row.append(random_generator.randint(low, high))
+        return row
+
+    def random_rows(count):
+        """Return `count` rows of 64 random INT8 integers."""
+        rows = []
+        for _ in range(count):
+            rows.append(random_row())
+        return rows
 
     # Four chunks, in an irregular order, at three token counts.
     for token_count, shift in ((16, 13), (5, 9), (1, 0)):
         query = random_row(-40, 40) if token_count == 5 else random_row()
         await harness.run_head(
-            query,
-            [random_row() for _ in range(token_count)],
-            [random_row() for _ in range(token_count)],
+            query, random_rows(token_count), random_rows(token_count),
             shift, (0, 31, 17, 5), name="four chunks")
     # A fresh run after continue runs restarts the read; a reset
     # mid-head releases the flash.
-    await harness.run_head(random_row(), [random_row() for _ in range(3)],
-                           [random_row() for _ in range(3)], 12, (9, 10),
-                           name="restart")
+    await harness.run_head(random_row(), random_rows(3), random_rows(3), 12,
+                           (9, 10), name="restart")
     # Start a continue run: the flash read must stay open (CS# low)
     # and keep clocking; then reset in the middle of it.
     rises_before = harness.flash.serial_clock_rises
@@ -653,9 +688,8 @@ async def continue_runs_share_pass_one(dut):
     assert harness.flash.previous_chip_select == 0, (
         "continue run dropped the flash read")
     await harness.abort("rst_n")
-    await harness.run_query(random_row(), [random_row() for _ in range(2)],
-                            [random_row() for _ in range(2)], 14, 3,
-                            name="after abort")
+    await harness.run_query(random_row(), random_rows(2), random_rows(2), 14,
+                            3, name="after abort")
 
 
 @cocotb.test(skip=not SMOLLM_ACTIVATIONS.exists())
@@ -688,10 +722,11 @@ async def real_smollm_head(dut):
                             values_int8.tolist(), shift, chunk,
                             name="real SmolLM head")
     # Equal to the RTL output, which run_query() asserts.
-    chip_output = chip_attention(
-        query_int8.tolist(), keys_int8.tolist(),
-        [output_slice(row, chunk) for row in values_int8.tolist()],
-        score_shift=shift)
+    chunk_values = []
+    for row in values_int8.tolist():
+        chunk_values.append(output_slice(row, chunk))
+    chip_output = chip_attention(query_int8.tolist(), keys_int8.tolist(),
+                                 chunk_values, score_shift=shift)
     # Back to real units: remove the 4 fractional output bits and the
     # per-channel V scale. Logged for comparison only; not asserted.
     chip_estimate = (np.array(chip_output) / 16

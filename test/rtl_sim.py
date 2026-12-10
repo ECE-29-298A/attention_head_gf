@@ -38,7 +38,8 @@ def build(work_directory, top_module, source_paths, *verilator_options):
         "--top-module", top_module, "--Mdir", str(object_directory),
         *verilator_options,
     ]
-    command += [str(REPOSITORY_ROOT / source) for source in source_paths]
+    for source in source_paths:
+        command.append(str(REPOSITORY_ROOT / source))
     result = subprocess.run(command, cwd=work_directory, capture_output=True,
                             text=True, timeout=120)
     if result.returncode:

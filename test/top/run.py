@@ -48,7 +48,9 @@ def main():
         parameters = {}
         outputs = 8
     else:
-        sources = [REPOSITORY_ROOT / name for name in SOURCES]
+        sources = []
+        for name in SOURCES:
+            sources.append(REPOSITORY_ROOT / name)
         parameters = {"OUTPUTS": arguments.outputs}
         outputs = arguments.outputs
     # The test module imports the Python model from python/src.

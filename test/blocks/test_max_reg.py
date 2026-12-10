@@ -66,8 +66,9 @@ async def max_reg_directed_and_random(dut):
     # score. The extra idle cycle checks that M holds.
     for token_count in range(1, MAX_TOKENS + 1):
         for _ in range(50):
-            scores = [random_generator.randint(SCORE_MIN, SCORE_MAX)
-                      for _ in range(token_count)]
+            scores = []
+            for _ in range(token_count):
+                scores.append(random_generator.randint(SCORE_MIN, SCORE_MAX))
             for token_index, score in enumerate(scores):
                 await cycle(first=token_index == 0, enable=1, score=score)
             await cycle(score=SCORE_MAX)
