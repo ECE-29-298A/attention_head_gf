@@ -191,7 +191,7 @@ is `∀a,b: C(b) ≡ G(a)`, plus the window rule. It is proved as three facts.
   simulation signatures from all-0 and all-1 starts (`freeze_model.py match`),
   so it does not depend on names, hierarchy or structure. The monitor reads
   golden internals that `tier_a.sh` exposes as ports of the golden model
-  (`freeze_model.py` `ENV_SIGNALS`).
+  (`freeze_model.py` `ENVIRONMENT_SIGNALS`).
 - **Power-up window.** `∀b`: in cycle 0, and for `uio_out[1]` before the first
   run start, `C(b)` equals `G(ψ(b))` (a second miter, `miter_window.sv`, SBY
   task `window`).

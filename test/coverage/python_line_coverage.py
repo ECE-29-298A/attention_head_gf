@@ -52,7 +52,9 @@ def main():
     # count them as hit.
     source_text = open(TARGET).read()
     tree = ast.parse(source_text)
-    import_time_lines = {node.lineno for node in tree.body}
+    import_time_lines = set()
+    for node in tree.body:
+        import_time_lines.add(node.lineno)
     for node in ast.walk(tree):
         if isinstance(node, (ast.FunctionDef, ast.ClassDef)):
             import_time_lines.add(node.lineno)

@@ -33,9 +33,11 @@ def read_points(paths):
                 continue
             # The key is a list of name-value pairs: pairs are
             # separated by \x01, and a name from its value by \x02.
-            fields = dict(pair.split("\x02", 1)
-                          for pair in match.group(1).split("\x01")
-                          if "\x02" in pair)
+            fields = {}
+            for pair in match.group(1).split("\x01"):
+                if "\x02" in pair:
+                    field_name, value = pair.split("\x02", 1)
+                    fields[field_name] = value
             # Skip points outside src/ (testbenches, monitors).
             file_name = fields.get("f", "")
             if "/src/" not in file_name and not file_name.startswith("src/"):
@@ -53,8 +55,10 @@ def read_points(paths):
 def main():
     """Print the coverage table, then the uncovered points if asked."""
     show_uncovered = "--uncovered" in sys.argv
-    paths = [argument for argument in sys.argv[1:]
-             if argument != "--uncovered"]
+    paths = []
+    for argument in sys.argv[1:]:
+        if argument != "--uncovered":
+            paths.append(argument)
     points = read_points(paths)
 
     # For each (file, type), and for ("ALL", type), count the points
@@ -64,13 +68,18 @@ def main():
         for key in ((file_name, point_type), ("ALL", point_type)):
             table[key][1] += 1
             table[key][0] += count > 0
-    file_names = sorted({file_name for file_name, _ in table
-                         if file_name != "ALL"}) + ["ALL"]
+    source_files = set()
+    for file_name, _ in table:
+        if file_name != "ALL":
+            source_files.add(file_name)
+    file_names = sorted(source_files) + ["ALL"]
 
     # One row per file, then the total; '-' where a file has no points
     # of that type.
-    print(f"{'file':26}" + "".join(f"{point_type:>20}"
-                                   for point_type in TYPES))
+    header = f"{'file':26}"
+    for point_type in TYPES:
+        header += f"{point_type:>20}"
+    print(header)
     for file_name in file_names:
         row = ""
         for point_type in TYPES:

@@ -1,5 +1,5 @@
 # alias  flattened-golden-wire  width   (golden internals exposed for the golden-only lemma A3)
-# contract monitor inputs (also used by the main miter, see freeze_model.py ENV_SIGNALS)
+# contract monitor inputs (also used by the main miter, see freeze_model.py ENVIRONMENT_SIGNALS)
 csr          cs_rise                            1
 sckr         sck_rise                           1
 csl          cs_low                             1

@@ -31,9 +31,11 @@ def read_points(paths):
                 continue
             # The key is a list of name-value pairs: pairs are
             # separated by \x01, and a name from its value by \x02.
-            fields = dict(pair.split("\x02", 1)
-                          for pair in match.group(1).split("\x01")
-                          if "\x02" in pair)
+            fields = {}
+            for pair in match.group(1).split("\x01"):
+                if "\x02" in pair:
+                    field_name, value = pair.split("\x02", 1)
+                    fields[field_name] = value
             # Only cover statements; skip line, branch and toggle
             # points.
             if fields.get("t") != "user":
@@ -52,8 +54,10 @@ def read_points(paths):
 def main():
     """Print hit/total per group, and the missed points if asked."""
     show_misses = "--misses" in sys.argv
-    paths = [argument for argument in sys.argv[1:]
-             if not argument.startswith("--")]
+    paths = []
+    for argument in sys.argv[1:]:
+        if not argument.startswith("--"):
+            paths.append(argument)
     points = read_points(paths)
 
     # Group the points: cross points, chip-level points, and the rest
